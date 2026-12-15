@@ -132,7 +132,7 @@ const steps = [
     <div class="wrap">
       <div class="head"><div><span class="eyebrow">The journal</span><h2>Plan like an insider</h2></div><a href="/blog/" class="btn btn-ghost">All articles</a></div>
       <div class="grid g2">
-        {posts.map((p) => (
+        {posts.slice(0, 4).map((p) => (
           <a class="itc" href={`/${p.slug}/`}><h3>{p.title}</h3><p>{p.excerpt}</p><span class="more">Read the article</span></a>
         ))}
       </div>
