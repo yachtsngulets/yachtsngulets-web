@@ -54,3 +54,4 @@ p { margin: 0 0 1em; }
 .draft-flag { position: fixed; left: 12px; top: 84px; z-index: 60; background: var(--coral); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+img.ph { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
