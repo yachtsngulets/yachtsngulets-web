@@ -1,4 +1,4 @@
-// VIP fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
+// Fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
 // Copy (taglines) is original to this site: do not paste text from other sites (duplicate content).
 export type Yacht = {
