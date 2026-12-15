@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import YachtArt from './YachtArt.astro';
+import { photos, REMOTE } from '../data/photos';
+interface Props { slug: string; i?: number; alt: string; tone?: number; motor?: boolean; class?: string; eager?: boolean; sizes?: string }
+const { slug, i = 0, alt, tone = 0, motor = false, class: cls = '', eager = false, sizes = '(max-width: 760px) 100vw, 400px' } = Astro.props;
+const src = REMOTE ? photos[slug]?.[i] : undefined;
+---
+{src ? (
+  <Image src={src} inferSize alt={alt} class={`ph ${cls}`} widths={[480, 800, 1200, 1600]} sizes={sizes} format="webp" quality={78}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+) : (
+  <YachtArt tone={tone} motor={motor} label={alt} class={cls} />
+)}
+<style>.ph { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }</style>

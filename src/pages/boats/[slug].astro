@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import YachtArt from '../../components/YachtArt.astro';
+import YachtPhoto from '../../components/YachtPhoto.astro';
+import { photos, REMOTE } from '../../data/photos';
 import YachtCard from '../../components/YachtCard.astro';
 import Price from '../../components/Price.astro';
 import { yachts, ft, regionName, type Yacht } from '../../data/yachts';
@@ -31,7 +32,7 @@ const schema = [
 ---
 <Base title={title} description={desc} schema={schema}>
   <section class="yh">
-    <YachtArt tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" label={`${y.name} at anchor`} />
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={`${y.name}, ${y.length} m ${kind}`} eager sizes="100vw" />
     <div class="yh-c wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/boat-category/luxury-yachts/">The Fleet</a> / {y.name}</nav>
       <span class="eyebrow">{y.type}{y.port && ` · ${y.port}, ${region}`}</span>
@@ -47,6 +48,12 @@ const schema = [
         <p>{y.name} is one of the {kind}s our team has inspected in person{y.port ? ` in ${y.port}` : ''}. {y.crew ? `A crew of ${y.crew}, led by an experienced captain and a private chef, looks after ` : 'A full professional crew, including a captain and a private chef, looks after '}{y.guests ? `up to ${y.guests} guests` : 'your group'}, so your only job is deciding between one more swim and one more sunset.</p>
         <p>Menus are built around your preferences before you board, the itinerary bends to the weather and your mood, and every evening ends at anchor in a quiet bay. Your broker will walk you through cabin choices, sample routes and exactly what is included.</p>
       </section>
+
+      {REMOTE && (photos[y.slug]?.length ?? 0) > 1 && (
+        <section class="gal" aria-label={`${y.name} photos`}>
+          {photos[y.slug].slice(1).map((_, k) => <YachtPhoto slug={y.slug} i={k + 1} alt={`${y.name}, photo ${k + 2}`} sizes="(max-width: 960px) 50vw, 400px" />)}
+        </section>
+      )}
 
       <section>
         <h2>At a glance</h2>
@@ -91,7 +98,7 @@ const schema = [
 </Base>
 <style>
 .yh { position: relative; min-height: min(78svh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
-.yh :global(.yh-a) { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+.yh :global(.yh-a) { position: absolute; inset: 0; aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; }
 .yh::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(6,24,34,.75)); }
 .yh-c { position: relative; z-index: 1; width: 100%; padding-block: 120px 40px; }
 .yh .crumbs, .yh .crumbs a { color: #dbe9ee; }
@@ -101,6 +108,8 @@ const schema = [
 .ylay { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(28px, 5vw, 72px); padding-block: clamp(40px, 6vw, 80px); align-items: start; }
 @media (max-width: 960px) { .ylay { grid-template-columns: 1fr; } }
 .ymain { display: grid; gap: 44px; }
+.gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.gal :global(.ph) { border-radius: 10px; }
 .ymain section > p { max-width: 68ch; }
 .big { font: 500 clamp(24px, 2.4vw, 30px)/1.3 var(--serif); color: var(--ink); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0; }

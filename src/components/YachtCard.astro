@@ -1,5 +1,5 @@
 ---
-import YachtArt from './YachtArt.astro';
+import YachtPhoto from './YachtPhoto.astro';
 import Price from './Price.astro';
 import { ft, type Yacht } from '../data/yachts';
 interface Props { y: Yacht }
@@ -7,7 +7,7 @@ const { y } = Astro.props;
 ---
 <article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-dest={y.region}>
   <a href={`/boats/${y.slug}/`} class="yc-img" aria-hidden="true" tabindex="-1">
-    <YachtArt tone={y.tone} motor={y.type === 'Motor Yacht'} label={`${y.name}, ${y.type.toLowerCase()}`} />
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={`${y.name}, ${y.length} m ${y.type.toLowerCase()}`} />
   </a>
   <div class="yc-b">
     <span class="yc-t">{y.type}{y.port && ` · ${y.port}`}</span>
@@ -21,8 +21,8 @@ const { y } = Astro.props;
 <style>
 .yc { background: #fff; border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(11,43,60,.45); display: flex; flex-direction: column; }
 .yc-img { display: block; overflow: hidden; }
-.yc-img :global(.art) { transition: transform .5s; }
-.yc:hover .yc-img :global(.art) { transform: scale(1.04); }
+.yc-img :global(.art), .yc-img :global(.ph) { transition: transform .5s; }
+.yc:hover .yc-img :global(.art), .yc:hover .yc-img :global(.ph) { transform: scale(1.04); }
 .yc-b { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .yc-t { font-size: 13px; font-weight: 600; color: var(--sea-d); }
 .yc h3 { margin: 0; font-size: 28px; }
