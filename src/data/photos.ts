@@ -1,7 +1,8 @@
-// Photo sources (owner's own sites). Images are downloaded and optimized at build time on Vercel.
+// Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
 // Yachts missing here use the illustrated placeholder until photos are supplied.
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
 const Y = 'https://yachtsngulets.com/wp-content/uploads/';
+const O = 'https://otiumyachts.com/wp-content/uploads/';
 export const HERO = { src: M + '2025/12/MAIA_01_special-drone_.jpg', alt: 'Luxury yacht Maia at anchor in a turquoise, pine-fringed cove' };
 export const photos: Record<string, string[]> = {
   maia: ['2025/12/MAIA_01_special-drone_.jpg', '2025/12/MAIA_02_exterior_.jpg', '2025/12/MAIA_41_lifestyle_.jpg'].map((p) => M + p),
@@ -33,6 +34,15 @@ export const photos: Record<string, string[]> = {
   go: ['DJI_0086-1024x575-1.jpg', 'DJI_0324-1024x575-1.jpg', 'DJI_0123-1024x575-1.jpg'].map((p) => `${Y}2025/06/${p}`),
   'sanref-falcon-115': ['Sanref-Drone02-1024x575-1.jpg', 'Sanref-Drone04-1024x575-1.jpg', 'Sanref-Falcon-115-3-768x512-1.jpg'].map((p) => `${Y}2025/06/${p}`),
   rem: [1, 2, 3].map((i) => `${Y}2025/06/REM-Motor-Yacht-35m-Turkey-Motor-Yacht-Charter-${i}.jpg`),
+  archsea: [1, 2, 3].map((i) => `https://ebluecruise.com/yachts/archsea/archsea-motor-yacht-bodrum-0${i}.webp`),
+  tanway: ['PSU4077', 'DJI_0404', 'DJI_0253'].map((n) => `https://tanwayyachting.com/wp-content/uploads/2025/02/${n}.webp`),
+  'luce-del-mare-gulet': ['1-jpg-7Na', '2-jpg-l4G', '3-jpg-25B'].map((n) => `https://foto.goldenyachting.com/templates/goldenyachting/uploads/2025/05/26/goldenyachting_${n}.jpg`),
+  oriy: ['044_ORIY_EXT_09', '043_ORIY_EXT_08', '042_ORIY_EXT_07'].map((n) => `${O}${n}-optimized.jpg`),
+  'love-story': ['8qLwCrn3-Tjy', '04krBbRoqvcF', 'hec3jqk8ZJeL'].map((n) => `${O}${n}.webp`),
+  'rara-avis': ['DnA0dD7F7dwy', 'OybYMeuNecBE', 'pbRDRHSbrVfL'].map((n) => `${O}${n}-scaled.webp`),
+  navilux: ['03', '05', '01'].map((n) => `${O}navilux_yacht_${n}.webp`),
+  cataleya: ['mJmpcX-sSvYU', '5E_GOOlmmd8I', '24niSBAdJMXG'].map((n) => `${O}${n}.webp`),
+  'morning-star': ['snASPd3bJye6', 'mPG3iK7OM2-w', 'fau-J2of6Y6S'].map((n) => `${O}${n}.webp`),
 };
 // Photos are fetched only where the build has internet access to these hosts (Vercel), or when forced.
 export const REMOTE = !!process.env.VERCEL || process.env.REMOTE_IMAGES === 'true';
