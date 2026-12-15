@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import QuoteForm from './QuoteForm.astro';
+import Badge from './Badge.astro';
+import { site } from '../data/site';
+import { destPhotos } from '../data/photos';
+import { reviews } from '../data/content';
+import { ui, L, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
+const trust = tr
+  ? [['Ücretsiz ve bağlayıcı değil', 'Teklif almak hiçbir yükümlülük getirmez'], ['24 saatte yanıt', 'Kişisel danışmanınızdan'], ['Yerinde incelenmiş yatlar', 'Önerdiğimiz her yatı tanıyoruz'], ['TÜRSAB belgeli', 'Belge no. 11615']]
+  : [['Free, no obligation', 'A quote never commits you to anything'], ['Reply within 24 hours', 'From your personal broker'], ['Inspected yachts', 'We know every yacht we suggest'], ['TÜRSAB licensed', 'Licence No. 11615']];
+const faq: [string, string][] = tr ? [
+  ['Teklif için ücret ödüyor muyum?', 'Hayır. Teklif istemek ücretsizdir ve sizi hiçbir şekilde bağlamaz. Fiyatları ve koşulları yazılı olarak görür, kararı rahatça verirsiniz.'],
+  ['Rezervasyon nasıl kesinleşir?', 'Yatı seçtiğinizde size yazılı kiralama sözleşmesini göndeririz. Sözleşme imzalanıp kapora ödendiğinde yatınız sizindir.'],
+  ['Bilgilerim güvende mi?', 'Bilgileriniz yalnızca talebinizi yanıtlamak için kullanılır, asla satılmaz. Ayrıntılar gizlilik politikamızda.'],
+] : [
+  ['Is there a fee for a quote?', 'No. Asking for a quote is free and puts you under no obligation. You see prices and terms in writing and decide in your own time.'],
+  ['How is a booking confirmed?', 'Once you choose a yacht, we send the written charter agreement. When it is signed and the deposit is received, the yacht is yours.'],
+  ['Is my information safe?', 'Your details are used only to answer your request and are never sold. See our privacy policy for the details.'],
+];
+---
+<Base lang={lang} overlay title={tr ? 'Teklif İsteyin: Size Özel Yat Seçenekleri' : 'Plan My Charter: Request a Tailored Yacht Shortlist'} description={tr ? 'Nereye, ne zaman ve kimlerle gideceğinizi anlatın. 24 saat içinde danışmanınız size uygun lüks yatları, dürüst önerilerle ve net fiyatlarla iletsin.' : 'Tell us where, when and who is coming along. Within 24 hours your personal broker sends a shortlist of luxury yachts that fit, with honest advice and clear pricing.'}>
+  <PageHead lang={lang} h={tr ? 'Teklif isteyin' : 'Plan my charter'} lede={tr ? 'Üç kısa adım, yaklaşık iki dakika. 24 saat içinde danışmanınız size özel yat, rota ve fiyat seçeneklerini gönderir. Hiçbir yükümlülük yok, ısrar yok.' : 'Three short steps, about two minutes. Within 24 hours your broker will send a tailored shortlist of yachts, routes and prices. No obligation, no hard sell.'} img={{ src: destPhotos.greece.src, alt: tr ? destPhotos.greece.tr : destPhotos.greece.alt }} />
+  <div class="qtrust"><ul class="wrap">{trust.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></div>
+  <section class="band">
+    <div class="wrap q-lay">
+      <div><QuoteForm lang={lang} /></div>
+      <div class="qs">
+        <div class="qs-c">
+          <div class="qs-b"><span aria-hidden="true">BE</span><p><b>Barış Erdemir</b><br />{tr ? 'Kıdemli yat kiralama danışmanı' : 'Senior charter broker'}</p></div>
+          <p class="small">{tr ? 'Formu doldurmak yerine konuşmayı mı tercih edersiniz?' : 'Rather talk than type?'}</p>
+          <a class="btn btn-wa" href={wa} rel="noopener" target="_blank">{tr ? 'WhatsApp’tan yazın' : 'Chat on WhatsApp'}</a>
+          <ul class="qs-l">
+            {site.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a> <small>{p.label}</small></li>)}
+            <li>{site.address.street}, {site.address.city}, Türkiye</li>
+            <li>{tr ? 'Çalışma saatleri: ' : 'Office hours: '}<span data-hours>{ui[lang].hoursT}</span></li>
+          </ul>
+        </div>
+        <blockquote class="qs-r"><p>“{reviews[0].quote}”</p><footer>{reviews[0].who}, {reviews[0].from} · <a href={L(lang, '/testimonials/')}>{tr ? 'Tüm yorumlar' : 'More reviews'}</a></footer></blockquote>
+        <div class="qs-bd">
+          <Badge src="https://miryaguletcharter.com/wp-content/uploads/2026/11/tursab-logo.webp" alt="TÜRSAB" label={tr ? 'Belge no. 11615' : 'Licence No. 11615'} />
+          <Badge src="https://miryaguletcharter.com/wp-content/uploads/2026/11/tyba-logo.png" alt="TYBA" label={tr ? 'Üye' : 'Member'} />
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band sand"><div class="wrap qfaq">
+    <h2>{tr ? 'Aklınıza takılabilecekler' : 'Good to know'}</h2>
+    <div class="grid g3">{faq.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+  </div></section>
+</Base>
+<style>
+.qtrust { background: var(--deep); color: #d6e4ea; }
+.qtrust ul { list-style: none; margin: 0 auto; padding-block: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.qtrust li { display: grid; padding-left: 14px; border-left: 2px solid var(--gold); }
+.qtrust b { color: #fff; font: 600 19px/1.2 var(--serif); }
+.qtrust span { font-size: 13.5px; color: #a9c2cc; }
+.qs { display: grid; gap: 18px; align-content: start; }
+.qs-c { background: var(--sand); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; }
+.qs-c p { margin: 0; }
+.qs-b { display: flex; gap: 14px; align-items: center; }
+.qs-b span { width: 56px; height: 56px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 22px var(--serif); flex: none; }
+.qs-b p { color: var(--mute); font-size: 15px; }
+.qs-b b { color: var(--ink); font: 600 22px var(--serif); }
+.btn-wa { background: #1fa855; color: #fff; }
+.btn-wa:hover { background: #178a45; color: #fff; }
+.qs-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; }
+.qs-l small { color: var(--mute); }
+.qs-r { margin: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 20px 22px; }
+.qs-r p { font: 500 22px/1.3 var(--serif); margin: 0 0 8px; }
+.qs-r footer { font-size: 14px; color: var(--mute); }
+.qs-bd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qs-bd :global(.bdg) { border: 1px solid var(--line); }
+.qfaq h3 { font-size: 24px; }
+.qfaq p { color: var(--mute); margin: 0; }
+</style>

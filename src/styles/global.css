@@ -68,3 +68,4 @@ p { margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 img.ph { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+[hidden] { display: none !important; }
