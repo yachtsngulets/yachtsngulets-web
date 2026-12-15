@@ -7,7 +7,7 @@ const { slug, i = 0, alt, tone = 0, motor = false, class: cls = '', eager = fals
 const src = REMOTE ? photos[slug]?.[i] : undefined;
 ---
 {src ? (
-  <Image src={src} inferSize alt={alt} class={`ph ${cls}`} widths={[480, 800, 1200, 1600]} sizes={sizes} format="webp" quality={78}
+  <Image src={src} width={1600} height={1000} fit="cover" alt={alt} class={`ph ${cls}`} widths={[480, 960, 1600]} sizes={sizes} format="webp" quality={78}
     loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
 ) : (
   <YachtArt tone={tone} motor={motor} label={alt} class={cls} />
