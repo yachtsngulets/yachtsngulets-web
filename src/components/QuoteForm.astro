@@ -68,7 +68,7 @@ const t = lang === 'tr' ? tr : en;
       <label>{t.country}<input type="text" name="country" autocomplete="country-name" /></label>
     </div>
     <label>{t.chan}<select name="channel">{t.chans.map((o) => <option>{o}</option>)}</select></label>
-    <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>{t.consent[0]}<a href="/privacy/">{t.consent[1]}</a>{t.consent[2]}</span></label>
+    <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>{t.consent[0]}<a href={L(lang, '/privacy/')}>{t.consent[1]}</a>{t.consent[2]}</span></label>
     <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> {t.nl}</label>
     <input type="hidden" name="lang" value={lang} />
     <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />

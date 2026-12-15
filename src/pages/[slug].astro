@@ -21,7 +21,7 @@ const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 ---
 {kind === 'dest' ? (
-  <Base title={d.title} description={d.desc ?? `${d.lede}`.slice(0, 155)} schema={[crumb(d.name)]}>
+  <Base title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
     <PageHead h={d.h1 ?? d.title} lede={d.lede} />
     <section class="band">
       <div class="wrap grid g2">

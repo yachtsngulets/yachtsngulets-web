@@ -20,6 +20,8 @@ const pairs: [string, string][] = [
   ['/testimonials/', '/tr/yorumlar/'],
   ['/frequently-asked-questions/', '/tr/sikca-sorulan-sorular/'],
   ['/blog/', '/tr/blog-tr/'],
+  ['/privacy/', '/tr/gizlilik-politikasi/'],
+  ['/terms/', '/tr/kullanim-kosullari/'],
   ['/travel-and-yacht-agency-cooperation-with-mirya-yachting/', '/tr/travel-and-yacht-agency-cooperation-with-mirya-yachting/'],
 ];
 export const trPath = Object.fromEntries(pairs) as Record<string, string>;

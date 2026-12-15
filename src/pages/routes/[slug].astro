@@ -11,7 +11,7 @@ const fit = yachts.filter((y) => (r.dest === 'greece' ? y.port === 'Bodrum' || y
 const schema = [{ '@context': 'https://schema.org', '@type': 'TouristTrip', name: r.name, description: r.lede, provider: { '@id': `${site.url}/#org` },
   itinerary: { '@type': 'ItemList', itemListElement: r.days.map(([n, x], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: n, description: x } })) } }];
 ---
-<Base title={`${r.name}: ${r.nights}-Night Luxury Yacht Itinerary`} description={r.lede.slice(0, 155)} schema={schema}>
+<Base title={`${r.name.replace(': The ', ' Along the ')}: ${r.nights}-Night Luxury Yacht Itinerary`} description={r.lede} schema={schema}>
   <PageHead h={r.name} lede={r.lede} crumbs={[['Itineraries', '/routes/']]}>
     <p class="small mute">{r.nights} nights · {r.from} to {r.to}</p>
   </PageHead>

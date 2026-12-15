@@ -10,7 +10,11 @@ const nav = lang === 'tr' ? trNav : enNav;
 const alt = altPath(Astro.url.pathname, yachts);
 const other = alt ? (lang === 'tr' ? alt.en : alt.tr) : (lang === 'tr' ? '/' : '/tr/');
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+// Brand suffix only while the whole title stays within ~65 chars (what Google shows).
+const fullTitle = title.includes(site.name) || title.length + site.name.length + 3 > 65 ? title : `${title} | ${site.name}`;
+// Meta descriptions: cut at a word boundary, never mid-word.
+const clip = (s: string, n = 158) => { const t = s.replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:.\-–]+$/, '') + '…'; };
+const metaDesc = clip(description);
 const org = {
   '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': `${site.url}/#org`,
   name: site.name, url: site.url, foundingDate: String(site.since),
@@ -27,7 +31,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={metaDesc} />
   <link rel="canonical" href={canonical} />
   {(DRAFT || noindex) && <meta name="robots" content="noindex, nofollow" />}
   {alt ? (<>
@@ -38,7 +42,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={metaDesc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
   <meta name="twitter:card" content="summary_large_image" />
@@ -121,7 +125,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
         <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
         <a href={site.social.youtube} rel="noopener" target="_blank">YouTube</a>
         <a href={site.social.pinterest} rel="noopener" target="_blank">Pinterest</a>
-        <a href="/privacy/">{t.privacy}</a><a href="/terms/">{t.terms}</a>
+        <a href={L(lang, '/privacy/')}>{t.privacy}</a><a href={L(lang, '/terms/')}>{t.terms}</a>
       </span>
     </div>
   </footer>

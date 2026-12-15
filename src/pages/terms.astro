@@ -1,7 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Legal from '../components/Legal.astro';
+import { terms } from '../data/legal';
 ---
-<Base title="Terms of Use" description="Terms of Use for this website." noindex>
-  <PageHead h="Terms of Use" lede="Draft placeholder. The final text will be reviewed with the company's legal adviser before launch." />
-</Base>
+<Legal doc={terms.en} lang="en" />

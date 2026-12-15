@@ -24,7 +24,7 @@ export const destinations = [
   },
   {
     slug: 'croatia', name: 'Croatia', title: 'Yacht Charter Croatia: Luxury Crewed Yachts from Split', h1: 'Yacht charter in Croatia',
-    desc: 'Luxury yacht charter in Croatia: fully crewed motor sailers and motor yachts from Split to Hvar, Vis, Korčula and Dubrovnik. Personally inspected, shortlist in 24 hours.',
+    desc: 'Luxury yacht charter in Croatia: fully crewed motor sailers and motor yachts from Split to Hvar, Vis, Korčula and Dubrovnik. Shortlist within 24 hours.',
     lede: 'More than a thousand islands, medieval walled towns and some of the clearest water in Europe. Croatia’s Dalmatian coast has become a favorite of the yachting set, and with good reason: short hops, long lunches and a new harbor town every evening.',
     when: 'Late May to early October. July and August are in full swing; June and September offer warm water with room to breathe.',
     ports: ['Split', 'Dubrovnik'],

@@ -111,7 +111,7 @@ export const batch4: Article[] = [
     ['Nearby', '[Knidos](/knidos-is-a-must-see-on-a-gulet-cruise-turkey-holiday/) and [Datça](/turkey-datca/).'],
   ]),
   D('boat-charter-mediterranean-border-the-perfect-shelter-dirsekbuku', '2026-12-02', 'Dirsekbükü: A Sheltered Bay on the Bozburun Peninsula',
-    'A deep, quiet inlet that makes a peaceful overnight anchorage.', [
+    'Dirsekbükü on the Bozburun Peninsula: a deep, pine-fringed inlet that makes one of the most peaceful overnight anchorages on a Marmaris charter.', [
     ['The setting', 'A narrow bay cutting into the hills, sheltered from most winds.'],
     ['Why stop', 'Quiet nights, a swim at dawn and few other boats.'],
     ['Sail it', 'See [the Gulf of Hisarönü](/makes-gulf-hisaronu-alluring-gulet-cruising/).'],
@@ -123,7 +123,7 @@ export const batch4: Article[] = [
     ['Sail it', 'See [Marmaris, Rhodes and Symi](/7-nights-8-days-marmaris-south-dodecanese-islands-itinerary/).'],
   ]),
   D('top-5-spots-in-gulf-hisaronu-region-marmaris-turkey', '2026-12-02', 'Five Favorite Spots in the Gulf of Hisarönü',
-    'Our team’s favorite stops in the gulf, from Kızkumu to Bencik.', [
+    'Five favorite stops in the Gulf of Hisarönü, from the Kızkumu sandbar to Bencik cove, chosen by a team that sails these waters every summer.', [
     ['1. Selimiye', 'Village dinners on the water.'],
     ['2. Kızkumu', 'The sand bar at Orhaniye.'],
     ['3. Bencik', 'A narrow inlet near the isthmus of the Datça peninsula.'],
@@ -138,7 +138,7 @@ export const batch4: Article[] = [
     ['Sail it', 'See [the Gulf of Hisarönü](/makes-gulf-hisaronu-alluring-gulet-cruising/).'],
   ]),
   D('top-3-historical-ruins-to-be-seen-while-cruising-in-turkey', '2026-12-01', 'Three Ancient Sites to See from the Water in Turkey',
-    'Knidos, Kaunos and Kekova: ancient sites best reached by yacht.', [
+    'Knidos, Kaunos and the sunken city of Kekova: three ancient sites on Turkey’s coast that are best reached, and best seen, from the deck of a private yacht.', [
     ['Knidos', 'A city between two seas. [Read more](/knidos-is-a-must-see-on-a-gulet-cruise-turkey-holiday/).'],
     ['Kaunos', 'Rock tombs above the river at Dalyan.'],
     ['Kekova', 'A sunken Lycian city. See [historic sites on the Lycian coast](/must-visit-historical-places-in-lycia-route/).'],
@@ -158,7 +158,7 @@ export const batch4: Article[] = [
     ['Charter here', 'See [Bodrum](/blue-cruise-bodrum/) and [traveling to Bodrum](/traveling-to-bodrum/).'],
   ]),
   D('traveling-to-bodrum', '2026-12-01', 'Traveling to Bodrum: Flights, Transfers and Where to Stay',
-    'Practical advice for getting to Bodrum before your charter.', [
+    'Getting to Bodrum before your charter: international flights into Milas-Bodrum, private transfers to the marina, and where to stay the night before.', [
     ['Flights', 'Milas-Bodrum airport, usually via Istanbul. See [the closest airport to Bodrum](/closest-airport-to-bodrum-turkey/).'],
     ['Transfers', 'About 40 minutes to Bodrum town; we arrange private transfers.'],
     ['Where to stay', 'Spend a night near the marina before boarding.'],
@@ -171,7 +171,7 @@ export const batch4: Article[] = [
     ['Private transfers', 'We arrange them on request. See [airports in Turkey](/top-6-international-airports-in-turkey-gates-to-vacation/).'],
   ]),
   D('where-do-yachts-go-in-turkey', '2026-12-01', 'Where Do Yachts Go in Turkey?',
-    'An overview of Turkey’s main cruising grounds, from Bodrum to Kekova.', [
+    'Where do yachts go in Turkey? An overview of the main cruising grounds, from Bodrum and the Gulf of Gökova to Göcek, Fethiye and Kekova.', [
     ['Bodrum and Gökova', '[Read more](/blue-cruise-bodrum/).'],
     ['Datça and Hisarönü', '[Read more](/makes-gulf-hisaronu-alluring-gulet-cruising/).'],
     ['Göcek and Fethiye', '[Read more](/blue-cruise-gocek/).'],
@@ -217,31 +217,31 @@ export const batch4: Article[] = [
     ['Thank you', 'A gratuity is customary. See [gulet charter basics](/basics-about-gulet-charters/).'],
   ]),
   D('what-does-it-really-feel-like-to-wake-up-at-sea', '2026-11-30', 'What It Feels Like to Wake Up at Sea',
-    'The stillest water of the day, the first swim and breakfast on deck.', [
+    'What it really feels like to wake up at sea on a private yacht: the stillest water of the day, the first swim off the stern and breakfast on deck.', [
     ['The quiet', 'Water lapping the hull and birds on the shore.'],
     ['The first swim', 'Step off the platform into glassy water.'],
     ['Read on', '[The rhythm of the blue voyage](/the-rhythm-of-the-blue-voyage/).'],
   ]),
   D('internet-access-private-yacht-charter-holidays', '2026-11-30', 'Internet Access on a Yacht Charter',
-    'Can you stay connected? How Wi-Fi works on board, and what to expect.', [
+    'Can you stay connected on a yacht charter? How Wi-Fi and 4G work on board in Turkey and Greece, what speeds to expect, and where signal drops.', [
     ['On board', 'Most yachts have Wi-Fi through a mobile router.'],
     ['Coverage', 'Signal varies by bay; remote coves may have little.'],
     ['Tips', 'Download what you need before you sail, or ask about yachts with satellite internet.'],
   ]),
   D('how-long-does-it-take-to-book-a-boat-charter-in-turkey', '2026-11-30', 'How Long Does It Take to Book a Charter in Turkey?',
-    'From first inquiry to confirmed booking, often within days.', [
+    'How long it takes to book a crewed yacht charter in Turkey, from first inquiry to signed contract, and how far ahead to plan for peak summer weeks.', [
     ['Shortlist', 'Within 24 hours of your inquiry.'],
     ['Contract', 'Once you choose, the agreement is sent and the deposit secures the yacht.'],
     ['Read more', '[How booking works](/how-to-book-a-private-blue-cruise-holiday/) and [early booking](/is-early-booking-beneficial-for-gulet-charter/).'],
   ]),
   D('the-best-beaches-in-the-mediterranean-sea-2024', '2026-11-29', 'The Most Beautiful Mediterranean Beaches to Reach by Yacht',
-    'From Ölüdeniz to Navagio: beaches that are best seen from the water.', [
+    'From Ölüdeniz to Navagio: the most beautiful Mediterranean beaches to reach by yacht, and when to arrive to have them almost to yourself.', [
     ['Turkey', 'Ölüdeniz and Kabak. See [the Blue Lagoon](/what-to-expect-at-the-blue-lagoon/).'],
     ['Greece', 'Sarakiniko on Milos and Navagio on Zakynthos. See [Milos](/milos-island-greece/).'],
     ['Croatia', 'Zlatni Rat and Stiniva. See [Croatia beaches](/croatia-beaches/).'],
   ]),
   D('top-8-destinations-to-visit-on-a-blue-cruise-in-the-mediterranean', '2026-11-29', 'Eight Destinations for a Blue Cruise in the Mediterranean',
-    'Where to take a blue cruise, from Göcek to Dubrovnik.', [
+    'Eight of the finest places for a blue cruise in the Mediterranean, from Göcek’s Twelve Islands to the Dodecanese and Dubrovnik, with when to go.', [
     ['Turkey', 'Göcek, Bodrum, Marmaris and Kekova.'],
     ['Greece', 'The Dodecanese and the Cyclades.'],
     ['Croatia', 'Split and Dubrovnik.'],
@@ -254,13 +254,13 @@ export const batch4: Article[] = [
     ['Plan it', 'See [the Cyclades by yacht](/cyclades-islands/).'],
   ]),
   D('island-of-sifnos-greece', '2026-11-29', 'Sifnos: The Food Lover’s Cyclades Island',
-    'Pottery, chapels and some of the best cooking in the Cyclades.', [
+    'Sifnos by yacht: whitewashed chapels, potters’ workshops and some of the finest cooking in the Cyclades, with quiet anchorages a short tender ride away.', [
     ['Food', 'Sifnos is known for its culinary tradition and slow-cooked dishes in clay pots.'],
     ['Sights', 'The hilltop village of Kastro and the chapel of Chrysopigi on a rock by the sea.'],
     ['Plan it', 'See [the Cyclades by yacht](/cyclades-islands/).'],
   ]),
   D('ios-island-in-greece', '2026-11-29', 'Ios: Beaches and Nightlife in the Cyclades',
-    'Lively nights in Chora and long sandy beaches.', [
+    'Ios by yacht: lively nights in Chora, long sandy beaches like Mylopotas and Manganari, and calm coves to recover in the next morning.', [
     ['Mylopotas', 'A long sandy beach near the main town.'],
     ['Chora', 'Whitewashed lanes and a lively night scene.'],
     ['Plan it', 'See [the Cyclades by yacht](/cyclades-islands/).'],

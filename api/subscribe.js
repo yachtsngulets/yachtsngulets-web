@@ -11,7 +11,7 @@ export default async function handler(req, res) {
       attributes: { MARKET: market(d.tz), TIMEZONE: d.tz, STAGE: 'Subscriber' },
       includeListIds: ids(process.env.BREVO_LIST_NEWSLETTER),
       templateId: Number(process.env.BREVO_DOI_TEMPLATE_ID),
-      redirectionUrl: `${process.env.SITE_URL || 'https://www.yachtsngulets.com'}/thank-you/`,
+      redirectionUrl: `${process.env.SITE_URL || 'https://yachtsngulets.com'}/thank-you/`,
     });
     return res.status(200).json({ ok: true });
   } catch (e) {

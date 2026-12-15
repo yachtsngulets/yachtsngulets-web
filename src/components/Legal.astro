@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import type { Lang } from '../i18n';
+interface Props { doc: { title: string; h: string; desc: string; updated: string; sections: [string, string[]][] }; lang?: Lang }
+const { doc, lang = 'en' } = Astro.props;
+---
+<Base lang={lang} title={doc.title} description={doc.desc}>
+  <PageHead lang={lang} h={doc.h} lede={(lang === 'tr' ? 'Son güncelleme: ' : 'Last updated: ') + doc.updated} />
+  <article class="band"><div class="wrap legal">
+    {doc.sections.map(([h, ps]) => <section><h2>{h}</h2>{ps.map((p) => <p set:html={p} />)}</section>)}
+  </div></article>
+</Base>
+<style>.legal { max-width: 760px; } .legal h2 { font-size: 28px; margin: 1.6em 0 .4em; } .legal section:first-child h2 { margin-top: 0; }</style>

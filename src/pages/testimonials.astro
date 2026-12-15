@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { reviews } from '../data/content';
 ---
-<Base title="Guest Reviews: What Our Charter Guests Say" description="Real words from guests who chartered with us in Turkey and Croatia.">
+<Base title="Guest Reviews: What Our Charter Guests Say" description="What guests say after chartering a crewed gulet or motor yacht with Mirya Yachting in Turkey and Croatia: the crew, the food and the bays.">
   <PageHead h="In our guests’ words" lede="Short notes from real guests, shared with their permission." />
   <section class="band"><div class="wrap grid g3">
     {reviews.map((r) => <figure class="rv"><blockquote>“{r.quote}”</blockquote><figcaption>{r.who}, {r.from} · Charter in {r.trip}</figcaption></figure>)}

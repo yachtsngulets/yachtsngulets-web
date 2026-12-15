@@ -19,7 +19,7 @@ const type = t.type[y.type];
 const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || o.region === y.region)).sort((a, b) => Math.abs(a.length - y.length) - Math.abs(b.length - y.length)).slice(0, 3);
 const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
 const title = `${y.name}: ${y.length} m ${type} Kiralama${port ? `, ${port}` : ''}`;
-const desc = `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${type.toLowerCase()}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `€${y.price.eur.toLocaleString('en-US')}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`.slice(0, 158);
+const desc = `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${type.toLowerCase()}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `€${y.price.eur.toLocaleString('en-US')}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`;
 const facts = [
   ['Boy', `${y.length} m`], ['Yapım / yenileme', y.built?.replace(' / ', ', yenileme ')], ['Kabin', String(y.cabins)], ['Misafir', y.guests && String(y.guests)],
   ['Mürettebat', y.crew && String(y.crew)], ['Bağlama limanı', port && `${port}, ${region}`], ['Kabin düzeni', tr.cabinPlan ?? y.cabinPlan],

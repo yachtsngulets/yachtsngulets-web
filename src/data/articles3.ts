@@ -179,13 +179,13 @@ export const batch3: Article[] = [
     ['Plan it', '[Tell us your dates](/request-a-quote/).'],
   ]),
   D('lefkada-island', '2026-12-05', 'Lefkada: The Ionian Island You Can Drive To',
-    'White cliffs, turquoise beaches and a gateway to the Ionian islands.', [
+    'Lefkada by yacht: white cliffs, turquoise beaches like Porto Katsiki, and an easy gateway to Meganisi, Kalamos and the rest of the Ionian islands.', [
     ['Getting there', 'Lefkada is linked to the mainland by a causeway and bridge.'],
     ['Beaches', 'Porto Katsiki and Egremni, below dramatic white cliffs, are among the most photographed in Greece.'],
     ['By yacht', 'The Ionian is outside our core cruising area, but we can arrange yachts on request. See [Greece](/greece/).'],
   ]),
   D('zakynthos-island-greece', '2026-12-05', 'Zakynthos: Shipwreck Beach and the Blue Caves',
-    'The Ionian island famous for Navagio beach and sea caves.', [
+    'Zakynthos by yacht: Navagio Shipwreck Beach, the Blue Caves and the turtle beaches of Laganas Bay, best visited early before the day boats arrive.', [
     ['Navagio', 'The Shipwreck beach is one of Greece’s most photographed spots. Access has been restricted at times for safety, so check conditions before you go.'],
     ['Blue Caves', 'Sea caves on the north coast best explored by small boat.'],
     ['By yacht', 'Ionian charters are arranged on request. See [Greece](/greece/).'],

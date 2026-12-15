@@ -14,7 +14,7 @@ const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || 
 const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
 const kind = ({ 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
 const title = `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`;
-const desc = `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From €${y.price.eur.toLocaleString('en-US')} per ${y.price.per}.` : 'Price on request.'}`.slice(0, 158);
+const desc = `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From €${y.price.eur.toLocaleString('en-US')} per ${y.price.per}.` : 'Price on request.'}`;
 const facts = [
   ['Length', `${y.length} m (${ft(y.length)} ft)`], ['Built / refit', y.built?.replace(' / ', ', refit ')], ['Cabins', String(y.cabins)], ['Guests', y.guests && String(y.guests)],
   ['Crew', y.crew && String(y.crew)], ['Home port', y.port && `${y.port}, ${region}`], ['Cabin layout', y.cabinPlan],
