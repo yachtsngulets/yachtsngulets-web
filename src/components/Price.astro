@@ -1,6 +1,10 @@
 ---
 import type { Yacht } from '../data/yachts';
-interface Props { p: Yacht['price'] }
-const { p } = Astro.props;
+import { ui, type Lang } from '../i18n';
+interface Props { p: Yacht['price']; lang?: Lang }
+const { p, lang = 'en' } = Astro.props;
+const t = ui[lang];
 ---
-{p ? <span class="price">From <b data-eur={p.eur}>€{p.eur.toLocaleString('en-US')}</b> / {p.per}</span> : <span class="price">Price on request</span>}
+{p ? (lang === 'tr'
+  ? <span class="price"><b data-eur={p.eur}>€{p.eur.toLocaleString('en-US')}</b>’den başlayan {t.per[p.per]} fiyat</span>
+  : <span class="price">From <b data-eur={p.eur}>€{p.eur.toLocaleString('en-US')}</b> / {p.per}</span>) : <span class="price">{t.onReq}</span>}

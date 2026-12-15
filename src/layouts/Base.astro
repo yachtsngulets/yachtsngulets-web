@@ -1,8 +1,14 @@
 ---
 import '../styles/global.css';
-import { site, nav, DRAFT, fx } from '../data/site';
-interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean }
-const { title, description, overlay = false, schema = [], noindex = false } = Astro.props;
+import { site, nav as enNav, DRAFT, fx } from '../data/site';
+import { ui, trNav, altPath, L, type Lang } from '../i18n';
+import { yachts } from '../data/yachts';
+interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang }
+const { title, description, overlay = false, schema = [], noindex = false, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const nav = lang === 'tr' ? trNav : enNav;
+const alt = altPath(Astro.url.pathname, yachts);
+const other = alt ? (lang === 'tr' ? alt.en : alt.tr) : (lang === 'tr' ? '/' : '/tr/');
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const org = {
@@ -12,11 +18,11 @@ const org = {
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
   sameAs: Object.values(site.social), areaServed: ['US', 'CA', 'BR', 'MX', 'AR', 'AU', 'GB', 'EU'],
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: 'en-US', publisher: { '@id': `${site.url}/#org` } };
-const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to plan a private yacht charter.')}`;
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: lang === 'tr' ? 'tr-TR' : 'en-US', publisher: { '@id': `${site.url}/#org` } };
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 ---
 <!doctype html>
-<html lang="en-US">
+<html lang={lang === 'tr' ? 'tr-TR' : 'en-US'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,14 +30,17 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {(DRAFT || noindex) && <meta name="robots" content="noindex, nofollow" />}
-  <link rel="alternate" hreflang="en" href={canonical} />
-  <link rel="alternate" hreflang="x-default" href={canonical} />
+  {alt ? (<>
+    <link rel="alternate" hreflang="en" href={new URL(alt.en, site.url).href} />
+    <link rel="alternate" hreflang="tr" href={new URL(alt.tr, site.url).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alt.en, site.url).href} />
+  </>) : <link rel="alternate" hreflang={lang} href={canonical} />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b2b3c" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -39,26 +48,28 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
   <script type="application/ld+json" set:html={JSON.stringify([org, website, ...schema])} />
 </head>
 <body class={overlay ? 'ov' : ''}>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{t.skip}</a>
   <header class="hdr">
     <div class="wrap hdr-in">
-      <a href="/" class="logo" aria-label={`${site.name} home`}>Mirya <span>Yachting</span></a>
+      <a href={L(lang, '/')} class="logo" aria-label={`${site.name} ${t.home}`}>Mirya <span>Yachting</span></a>
       <nav class="nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
       </nav>
       <div class="hdr-r">
-        <label class="cur"><span class="sr">Currency</span>
-          <select id="cur" aria-label="Currency">
+        <a class="lng" href={other} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} title={t.otherLangLabel}>{lang === 'tr' ? 'EN' : 'TR'}</a>
+        <label class="cur"><span class="sr">{t.currency}</span>
+          <select id="cur" aria-label={t.currency}>
             {Object.keys(fx).map((c) => <option value={c}>{c}</option>)}
           </select>
         </label>
-        <a href="/request-a-quote/" class="btn btn-cta hdr-cta">Plan my charter</a>
+        <a href={L(lang, '/request-a-quote/')} class="btn btn-cta hdr-cta">{t.cta}</a>
         <details class="mm">
-          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+          <summary aria-label={t.menu}><span></span><span></span><span></span></summary>
           <div class="mm-p">
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-            <a href="/frequently-asked-questions/">FAQ</a><a href="/contact-us/">Contact</a>
-            <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
+            <a href={L(lang, '/frequently-asked-questions/')}>{t.faq}</a><a href={L(lang, '/contact-us/')}>{t.contact}</a>
+            <a href={other} lang={lang === 'tr' ? 'en' : 'tr'}>{t.otherLang}</a>
+            <a href={L(lang, '/request-a-quote/')} class="btn btn-cta">{t.cta}</a>
           </div>
         </details>
       </div>
@@ -70,14 +81,14 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
   <section class="nl deep">
     <div class="wrap nl-in">
       <div>
-        <h2>The inside track</h2>
-        <p class="lede">A few emails a season: first word on newly listed yachts, priority weeks and itineraries off the beaten path. No fluff, unsubscribe anytime.</p>
+        <h2>{t.nlH}</h2>
+        <p class="lede">{t.nlP}</p>
       </div>
       <form class="nl-f" data-form="newsletter" novalidate>
-        <label for="nl-email" class="sr">Email address</label>
-        <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" />
-        <button class="btn btn-cta" type="submit">Join the list</button>
-        <p class="small nl-msg" role="status" aria-live="polite">We will send a confirmation email first (double opt-in).</p>
+        <label for="nl-email" class="sr">{t.nlEmail}</label>
+        <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={t.nlPh} />
+        <button class="btn btn-cta" type="submit">{t.nlBtn}</button>
+        <p class="small nl-msg" role="status" aria-live="polite">{t.nlNote}</p>
       </form>
     </div>
   </section>
@@ -85,22 +96,22 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
   <footer class="ftr">
     <div class="wrap ftr-g">
       <div>
-        <a href="/" class="logo">Mirya <span>Yachting</span></a>
-        <p class="small">Private, crewed luxury yacht charters in Turkey, the Greek Islands and Croatia. {site.name} is a licensed travel agency based in Marmaris since {site.since}.</p>
+        <a href={L(lang, '/')} class="logo">Mirya <span>Yachting</span></a>
+        <p class="small">{t.ftrAbout(site.name, site.since)}</p>
       </div>
       <div>
-        <h3>Charter</h3>
-        <a href="/boat-category/luxury-yachts/">The Fleet</a><a href="/boat-category/gulets/">Luxury Gulets</a><a href="/boat-category/motor-yachts/">Motor Yachts</a><a href="/routes/">Itineraries</a><a href="/request-a-quote/">Plan my charter</a>
+        <h3>{t.charter}</h3>
+        <a href={L(lang, '/boat-category/luxury-yachts/')}>{t.fleet}</a><a href={L(lang, '/boat-category/gulets/')}>{t.gulets}</a><a href={L(lang, '/boat-category/motor-yachts/')}>{t.motor}</a><a href={L(lang, '/routes/')}>{t.itins}</a><a href={L(lang, '/request-a-quote/')}>{t.cta}</a>
       </div>
       <div>
-        <h3>Explore</h3>
-        <a href="/turkey/">Turkey</a><a href="/greece/">Greek Islands</a><a href="/croatia/">Croatia</a><a href="/blog/">Journal</a><a href="/frequently-asked-questions/">FAQ</a>
+        <h3>{t.explore}</h3>
+        <a href={L(lang, '/turkey/')}>{t.turkey}</a><a href={L(lang, '/greece/')}>{t.greece}</a><a href={L(lang, '/croatia/')}>{t.croatia}</a><a href={L(lang, '/blog/')}>{t.journal}</a><a href={L(lang, '/frequently-asked-questions/')}>{t.faq}</a>
       </div>
       <div>
-        <h3>Talk to us</h3>
+        <h3>{t.talk}</h3>
         {site.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}
         <a href={wa} rel="noopener" target="_blank">WhatsApp</a>
-        <p class="small mute-l">Our office is open <span data-hours>9 am to 9 pm Turkey time</span>.</p>
+        <p class="small mute-l">{t.hours} <span data-hours>{t.hoursT}</span>.</p>
       </div>
     </div>
     <div class="wrap ftr-b small">
@@ -110,16 +121,16 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
         <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
         <a href={site.social.youtube} rel="noopener" target="_blank">YouTube</a>
         <a href={site.social.pinterest} rel="noopener" target="_blank">Pinterest</a>
-        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+        <a href="/privacy/">{t.privacy}</a><a href="/terms/">{t.terms}</a>
       </span>
     </div>
   </footer>
 
   <div class="mbar">
     <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">WhatsApp</a>
-    <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
+    <a href={L(lang, '/request-a-quote/')} class="btn btn-cta">{t.cta}</a>
   </div>
-  {DRAFT && <div class="draft-flag">Draft preview</div>}
+  {DRAFT && <div class="draft-flag">{t.draft}</div>}
 
   <script>
     import '../scripts/site.ts';
@@ -141,6 +152,8 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
 .nav a { color: #e3eef2; text-decoration: none; font-size: 15px; padding: 10px 12px; border-radius: 8px; }
 .nav a:hover, .nav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
 .hdr-r { display: flex; align-items: center; gap: 10px; }
+.lng { color: #fff; text-decoration: none; font: 600 14px var(--sans); letter-spacing: .06em; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; min-height: 44px; min-width: 44px; display: grid; place-items: center; padding: 0 10px; }
+.lng:hover { color: #fff; border-color: var(--gold); }
 .cur select { font: 500 15px var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 10px 12px; min-height: 44px; }
 .cur option { color: var(--ink); }
 .hdr-cta { min-height: 44px; padding: 10px 20px; }

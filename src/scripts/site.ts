@@ -1,6 +1,7 @@
 import { fx } from '../data/site';
 
 type Cur = keyof typeof fx;
+const TR = document.documentElement.lang.startsWith('tr');
 const sym: Record<Cur, string> = { EUR: '€', USD: 'US$', AUD: 'A$', GBP: '£' };
 
 function guessCurrency(): Cur {
@@ -8,6 +9,7 @@ function guessCurrency(): Cur {
   if (tz.startsWith('America/')) return 'USD';
   if (tz.startsWith('Australia/')) return 'AUD';
   if (tz === 'Europe/London') return 'GBP';
+  if (TR) return 'EUR';
   return 'EUR';
 }
 function store(k: string, v?: string) {
@@ -19,7 +21,7 @@ function renderPrices(c: Cur) {
     const eur = Number(el.dataset.eur);
     const v = Math.round((eur * fx[c]) / 50) * 50;
     el.textContent = `${sym[c]}${v.toLocaleString('en-US')}`;
-    el.title = c === 'EUR' ? '' : `Approximate. Charters are contracted in euros (€${eur.toLocaleString('en-US')}).`;
+    el.title = c === 'EUR' ? '' : TR ? `Yaklaşık tutar. Sözleşmeler euro üzerinden yapılır (€${eur.toLocaleString('en-US')}).` : `Approximate. Charters are contracted in euros (€${eur.toLocaleString('en-US')}).`;
   });
 }
 const sel = document.getElementById('cur') as HTMLSelectElement | null;
@@ -34,10 +36,10 @@ renderPrices(cur);
 document.querySelectorAll<HTMLElement>('[data-hours]').forEach((el) => {
   const f = (h: number) => {
     const d = new Date(Date.UTC(2027, 0, 15, h - 3, 0));
-    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleTimeString(TR ? 'tr-TR' : 'en-US', { hour: 'numeric', minute: '2-digit' });
   };
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (tz && tz !== 'Europe/Istanbul') el.textContent = `${f(9)} to ${f(21)} your time`;
+  if (tz && tz !== 'Europe/Istanbul') el.textContent = TR ? `sizin saatinizle ${f(9)}–${f(21)}` : `${f(9)} to ${f(21)} your time`;
 });
 
 // Hero video: load only after first paint, on decent connections, without reduced motion.
@@ -65,7 +67,7 @@ async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | nul
     if (!r.ok) throw new Error(String(r.status));
     return true;
   } catch {
-    if (msgEl) msgEl.textContent = 'Draft preview: the form is not connected yet, so nothing was sent.';
+    if (msgEl) msgEl.textContent = TR ? 'Taslak önizleme: form henüz bağlı değil, hiçbir şey gönderilmedi.' : 'Draft preview: the form is not connected yet, so nothing was sent.';
     return false;
   }
 }
@@ -74,7 +76,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="newsletter"]').forEa
     e.preventDefault();
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.nl-msg');
-    if (await send(f, '/api/subscribe', msg, '')) { if (msg) msg.textContent = 'Almost there: please check your inbox to confirm.'; f.reset(); }
+    if (await send(f, '/api/subscribe', msg, '')) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
   });
 });
 document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach((f) => {
@@ -82,6 +84,6 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach(
     e.preventDefault();
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.q-msg');
-    if (await send(f, '/api/inquiry', msg, '')) location.href = '/thank-you/';
+    if (await send(f, '/api/inquiry', msg, '')) location.href = TR ? '/tr/tesekkurler/' : '/thank-you/';
   });
 });

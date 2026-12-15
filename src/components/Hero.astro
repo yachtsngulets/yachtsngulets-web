@@ -3,7 +3,13 @@ import YachtArt from './YachtArt.astro';
 import { Image } from 'astro:assets';
 import { HERO, REMOTE } from '../data/photos';
 import { site } from '../data/site';
+import { ui, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const t = ui[lang];
+const tr = lang === 'tr';
 const v = site.heroVideo;
+const types = ['Luxury Gulet', 'Motor Sailer', 'Motor Yacht'];
 ---
 <section class="hero">
   <div class="hero-m">
@@ -15,19 +21,21 @@ const v = site.heroVideo;
     {v.mp4 && <video muted loop playsinline preload="none" data-src={v.mp4} data-mobile={v.mobileMp4 || v.mp4} aria-hidden="true"></video>}
   </div>
   <div class="hero-c wrap">
-    <h1>Luxury yacht charter in Turkey and the Greek Islands</h1>
-    <p class="hero-l">Hand-picked, fully crewed yachts on Turkey’s Turquoise Coast, in the Greek Islands and along <a href="/croatia/">Croatia’s Dalmatian coast</a>. Tell us how you like to travel, and your broker will have a tailor-made shortlist in your inbox within 24 hours.</p>
-    <form class="srch" action="/boat-category/luxury-yachts/" method="get" role="search" aria-label="Find a yacht">
-      <label><span>Where</span>
-        <select name="dest"><option value="">Anywhere</option><option value="turkey">Turkey</option><option value="greece">Greek Islands</option><option value="croatia">Croatia</option></select>
+    <h1>{tr ? 'Türkiye ve Yunan Adalarında lüks yat kiralama' : 'Luxury yacht charter in Turkey and the Greek Islands'}</h1>
+    {tr
+      ? <p class="hero-l">Turkuaz Kıyı’da, Yunan Adalarında ve <a href="/tr/hirvatistan-destinasyonu/">Hırvatistan’ın Dalmaçya kıyısında</a> özenle seçilmiş, tam mürettebatlı yatlar. Nasıl tatil yapmayı sevdiğinizi anlatın; 24 saat içinde size özel yat seçenekleriniz e-postanızda olsun.</p>
+      : <p class="hero-l">Hand-picked, fully crewed yachts on Turkey’s Turquoise Coast, in the Greek Islands and along <a href="/croatia/">Croatia’s Dalmatian coast</a>. Tell us how you like to travel, and your broker will have a tailor-made shortlist in your inbox within 24 hours.</p>}
+    <form class="srch" action={tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/'} method="get" role="search" aria-label={tr ? 'Yat bulun' : 'Find a yacht'}>
+      <label><span>{tr ? 'Nereye' : 'Where'}</span>
+        <select name="dest"><option value="">{t.fAny}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select>
       </label>
-      <label><span>Guests</span>
-        <select name="guests"><option value="">Any</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="16">16+</option></select>
+      <label><span>{t.fGuests}</span>
+        <select name="guests"><option value="">{t.fAnyG}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="16">16+</option></select>
       </label>
-      <label><span>Style</span>
-        <select name="type"><option value="">All yachts</option><option>Luxury Gulet</option><option>Motor Sailer</option><option>Motor Yacht</option></select>
+      <label><span>{t.fStyle}</span>
+        <select name="type"><option value="">{t.fAll}</option>{types.map((x) => <option value={x}>{t.type[x]}</option>)}</select>
       </label>
-      <button class="btn btn-cta" type="submit">Find your yacht</button>
+      <button class="btn btn-cta" type="submit">{tr ? 'Yatınızı bulun' : 'Find your yacht'}</button>
     </form>
   </div>
 </section>

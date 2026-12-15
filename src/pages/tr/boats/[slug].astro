@@ -1,0 +1,134 @@
+---
+import Base from '../../../layouts/Base.astro';
+import YachtPhoto from '../../../components/YachtPhoto.astro';
+import { photos, REMOTE } from '../../../data/photos';
+import YachtCard from '../../../components/YachtCard.astro';
+import Price from '../../../components/Price.astro';
+import { yachts, type Yacht } from '../../../data/yachts';
+import { itineraries } from '../../../data/content';
+import { yachtTr, tt, portTr, regionTr, itinTr } from '../../../data/tr';
+import { site } from '../../../data/site';
+import { ui, trBoatSlug } from '../../../i18n';
+export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: trBoatSlug(y) }, props: { y } })); }
+const { y } = Astro.props as { y: Yacht };
+const t = ui.tr;
+const tr = yachtTr[y.slug] ?? { tagline: y.tagline };
+const region = regionTr[y.region];
+const port = y.port && (portTr[y.port] ?? y.port);
+const type = t.type[y.type];
+const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || o.region === y.region)).sort((a, b) => Math.abs(a.length - y.length) - Math.abs(b.length - y.length)).slice(0, 3);
+const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
+const title = `${y.name}: ${y.length} m ${type} Kiralama${port ? `, ${port}` : ''}`;
+const desc = `${y.name}: ${port ? `${port}’da konuşlu ` : ''}${y.length} metrelik ${type.toLowerCase()}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `€${y.price.eur.toLocaleString('en-US')}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`.slice(0, 158);
+const facts = [
+  ['Boy', `${y.length} m`], ['Yapım / yenileme', y.built], ['Kabin', String(y.cabins)], ['Misafir', y.guests && String(y.guests)],
+  ['Mürettebat', y.crew && String(y.crew)], ['Bağlama limanı', port && `${port}, ${region}`], ['Kabin düzeni', tr.cabinPlan ?? y.cabinPlan],
+].filter(([, v]) => v) as [string, string][];
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Merhaba, ${y.name} ile ilgileniyorum.`)}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: `${y.name} ${type} kiralama`, description: tr.tagline, category: type, brand: { '@type': 'Brand', name: site.name },
+    ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: `${site.url}${Astro.url.pathname}`,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: y.price.eur, priceCurrency: 'EUR', unitText: y.price.per === 'week' ? 'WEEK' : 'DAY' } } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' },
+    { '@type': 'ListItem', position: 2, name: 'Filomuz', item: `${site.url}/tr/boat-category/luks-yatlar/` },
+    { '@type': 'ListItem', position: 3, name: y.name, item: `${site.url}${Astro.url.pathname}` } ] },
+];
+---
+<Base lang="tr" title={title} description={desc} schema={schema}>
+  <section class="yh">
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={`${y.name}, ${y.length} m ${type.toLowerCase()}`} eager sizes="100vw" />
+    <div class="yh-c wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/tr/">Ana sayfa</a> / <a href="/tr/boat-category/luks-yatlar/">Filomuz</a> / {y.name}</nav>
+      <span class="eyebrow">{type}{port && ` · ${port}, ${region}`}</span>
+      <h1>{y.name}</h1>
+      <ul class="specs"><li>{y.length} m</li><li>{y.cabins} kabin</li>{y.guests && <li>{y.guests} misafir</li>}{y.crew && <li>{y.crew} mürettebat</li>}{y.built && <li>Yapım {y.built}</li>}</ul>
+    </div>
+  </section>
+
+  <div class="wrap ylay">
+    <div class="ymain">
+      <section>
+        <p class="lede big">{tr.tagline}</p>
+        <p>{y.name}, ekibimizin {port ? `${port}’da ` : ''}bizzat incelediği yatlardan biri. {y.crew ? `Deneyimli bir kaptan ve özel aşçının yönettiği ${y.crew} kişilik mürettebat ` : 'Kaptan ve özel aşçı dahil tam profesyonel bir mürettebat '}{y.guests ? `${y.guests} misafire kadar` : 'grubunuzu'} ağırlar; size yalnızca bir yüzüş daha mı, bir gün batımı daha mı diye karar vermek kalır.</p>
+        <p>Menüler binişten önce tercihlerinize göre hazırlanır, rota havaya ve keyfinize göre şekillenir, her akşam sakin bir koyda demirde sona erer. Danışmanınız kabin seçenekleri, örnek rotalar ve fiyata neyin dahil olduğunu tek tek anlatır.</p>
+      </section>
+
+      {REMOTE && (photos[y.slug]?.length ?? 0) > 1 && (
+        <section class="gal" aria-label={`${y.name} fotoğrafları`}>
+          {photos[y.slug].slice(1).map((_, k) => <YachtPhoto slug={y.slug} i={k + 1} alt={`${y.name}, fotoğraf ${k + 2}`} sizes="(max-width: 960px) 50vw, 400px" />)}
+        </section>
+      )}
+
+      <section>
+        <h2>Bir bakışta</h2>
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+
+      {(y.toys?.length || y.amenities?.length) && (
+        <section class="grid g2">
+          {y.amenities?.length && <div><h2>Teknede</h2><ul class="tags">{y.amenities.map((a) => <li>{tt(a)}</li>)}</ul></div>}
+          {y.toys?.length && <div><h2>Su oyuncakları</h2><ul class="tags">{y.toys.map((a) => <li>{tt(a)}</li>)}</ul></div>}
+        </section>
+      )}
+
+      <section>
+        <h2>Fiyata neler dahil?</h2>
+        <p>Kiralama bedeli yatı, profesyonel mürettebatı, nevresim ve havluları ve yata ait su oyuncaklarını kapsar. Yiyecek, içecek, yakıt ve liman ücretleri genellikle kiralama bedelinin yüzde 25 ile 35’i arasındaki APA (Advance Provisioning Allowance) ile karşılanır; şeffaf bir döküm tutulur ve harcanmayan tutar iade edilir. KDV ve yerel vergiler seyir bölgesine göre değişir. <a href="/tr/apa-nedir/">APA nedir?</a></p>
+      </section>
+
+      {routes.length > 0 && (
+        <section>
+          <h2>{y.name} ile gidebileceğiniz rotalar</h2>
+          <div class="grid g2">{routes.map((r) => <a class="rt" href={`/tr/rotalar/${r.slug}/`}><span class="small mute">{r.nights} gece · {itinTr[r.slug].from} çıkışlı</span><b>{itinTr[r.slug].name}</b><span>{itinTr[r.slug].lede}</span></a>)}</div>
+        </section>
+      )}
+    </div>
+
+    <aside class="ybox" aria-label={`${y.name} hakkında bilgi alın`}>
+      <p class="yp"><Price p={y.price} lang="tr" /></p>
+      <p class="small mute">Fiyatlar sezona göre değişir. Sözleşmeler euro üzerinden yapılır; diğer para birimleri yaklaşıktır.</p>
+      <a href={`/tr/teklif-isteyin/?yacht=${encodeURIComponent(y.name)}`} class="btn btn-cta">Müsaitliği sorun</a>
+      <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">WhatsApp’tan sorun</a>
+      <p class="small mute">24 saat içinde size özel yanıt.</p>
+    </aside>
+  </div>
+
+  <section class="band sand">
+    <div class="wrap">
+      <div class="head"><h2>Bunlar da ilginizi çekebilir</h2><a href="/tr/boat-category/luks-yatlar/" class="btn btn-ghost">Tüm filo</a></div>
+      <div class="grid g3">{similar.map((s) => <YachtCard y={s} lang="tr" />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+.yh { position: relative; min-height: min(78svh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.yh :global(.yh-a) { position: absolute; inset: 0; aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; }
+.yh::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(6,24,34,.75)); }
+.yh-c { position: relative; z-index: 1; width: 100%; padding-block: 120px 40px; }
+.yh .crumbs, .yh .crumbs a { color: #dbe9ee; }
+.yh .eyebrow { color: #9fe0e3; }
+.yh h1 { margin-bottom: 12px; }
+.yh .specs { color: #e8f2f5; font-size: 16px; }
+.ylay { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(28px, 5vw, 72px); padding-block: clamp(40px, 6vw, 80px); align-items: start; }
+@media (max-width: 960px) { .ylay { grid-template-columns: 1fr; } }
+.ymain { display: grid; gap: 44px; }
+.gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.gal :global(.ph) { border-radius: 10px; }
+.ymain section > p { max-width: 68ch; }
+.big { font: 500 clamp(24px, 2.4vw, 30px)/1.3 var(--serif); color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0; }
+.facts div { padding: 16px 18px; box-shadow: 0 0 0 .5px var(--line); }
+.facts dt { font-size: 13px; color: var(--mute); }
+.facts dd { margin: 2px 0 0; font-weight: 600; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { background: var(--sand); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+.rt { display: grid; gap: 4px; padding: 22px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
+.rt b { font: 600 24px/1.2 var(--serif); }
+.rt span:last-child { color: var(--mute); font-size: 15px; }
+.ybox { position: sticky; top: 100px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; box-shadow: 0 24px 50px -30px rgba(11,43,60,.5); }
+.ybox p { margin: 0; }
+.ybox .btn-ghost { color: var(--deep); }
+.yp { font: 600 26px/1.2 var(--serif); }
+@media (max-width: 960px) { .ybox { position: static; } }
+</style>

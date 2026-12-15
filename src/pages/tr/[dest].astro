@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Fleet from '../../components/Fleet.astro';
+import { destinations, itineraries } from '../../data/content';
+import { destTr, itinTr } from '../../data/tr';
+import { yachts } from '../../data/yachts';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return destinations.map((d) => ({ params: { dest: destTr[d.slug].path.split('/')[2] }, props: { d } }));
+}
+const { d } = Astro.props;
+const x = destTr[d.slug];
+const fleet = yachts.filter((y) => y.region === d.slug);
+const routes = itineraries.filter((r) => r.dest === d.slug);
+const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' }, { '@type': 'ListItem', position: 2, name: x.name, item: `${site.url}${Astro.url.pathname}` }] };
+---
+<Base lang="tr" title={x.title} description={x.desc} schema={[crumb]}>
+  <PageHead lang="tr" h={x.h1} lede={x.lede} />
+  <section class="band">
+    <div class="wrap grid g2">
+      <div>
+        <h2>Öne çıkanlar</h2>
+        <dl class="hl">{x.highlights.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      </div>
+      <div class="side">
+        <div><h3>Ne zaman gidilir?</h3><p>{x.when}</p></div>
+        <div><h3>Kiralamalar nereden başlar?</h3><p>{x.ports.join(', ')}</p></div>
+        <a class="btn btn-cta" href="/tr/teklif-isteyin/">Teklif isteyin</a>
+      </div>
+    </div>
+  </section>
+  {routes.length > 0 && (
+    <section class="band sand"><div class="wrap">
+      <h2>Öne çıkan rotalar</h2>
+      <div class="grid g2">{routes.map((r) => <a class="rt" href={`/tr/rotalar/${r.slug}/`}><span class="small mute">{r.nights} gece · {itinTr[r.slug].from} – {itinTr[r.slug].to}</span><b>{itinTr[r.slug].name}</b><span>{itinTr[r.slug].lede}</span></a>)}</div>
+    </div></section>
+  )}
+  <section class="band"><div class="wrap">
+    {fleet.length ? (<><h2>{x.name} yatlarımız</h2><Fleet list={fleet} filters={false} lang="tr" /></>) : (
+      <div class="req"><h2>{x.name}’da yatlar talep üzerine ayarlanır</h2><p class="lede">Burada az sayıda güvendiğimiz partnerle çalışıyoruz. Tarihlerinizi ve grup büyüklüğünüzü iletin, danışmanınız 24 saat içinde seçeneklerle dönsün.</p><a class="btn btn-cta" href="/tr/teklif-isteyin/">{x.name} için sorun</a></div>
+    )}
+  </div></section>
+  <nav class="band sand" aria-label="Diğer destinasyonlar"><div class="wrap other">
+    {destinations.filter((o) => o.slug !== d.slug).map((o) => <a href={destTr[o.slug].path}>{destTr[o.slug].name}</a>)}
+  </div></nav>
+</Base>
+<style>
+.hl { display: grid; gap: 18px; margin: 0; }
+.hl dt { font: 600 24px/1.2 var(--serif); }
+.hl dd { margin: 4px 0 0; color: var(--mute); }
+.side { display: grid; gap: 22px; align-content: start; background: var(--sand); border-radius: var(--r); padding: 28px; }
+.side p { margin: 0; }
+.side h3 { margin-bottom: 6px; }
+.rt { display: grid; gap: 4px; padding: 22px; border-radius: var(--r); background: #fff; color: var(--ink); text-decoration: none; }
+.rt b { font: 600 26px/1.2 var(--serif); }
+.rt span:last-child { color: var(--mute); }
+.other { display: flex; flex-wrap: wrap; gap: 10px; }
+.other a { padding: 12px 20px; border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
+.req { max-width: 700px; }
+</style>

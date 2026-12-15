@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { faqsTr } from '../../data/tr';
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'tr', mainEntity: faqsTr.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }];
+---
+<Base lang="tr" title="Sıkça Sorulan Sorular: APA, Rezervasyon, Ödeme ve Daha Fazlası" description="Türkiye ve Yunanistan’da lüks yat kiralama hakkında net yanıtlar: fiyata neler dahil, APA nasıl işler, ne zaman rezervasyon yapılmalı, uçuşlar ve ödemeler." schema={schema}>
+  <PageHead lang="tr" h="Sıkça sorulan sorular" lede="Misafirlerimizin en çok sorduğu sorulara net yanıtlar. Başka bir sorunuz varsa danışmanınıza sorun." />
+  <section class="band"><div class="wrap faq">
+    {faqsTr.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}
+  </div></section>
+</Base>
+<style>
+.faq { max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font: 600 24px/1.3 var(--serif); padding: 20px 40px 20px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 16px; font: 400 30px var(--sans); color: var(--gold-d); }
+.faq details[open] summary::after { content: '–'; }
+.faq p { color: var(--mute); padding-bottom: 20px; margin: 0; max-width: 70ch; }
+</style>

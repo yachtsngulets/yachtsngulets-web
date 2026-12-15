@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'APA Nedir? Yat Kiralamada Avans Erzak Bedeli', inLanguage: 'tr', author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }];
+---
+<Base lang="tr" title="APA Nedir? Yat Kiralamada Avans Erzak Bedeli Nasıl İşler" description="APA (Advance Provisioning Allowance) nedir, ne kadardır, nelere harcanır ve kalan tutar nasıl iade edilir? Lüks yat kiralamada APA rehberi." schema={schema}>
+  <PageHead lang="tr" h="APA nedir?" lede="Lüks yat kiralamada fiyat tekliflerinde sıkça gördüğünüz APA, aslında sizin cebinizde kalan bir şeffaflık aracıdır. Nasıl işlediğini kısaca anlatalım." />
+  <article class="band"><div class="wrap prose">
+    <h2>Kısaca APA</h2>
+    <p>APA, İngilizce <em>Advance Provisioning Allowance</em> ifadesinin kısaltmasıdır; Türkçesiyle avans erzak bedeli. Kiralama bedelinin dışında, tatil boyunca yapılacak değişken harcamalar için önceden ödenen bir avanstır.</p>
+    <h2>Ne kadardır?</h2>
+    <p>Genellikle kiralama bedelinin yüzde 25 ile 35’i arasındadır. Oran; yatın büyüklüğüne, rotaya ve tercihlerinize göre değişir. Uzun seyirler daha fazla yakıt, özel şarap tercihleri daha yüksek bir içecek bütçesi demektir.</p>
+    <h2>Nelere harcanır?</h2>
+    <p>Yiyecek ve içecekler, yakıt, marina ve liman ücretleri, yerel geçiş harçları ve sizin adınıza yapılan diğer harcamalar. Restoran rezervasyonları ya da özel transferler gibi ekstralar da isterseniz APA’dan karşılanabilir.</p>
+    <h2>Şeffaf döküm, iade edilen bakiye</h2>
+    <p>Kaptan, tüm harcamaların fişleriyle birlikte bir dökümünü tutar ve dilediğiniz an inceleyebilirsiniz. Haftanın sonunda harcanmayan tutar size iade edilir; bütçe aşılırsa da fark sizinle önceden konuşularak tamamlanır.</p>
+    <h2>Her yatta APA var mı?</h2>
+    <p>Lüks gulet ve motor yatlarda en yaygın yöntem budur. Bazı yatlar her şey dahil paket fiyat da sunar. Teklifinizde hangisinin geçerli olduğunu açıkça belirtiriz. Daha fazla soru için <a href="/tr/sikca-sorulan-sorular/">sıkça sorulan sorular</a> sayfamıza bakabilirsiniz.</p>
+    <p><a class="btn btn-cta" href="/tr/teklif-isteyin/">Teklif isteyin</a></p>
+  </div></article>
+</Base>

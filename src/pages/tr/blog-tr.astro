@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { destTr, itinTr } from '../../data/tr';
+const links: [string, string, string][] = [
+  ['/tr/apa-nedir/', 'APA nedir?', 'Yat kiralamada avans erzak bedeli nasıl işler, nelere harcanır, nasıl iade edilir.'],
+  ...Object.values(destTr).map((d) => [d.path, d.h1, d.desc] as [string, string, string]),
+  ...Object.entries(itinTr).map(([s, r]) => [`/tr/rotalar/${s}/`, r.name, r.lede] as [string, string, string]),
+  ['/tr/sikca-sorulan-sorular/', 'Sıkça sorulan sorular', 'Rezervasyon, ödeme, uçuşlar ve beslenme tercihleri hakkında net yanıtlar.'],
+];
+---
+<Base lang="tr" title="Blog: Yat Kiralama Rehberleri ve İpuçları" description="Türkiye, Yunanistan ve Hırvatistan’da lüks yat kiralama rehberleri: ne zaman gidilir, hangi yat seçilir, rota nasıl planlanır.">
+  <PageHead lang="tr" h="Blog ve rehberler" lede="Her yaz bu sularda olan danışmanlarımızdan planlama rehberleri." />
+  <section class="band"><div class="wrap grid g2">
+    {links.map(([u, h, p]) => <a class="pc" href={u}><h2>{h}</h2><p>{p}</p><span>Devamını okuyun</span></a>)}
+  </div></section>
+  <section class="band sand"><div class="wrap"><p>Daha fazla rehber İngilizce olarak <a href="/blog/" lang="en" hreflang="en">Journal</a> sayfamızda.</p></div></section>
+</Base>
+<style>.glx { columns: 2 280px; padding: 0; list-style: none; } .gl li { padding: 6px 0; break-inside: avoid; } .pc { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; } .pc h2 { font-size: 30px; margin: 0; } .pc p { color: var(--mute); margin: 0; } .pc span { color: var(--sea-d); font-weight: 600; margin-top: auto; padding-top: 8px; } .pc:hover { background: var(--sand2); color: var(--ink); }</style>

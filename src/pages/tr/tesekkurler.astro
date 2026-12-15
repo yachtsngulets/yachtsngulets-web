@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base lang="tr" title="Teşekkürler: Talebiniz Danışmanınızda" description="Yat kiralama talebiniz alındı." noindex>
+  <section class="band"><div class="wrap ty">
+    <h1>Teşekkürler. Gerisini bize bırakın.</h1>
+    <p class="lede">Talebiniz danışmanınıza ulaştı. 24 saat içinde, çoğu zaman daha erken, size özel seçenekler e-postanızda olacak. Çalışma saatlerimiz: <span data-hours>Türkiye saatiyle 09:00–21:00</span>.</p>
+    <p>Beklemek istemiyor musunuz? <a href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a> üzerinden yazın ya da {site.phones[0].display} numarasını arayın.</p>
+    <p><a class="btn btn-ghost" href="/tr/boat-category/luks-yatlar/">Filoya göz atmaya devam edin</a></p>
+  </div></section>
+</Base>
+<style>.ty { max-width: 760px; } .ty .btn-ghost { color: var(--deep); }</style>

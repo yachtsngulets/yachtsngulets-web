@@ -1,25 +1,28 @@
 ---
 import YachtCard from './YachtCard.astro';
 import type { Yacht } from '../data/yachts';
-interface Props { list: Yacht[]; filters?: boolean }
-const { list, filters = true } = Astro.props;
+import { ui, L, type Lang } from '../i18n';
+interface Props { list: Yacht[]; filters?: boolean; lang?: Lang }
+const { list, filters = true, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const types = ['Luxury Gulet', 'Motor Sailer', 'Motor Yacht'];
 ---
 {filters && (
-  <form class="flt" id="flt" aria-label="Filter yachts">
-    <label>Destination
-      <select name="dest"><option value="">Anywhere</option><option value="turkey">Turkey</option><option value="greece">Greek Islands</option><option value="croatia">Croatia</option></select>
+  <form class="flt" id="flt" aria-label={t.filter} data-lang={lang}>
+    <label>{t.fDest}
+      <select name="dest"><option value="">{t.fAny}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select>
     </label>
-    <label>Guests
-      <select name="guests"><option value="">Any</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="14">14+</option><option value="16">16+</option></select>
+    <label>{t.fGuests}
+      <select name="guests"><option value="">{t.fAnyG}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="14">14+</option><option value="16">16+</option></select>
     </label>
-    <label>Style
-      <select name="type"><option value="">All yachts</option><option>Luxury Gulet</option><option>Motor Sailer</option><option>Motor Yacht</option></select>
+    <label>{t.fStyle}
+      <select name="type"><option value="">{t.fAll}</option>{types.map((x) => <option value={x}>{t.type[x]}</option>)}</select>
     </label>
-    <p class="small mute" role="status" id="flt-n">{list.length} yachts</p>
+    <p class="small mute" role="status" id="flt-n">{t.yachts(list.length)}</p>
   </form>
 )}
-<div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} />)}</div>
-<p class="small mute none" id="flt-none" hidden>No yachts match those filters yet. Tell us what you have in mind and we will find the right fit: <a href="/request-a-quote/">plan my charter</a>.</p>
+<div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} lang={lang} />)}</div>
+<p class="small mute none" id="flt-none" hidden>{t.none} <a href={L(lang, '/request-a-quote/')}>{t.cta}</a>.</p>
 <script>
   const f = document.getElementById('flt') as HTMLFormElement | null;
   if (f) {
@@ -34,7 +37,7 @@ const { list, filters = true } = Astro.props;
         const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t);
         c.hidden = !ok; if (ok) n++;
       });
-      document.getElementById('flt-n')!.textContent = `${n} ${n === 1 ? 'yacht' : 'yachts'}`;
+      document.getElementById('flt-n')!.textContent = f.dataset.lang === 'tr' ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`;
       document.getElementById('flt-none')!.hidden = n > 0;
     };
     f.addEventListener('change', run); run();

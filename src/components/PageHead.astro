@@ -1,10 +1,11 @@
 ---
-interface Props { h: string; lede?: string; crumbs?: [string, string][] }
-const { h, lede, crumbs = [] } = Astro.props;
+import { ui, L, type Lang } from '../i18n';
+interface Props { h: string; lede?: string; crumbs?: [string, string][]; lang?: Lang }
+const { h, lede, crumbs = [], lang = 'en' } = Astro.props;
 ---
 <section class="band sand ph">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([l, u]) => <> / <a href={u}>{l}</a></>)} / {h}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={L(lang, '/')}>{ui[lang].home}</a>{crumbs.map(([l, u]) => <> / <a href={u}>{l}</a></>)} / {h}</nav>
     <h1>{h}</h1>
     {lede && <p class="lede">{lede}</p>}
     <slot />

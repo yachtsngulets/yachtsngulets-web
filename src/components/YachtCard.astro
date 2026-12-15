@@ -2,20 +2,25 @@
 import YachtPhoto from './YachtPhoto.astro';
 import Price from './Price.astro';
 import { ft, type Yacht } from '../data/yachts';
-interface Props { y: Yacht }
-const { y } = Astro.props;
+import { ui, boatUrl, type Lang } from '../i18n';
+import { portTr } from '../data/tr';
+interface Props { y: Yacht; lang?: Lang }
+const { y, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const href = boatUrl(lang, y);
+const port = y.port && (lang === 'tr' ? portTr[y.port] ?? y.port : y.port);
 ---
 <article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-dest={y.region}>
-  <a href={`/boats/${y.slug}/`} class="yc-img" aria-hidden="true" tabindex="-1">
+  <a href={href} class="yc-img" aria-hidden="true" tabindex="-1">
     <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={`${y.name}, ${y.length} m ${y.type.toLowerCase()}`} />
   </a>
   <div class="yc-b">
-    <span class="yc-t">{y.type}{y.port && ` · ${y.port}`}</span>
-    <h3><a href={`/boats/${y.slug}/`}>{y.name}</a></h3>
+    <span class="yc-t">{t.type[y.type]}{port && ` · ${port}`}</span>
+    <h3><a href={href}>{y.name}</a></h3>
     <ul class="specs">
-      <li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}
+      <li>{y.length} m{lang === 'en' && ` (${ft(y.length)} ft)`}</li><li>{y.cabins} {t.cabins}</li>{y.guests && <li>{y.guests} {t.guests}</li>}{y.crew && <li>{y.crew} {t.crew}</li>}
     </ul>
-    <p class="yc-p"><Price p={y.price} /></p>
+    <p class="yc-p"><Price p={y.price} lang={lang} /></p>
   </div>
 </article>
 <style>

@@ -1,115 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site } from '../data/site';
+import QuoteForm from '../components/QuoteForm.astro';
 ---
 <Base title="Plan My Charter: Request a Tailored Yacht Shortlist" description="Tell us where, when and who is coming along. Within 24 hours your personal broker sends a shortlist of luxury yachts that fit, with honest advice and clear pricing.">
   <PageHead h="Plan my charter" lede="Three short steps, about two minutes. Within 24 hours your broker will send a tailored shortlist of yachts, routes and prices. No obligation, no hard sell." />
   <section class="band">
     <div class="wrap q-lay">
-      <form class="q" data-form="inquiry" novalidate>
-        <ol class="q-prog" aria-hidden="true"><li class="on">Your trip</li><li>Your group</li><li>Your details</li></ol>
-        <fieldset data-step="0">
-          <legend>Where and when?</legend>
-          <div class="row">
-            <label>Destination<select name="destination"><option>Turkey</option><option>Greek Islands</option><option>Turkey & Greece</option><option>Croatia</option><option>Italy</option><option>Not sure yet</option></select></label>
-            <label>Preferred start date<input type="date" name="start" /></label>
-          </div>
-          <div class="row">
-            <label>Length of charter<select name="nights"><option>7 nights</option><option>3 to 6 nights</option><option>10 nights</option><option>14 nights or more</option></select></label>
-            <label class="chk"><input type="checkbox" name="flexible" value="yes" /> My dates are flexible</label>
-          </div>
-          <label>Yacht or route you have in mind (optional)<input type="text" name="yacht" id="q-yacht" autocomplete="off" /></label>
-        </fieldset>
-        <fieldset data-step="1">
-          <legend>Who is coming along?</legend>
-          <div class="row">
-            <label>Adults<input type="number" name="adults" min="1" max="40" value="6" inputmode="numeric" /></label>
-            <label>Children<input type="number" name="children" min="0" max="20" value="0" inputmode="numeric" /></label>
-          </div>
-          <div class="row">
-            <label>Yacht style<select name="style"><option>Luxury gulet</option><option>Motor sailer</option><option>Motor yacht</option><option>Open to suggestions</option></select></label>
-            <label>Weekly budget (EUR)<select name="budget"><option>€20,000 to €40,000</option><option>€40,000 to €80,000</option><option>€80,000 to €150,000</option><option>€150,000+</option><option>Prefer to discuss</option></select></label>
-          </div>
-          <label>Occasion or special requests (optional)<textarea name="message" rows="3" placeholder="An anniversary, a milestone birthday, dietary needs, a chef’s table…"></textarea></label>
-        </fieldset>
-        <fieldset data-step="2">
-          <legend>How can we reach you?</legend>
-          <div class="row">
-            <label>Full name<input type="text" name="name" required autocomplete="name" /></label>
-            <label>Email<input type="email" name="email" required autocomplete="email" /></label>
-          </div>
-          <div class="row">
-            <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" /></label>
-            <label>Country of residence<input type="text" name="country" autocomplete="country-name" /></label>
-          </div>
-          <label>Best way to reach you<select name="channel"><option>Email</option><option>WhatsApp</option><option>Phone call</option><option>Video call</option></select></label>
-          <label class="chk"><input type="checkbox" name="consent" value="yes" required /> I agree to be contacted about this request and accept the <a href="/privacy/">privacy policy</a>.</label>
-          <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> Send me the occasional insider email (priority weeks, new yachts).</label>
-          <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-        </fieldset>
-        <div class="q-nav">
-          <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
-          <button type="button" class="btn btn-cta" data-next>Continue</button>
-          <button type="submit" class="btn btn-cta" data-send hidden>Send my request</button>
-        </div>
-        <p class="small mute q-msg" role="status" aria-live="polite"></p>
-      </form>
-      <aside class="q-side">
-        <h2>What happens next</h2>
-        <ol>
-          <li>Your broker reads your request personally. No bots, no call centers.</li>
-          <li>Within 24 hours you receive three to five yachts that fit, with honest pros and cons.</li>
-          <li>We hold your favorite while you decide, then send the charter agreement.</li>
-        </ol>
-        <p class="small">Prefer to talk? Call {site.phones[0].display} or message us on <a href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">WhatsApp</a>. Office hours: <span data-hours>9 am to 9 pm Turkey time</span>.</p>
-      </aside>
+      <QuoteForm />
     </div>
   </section>
 </Base>
-<script>
-  const f = document.querySelector<HTMLFormElement>('form.q')!;
-  const steps = [...f.querySelectorAll<HTMLFieldSetElement>('fieldset')];
-  const prog = [...f.querySelectorAll('.q-prog li')];
-  const back = f.querySelector<HTMLButtonElement>('[data-back]')!, next = f.querySelector<HTMLButtonElement>('[data-next]')!, send = f.querySelector<HTMLButtonElement>('[data-send]')!;
-  const q = new URLSearchParams(location.search);
-  const pre = q.get('yacht') || q.get('route');
-  if (pre) (document.getElementById('q-yacht') as HTMLInputElement).value = pre;
-  let i = 0;
-  const show = () => {
-    steps.forEach((s, j) => (s.hidden = j !== i));
-    prog.forEach((p, j) => p.classList.toggle('on', j <= i));
-    back.hidden = i === 0; next.hidden = i === steps.length - 1; send.hidden = i !== steps.length - 1;
-  };
-  next.addEventListener('click', () => {
-    const bad = [...steps[i].querySelectorAll<HTMLInputElement>('input,select,textarea')].find((el) => !el.checkValidity());
-    if (bad) { bad.reportValidity(); return; }
-    i++; show(); steps[i].querySelector<HTMLElement>('input,select')?.focus();
-  });
-  back.addEventListener('click', () => { i--; show(); });
-  show();
-</script>
-<style>
-.q-lay { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-@media (max-width: 900px) { .q-lay { grid-template-columns: 1fr; } }
-.q { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 36px); display: grid; gap: 18px; box-shadow: 0 24px 50px -34px rgba(11,43,60,.5); }
-.q-prog { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 13px; color: var(--mute); }
-.q-prog li { border-top: 4px solid var(--line); padding-top: 6px; }
-.q-prog li.on { border-color: var(--coral); color: var(--ink); font-weight: 600; }
-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
-fieldset[hidden] { display: none; }
-legend { font: 600 30px/1.1 var(--serif); margin-bottom: 8px; }
-.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; align-items: end; }
-.q label { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
-.q input:not([type=checkbox]), .q select, .q textarea { font: 16px var(--sans); padding: 12px 14px; border: 1px solid #c9d3d8; border-radius: 10px; background: #fff; color: var(--ink); min-height: 48px; width: 100%; }
-.q label.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
-.q label.chk input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--sea); }
-.q-nav { display: flex; gap: 10px; justify-content: flex-end; }
-.q-nav .btn-ghost { color: var(--deep); }
-.q-msg { margin: 0; }
-.hp { position: absolute; left: -9999px; }
-.q-side { background: var(--deep); color: #e3eef2; border-radius: var(--r); padding: 32px; }
-.q-side h2 { font-size: 32px; color: #fff; }
-.q-side ol { padding-left: 1.2em; display: grid; gap: 10px; }
-.q-side a { color: #9fe0e3; }
-</style>
