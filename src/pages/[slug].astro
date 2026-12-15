@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import { destPhotos } from '../data/photos';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -21,8 +22,8 @@ const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 ---
 {kind === 'dest' ? (
-  <Base title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
-    <PageHead h={d.h1 ?? d.title} lede={d.lede} />
+  <Base overlay title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
+    <PageHead h={d.h1 ?? d.title} lede={d.lede} img={destPhotos[d.slug]} />
     <section class="band">
       <div class="wrap grid g2">
         <div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import { destPhotos } from '../../data/photos';
 import Fleet from '../../components/Fleet.astro';
 import { destinations, itineraries } from '../../data/content';
 import { destTr, itinTr } from '../../data/tr';
@@ -34,8 +35,8 @@ const article = post && { '@context': 'https://schema.org', '@type': 'Article', 
   </div></article>
 </Base>
 ) : x && d && (
-<Base lang="tr" title={x.title} description={x.desc} schema={[crumb]}>
-  <PageHead lang="tr" h={x.h1} lede={x.lede} />
+<Base lang="tr" overlay title={x.title} description={x.desc} schema={[crumb]}>
+  <PageHead lang="tr" h={x.h1} lede={x.lede} img={{ src: destPhotos[d.slug].src, alt: destPhotos[d.slug].tr }} />
   <section class="band">
     <div class="wrap grid g2">
       <div>

@@ -12,6 +12,9 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
     <label>{t.fDest}
       <select name="dest"><option value="">{t.fAny}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select>
     </label>
+    <label>{lang === 'tr' ? 'Liman' : 'Home port'}
+      <select name="port"><option value="">{lang === 'tr' ? 'Tüm limanlar' : 'Any port'}</option>{[['Bodrum', 'Bodrum'], ['Marmaris', 'Marmaris'], ['Fethiye,Göcek', lang === 'tr' ? 'Fethiye ve Göcek' : 'Fethiye & Göcek'], ['Split', 'Split']].map(([v, l]) => <option value={v}>{l}</option>)}</select>
+    </label>
     <label>{t.fGuests}
       <select name="guests"><option value="">{t.fAnyG}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="14">14+</option><option value="16">16+</option></select>
     </label>
@@ -27,14 +30,15 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
   const f = document.getElementById('flt') as HTMLFormElement | null;
   if (f) {
     const q = new URLSearchParams(location.search);
-    for (const k of ['dest', 'guests', 'type']) { const el = f.elements.namedItem(k) as HTMLSelectElement; if (q.get(k) && el) el.value = q.get(k)!; }
+    for (const k of ['dest', 'port', 'guests', 'type']) { const el = f.elements.namedItem(k) as HTMLSelectElement; if (q.get(k) && el) el.value = q.get(k)!; }
     const run = () => {
       const d = (f.elements.namedItem('dest') as HTMLSelectElement).value;
       const g = Number((f.elements.namedItem('guests') as HTMLSelectElement).value || 0);
       const t = (f.elements.namedItem('type') as HTMLSelectElement).value;
+      const p = (f.elements.namedItem('port') as HTMLSelectElement).value.split(',').filter(Boolean);
       let n = 0;
       document.querySelectorAll<HTMLElement>('#fleet .yc').forEach((c) => {
-        const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t);
+        const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t) && (!p.length || p.includes(c.dataset.port || ''));
         c.hidden = !ok; if (ok) n++;
       });
       document.getElementById('flt-n')!.textContent = f.dataset.lang === 'tr' ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`;

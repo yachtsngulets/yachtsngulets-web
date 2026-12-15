@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import YachtCard from '../components/YachtCard.astro';
-import YachtArt from '../components/YachtArt.astro';
+import Photo from '../components/Photo.astro';
+import { destPhotos } from '../data/photos';
 import { yachts } from '../data/yachts';
 import { destinations, itineraries, reviews, posts } from '../data/content';
 import { site } from '../data/site';
@@ -73,7 +74,7 @@ const steps = [
       <div class="grid g4">
         {destinations.map((d, i) => (
           <a class="dest" href={`/${d.slug}/`}>
-            <YachtArt tone={i + 2} label={`${d.name} coastline`} />
+            <Photo src={destPhotos[d.slug].src} alt={destPhotos[d.slug].alt} w={800} h={1000} tone={i + 2} class="art" sizes="(max-width: 760px) 100vw, 25vw" widths={[400, 800]} />
             <span class="dest-t"><b>{d.name}</b><span>{d.ports.join(' · ')}</span></span>
           </a>
         ))}
@@ -149,7 +150,7 @@ const steps = [
 .why-l b { font: 600 22px/1.2 var(--serif); }
 .why-l span { color: var(--mute); }
 .dest { position: relative; display: block; border-radius: var(--r); overflow: hidden; color: #fff; text-decoration: none; }
-.dest :global(.art) { aspect-ratio: 4 / 5; transition: transform .5s; }
+.dest :global(.art) { aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; display: block; transition: transform .5s; }
 .dest:hover :global(.art) { transform: scale(1.04); }
 .dest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(6,24,34,.75)); }
 .dest-t { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; display: grid; }

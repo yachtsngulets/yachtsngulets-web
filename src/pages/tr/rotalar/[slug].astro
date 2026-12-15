@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
+import { routePhotos } from '../../../data/photos';
 import Fleet from '../../../components/Fleet.astro';
 import { itineraries } from '../../../data/content';
 import { itinTr } from '../../../data/tr';
@@ -13,8 +14,8 @@ const fit = yachts.filter((y) => (r.dest === 'greece' ? y.port === 'Bodrum' || y
 const schema = [{ '@context': 'https://schema.org', '@type': 'TouristTrip', name: x.name, description: x.lede, inLanguage: 'tr', provider: { '@id': `${site.url}/#org` },
   itinerary: { '@type': 'ItemList', itemListElement: x.days.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: n, description: d } })) } }];
 ---
-<Base lang="tr" title={`${x.name.replace(/^(.*): (.*)$/, '$2: $1')}, ${r.nights} Gecelik Lüks Yat Rotası`} description={x.lede} schema={schema}>
-  <PageHead lang="tr" h={x.name} lede={x.lede} crumbs={[['Rotalar', '/tr/rotalar/']]}>
+<Base lang="tr" overlay title={`${x.name.replace(/^(.*): (.*)$/, '$2: $1')}, ${r.nights} Gecelik Lüks Yat Rotası`} description={x.lede} schema={schema}>
+  <PageHead lang="tr" h={x.name} lede={x.lede} crumbs={[['Rotalar', '/tr/rotalar/']]} img={routePhotos[r.slug] && { src: routePhotos[r.slug].src, alt: routePhotos[r.slug].tr }}>
     <p class="small mute">{r.nights} gece · {x.from} – {x.to}</p>
   </PageHead>
   <section class="band"><div class="wrap">

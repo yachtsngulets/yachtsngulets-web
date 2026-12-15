@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { REMOTE } from '../data/photos';
+interface Props { src: string; alt: string; label: string }
+const { src, alt, label } = Astro.props;
+---
+<span class="bdg">
+  {REMOTE ? <Image src={src} alt={alt} width={240} height={110} fit="inside" format="webp" quality={85} loading="lazy" decoding="async" /> : <b>{alt}</b>}
+  <small>{label}</small>
+</span>
+<style>
+.bdg { display: grid; justify-items: center; gap: 6px; background: #fff; border-radius: 12px; padding: 14px 12px 10px; }
+.bdg img { width: 100%; max-width: 130px; height: 56px; object-fit: contain; }
+.bdg b { color: var(--deep); font: 700 20px var(--sans); height: 56px; display: grid; place-items: center; }
+.bdg small { color: var(--deep); font-size: 12px; font-weight: 600; }
+</style>
