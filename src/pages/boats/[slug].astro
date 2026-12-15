@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import YachtPhoto from '../../components/YachtPhoto.astro';
 import { photos, REMOTE } from '../../data/photos';
 import YachtCard from '../../components/YachtCard.astro';
+import BoatMore from '../../components/BoatMore.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import Price from '../../components/Price.astro';
 import { yachts, ft, regionName, type Yacht } from '../../data/yachts';
 import { itineraries } from '../../data/content';
@@ -40,6 +42,7 @@ const schema = [
       <ul class="specs"><li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}{y.built && <li>Built {y.built.replace(' / ', ', refit ')}</li>}</ul>
     </div>
   </section>
+  <div class="ytrust"><ul class="wrap">{['TÜRSAB licensed, No. 11615', 'Marmaris-based since 2011', 'Personally inspected yacht', 'Personal reply within 24 hours'].map((x) => <li>{x}</li>)}</ul></div>
 
   <div class="wrap ylay">
     <div class="ymain">
@@ -49,28 +52,7 @@ const schema = [
         <p>Menus are built around your preferences before you board, the itinerary bends to the weather and your mood, and every evening ends at anchor in a quiet bay. Your broker will walk you through cabin choices, sample routes and exactly what is included.</p>
       </section>
 
-      {REMOTE && (photos[y.slug]?.length ?? 0) > 1 && (
-        <section class="gal" aria-label={`${y.name} photos`}>
-          {photos[y.slug].slice(1).map((_, k) => <YachtPhoto slug={y.slug} i={k + 1} alt={`${y.name}, photo ${k + 2}`} sizes="(max-width: 960px) 50vw, 400px" />)}
-        </section>
-      )}
-
-      <section>
-        <h2>At a glance</h2>
-        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      </section>
-
-      {(y.toys?.length || y.amenities?.length) && (
-        <section class="grid g2">
-          {y.amenities?.length && <div><h2>On board</h2><ul class="tags">{y.amenities.map((a) => <li>{a}</li>)}</ul></div>}
-          {y.toys?.length && <div><h2>Water toys</h2><ul class="tags">{y.toys.map((a) => <li>{a}</li>)}</ul></div>}
-        </section>
-      )}
-
-      <section>
-        <h2>What is included</h2>
-        <p>The charter fee covers the yacht, a professional crew, linens and towels, and the water toys listed for the yacht. Food, drinks, fuel and port fees are typically covered by an APA (Advance Provisioning Allowance) of 25 to 35 percent, with a transparent ledger and any unspent balance refunded. VAT and local taxes depend on the cruising area. <a href="/frequently-asked-questions/">Read the FAQ</a>.</p>
-      </section>
+      <BoatMore y={y} />
 
       {routes.length > 0 && (
         <section>
@@ -86,6 +68,8 @@ const schema = [
       <a href={`/request-a-quote/?yacht=${encodeURIComponent(y.name)}`} class="btn btn-cta">Check availability</a>
       <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">Ask on WhatsApp</a>
       <p class="small mute">Tailored reply within 24 hours, in your time zone.</p>
+      <div class="ybk"><span aria-hidden="true">BE</span><p><b>Barış Erdemir</b><br />Senior charter broker</p></div>
+      <a class="small" href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>
     </aside>
   </div>
 
@@ -95,6 +79,7 @@ const schema = [
       <div class="grid g3">{similar.map((s) => <YachtCard y={s} />)}</div>
     </div>
   </section>
+  <CtaBand img={y.region} />
 </Base>
 <style>
 .yh { position: relative; min-height: min(78svh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
@@ -126,4 +111,11 @@ const schema = [
 .ybox .btn-ghost { color: var(--deep); }
 .yp { font: 600 26px/1.2 var(--serif); }
 @media (max-width: 960px) { .ybox { position: static; } }
+.ytrust { background: var(--deep); color: #d6e4ea; font-size: 14px; }
+.ytrust ul { list-style: none; margin: 0 auto; padding-block: 14px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.ytrust li::before { content: '✓'; color: var(--gold); margin-right: 8px; font-weight: 700; }
+.ybk { display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.ybk span { width: 44px; height: 44px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 17px var(--serif); flex: none; }
+.ybk p { font-size: 14px; color: var(--mute); }
+.ybk b { color: var(--ink); }
 </style>

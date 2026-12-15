@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import YachtPhoto from '../../../components/YachtPhoto.astro';
 import { photos, REMOTE } from '../../../data/photos';
 import YachtCard from '../../../components/YachtCard.astro';
+import BoatMore from '../../../components/BoatMore.astro';
+import CtaBand from '../../../components/CtaBand.astro';
 import Price from '../../../components/Price.astro';
 import { yachts, type Yacht } from '../../../data/yachts';
 import { itineraries } from '../../../data/content';
@@ -45,6 +47,7 @@ const schema = [
       <ul class="specs"><li>{y.length} m</li><li>{y.cabins} kabin</li>{y.guests && <li>{y.guests} misafir</li>}{y.crew && <li>{y.crew} mürettebat</li>}{y.built && <li>Yapım {y.built.replace(' / ', ', yenileme ')}</li>}</ul>
     </div>
   </section>
+  <div class="ytrust"><ul class="wrap">{['TÜRSAB belgeli, no. 11615', '2011’den beri Marmaris’te', 'Yerinde incelenmiş yat', '24 saatte kişisel yanıt'].map((x) => <li>{x}</li>)}</ul></div>
 
   <div class="wrap ylay">
     <div class="ymain">
@@ -54,28 +57,7 @@ const schema = [
         <p>Menüler binişten önce tercihlerinize göre hazırlanır, rota havaya ve keyfinize göre şekillenir, her akşam sakin bir koyda demirde sona erer. Danışmanınız kabin seçenekleri, örnek rotalar ve fiyata neyin dahil olduğunu tek tek anlatır.</p>
       </section>
 
-      {REMOTE && (photos[y.slug]?.length ?? 0) > 1 && (
-        <section class="gal" aria-label={`${y.name} fotoğrafları`}>
-          {photos[y.slug].slice(1).map((_, k) => <YachtPhoto slug={y.slug} i={k + 1} alt={`${y.name}, fotoğraf ${k + 2}`} sizes="(max-width: 960px) 50vw, 400px" />)}
-        </section>
-      )}
-
-      <section>
-        <h2>Bir bakışta</h2>
-        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      </section>
-
-      {(y.toys?.length || y.amenities?.length) && (
-        <section class="grid g2">
-          {y.amenities?.length && <div><h2>Teknede</h2><ul class="tags">{y.amenities.map((a) => <li>{tt(a)}</li>)}</ul></div>}
-          {y.toys?.length && <div><h2>Su oyuncakları</h2><ul class="tags">{y.toys.map((a) => <li>{tt(a)}</li>)}</ul></div>}
-        </section>
-      )}
-
-      <section>
-        <h2>Fiyata neler dahil?</h2>
-        <p>Kiralama bedeli yatı, profesyonel mürettebatı, nevresim ve havluları ve yata ait su oyuncaklarını kapsar. Yiyecek, içecek, yakıt ve liman ücretleri genellikle kiralama bedelinin yüzde 25 ile 35’i arasındaki APA (Advance Provisioning Allowance) ile karşılanır; şeffaf bir döküm tutulur ve harcanmayan tutar iade edilir. KDV ve yerel vergiler seyir bölgesine göre değişir. <a href="/tr/apa-nedir/">APA nedir?</a></p>
-      </section>
+      <BoatMore y={y} lang="tr" cabinPlan={tr.cabinPlan} />
 
       {routes.length > 0 && (
         <section>
@@ -91,6 +73,8 @@ const schema = [
       <a href={`/tr/teklif-isteyin/?yacht=${encodeURIComponent(y.name)}`} class="btn btn-cta">Müsaitliği sorun</a>
       <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">WhatsApp’tan sorun</a>
       <p class="small mute">24 saat içinde size özel yanıt.</p>
+      <div class="ybk"><span aria-hidden="true">BE</span><p><b>Barış Erdemir</b><br />Kıdemli yat kiralama danışmanı</p></div>
+      <a class="small" href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>
     </aside>
   </div>
 
@@ -100,6 +84,7 @@ const schema = [
       <div class="grid g3">{similar.map((s) => <YachtCard y={s} lang="tr" />)}</div>
     </div>
   </section>
+  <CtaBand lang="tr" img={y.region} />
 </Base>
 <style>
 .yh { position: relative; min-height: min(78svh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
@@ -131,4 +116,11 @@ const schema = [
 .ybox .btn-ghost { color: var(--deep); }
 .yp { font: 600 26px/1.2 var(--serif); }
 @media (max-width: 960px) { .ybox { position: static; } }
+.ytrust { background: var(--deep); color: #d6e4ea; font-size: 14px; }
+.ytrust ul { list-style: none; margin: 0 auto; padding-block: 14px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.ytrust li::before { content: '✓'; color: var(--gold); margin-right: 8px; font-weight: 700; }
+.ybk { display: flex; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.ybk span { width: 44px; height: 44px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 17px var(--serif); flex: none; }
+.ybk p { font-size: 14px; color: var(--mute); }
+.ybk b { color: var(--ink); }
 </style>
