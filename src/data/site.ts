@@ -3,7 +3,7 @@ export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'true') !== 'false';
 export const site = {
   name: 'YachtsnGulets',
   legalName: 'Mirya Yachting',
-  url: 'https://www.yachtsngulets.com',
+  url: 'https://yachtsngulets.com',
   since: 2011,
   phones: [
     { label: 'Barış Erdemir', display: '+90 537 053 8416', tel: '+905370538416' },

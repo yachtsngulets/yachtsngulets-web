@@ -29,6 +29,7 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
         <div class="side">
           <div><h3>Best time to go</h3><p>{d.when}</p></div>
           <div><h3>Where charters begin</h3><p>{d.ports.join(', ')}</p></div>
+          {d.slug === 'turkey' && <p>New to chartering here? Start with our guide to <a href="/">luxury yacht charter in Turkey</a>, then compare <a href="/boat-category/gulets/">gulets</a> and <a href="/boat-category/motor-yachts/">motor yachts</a>.</p>}
           <a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a>
         </div>
       </div>

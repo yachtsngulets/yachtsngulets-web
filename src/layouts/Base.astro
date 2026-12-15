@@ -12,6 +12,7 @@ const org = {
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
   sameAs: Object.values(site.social), areaServed: ['US', 'CA', 'BR', 'MX', 'AR', 'AU', 'GB', 'EU'],
 };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: 'en-US', publisher: { '@id': `${site.url}/#org` } };
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to plan a private yacht charter.')}`;
 ---
 <!doctype html>
@@ -35,7 +36,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I w
   <meta name="theme-color" content="#0b2b3c" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+  <script type="application/ld+json" set:html={JSON.stringify([org, website, ...schema])} />
 </head>
 <body class={overlay ? 'ov' : ''}>
   <a class="skip" href="#main">Skip to content</a>

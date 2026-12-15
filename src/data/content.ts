@@ -1,6 +1,6 @@
 export const destinations = [
   {
-    slug: 'turkey', name: 'Turkey', title: 'Luxury Yacht Charter in Turkey',
+    slug: 'turkey', name: 'Turkey', title: 'Where to Sail in Turkey: Bodrum, Göcek, Fethiye & Marmaris',
     lede: 'The Turquoise Coast is where the gulet was born, and it is still the finest place to sail one. Pine-clad mountains tumble into bays so clear you can count the pebbles from the deck.',
     when: 'Late May to mid-October. June and September are the sweet spot: warm water, fewer boats.',
     ports: ['Bodrum', 'Göcek', 'Fethiye', 'Marmaris'],

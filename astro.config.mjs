@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // DRAFT=true keeps the whole site out of search engines (noindex + robots Disallow).
 // Flip to false only on launch day, after final approval.
 export default defineConfig({
-  site: 'https://www.yachtsngulets.com',
+  site: 'https://yachtsngulets.com',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (p) => !/\/(thank-you|404|privacy|terms)\//.test(p) })],
   build: { inlineStylesheets: 'always' },
