@@ -232,6 +232,31 @@
       "source": "/gulet-cruises-turkey.html",
       "destination": "/gulet-cruises-turkey/",
       "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:slug(meira|oguz-khan|all-about-u-2|cruise-to-turkey-king-of-the-sea|de-love|boa-kingdom|mare-nostrum|la-bella-vita|carpe-diem-v|esma-sultan|babylon|queen-of-makri|queen-of-salmakis|good-life|bella-mare|canaria|kaptan-kadir|lycian-queen-gulet|luce-del-mare-gulet|dolce-mare|kaptan-mehmet-bugra|omnia|son-de-mar|love-story|rara-avis|navilux|cataleya|morning-star|oriy|maia|acapella|ariela|deep-water|go|sanref-falcon-115|rem|archsea|tanway)",
+      "destination": "/boats/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:path*",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boat-category/:path*",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
