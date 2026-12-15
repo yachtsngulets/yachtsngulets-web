@@ -1,0 +1,50 @@
+---
+import YachtCard from './YachtCard.astro';
+import type { Yacht } from '../data/yachts';
+interface Props { list: Yacht[]; filters?: boolean }
+const { list, filters = true } = Astro.props;
+---
+{filters && (
+  <form class="flt" id="flt" aria-label="Filter yachts">
+    <label>Destination
+      <select name="dest"><option value="">Anywhere</option><option value="turkey">Turkey</option><option value="greece">Greek Islands</option><option value="croatia">Croatia</option></select>
+    </label>
+    <label>Guests
+      <select name="guests"><option value="">Any</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="14">14+</option><option value="16">16+</option></select>
+    </label>
+    <label>Style
+      <select name="type"><option value="">All yachts</option><option>Luxury Gulet</option><option>Motor Sailer</option><option>Motor Yacht</option></select>
+    </label>
+    <p class="small mute" role="status" id="flt-n">{list.length} yachts</p>
+  </form>
+)}
+<div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} />)}</div>
+<p class="small mute none" id="flt-none" hidden>No yachts match those filters yet. Tell us what you have in mind and we will find the right fit: <a href="/request-a-quote/">plan my charter</a>.</p>
+<script>
+  const f = document.getElementById('flt') as HTMLFormElement | null;
+  if (f) {
+    const q = new URLSearchParams(location.search);
+    for (const k of ['dest', 'guests', 'type']) { const el = f.elements.namedItem(k) as HTMLSelectElement; if (q.get(k) && el) el.value = q.get(k)!; }
+    const run = () => {
+      const d = (f.elements.namedItem('dest') as HTMLSelectElement).value;
+      const g = Number((f.elements.namedItem('guests') as HTMLSelectElement).value || 0);
+      const t = (f.elements.namedItem('type') as HTMLSelectElement).value;
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('#fleet .yc').forEach((c) => {
+        const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t);
+        c.hidden = !ok; if (ok) n++;
+      });
+      document.getElementById('flt-n')!.textContent = `${n} ${n === 1 ? 'yacht' : 'yachts'}`;
+      document.getElementById('flt-none')!.hidden = n > 0;
+    };
+    f.addEventListener('change', run); run();
+  }
+</script>
+<style>
+.flt { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 28px; }
+.flt label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.flt select { font: 16px var(--sans); min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-width: 170px; }
+.flt p { margin: 0 0 12px auto; }
+:global(.yc[hidden]) { display: none !important; }
+.none { margin-top: 20px; }
+</style>

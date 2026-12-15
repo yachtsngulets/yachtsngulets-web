@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Fleet from '../../components/Fleet.astro';
+import { yachts } from '../../data/yachts';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return [
+    { params: { cat: 'luxury-yachts' }, props: { h: 'The VIP Fleet', t: 'Luxury Yacht Charter: The VIP Fleet', d: 'Browse our hand-picked collection of luxury gulets, motor sailers and motor yachts in Turkey, Greece and Croatia. Every yacht personally inspected.', lede: 'Every yacht in our collection has been inspected by our team in person. Filter by destination, group size or style, or let your broker do the legwork.', types: [] } },
+    { params: { cat: 'gulets' }, props: { h: 'Luxury Gulets & Motor Sailers', t: 'Luxury Gulet Charter in Turkey, Greece & Croatia', d: 'Fully crewed luxury gulets and motor sailers from 27 to 55 meters. Spacious decks, en-suite cabins and private chefs. Get a tailored shortlist within 24 hours.', lede: 'Large, handsome and unhurried. A luxury gulet gives you vast decks, en-suite cabins and a crew that anticipates your every need.', types: ['Luxury Gulet', 'Motor Sailer'] } },
+    { params: { cat: 'motor-yachts' }, props: { h: 'Luxury Motor Yachts', t: 'Luxury Motor Yacht Charter in Turkey & Croatia', d: 'Crewed luxury motor yachts from 26 to 53 meters in Bodrum, Marmaris and Split. See more islands in less time. Tailored shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a motor yacht turns a three-hour passage into a one-hour hop, with no compromise on comfort.', types: ['Motor Yacht'] } },
+  ];
+}
+const { h, t, d, lede, types } = Astro.props;
+const list = types.length ? yachts.filter((y) => types.includes(y.type)) : yachts;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: h, item: `${site.url}${Astro.url.pathname}` } ] },
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/boats/${y.slug}/`, name: y.name })) },
+];
+---
+<Base title={t} description={d} schema={schema}>
+  <section class="band sand pg-h">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {h}</nav>
+      <h1>{h}</h1>
+      <p class="lede">{lede}</p>
+      <p class="cats">
+        <a href="/boat-category/luxury-yachts/" aria-current={Astro.params.cat === 'luxury-yachts' ? 'page' : undefined}>All yachts</a>
+        <a href="/boat-category/gulets/" aria-current={Astro.params.cat === 'gulets' ? 'page' : undefined}>Gulets & motor sailers</a>
+        <a href="/boat-category/motor-yachts/" aria-current={Astro.params.cat === 'motor-yachts' ? 'page' : undefined}>Motor yachts</a>
+      </p>
+    </div>
+  </section>
+  <section class="band"><div class="wrap"><Fleet list={list} /></div></section>
+</Base>
+<style>
+.pg-h { padding-block: clamp(40px, 6vw, 80px); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.cats a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; }
+.cats a[aria-current] { background: var(--deep); color: #fff; border-color: var(--deep); }
+</style>

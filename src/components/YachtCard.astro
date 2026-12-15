@@ -1,0 +1,33 @@
+---
+import YachtArt from './YachtArt.astro';
+import Price from './Price.astro';
+import { ft, type Yacht } from '../data/yachts';
+interface Props { y: Yacht }
+const { y } = Astro.props;
+---
+<article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-dest={y.region}>
+  <a href={`/boats/${y.slug}/`} class="yc-img" aria-hidden="true" tabindex="-1">
+    <YachtArt tone={y.tone} motor={y.type === 'Motor Yacht'} label={`${y.name}, ${y.type.toLowerCase()}`} />
+  </a>
+  <div class="yc-b">
+    <span class="yc-t">{y.type}{y.port && ` · ${y.port}`}</span>
+    <h3><a href={`/boats/${y.slug}/`}>{y.name}</a></h3>
+    <ul class="specs">
+      <li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}
+    </ul>
+    <p class="yc-p"><Price p={y.price} /></p>
+  </div>
+</article>
+<style>
+.yc { background: #fff; border-radius: var(--r); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(11,43,60,.45); display: flex; flex-direction: column; }
+.yc-img { display: block; overflow: hidden; }
+.yc-img :global(.art) { transition: transform .5s; }
+.yc:hover .yc-img :global(.art) { transform: scale(1.04); }
+.yc-b { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.yc-t { font-size: 13px; font-weight: 600; color: var(--sea-d); }
+.yc h3 { margin: 0; font-size: 28px; }
+.yc h3 a { color: var(--ink); text-decoration: none; }
+.yc h3 a:hover { color: var(--sea-d); }
+.yc-p { margin: auto 0 0; padding-top: 8px; font-size: 15px; color: var(--ink); }
+.yc-p :global(b) { font-weight: 600; }
+</style>

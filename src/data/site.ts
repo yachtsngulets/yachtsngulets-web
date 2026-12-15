@@ -1,0 +1,36 @@
+export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'true') !== 'false';
+
+export const site = {
+  name: 'YachtsnGulets',
+  legalName: 'Mirya Yachting',
+  url: 'https://www.yachtsngulets.com',
+  since: 2011,
+  phones: [
+    { label: 'Barış Erdemir', display: '+90 537 053 8416', tel: '+905370538416' },
+    { label: 'Burcu Avcı Erdemir', display: '+90 544 878 4852', tel: '+905448784852' },
+  ],
+  whatsapp: '905370538416',
+  address: { street: 'Tepe Mah. Kordon Cad. No: 6/4', city: 'Marmaris', region: 'Muğla', country: 'TR' },
+  social: {
+    instagram: 'https://www.instagram.com/miryayachtingturkey/',
+    facebook: 'https://www.facebook.com/yachtsandgulets',
+    youtube: 'https://www.youtube.com/@miryayachting',
+    pinterest: 'https://www.pinterest.com/yachtsngulets1/',
+  },
+  // Office hours in Turkey time (UTC+3). Shown to visitors in their own time zone.
+  hours: { open: 9, close: 21, tz: 'Europe/Istanbul' },
+  // Hero video: drop files in /public/video/ and set paths here. Empty = poster only.
+  heroVideo: { mp4: '', webm: '', mobileMp4: '' },
+};
+
+// Indicative FX for display only. Contracts are in EUR. Update before launch.
+export const fx = { EUR: 1, USD: 1.17, AUD: 1.78, GBP: 0.87 } as const;
+
+export const nav = [
+  { href: '/boat-category/luxury-yachts/', label: 'The Fleet' },
+  { href: '/turkey/', label: 'Destinations' },
+  { href: '/routes/', label: 'Itineraries' },
+  { href: '/how-to-book-a-private-blue-cruise-holiday/', label: 'How It Works' },
+  { href: '/blog/', label: 'Journal' },
+  { href: '/about-us/', label: 'About' },
+];

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fleet from '../components/Fleet.astro';
+import { destinations, itineraries, posts } from '../data/content';
+import { yachts } from '../data/yachts';
+import { site } from '../data/site';
+export function getStaticPaths() {
+  return [
+    ...destinations.map((d) => ({ params: { slug: d.slug }, props: { kind: 'dest', d } })),
+    ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
+  ];
+}
+const { kind, d, p } = Astro.props as any;
+const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name, item: `${site.url}${Astro.url.pathname}` }] });
+const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
+const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
+---
+{kind === 'dest' ? (
+  <Base title={d.title} description={`${d.lede}`.slice(0, 155)} schema={[crumb(d.name)]}>
+    <PageHead h={d.title} lede={d.lede} />
+    <section class="band">
+      <div class="wrap grid g2">
+        <div>
+          <h2>Highlights</h2>
+          <dl class="hl">{d.highlights.map(([t, x]: string[]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+        </div>
+        <div class="side">
+          <div><h3>Best time to go</h3><p>{d.when}</p></div>
+          <div><h3>Where charters begin</h3><p>{d.ports.join(', ')}</p></div>
+          <a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a>
+        </div>
+      </div>
+    </section>
+    {routes.length > 0 && (
+      <section class="band sand"><div class="wrap">
+        <h2>Signature itineraries</h2>
+        <div class="grid g2">{routes.map((r) => <a class="rt" href={`/routes/${r.slug}/`}><span class="small mute">{r.nights} nights · {r.from} to {r.to}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
+      </div></section>
+    )}
+    <section class="band"><div class="wrap">
+      {fleet.length ? (<><h2>Yachts in {d.name}</h2><Fleet list={fleet} filters={false} /></>) : (
+        <div class="req"><h2>Yachts in {d.name} are arranged on request</h2><p class="lede">We work with a small number of trusted partners here. Tell us your dates and group size, and your broker will come back with options within 24 hours.</p><a class="btn btn-cta" href="/request-a-quote/">Ask about {d.name}</a></div>
+      )}
+    </div></section>
+    <nav class="band sand" aria-label="Other destinations"><div class="wrap other">
+      {destinations.filter((o) => o.slug !== d.slug).map((o) => <a href={`/${o.slug}/`}>{o.name}</a>)}
+    </div></nav>
+  </Base>
+) : (
+  <Base title={p.title} description={p.excerpt} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }]}>
+    <PageHead h={p.title} lede={p.excerpt} crumbs={[['Journal', '/blog/']]}>
+      <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+    </PageHead>
+    <article class="band"><div class="wrap prose">
+      {p.body.map(([h, x]: string[]) => <><h2>{h}</h2><p>{x}</p></>)}
+      <p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></p>
+    </div></article>
+  </Base>
+)}
+<style>
+.hl { display: grid; gap: 18px; margin: 0; }
+.hl dt { font: 600 24px/1.2 var(--serif); }
+.hl dd { margin: 4px 0 0; color: var(--mute); }
+.side { display: grid; gap: 22px; align-content: start; background: var(--sand); border-radius: var(--r); padding: 28px; }
+.side p { margin: 0; }
+.side h3 { margin-bottom: 6px; }
+.rt { display: grid; gap: 4px; padding: 22px; border-radius: var(--r); background: #fff; color: var(--ink); text-decoration: none; }
+.rt b { font: 600 26px/1.2 var(--serif); }
+.rt span:last-child { color: var(--mute); }
+.other { display: flex; flex-wrap: wrap; gap: 10px; }
+.other a { padding: 12px 20px; border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
+.req { max-width: 700px; }
+</style>

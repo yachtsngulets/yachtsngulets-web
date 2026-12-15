@@ -1,0 +1,6 @@
+---
+import type { Yacht } from '../data/yachts';
+interface Props { p: Yacht['price'] }
+const { p } = Astro.props;
+---
+{p ? <span class="price">From <b data-eur={p.eur}>€{p.eur.toLocaleString('en-US')}</b> / {p.per}</span> : <span class="price">Price on request</span>}

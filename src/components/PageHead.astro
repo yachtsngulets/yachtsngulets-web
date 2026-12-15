@@ -1,0 +1,13 @@
+---
+interface Props { h: string; lede?: string; crumbs?: [string, string][] }
+const { h, lede, crumbs = [] } = Astro.props;
+---
+<section class="band sand ph">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([l, u]) => <> / <a href={u}>{l}</a></>)} / {h}</nav>
+    <h1>{h}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<style>.ph { padding-block: clamp(40px, 6vw, 80px); }</style>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const steps = [
+  ['Share your wish list', 'Tell us where, when and who is coming along through our short form, WhatsApp or a call. Two minutes is all it takes.'],
+  ['Receive a tailored shortlist', 'Within 24 hours your broker sends three to five yachts that fit, with honest pros and cons, sample routes and clear pricing.'],
+  ['Hold your favorite', 'We place a courtesy hold on the yacht you like while you confer with your group, so nobody snaps it up in the meantime.'],
+  ['Sign and secure', 'You receive the standard charter agreement. A deposit, usually 50 percent, secures your week. The balance and APA follow before departure.'],
+  ['Plan the details', 'Your preference sheet covers menus, wines, celebrations and activities. We arrange airport transfers and any special requests.'],
+  ['Step aboard', 'Your captain greets you at the marina. From here on, the only thing on your agenda is the next swim.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to book a private luxury yacht charter', step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) }];
+---
+<Base title="How to Book a Private Yacht Charter, Step by Step" description="How booking a private luxury yacht charter works with us: from a two-minute request to a tailored shortlist, a courtesy hold, the contract and your first swim." schema={schema}>
+  <PageHead h="How it works" lede="Booking a private yacht should feel effortless. Here is exactly how it works, from first hello to smooth sailing." />
+  <section class="band"><div class="wrap">
+    <ol class="hs">{steps.map(([n, t]) => <li><b>{n}</b><p>{t}</p></li>)}</ol>
+    <p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></p>
+  </div></section>
+</Base>
+<style>
+.hs { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; counter-reset: s; }
+.hs li { counter-increment: s; background: var(--sand); border-radius: var(--r); padding: 26px; }
+.hs li::before { content: counter(s); display: block; font: 600 44px/1 var(--serif); color: var(--coral); margin-bottom: 8px; }
+.hs b { font: 600 26px/1.2 var(--serif); }
+.hs p { color: var(--mute); margin: 6px 0 0; }
+</style>

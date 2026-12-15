@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import YachtArt from '../../components/YachtArt.astro';
+import YachtCard from '../../components/YachtCard.astro';
+import Price from '../../components/Price.astro';
+import { yachts, ft, regionName, type Yacht } from '../../data/yachts';
+import { itineraries } from '../../data/content';
+import { site } from '../../data/site';
+export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: y.slug }, props: { y } })); }
+const { y } = Astro.props as { y: Yacht };
+const region = regionName[y.region];
+const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || o.region === y.region)).sort((a, b) => Math.abs(a.length - y.length) - Math.abs(b.length - y.length)).slice(0, 3);
+const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
+const kind = y.type === 'Motor Yacht' ? 'motor yacht' : y.type === 'Motor Sailer' ? 'motor sailer' : 'luxury gulet';
+const title = `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`;
+const desc = `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From €${y.price.eur.toLocaleString('en-US')} per ${y.price.per}.` : 'Price on request.'}`.slice(0, 158);
+const facts = [
+  ['Length', `${y.length} m (${ft(y.length)} ft)`], ['Built / refit', y.built], ['Cabins', String(y.cabins)], ['Guests', y.guests && String(y.guests)],
+  ['Crew', y.crew && String(y.crew)], ['Home port', y.port && `${y.port}, ${region}`], ['Cabin layout', y.cabinPlan],
+].filter(([, v]) => v) as [string, string][];
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I am interested in ${y.name}.`)}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: `${y.name} ${y.type} charter`, description: y.tagline, category: y.type, brand: { '@type': 'Brand', name: site.name },
+    ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: `${site.url}/boats/${y.slug}/`,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: y.price.eur, priceCurrency: 'EUR', unitText: y.price.per === 'week' ? 'WEEK' : 'DAY' } } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'The Fleet', item: `${site.url}/boat-category/luxury-yachts/` },
+    { '@type': 'ListItem', position: 3, name: y.name, item: `${site.url}/boats/${y.slug}/` } ] },
+];
+---
+<Base title={title} description={desc} schema={schema}>
+  <section class="yh">
+    <YachtArt tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" label={`${y.name} at anchor`} />
+    <div class="yh-c wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/boat-category/luxury-yachts/">The Fleet</a> / {y.name}</nav>
+      <span class="eyebrow">{y.type}{y.port && ` · ${y.port}, ${region}`}</span>
+      <h1>{y.name}</h1>
+      <ul class="specs"><li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}{y.built && <li>Built {y.built}</li>}</ul>
+    </div>
+  </section>
+
+  <div class="wrap ylay">
+    <div class="ymain">
+      <section>
+        <p class="lede big">{y.tagline}</p>
+        <p>{y.name} is one of the {kind}s our team has inspected in person{y.port ? ` in ${y.port}` : ''}. {y.crew ? `A crew of ${y.crew}, led by an experienced captain and a private chef, looks after ` : 'A full professional crew, including a captain and a private chef, looks after '}{y.guests ? `up to ${y.guests} guests` : 'your group'}, so your only job is deciding between one more swim and one more sunset.</p>
+        <p>Menus are built around your preferences before you board, the itinerary bends to the weather and your mood, and every evening ends at anchor in a quiet bay. Your broker will walk you through cabin choices, sample routes and exactly what is included.</p>
+      </section>
+
+      <section>
+        <h2>At a glance</h2>
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+
+      {(y.toys?.length || y.amenities?.length) && (
+        <section class="grid g2">
+          {y.amenities?.length && <div><h2>On board</h2><ul class="tags">{y.amenities.map((a) => <li>{a}</li>)}</ul></div>}
+          {y.toys?.length && <div><h2>Water toys</h2><ul class="tags">{y.toys.map((a) => <li>{a}</li>)}</ul></div>}
+        </section>
+      )}
+
+      <section>
+        <h2>What is included</h2>
+        <p>The charter fee covers the yacht, a professional crew, linens and towels, and the water toys listed for the yacht. Food, drinks, fuel and port fees are typically covered by an APA (Advance Provisioning Allowance) of 25 to 35 percent, with a transparent ledger and any unspent balance refunded. VAT and local taxes depend on the cruising area. <a href="/frequently-asked-questions/">Read the FAQ</a>.</p>
+      </section>
+
+      {routes.length > 0 && (
+        <section>
+          <h2>Where {y.name} can take you</h2>
+          <div class="grid g2">{routes.map((r) => <a class="rt" href={`/routes/${r.slug}/`}><span class="small mute">{r.nights} nights · from {r.from}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
+        </section>
+      )}
+    </div>
+
+    <aside class="ybox" aria-label={`Enquire about ${y.name}`}>
+      <p class="yp"><Price p={y.price} /></p>
+      <p class="small mute">Rates vary by season. Contracted in euros; other currencies are approximate.</p>
+      <a href={`/request-a-quote/?yacht=${encodeURIComponent(y.name)}`} class="btn btn-cta">Check availability</a>
+      <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">Ask on WhatsApp</a>
+      <p class="small mute">Tailored reply within 24 hours, in your time zone.</p>
+    </aside>
+  </div>
+
+  <section class="band sand">
+    <div class="wrap">
+      <div class="head"><h2>You may also like</h2><a href="/boat-category/luxury-yachts/" class="btn btn-ghost">Full fleet</a></div>
+      <div class="grid g3">{similar.map((s) => <YachtCard y={s} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+.yh { position: relative; min-height: min(78svh, 720px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+.yh :global(.yh-a) { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
+.yh::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(6,24,34,.75)); }
+.yh-c { position: relative; z-index: 1; width: 100%; padding-block: 120px 40px; }
+.yh .crumbs, .yh .crumbs a { color: #dbe9ee; }
+.yh .eyebrow { color: #9fe0e3; }
+.yh h1 { margin-bottom: 12px; }
+.yh .specs { color: #e8f2f5; font-size: 16px; }
+.ylay { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(28px, 5vw, 72px); padding-block: clamp(40px, 6vw, 80px); align-items: start; }
+@media (max-width: 960px) { .ylay { grid-template-columns: 1fr; } }
+.ymain { display: grid; gap: 44px; }
+.ymain section > p { max-width: 68ch; }
+.big { font: 500 clamp(24px, 2.4vw, 30px)/1.3 var(--serif); color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0; }
+.facts div { padding: 16px 18px; box-shadow: 0 0 0 .5px var(--line); }
+.facts dt { font-size: 13px; color: var(--mute); }
+.facts dd { margin: 2px 0 0; font-weight: 600; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { background: var(--sand); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+.rt { display: grid; gap: 4px; padding: 22px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
+.rt b { font: 600 24px/1.2 var(--serif); }
+.rt span:last-child { color: var(--mute); font-size: 15px; }
+.ybox { position: sticky; top: 100px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; box-shadow: 0 24px 50px -30px rgba(11,43,60,.5); }
+.ybox p { margin: 0; }
+.ybox .btn-ghost { color: var(--deep); }
+.yp { font: 600 26px/1.2 var(--serif); }
+@media (max-width: 960px) { .ybox { position: static; } }
+</style>

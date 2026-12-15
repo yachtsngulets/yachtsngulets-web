@@ -1,0 +1,142 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/boats/elara-1",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/tersane-8",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/boreas",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/queen-of-rtt",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/s-nur-taylan",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/nevra-queen",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/motto-gulet",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/son-of-wind",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/north-wind",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/long-island",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/gulmaria",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/yazz",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/silver-moon",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/simay-s",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/maske-3",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/floki",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/calm-down",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/cinar-yildizi",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    }
+  ]
+}

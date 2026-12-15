@@ -1,0 +1,51 @@
+---
+// Art-directed placeholder until real photography is supplied. Swap for <Image> per yacht.
+interface Props { tone?: number; label?: string; class?: string; motor?: boolean }
+const { tone = 0, label, class: cls = '', motor = false } = Astro.props;
+const skies = [['#f7c9a2','#9fd3d9'],['#f3d9c0','#a8d8e0'],['#ffd8b5','#b6e0e4'],['#eac7b4','#97ccd6'],['#f6e2c6','#a3d5dc'],['#f2c6a8','#8fcbd3']];
+const [s1, s2] = skies[tone % skies.length];
+const id = `g${tone}${motor ? 'm' : 'g'}`;
+---
+<div class={`art ${cls}`} role="img" aria-label={label ?? 'Yacht at anchor in a turquoise bay'}>
+  <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={s1}/><stop offset="1" stop-color={s2}/></linearGradient>
+      <linearGradient id={`w${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa3a6"/><stop offset="1" stop-color="#0b3f55"/></linearGradient>
+      <linearGradient id={`h${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe7ea"/></linearGradient>
+    </defs>
+    <rect width="800" height="270" fill={`url(#s${id})`}/>
+    <circle cx={560 + tone * 25} cy="170" r="40" fill="#fff3dc" opacity=".85"/>
+    <path d="M0 236C120 200 220 220 320 208C400 200 470 226 560 212C650 200 730 220 800 206V262H0Z" fill="#6aa6a8" opacity=".55"/>
+    <path d="M0 250C160 232 260 244 400 236C540 230 650 246 800 236V270H0Z" fill="#3f8b8f" opacity=".75"/>
+    <rect y="266" width="800" height="234" fill={`url(#w${id})`}/>
+    <g opacity=".3" stroke="#e6fbfb" stroke-width="2" fill="none"><path d="M60 310h80M520 330h120M200 380h90M600 410h70"/></g>
+    <ellipse cx="420" cy="328" rx="215" ry="10" fill="#073044" opacity=".45"/>
+    {motor ? (
+      <g>
+        <path d="M220 296H630C620 314 600 324 570 326H262C240 322 228 310 220 296Z" fill={`url(#h${id})`}/>
+        <path d="M262 326H570C590 324 606 318 616 308V313C604 326 588 332 566 332H268Z" fill="#0b2b3c"/>
+        <path d="M290 296L320 266H560L600 296Z" fill="#f4f7f8"/>
+        <path d="M340 266L362 242H520L548 266Z" fill="#fff"/>
+        <path d="M392 242L404 228H488L500 242Z" fill="#f4f7f8"/>
+        <rect x="320" y="273" width="240" height="9" rx="4" fill="#123a50"/>
+        <rect x="370" y="248" width="150" height="7" rx="3" fill="#123a50"/>
+      </g>
+    ) : (
+      <g>
+        <path d="M230 296H620C612 312 596 322 572 324H268C250 322 238 310 230 296Z" fill={`url(#h${id})`}/>
+        <path d="M268 324H572C590 322 604 316 612 308V312C602 324 588 330 568 330H272Z" fill="#0b2b3c"/>
+        <path d="M300 296L320 270H540L566 296Z" fill="#f4f7f8"/>
+        <path d="M330 270L346 252H500L520 270Z" fill="#fff"/>
+        <rect x="332" y="276" width="200" height="8" rx="3" fill="#123a50"/>
+        <path d="M410 252V150M520 270V200" stroke="#6b5640" stroke-width="4"/>
+        <path d="M412 156V246L480 246Z" fill="#fff" opacity=".95"/>
+        <path d="M522 204V266L568 266Z" fill="#fff" opacity=".9"/>
+        <path d="M230 296L206 290" stroke="#6b5640" stroke-width="3"/>
+      </g>
+    )}
+  </svg>
+</div>
+<style>
+.art { position: relative; overflow: hidden; background: #9fd3d9; aspect-ratio: 16 / 10; }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>

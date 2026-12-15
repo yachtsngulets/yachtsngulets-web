@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact Us: Talk to a Yacht Charter Broker" description={`Call, WhatsApp or write to our charter brokers in Marmaris, Turkey. We reply within 24 hours, in your time zone.`}>
+  <PageHead h="Talk to a broker" lede="However you prefer to get in touch, a real person who knows the yachts will answer, usually within a few hours." />
+  <section class="band"><div class="wrap grid g3">
+    <div class="ct"><h2>Call</h2>{site.phones.map((p) => <p><a href={`tel:${p.tel}`}>{p.display}</a><br /><span class="small mute">{p.label}</span></p>)}</div>
+    <div class="ct"><h2>WhatsApp</h2><p>Message us any time and we will pick it up during office hours: <span data-hours>9 am to 9 pm Turkey time</span>.</p><a class="btn btn-ghost" href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">Open WhatsApp</a></div>
+    <div class="ct"><h2>Visit</h2><p>{site.address.street}<br />{site.address.city}, {site.address.region}, Türkiye</p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></div>
+  </div></section>
+</Base>
+<style>.ct { background: var(--sand); border-radius: var(--r); padding: 28px; } .ct h2 { font-size: 32px; } .ct .btn-ghost { color: var(--deep); }</style>

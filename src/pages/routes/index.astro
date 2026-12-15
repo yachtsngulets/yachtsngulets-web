@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { itineraries } from '../../data/content';
+---
+<Base title="Yacht Charter Itineraries: 7-Night Routes in Turkey & Greece" description="Day-by-day luxury yacht charter itineraries along Turkey's Turquoise Coast and the Greek Dodecanese, planned by brokers who sail them every season.">
+  <PageHead h="Signature itineraries" lede="Every route is a starting point, not a script. Your captain adjusts each day to the wind, the weather and your mood." />
+  <section class="band"><div class="wrap grid g3">
+    {itineraries.map((r) => (
+      <a class="it" href={`/routes/${r.slug}/`}>
+        <span class="small mute">{r.nights} nights · {r.from} to {r.to}</span>
+        <h2>{r.name}</h2><p>{r.lede}</p><span class="more">See the day-by-day plan</span>
+      </a>
+    ))}
+  </div></section>
+</Base>
+<style>
+.it { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
+.it h2 { font-size: 30px; margin: 0; }
+.it p { color: var(--mute); margin: 0; }
+.it .more { margin-top: auto; padding-top: 10px; color: var(--sea-d); font-weight: 600; }
+.it:hover { background: var(--sand2); color: var(--ink); }
+</style>

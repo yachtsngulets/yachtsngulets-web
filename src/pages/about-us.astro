@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="About Us: Luxury Yacht Charter Brokers in Marmaris Since 2011" description={`Meet the family-run team behind ${site.name}: licensed yacht charter brokers in Marmaris, Turkey, arranging private crewed charters since ${site.since}.`}>
+  <PageHead h="A family business, built one charter at a time" lede={`We have been arranging private yacht charters from our office in Marmaris since ${site.since}. We are small by design, so every guest deals with a broker who knows the yachts, the crews and the coves first-hand.`} />
+  <section class="band"><div class="wrap grid g2">
+    <div class="prose">
+      <h2>Why we do it differently</h2>
+      <p>The charter world is full of booking engines and long lists. We took the opposite approach: a short list of yachts we know inside out, and a broker who stays with you from the first email to the farewell dinner.</p>
+      <p>Before a yacht joins our collection, we step aboard, inspect the cabins, meet the captain and taste the chef’s cooking. If we would not book it for our own family, we do not offer it to yours.</p>
+      <h2>Licensed and accountable</h2>
+      <p>{site.legalName} is a licensed travel agency registered in Türkiye. Charter agreements follow the industry-standard contract, and payments are made to the yacht or our licensed agency, never to a private account.</p>
+    </div>
+    <div class="team">
+      {site.phones.map((p) => (
+        <div class="tm"><div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div><div><b>{p.label}</b><span>Charter broker</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
+      ))}
+      <p class="small mute">Broker photos and short bios to be added.</p>
+    </div>
+  </div></section>
+</Base>
+<style>
+.team { display: grid; gap: 16px; align-content: start; }
+.tm { display: flex; gap: 18px; align-items: center; background: var(--sand); border-radius: var(--r); padding: 20px; }
+.av { width: 72px; height: 72px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-content: center; font: 600 26px var(--serif); flex: none; }
+.tm b { display: block; font: 600 24px/1.2 var(--serif); }
+.tm span { display: block; color: var(--mute); font-size: 15px; }
+</style>

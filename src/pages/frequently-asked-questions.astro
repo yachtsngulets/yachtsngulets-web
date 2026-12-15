@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { faqs } from '../data/content';
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+---
+<Base title="Luxury Yacht Charter FAQ: APA, Booking, Payments & More" description="Straight answers on luxury yacht charters in Turkey and Greece: what is included, how APA works, when to book, flights, payments and dietary needs." schema={schema}>
+  <PageHead h="Frequently asked questions" lede="Straight answers to the questions our guests ask most. Anything else, just ask your broker." />
+  <section class="band"><div class="wrap faq">
+    {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </div></section>
+</Base>
+<style>
+.faq { max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font: 600 24px/1.3 var(--serif); padding: 20px 40px 20px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 16px; font: 400 30px var(--sans); color: var(--coral); }
+.faq details[open] summary::after { content: '–'; }
+.faq p { color: var(--mute); padding-bottom: 20px; margin: 0; max-width: 70ch; }
+</style>

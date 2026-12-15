@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import { site, nav, DRAFT, fx } from '../data/site';
+interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean }
+const { title, description, overlay = false, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const org = {
+  '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': `${site.url}/#org`,
+  name: site.name, alternateName: site.legalName, url: site.url, foundingDate: String(site.since),
+  telephone: site.phones[0].tel,
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
+  sameAs: Object.values(site.social), areaServed: ['US', 'CA', 'BR', 'MX', 'AR', 'AU', 'GB', 'EU'],
+};
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello, I would like to plan a private yacht charter.')}`;
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {(DRAFT || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="alternate" hreflang="en" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b2b3c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+</head>
+<body class={overlay ? 'ov' : ''}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a href="/" class="logo" aria-label={`${site.name} home`}>Yachts<span>n</span>Gulets</a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <div class="hdr-r">
+        <label class="cur"><span class="sr">Currency</span>
+          <select id="cur" aria-label="Currency">
+            {Object.keys(fx).map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </label>
+        <a href="/request-a-quote/" class="btn btn-cta hdr-cta">Plan my charter</a>
+        <details class="mm">
+          <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+          <div class="mm-p">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/frequently-asked-questions/">FAQ</a><a href="/contact-us/">Contact</a>
+            <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <section class="nl deep">
+    <div class="wrap nl-in">
+      <div>
+        <h2>The inside track</h2>
+        <p class="lede">A few emails a season: first word on newly listed yachts, priority weeks and itineraries off the beaten path. No fluff, unsubscribe anytime.</p>
+      </div>
+      <form class="nl-f" data-form="newsletter" novalidate>
+        <label for="nl-email" class="sr">Email address</label>
+        <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" />
+        <button class="btn btn-cta" type="submit">Join the list</button>
+        <p class="small nl-msg" role="status" aria-live="polite">We will send a confirmation email first (double opt-in).</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    <div class="wrap ftr-g">
+      <div>
+        <a href="/" class="logo">Yachts<span>n</span>Gulets</a>
+        <p class="small">Private, crewed luxury yacht charters in Turkey, the Greek Islands and Croatia. Run by {site.legalName}, a licensed travel agency based in Marmaris since {site.since}.</p>
+      </div>
+      <div>
+        <h3>Charter</h3>
+        <a href="/boat-category/luxury-yachts/">The Fleet</a><a href="/boat-category/gulets/">Luxury Gulets</a><a href="/boat-category/motor-yachts/">Motor Yachts</a><a href="/routes/">Itineraries</a><a href="/request-a-quote/">Plan my charter</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="/turkey/">Turkey</a><a href="/greece/">Greek Islands</a><a href="/croatia/">Croatia</a><a href="/blog/">Journal</a><a href="/frequently-asked-questions/">FAQ</a>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        {site.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a href={wa} rel="noopener" target="_blank">WhatsApp</a>
+        <p class="small mute-l">Our office is open <span data-hours>9 am to 9 pm Turkey time</span>.</p>
+      </div>
+    </div>
+    <div class="wrap ftr-b small">
+      <span>© {new Date().getFullYear()} {site.legalName}. {site.address.street}, {site.address.city}, Türkiye.</span>
+      <span class="ftr-s">
+        <a href={site.social.instagram} rel="noopener" target="_blank">Instagram</a>
+        <a href={site.social.facebook} rel="noopener" target="_blank">Facebook</a>
+        <a href={site.social.youtube} rel="noopener" target="_blank">YouTube</a>
+        <a href={site.social.pinterest} rel="noopener" target="_blank">Pinterest</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <a href={wa} class="btn btn-ghost" rel="noopener" target="_blank">WhatsApp</a>
+    <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
+  </div>
+  {DRAFT && <div class="draft-flag">Draft preview</div>}
+
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>
+
+<style>
+.skip { position: absolute; left: -9999px; top: 8px; background: #fff; padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hdr { position: sticky; top: 0; z-index: 50; background: var(--deep); color: #fff; }
+.ov .hdr { position: absolute; left: 0; right: 0; background: linear-gradient(rgba(6,24,34,.55), transparent); }
+.hdr-in { display: flex; align-items: center; gap: 24px; min-height: 76px; }
+.logo { font: 600 26px/1 var(--serif); color: inherit; text-decoration: none; letter-spacing: .01em; }
+.logo span { color: var(--coral); }
+.logo:hover { color: inherit; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { color: #e3eef2; text-decoration: none; font-size: 15px; padding: 10px 12px; border-radius: 8px; }
+.nav a:hover, .nav a[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
+.hdr-r { display: flex; align-items: center; gap: 10px; }
+.cur select { font: 500 15px var(--sans); color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 10px 12px; min-height: 44px; }
+.cur option { color: var(--ink); }
+.hdr-cta { min-height: 44px; padding: 10px 20px; }
+.mm { display: none; position: relative; }
+.mm summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; }
+.mm summary::-webkit-details-marker { display: none; }
+.mm summary span { width: 22px; height: 2px; background: #fff; display: block; }
+.mm-p { position: absolute; right: 0; top: 52px; background: #fff; color: var(--ink); border-radius: var(--r); padding: 12px; width: min(86vw, 320px); display: grid; gap: 2px; box-shadow: 0 20px 50px -10px rgba(0,0,0,.4); }
+.mm-p a:not(.btn) { color: var(--ink); text-decoration: none; padding: 12px; border-radius: 8px; font-size: 17px; }
+.mm-p a:not(.btn):hover { background: var(--sand); }
+.mm-p .btn { margin-top: 8px; }
+@media (max-width: 1080px) { .nav { display: none; } .hdr-r { margin-left: auto; } .mm { display: block; } }
+@media (max-width: 560px) { .hdr-cta { display: none; } }
+.nl { padding-block: clamp(48px, 6vw, 80px); }
+.nl-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 48px; align-items: center; }
+.nl h2 { margin-bottom: .25em; }
+.nl-f { display: flex; flex-wrap: wrap; gap: 10px; }
+.nl-f input { flex: 1 1 240px; font: 16px var(--sans); padding: 14px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; min-height: 48px; }
+.nl-f input::placeholder { color: #a9c2cc; }
+.nl-msg { flex-basis: 100%; color: #a9c2cc; margin: 0; }
+.ftr { background: #071d29; color: #c6d6dc; padding-top: 56px; }
+.ftr a { color: #c6d6dc; text-decoration: none; display: block; padding: 4px 0; }
+.ftr a:hover { color: #fff; }
+.ftr .logo { color: #fff; font-size: 28px; margin-bottom: 12px; }
+.ftr h3 { font: 600 15px var(--sans); color: #fff; margin-bottom: 10px; }
+.ftr-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 32px; padding-bottom: 40px; }
+.mute-l { color: #8fa8b2; margin-top: 8px; }
+.ftr-b { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #16384a; padding-block: 20px 28px; color: #8fa8b2; }
+.ftr-s { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ftr-s a { display: inline; }
+.mbar { display: none; }
+@media (max-width: 860px) {
+  .mbar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(11,43,60,.96); color: #fff; }
+  body { padding-bottom: 70px; }
+}
+</style>

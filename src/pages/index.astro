@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import YachtCard from '../components/YachtCard.astro';
+import YachtArt from '../components/YachtArt.astro';
+import { yachts } from '../data/yachts';
+import { destinations, itineraries, reviews, posts } from '../data/content';
+import { site } from '../data/site';
+const featured = yachts.filter((y) => y.featured).slice(0, 6);
+const steps = [
+  ['Share your wish list', 'Two minutes, three short steps: where, when and who is coming along.'],
+  ['Receive your shortlist', 'Within 24 hours, your broker sends three to five yachts that fit the bill, with honest pros and cons.'],
+  ['Reserve with confidence', 'Sign the charter agreement and secure your week with a deposit. We handle the fine print.'],
+  ['Step aboard', 'Your captain and crew take it from there. All you have to do is unwind.'],
+];
+---
+<Base overlay title="Luxury Yacht Charter in Turkey & the Greek Islands" description="Private, fully crewed luxury gulets and motor yachts in Turkey, Greece and Croatia. Personally inspected yachts, expert brokers since 2011, a tailored shortlist within 24 hours.">
+  <Hero />
+
+  <section class="trust">
+    <div class="wrap trust-in">
+      <span><b>Since {site.since}</b> charter specialists</span>
+      <span><b>Licensed</b> travel agency</span>
+      <span><b>Every yacht</b> personally inspected</span>
+      <span><b>24-hour</b> tailored shortlist</span>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">The collection</span><h2>Yachts worth crossing an ocean for</h2></div>
+        <a href="/boat-category/luxury-yachts/" class="btn btn-ghost">View the full fleet</a>
+      </div>
+      <div class="grid g3">{featured.map((y) => <YachtCard y={y} />)}</div>
+    </div>
+  </section>
+
+  <section class="band sand">
+    <div class="wrap grid g2 why">
+      <div>
+        <span class="eyebrow">Why charter with us</span>
+        <h2>We know these waters like the back of our hand</h2>
+        <p class="lede">We are based in Marmaris, a short drive from the marinas we work in. We have stepped aboard every yacht we offer, met the captains and tasted the chefs’ cooking. When we recommend a yacht, it is because we would book it for our own family.</p>
+        <a href="/about-us/" class="btn btn-ghost">Meet the team</a>
+      </div>
+      <ul class="why-l">
+        <li><b>A broker, not a booking engine</b><span>One person handles your charter from first email to farewell dinner.</span></li>
+        <li><b>Only the top tier</b><span>We list only luxury gulets and motor yachts we have vetted ourselves.</span></li>
+        <li><b>Straight talk on price</b><span>Clear rates, a transparent APA ledger and no surprises at the end of the week.</span></li>
+        <li><b>On your clock</b><span>We answer in your time zone, by email, WhatsApp or video call.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">Destinations</span><h2>Where will you drop anchor?</h2></div></div>
+      <div class="grid g4">
+        {destinations.map((d, i) => (
+          <a class="dest" href={`/${d.slug}/`}>
+            <YachtArt tone={i + 2} label={`${d.name} coastline`} />
+            <span class="dest-t"><b>{d.name}</b><span>{d.ports.join(' · ')}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">How it works</span><h2>From first hello to smooth sailing</h2></div></div>
+      <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Signature itineraries</span><h2>Seven nights, endless stories</h2></div>
+        <a href="/routes/" class="btn btn-ghost">All itineraries</a>
+      </div>
+      <div class="grid g3">
+        {itineraries.map((it) => (
+          <a class="itc" href={`/routes/${it.slug}/`}>
+            <span class="small mute">{it.nights} nights · {it.from} to {it.to}</span>
+            <h3>{it.name}</h3>
+            <p>{it.lede}</p>
+            <span class="more">See the day-by-day plan</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band sand">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">From our guests</span><h2>In their own words</h2></div></div>
+      <div class="grid g3">
+        {reviews.map((r) => (
+          <figure class="rv"><blockquote>“{r.quote}”</blockquote><figcaption>{r.who}, {r.from} · Charter in {r.trip}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band cta-band">
+    <div class="wrap cta-in">
+      <div>
+        <h2>Your week on the water starts with one conversation</h2>
+        <p class="lede">Prime summer weeks on the best yachts are spoken for months ahead. Share your dates now and we will hold the yachts that fit.</p>
+      </div>
+      <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">The journal</span><h2>Plan like an insider</h2></div><a href="/blog/" class="btn btn-ghost">All articles</a></div>
+      <div class="grid g2">
+        {posts.map((p) => (
+          <a class="itc" href={`/${p.slug}/`}><h3>{p.title}</h3><p>{p.excerpt}</p><span class="more">Read the article</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+.trust { background: var(--deep); color: #d6e6eb; }
+.trust-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; padding-block: 22px; font-size: 15px; }
+.trust b { color: #fff; font-weight: 600; }
+.why { align-items: center; }
+.why-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.why-l li { background: #fff; border-radius: var(--r); padding: 20px 22px; display: grid; gap: 4px; }
+.why-l b { font: 600 22px/1.2 var(--serif); }
+.why-l span { color: var(--mute); }
+.dest { position: relative; display: block; border-radius: var(--r); overflow: hidden; color: #fff; text-decoration: none; }
+.dest :global(.art) { aspect-ratio: 4 / 5; transition: transform .5s; }
+.dest:hover :global(.art) { transform: scale(1.04); }
+.dest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(6,24,34,.75)); }
+.dest-t { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; display: grid; }
+.dest-t b { font: 600 34px/1.1 var(--serif); }
+.dest-t span { font-size: 15px; color: #dcebef; }
+.dest:hover { color: #fff; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--deep2); border-radius: var(--r); padding: 24px; display: grid; gap: 8px; }
+.steps li::before { content: counter(s); font: 600 44px/1 var(--serif); color: var(--coral); }
+.steps b { font: 600 24px/1.2 var(--serif); color: #fff; }
+.steps span { color: #b8ccd4; font-size: 16px; }
+.itc { display: flex; flex-direction: column; gap: 6px; padding: 26px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
+.itc h3 { margin: 0; }
+.itc p { color: var(--mute); margin: 0; }
+.itc .more { margin-top: auto; padding-top: 10px; color: var(--sea-d); font-weight: 600; font-size: 15px; }
+.itc:hover { color: var(--ink); background: var(--sand2); }
+.rv { margin: 0; background: #fff; border-radius: var(--r); padding: 28px; display: grid; gap: 14px; }
+.rv blockquote { margin: 0; font: 500 26px/1.25 var(--serif); }
+.rv figcaption { font-size: 15px; color: var(--mute); }
+.cta-band { background: var(--coral); color: #fff; }
+.cta-band .lede { color: #fff3ef; }
+.cta-band .btn-cta { background: var(--deep); }
+.cta-band .btn-cta:hover { background: #071d29; }
+.cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.cta-in h2 { max-width: 20ch; }
+</style>
