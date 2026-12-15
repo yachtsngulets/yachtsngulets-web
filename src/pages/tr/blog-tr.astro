@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { destTr, itinTr } from '../../data/tr';
+import { trPosts } from '../../data/articles-tr';
 const links: [string, string, string][] = [
+  ...trPosts.map((p) => [`/tr/${p.slug}/`, p.title, p.excerpt] as [string, string, string]),
   ['/tr/apa-nedir/', 'APA nedir?', 'Yat kiralamada avans erzak bedeli nasıl işler, nelere harcanır, nasıl iade edilir.'],
   ...Object.values(destTr).map((d) => [d.path, d.h1, d.desc] as [string, string, string]),
   ...Object.entries(itinTr).map(([s, r]) => [`/tr/rotalar/${s}/`, r.name, r.lede] as [string, string, string]),

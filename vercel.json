@@ -612,6 +612,26 @@
       "source": "/the-top-5-reasons-to-visit-the-greek-islands",
       "destination": "/greece/",
       "permanent": true
+    },
+    {
+      "source": "/tr/2025-yazinda-turkiyede-kesfetmeniz-gereken-7-muhtesem-koy/",
+      "destination": "/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/2025-yazinda-turkiyede-kesfetmeniz-gereken-7-muhtesem-koy",
+      "destination": "/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/instagramda-trend-olan-mavi-yolculuk-noktalari/",
+      "destination": "/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/instagramda-trend-olan-mavi-yolculuk-noktalari",
+      "destination": "/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/",
+      "permanent": true
     }
   ]
 }

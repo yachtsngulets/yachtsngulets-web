@@ -6,16 +6,34 @@ import { destinations, itineraries } from '../../data/content';
 import { destTr, itinTr } from '../../data/tr';
 import { yachts } from '../../data/yachts';
 import { site } from '../../data/site';
+import { trPosts } from '../../data/articles-tr';
 export function getStaticPaths() {
-  return destinations.map((d) => ({ params: { dest: destTr[d.slug].path.split('/')[2] }, props: { d } }));
+  return [
+    ...destinations.map((d) => ({ params: { dest: destTr[d.slug].path.split('/')[2] }, props: { d, post: undefined } })),
+    ...trPosts.map((post) => ({ params: { dest: post.slug }, props: { d: undefined, post } })),
+  ];
 }
-const { d } = Astro.props;
-const x = destTr[d.slug];
-const fleet = yachts.filter((y) => y.region === d.slug);
-const routes = itineraries.filter((r) => r.dest === d.slug);
+const { d, post } = Astro.props;
+const x = d ? destTr[d.slug] : undefined;
+const fleet = d ? yachts.filter((y) => y.region === d.slug) : [];
+const routes = d ? itineraries.filter((r) => r.dest === d.slug) : [];
+const url = `${site.url}${Astro.url.pathname}`;
 const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' }, { '@type': 'ListItem', position: 2, name: x.name, item: `${site.url}${Astro.url.pathname}` }] };
+  { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' },
+  ...(post ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: site.url + '/tr/blog-tr/' }, { '@type': 'ListItem', position: 3, name: post.title, item: url }]
+    : [{ '@type': 'ListItem', position: 2, name: x!.name, item: url }])] };
+const article = post && { '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt, inLanguage: 'tr', datePublished: post.date, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } };
 ---
+{post ? (
+<Base lang="tr" title={post.title} description={post.excerpt} schema={[crumb, article]}>
+  <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt} />
+  <article class="band"><div class="wrap post">
+    {post.body.map(([h, t]) => <><h2>{h}</h2>{t.split('\n\n').map((para) => <p set:html={para} />)}</>)}
+    <div class="cta"><p>Bu rotayı kendi tarihleriniz ve grubunuz için planlayalım.</p><a class="btn btn-cta" href="/tr/teklif-isteyin/">Teklif isteyin</a></div>
+    <p class="small mute"><a href="/tr/blog-tr/">Tüm rehberler</a></p>
+  </div></article>
+</Base>
+) : x && d && (
 <Base lang="tr" title={x.title} description={x.desc} schema={[crumb]}>
   <PageHead lang="tr" h={x.h1} lede={x.lede} />
   <section class="band">
@@ -46,7 +64,11 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
     {destinations.filter((o) => o.slug !== d.slug).map((o) => <a href={destTr[o.slug].path}>{destTr[o.slug].name}</a>)}
   </div></nav>
 </Base>
+)}
 <style>
+.post { max-width: 760px; }
+.post h2 { margin-top: 1.6em; }
+.cta { margin-top: 40px; padding: 28px; border-radius: var(--r); background: var(--sand); }
 .hl { display: grid; gap: 18px; margin: 0; }
 .hl dt { font: 600 24px/1.2 var(--serif); }
 .hl dd { margin: 4px 0 0; color: var(--mute); }
