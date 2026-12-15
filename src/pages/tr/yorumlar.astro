@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { reviews } from '../../data/content';
@@ -8,5 +9,6 @@ import { reviews } from '../../data/content';
   <section class="band"><div class="wrap grid g3">
     {reviews.map((r) => <figure class="rv" lang="en"><blockquote>“{r.quote}”</blockquote><figcaption>{r.who}, {r.from} · {r.trip}</figcaption></figure>)}
   </div></section>
+  <CtaBand lang="tr" img="greece" />
 </Base>
 <style>.rv { margin: 0; background: var(--sand); border-radius: var(--r); padding: 28px; } .rv blockquote { margin: 0 0 14px; font: 500 26px/1.25 var(--serif); } .rv figcaption { color: var(--mute); font-size: 15px; }</style>

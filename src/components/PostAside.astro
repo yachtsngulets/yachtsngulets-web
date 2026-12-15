@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+import { L, ui, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
+const pts = tr
+  ? ['Size özel yat listesi, 24 saat içinde', 'Yerinde incelediğimiz yatlar', 'Net fiyat, gizli maliyet yok', 'TÜRSAB belgeli acente, no. 11615']
+  : ['A tailored shortlist within 24 hours', 'Yachts we have personally inspected', 'Clear pricing, no hidden extras', 'TÜRSAB-licensed agency, No. 11615'];
+---
+<div class="pa">
+  <p class="pa-e">{tr ? 'Bir kiralama mı planlıyorsunuz?' : 'Planning a charter?'}</p>
+  <p class="pa-h">{tr ? 'Doğru yatı birlikte bulalım' : 'Let us find the right yacht for you'}</p>
+  <ul>{pts.map((p) => <li>{p}</li>)}</ul>
+  <a class="btn btn-cta" href={L(lang, '/request-a-quote/')}>{tr ? 'Ücretsiz teklif alın' : 'Get a free quote'}</a>
+  <a class="btn btn-wa" href={wa} rel="noopener" target="_blank">{tr ? 'WhatsApp’tan yazın' : 'Chat on WhatsApp'}</a>
+  <p class="pa-f">{tr ? 'veya arayın: ' : 'or call '}<a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a></p>
+</div>
+<style>
+.pa { position: sticky; top: 100px; background: var(--deep); color: #fff; border-radius: var(--r); padding: 28px; display: grid; gap: 12px; box-shadow: 0 24px 50px -24px rgba(6,24,34,.6); }
+.pa p { margin: 0; }
+.pa-e { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.pa-h { font: 600 28px/1.15 var(--serif); }
+.pa ul { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 8px; font-size: 15px; color: #d6e4ea; }
+.pa li { padding-left: 24px; position: relative; }
+.pa li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.pa .btn { width: 100%; }
+.btn-wa { background: #1fa855; color: #fff; }
+.btn-wa:hover { background: #178a45; color: #fff; }
+.pa-f { font-size: 14px; color: #a9c2cc; text-align: center; }
+.pa-f a { color: #fff; }
+</style>

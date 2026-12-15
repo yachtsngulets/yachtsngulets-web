@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../../components/CtaBand.astro';
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import { itineraries } from '../../../data/content';
@@ -14,6 +15,7 @@ import { itinTr } from '../../../data/tr';
       </a>
     ); })}
   </div></section>
+  <CtaBand lang="tr" img="greece" />
 </Base>
 <style>
 .it { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }

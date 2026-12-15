@@ -1,0 +1,41 @@
+---
+import { L, type Lang } from '../i18n';
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+import { destPhotos } from '../data/photos';
+interface Props { lang?: Lang; h?: string; p?: string; img?: string }
+const { lang = 'en', h, p, img = 'turkey' } = Astro.props;
+const tr = lang === 'tr';
+const ph = destPhotos[img] ?? destPhotos.turkey;
+const trust = tr
+  ? [['TÜRSAB belgeli', 'Belge no. 11615'], [`${site.since}’den beri`, 'On beş sezon'], ['Yerinde incelenmiş yatlar', 'Her yatı tanıyoruz'], ['24 saatte yanıt', 'Kişisel danışman']]
+  : [['TÜRSAB licensed', 'Licence No. 11615'], [`Since ${site.since}`, 'Fifteen seasons'], ['Inspected yachts', 'We know every boat'], ['Reply in 24 hours', 'A personal broker']];
+---
+<section class="ctab">
+  <Photo src={ph.src} alt="" class="ctab-bg" w={2000} h={900} />
+  <div class="wrap ctab-in">
+    <span class="eyebrow">{tr ? 'Planlamaya başlayın' : 'Start planning'}</span>
+    <h2>{h ?? (tr ? 'Tarihlerinizi ve grubunuzu yazın, gerisini biz halledelim' : 'Tell us your dates and group size. We will handle the rest.')}</h2>
+    <p class="lede">{p ?? (tr ? 'Danışmanınız 24 saat içinde size uygun yatları, net fiyatları ve önerilen rotayı göndersin. Hiçbir yükümlülük yok.' : 'Your broker will send a tailored shortlist of yachts, clear prices and a suggested route within 24 hours. No obligation, no pressure.')}</p>
+    <div class="ctab-b">
+      <a class="btn btn-cta" href={L(lang, '/request-a-quote/')}>{tr ? 'Teklif isteyin' : 'Request an offer'}</a>
+      <a class="btn btn-ghost" href={L(lang, '/routes/')}>{tr ? '7 gecelik rotalar' : 'See 7-night routes'}</a>
+      <a class="btn btn-ghost" href={L(lang, '/boat-category/luxury-yachts/')}>{tr ? 'Filoyu inceleyin' : 'Browse the fleet'}</a>
+    </div>
+    <ul class="ctab-t">{trust.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+  </div>
+</section>
+<style>
+.ctab { position: relative; overflow: hidden; background: var(--deep); color: #fff; padding-block: clamp(64px, 8vw, 110px); }
+.ctab :global(.ctab-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32; }
+.ctab::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,43,60,.96) 0%, rgba(11,43,60,.75) 60%, rgba(11,43,60,.5) 100%); z-index: 1; }
+.ctab-in { position: relative; z-index: 2; }
+.ctab .eyebrow { color: var(--gold); }
+.ctab h2 { max-width: 22ch; color: #fff; }
+.ctab .lede { color: #d6e4ea; max-width: 58ch; }
+.ctab-b { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+.ctab-t { list-style: none; padding: 26px 0 0; margin: 0; border-top: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+.ctab-t li { display: grid; gap: 2px; padding-left: 16px; border-left: 2px solid var(--gold); }
+.ctab-t b { font: 600 20px/1.2 var(--serif); }
+.ctab-t span { color: #a9c2cc; font-size: 14px; }
+</style>

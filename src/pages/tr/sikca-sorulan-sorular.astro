@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { faqsTr } from '../../data/tr';
@@ -10,6 +11,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLangua
   <section class="band"><div class="wrap faq">
     {faqsTr.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}
   </div></section>
+  <CtaBand lang="tr" img="turkey" />
 </Base>
 <style>
 .faq { max-width: 860px; }

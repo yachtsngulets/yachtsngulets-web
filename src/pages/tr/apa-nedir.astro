@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site } from '../../data/site';
@@ -19,4 +20,5 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Article', headline
     <p>Lüks gulet ve motor yatlarda en yaygın yöntem budur. Bazı yatlar her şey dahil paket fiyat da sunar. Teklifinizde hangisinin geçerli olduğunu açıkça belirtiriz. Daha fazla soru için <a href="/tr/sikca-sorulan-sorular/">sıkça sorulan sorular</a> sayfamıza bakabilirsiniz.</p>
     <p><a class="btn btn-cta" href="/tr/teklif-isteyin/">Teklif isteyin</a></p>
   </div></article>
+  <CtaBand lang="tr" img="turkey" />
 </Base>

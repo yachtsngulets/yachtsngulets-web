@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+import { L, ui, type Lang } from '../i18n';
+interface Props { lang?: Lang; compact?: boolean }
+const { lang = 'en', compact = false } = Astro.props;
+const tr = lang === 'tr';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
+---
+<aside class:list={['bk', { 'bk-c': compact }]} aria-label={tr ? 'Danışmanınız' : 'Your broker'}>
+  <div class="bk-m" aria-hidden="true">BE</div>
+  <div class="bk-t">
+    <p class="bk-e">{tr ? 'Danışmanınız' : 'Your charter broker'}</p>
+    <p class="bk-n">Barış Erdemir</p>
+    <p class="bk-r">{tr ? 'Kıdemli yat kiralama danışmanı · 24 saat içinde, Türkçe ve İngilizce yanıt' : 'Senior charter broker · Replies within 24 hours, in English and Turkish'}</p>
+    <div class="bk-b">
+      <a class="btn btn-cta" href={L(lang, '/request-a-quote/')}>{tr ? 'Barış’tan teklif isteyin' : 'Ask Barış for a quote'}</a>
+      <a class="btn btn-ghost-d" href={wa} rel="noopener" target="_blank">WhatsApp</a>
+      <a class="btn btn-ghost-d" href={`tel:${site.phones[0].tel}`}>{tr ? 'Arayın' : 'Call'}</a>
+    </div>
+  </div>
+</aside>
+<style>
+.bk { display: flex; gap: 22px; align-items: flex-start; background: linear-gradient(135deg, #fbf8f2, var(--sand)); border: 1px solid #e8dcc6; border-left: 4px solid var(--gold); border-radius: var(--r); padding: 26px 28px; margin: 36px 0; }
+.bk-m { flex: none; width: 68px; height: 68px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 26px var(--serif); letter-spacing: .04em; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold); }
+.bk-t p { margin: 0; }
+.bk-e { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sea-d); }
+.bk-n { font: 600 28px/1.2 var(--serif); }
+.bk-r { color: var(--mute); font-size: 15px; }
+.bk-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.bk-b .btn { min-height: 44px; padding: 10px 20px; }
+.btn-ghost-d { border-color: var(--deep); color: var(--deep); background: transparent; }
+.btn-ghost-d:hover { background: var(--deep); color: #fff; }
+@media (max-width: 560px) { .bk { flex-direction: column; } }
+</style>

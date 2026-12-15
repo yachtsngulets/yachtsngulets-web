@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../../components/CtaBand.astro';
 import Base from '../../../layouts/Base.astro';
 import Fleet from '../../../components/Fleet.astro';
 import { yachts } from '../../../data/yachts';
@@ -34,6 +35,7 @@ const schema = [
     </div>
   </section>
   <section class="band"><div class="wrap"><Fleet list={list} lang="tr" /></div></section>
+  <CtaBand lang="tr" img="turkey" />
 </Base>
 <style>
 .pg-h { padding-block: clamp(40px, 6vw, 80px); }

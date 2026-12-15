@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import YachtCard from '../../components/YachtCard.astro';
@@ -120,15 +121,7 @@ const steps = [
     </div>
   </section>
 
-  <section class="band cta-band">
-    <div class="wrap cta-in">
-      <div>
-        <h2>Denizdeki haftanız tek bir sohbetle başlar</h2>
-        <p class="lede">En iyi yatların yaz haftaları aylar öncesinden dolar. Tarihlerinizi şimdi paylaşın, size uyan yatları sizin için tutalım.</p>
-      </div>
-      <a href="/tr/teklif-isteyin/" class="btn btn-cta">Teklif isteyin</a>
-    </div>
-  </section>
+  <CtaBand lang="tr" h="Denizdeki haftanız tek bir sohbetle başlar" p="En iyi yatların yaz haftaları aylar öncesinden dolar. Tarihlerinizi şimdi paylaşın, size uyan yatları sizin için tutalım." />
 </Base>
 <style>
 .trust { background: var(--deep); color: #d6e6eb; }
@@ -160,10 +153,6 @@ const steps = [
 .rv { margin: 0; background: #fff; border-radius: var(--r); padding: 28px; display: grid; gap: 14px; }
 .rv blockquote { margin: 0; font: 500 26px/1.25 var(--serif); }
 .rv figcaption { font-size: 15px; color: var(--mute); }
-.cta-band { background: var(--coral); color: #fff; }
-.cta-band .lede { color: #fff3ef; }
-.cta-band .btn-cta { background: var(--deep); }
-.cta-band .btn-cta:hover { background: #071d29; }
 .cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .cta-in h2 { max-width: 20ch; }
 </style>

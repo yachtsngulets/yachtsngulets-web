@@ -2,6 +2,11 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { destPhotos } from '../data/photos';
+import { pickYachts } from '../data/pick';
+import BrokerCard from '../components/BrokerCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PostAside from '../components/PostAside.astro';
+import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -20,6 +25,9 @@ const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'B
   { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name, item: `${site.url}${Astro.url.pathname}` }] });
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
+const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any);
+const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
+if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
 ---
 {kind === 'dest' ? (
   <Base overlay title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
@@ -49,6 +57,7 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
         <div class="req"><h2>Yachts in {d.name} are arranged on request</h2><p class="lede">We work with a small number of trusted partners here. Tell us your dates and group size, and your broker will come back with options within 24 hours.</p><a class="btn btn-cta" href="/request-a-quote/">Ask about {d.name}</a></div>
       )}
     </div></section>
+    <CtaBand img={d.slug} />
     <nav class="band sand" aria-label="Other destinations"><div class="wrap other">
       {destinations.filter((o) => o.slug !== d.slug).map((o) => <a href={`/${o.slug}/`}>{o.name}</a>)}
     </div></nav>
@@ -58,10 +67,22 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
     <PageHead h={p.h1 ?? p.title} lede={p.excerpt} crumbs={p.guide ? [] : [['Journal', '/blog/']]}>
       {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>}
     </PageHead>
-    <article class="band"><div class="wrap prose">
-      {p.body.map(([h, x]: string[]) => <><h2>{h}</h2>{x.split('\n\n').map((para) => <p set:html={md(para)} />)}</>)}
-      <p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></p>
+    <article class="band"><div class="wrap post-g">
+      <div class="prose">
+        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && <BrokerCard />}<h2>{h}</h2>{x.split('\n\n').map((para) => <p set:html={md(para)} />)}</>)}
+        {p.body.length < 3 && <BrokerCard />}
+      </div>
+      <aside class="post-a"><PostAside /></aside>
     </div></article>
+    <section class="band sand"><div class="wrap">
+      <div class="head"><div><span class="eyebrow">{pick.label}</span><h2>Yachts our guests love for this kind of trip</h2></div><a class="btn btn-ghost" href={pick.more}>See all yachts</a></div>
+      <div class="grid g3">{pick.list.map((y) => <YachtCard y={y} />)}</div>
+    </div></section>
+    <CtaBand img={pick.img} />
+    {related.length > 0 && <section class="band"><div class="wrap">
+      <h2>Keep reading</h2>
+      <div class="grid g3">{related.map((r) => <a class="rel" href={`/${r.slug}/`}><b>{r.title}</b><span>{r.excerpt}</span></a>)}</div>
+    </div></section>}
   </Base>
 )}
 <style>
@@ -77,4 +98,12 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
 .other { display: flex; flex-wrap: wrap; gap: 10px; }
 .other a { padding: 12px 20px; border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
 .req { max-width: 700px; }
+.post-g { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
+.post-g .prose { max-width: 72ch; }
+@media (max-width: 1000px) { .post-g { grid-template-columns: 1fr; } .post-a { display: none; } }
+.post-a { height: 100%; }
+.rel { display: grid; gap: 8px; padding: 26px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
+.rel b { font: 600 24px/1.2 var(--serif); }
+.rel span { color: var(--mute); font-size: 15px; }
+.rel:hover { background: var(--sand2); color: var(--ink); }
 </style>

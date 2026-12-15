@@ -1,4 +1,5 @@
 ---
+import CtaBand from '../components/CtaBand.astro';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import YachtCard from '../components/YachtCard.astro';
@@ -119,15 +120,7 @@ const steps = [
     </div>
   </section>
 
-  <section class="band cta-band">
-    <div class="wrap cta-in">
-      <div>
-        <h2>Your week on the water starts with one conversation</h2>
-        <p class="lede">Prime summer weeks on the best yachts are spoken for months ahead. Share your dates now and we will hold the yachts that fit.</p>
-      </div>
-      <a href="/request-a-quote/" class="btn btn-cta">Plan my charter</a>
-    </div>
-  </section>
+  <CtaBand h="Your week on the water starts with one conversation" p="Prime summer weeks on the best yachts are spoken for months ahead. Share your dates now and we will hold the yachts that fit." />
 
   <section class="band">
     <div class="wrap">
@@ -170,10 +163,6 @@ const steps = [
 .rv { margin: 0; background: #fff; border-radius: var(--r); padding: 28px; display: grid; gap: 14px; }
 .rv blockquote { margin: 0; font: 500 26px/1.25 var(--serif); }
 .rv figcaption { font-size: 15px; color: var(--mute); }
-.cta-band { background: var(--coral); color: #fff; }
-.cta-band .lede { color: #fff3ef; }
-.cta-band .btn-cta { background: var(--deep); }
-.cta-band .btn-cta:hover { background: #071d29; }
 .cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .cta-in h2 { max-width: 20ch; }
 </style>
