@@ -18,8 +18,8 @@ const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 ---
 {kind === 'dest' ? (
-  <Base title={d.title} description={`${d.lede}`.slice(0, 155)} schema={[crumb(d.name)]}>
-    <PageHead h={d.title} lede={d.lede} />
+  <Base title={d.title} description={d.desc ?? `${d.lede}`.slice(0, 155)} schema={[crumb(d.name)]}>
+    <PageHead h={d.h1 ?? d.title} lede={d.lede} />
     <section class="band">
       <div class="wrap grid g2">
         <div>
@@ -41,7 +41,7 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
       </div></section>
     )}
     <section class="band"><div class="wrap">
-      {fleet.length ? (<><h2>Yachts in {d.name}</h2><Fleet list={fleet} filters={false} /></>) : (
+      {fleet.length ? (<><h2>{d.slug === 'croatia' ? 'Our yachts in Croatia' : `Yachts in ${d.name}`}</h2><Fleet list={fleet} filters={false} /></>) : (
         <div class="req"><h2>Yachts in {d.name} are arranged on request</h2><p class="lede">We work with a small number of trusted partners here. Tell us your dates and group size, and your broker will come back with options within 24 hours.</p><a class="btn btn-cta" href="/request-a-quote/">Ask about {d.name}</a></div>
       )}
     </div></section>

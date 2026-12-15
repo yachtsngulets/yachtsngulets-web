@@ -16,7 +16,7 @@ const v = site.heroVideo;
   </div>
   <div class="hero-c wrap">
     <h1>Luxury yacht charter in Turkey and the Greek Islands</h1>
-    <p class="hero-l">Hand-picked, fully crewed and personally inspected. Tell us how you like to travel, and your broker will have a tailor-made shortlist in your inbox within 24 hours.</p>
+    <p class="hero-l">Hand-picked, fully crewed yachts on Turkey’s Turquoise Coast, in the Greek Islands and along <a href="/croatia/">Croatia’s Dalmatian coast</a>. Tell us how you like to travel, and your broker will have a tailor-made shortlist in your inbox within 24 hours.</p>
     <form class="srch" action="/boat-category/luxury-yachts/" method="get" role="search" aria-label="Find a yacht">
       <label><span>Where</span>
         <select name="dest"><option value="">Anywhere</option><option value="turkey">Turkey</option><option value="greece">Greek Islands</option><option value="croatia">Croatia</option></select>
@@ -41,6 +41,7 @@ const v = site.heroVideo;
 @media (max-width: 600px) { .hero h1 { font-size: 38px; } .hero-l { font-size: 17px; margin-bottom: 20px; } .hero-c { padding-top: 110px; } }
 .hero-c { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: clamp(32px, 6vw, 72px); }
 .hero h1 { max-width: 16ch; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.hero-l a { color: #fff; text-decoration-color: var(--gold); }
 .hero-l { font-size: clamp(18px, 1.7vw, 21px); max-width: 52ch; color: #e8f2f5; margin-bottom: 28px; }
 .srch { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)) auto; gap: 4px; background: #fff; border-radius: 18px; padding: 8px; max-width: 900px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.5); }
 .srch label { display: grid; padding: 6px 14px; border-right: 1px solid var(--line); }

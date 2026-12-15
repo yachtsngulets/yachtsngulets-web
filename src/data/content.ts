@@ -23,13 +23,16 @@ export const destinations = [
     ],
   },
   {
-    slug: 'croatia', name: 'Croatia', title: 'Luxury Yacht Charter in Croatia',
-    lede: 'More than a thousand islands, medieval walled towns and a coastline that has become a favorite of the yachting set.',
-    when: 'June to September, with July and August at full swing.',
+    slug: 'croatia', name: 'Croatia', title: 'Yacht Charter Croatia: Luxury Crewed Yachts from Split', h1: 'Yacht charter in Croatia',
+    desc: 'Luxury yacht charter in Croatia: fully crewed motor sailers and motor yachts from Split to Hvar, Vis, Korčula and Dubrovnik. Personally inspected, shortlist in 24 hours.',
+    lede: 'More than a thousand islands, medieval walled towns and some of the clearest water in Europe. Croatia’s Dalmatian coast has become a favorite of the yachting set, and with good reason: short hops, long lunches and a new harbor town every evening.',
+    when: 'Late May to early October. July and August are in full swing; June and September offer warm water with room to breathe.',
     ports: ['Split', 'Dubrovnik'],
     highlights: [
-      ['Split to Dubrovnik', 'Hvar’s nightlife, Korčula’s old town and Mljet’s national park on one classic route.'],
-      ['The Kornati Islands', 'A stark, beautiful archipelago for those who prefer the road less traveled.'],
+      ['Split to Dubrovnik', 'The classic one-way week: Hvar’s harbor buzz, Korčula’s old town, Mljet’s national park and a grand finale beneath Dubrovnik’s walls.'],
+      ['Hvar, Vis & the Pakleni Islands', 'Beach clubs by day, hidden coves and Blue Cave excursions for those who prefer the quieter side of the Adriatic.'],
+      ['The Kornati Islands', 'A stark, beautiful national park of more than eighty islands, for travelers who like the road less traveled.'],
+      ['Why charter here', 'Calm, sheltered waters between the islands, short daily passages, superb seafood and Plavac Mali wines, and a fleet of modern motor sailers built for the Adriatic.'],
     ],
   },
   {
