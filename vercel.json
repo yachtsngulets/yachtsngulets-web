@@ -137,6 +137,101 @@
       "source": "/boats/cinar-yildizi",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
+    },
+    {
+      "source": "/boats/mare-magico",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/princess-alize",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/grande-mare",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/gelidonya-ii",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/elianora",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/donna-marisa",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/victoria",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/freedom",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/la-liberta",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/maske-5",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/wicked-felina",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/gul-sultan",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/latife-sultan",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/love-boat",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/dea-del-mare",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/prenses-bugce",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/prenses-esila",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/gulet-charter.html",
+      "destination": "/gulet-charter/",
+      "permanent": true
+    },
+    {
+      "source": "/gulet-cruises-turkey.html",
+      "destination": "/gulet-cruises-turkey/",
+      "permanent": true
     }
   ]
 }

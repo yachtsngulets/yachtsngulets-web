@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { posts } from '../data/content';
+import { posts, guides } from '../data/content';
 ---
 <Base title="The Journal: Yacht Charter Guides & Insider Tips" description="Insider guides to luxury yacht charters in Turkey, Greece and Croatia: when to go, which yacht to choose, and how to plan the perfect week at sea.">
   <PageHead h="The journal" lede="Insider guides from brokers who spend every summer on these waters." />
   <section class="band"><div class="wrap grid g2">
     {posts.map((p) => <a class="pc" href={`/${p.slug}/`}><h2>{p.title}</h2><p>{p.excerpt}</p><span>Read the article</span></a>)}
   </div></section>
+  <section class="band sand"><div class="wrap">
+    <h2>Planning guides</h2>
+    <ul class="gl">{guides.map((g) => <li><a href={`/${g.slug}/`}>{g.h1 ?? g.title}</a></li>)}</ul>
+  </div></section>
 </Base>
-<style>.pc { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; } .pc h2 { font-size: 30px; margin: 0; } .pc p { color: var(--mute); margin: 0; } .pc span { color: var(--sea-d); font-weight: 600; margin-top: auto; padding-top: 8px; } .pc:hover { background: var(--sand2); color: var(--ink); }</style>
+<style>.gl { columns: 2 280px; padding: 0; list-style: none; } .gl li { padding: 6px 0; break-inside: avoid; } .pc { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; } .pc h2 { font-size: 30px; margin: 0; } .pc p { color: var(--mute); margin: 0; } .pc span { color: var(--sea-d); font-weight: 600; margin-top: auto; padding-top: 8px; } .pc:hover { background: var(--sand2); color: var(--ink); }</style>

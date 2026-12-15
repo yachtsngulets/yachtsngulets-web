@@ -109,7 +109,9 @@ export const reviews = [
   { quote: 'Thank you for great organization of our vacation.', who: 'Vladimir', from: 'Serbia', trip: 'Turkey' },
 ];
 
-export const posts = [
+import { guides, legacyPosts } from './articles';
+export { guides };
+const newPosts = [
   {
     slug: 'best-time-to-charter-a-yacht-in-turkey', title: 'The Best Time to Charter a Yacht in Turkey', date: '2026-12-01',
     excerpt: 'June or September? Here is how the season really plays out, month by month, and how to pick the week that suits you to a T.',
@@ -132,3 +134,4 @@ export const posts = [
     ],
   },
 ];
+export const posts = [...newPosts, ...legacyPosts].sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
