@@ -111,6 +111,8 @@ export const reviews = [
 
 import { guides, legacyPosts } from './articles';
 import { batch2 } from './articles2';
+import { batch3 } from './articles3';
+import { batch4 } from './articles4';
 export { guides };
 const newPosts = [
   {
@@ -135,4 +137,4 @@ const newPosts = [
     ],
   },
 ];
-export const posts = [...newPosts, ...legacyPosts, ...batch2].sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
+export const posts = [...newPosts, ...legacyPosts, ...batch2, ...batch3, ...batch4].sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
