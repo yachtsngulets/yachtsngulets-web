@@ -5,7 +5,15 @@
 @import '@fontsource/inter/latin-600.css';
 
 :root {
+  /* Mirya Yachting brand palette: holiday + luxury + persuasion.
+     Deep Aegean   #0B2B3C  trust, prestige, depth of the sea (navigation, dark bands, headings)
+     Lagoon        #1F8F95  holiday, calm, clear water (links, badges, maps)
+     Champagne     #C9A96E  luxury cue, used sparingly (logo, numerals, rules on dark grounds; never body text on white)
+     Warm sand     #F4EFE7  warmth, sun, relaxed elegance (section grounds, cards)
+     Sunset coral  #F2694A  action and urgency, reserved for calls to action only
+     White         #FFFFFF  space and calm, the main ground */
   --deep: #0b2b3c; --deep2: #123a50; --sea: #1f8f95; --sea-d: #146a70;
+  --gold: #c9a96e; --gold-d: #8a6d3b;
   --sand: #f4efe7; --sand2: #ebe3d6; --ink: #0b1e29; --mute: #51656f;
   --line: #dde3e6; --coral: #f2694a; --coral-d: #d9533a; --white: #fff;
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -32,7 +40,7 @@ p { margin: 0 0 1em; }
 .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--mute); max-width: 62ch; }
 .deep .lede { color: #b8ccd4; }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--sea-d); margin-bottom: 10px; display: block; }
-.deep .eyebrow { color: #7fd2d6; }
+.deep .eyebrow { color: var(--gold); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: 999px; font: 600 16px/1 var(--sans); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s; }
 .btn-cta { background: var(--coral); color: #fff; }
 .btn-cta:hover { background: var(--coral-d); color: #fff; }

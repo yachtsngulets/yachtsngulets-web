@@ -1,7 +1,7 @@
 export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'true') !== 'false';
 
 export const site = {
-  name: 'YachtsnGulets',
+  name: 'Mirya Yachting',
   legalName: 'Mirya Yachting',
   url: 'https://yachtsngulets.com',
   since: 2011,

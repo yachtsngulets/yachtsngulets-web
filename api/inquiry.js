@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     });
     const rows = ['destination', 'start', 'flexible', 'nights', 'yacht', 'adults', 'children', 'style', 'budget', 'message', 'name', 'email', 'phone', 'country', 'channel', 'tz', 'page']
       .map((k) => `<tr><td style="padding:4px 12px 4px 0;color:#51656f">${k}</td><td>${esc(d[k])}</td></tr>`).join('');
-    const sender = { email: process.env.BREVO_SENDER_EMAIL, name: 'YachtsnGulets' };
+    const sender = { email: process.env.BREVO_SENDER_EMAIL, name: 'Mirya Yachting' };
     await brevo('/smtp/email', {
       sender, to: [{ email: process.env.BROKER_EMAIL }], replyTo: { email: d.email, name: d.name },
       subject: `New charter request: ${d.name} (${m}) · ${d.destination || ''} ${d.start || ''}`,
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     await brevo('/smtp/email', {
       sender, to: [{ email: d.email, name: d.name }],
       subject: 'We have your request. Your shortlist is on its way.',
-      htmlContent: `<p>Dear ${esc(String(d.name).split(' ')[0])},</p><p>Thank you for reaching out. Your request is already with your broker, and you can expect a tailored shortlist of yachts within 24 hours, usually sooner.</p><p>If anything comes to mind in the meantime, simply reply to this email.</p><p>Warm regards,<br>The YachtsnGulets team</p>`,
+      htmlContent: `<p>Dear ${esc(String(d.name).split(' ')[0])},</p><p>Thank you for reaching out. Your request is already with your broker, and you can expect a tailored shortlist of yachts within 24 hours, usually sooner.</p><p>If anything comes to mind in the meantime, simply reply to this email.</p><p>Warm regards,<br>The Mirya Yachting team</p>`,
     });
     if (d.newsletter === 'yes' && process.env.BREVO_DOI_TEMPLATE_ID) {
       await brevo('/contacts/doubleOptinConfirmation', { email: d.email, includeListIds: ids(process.env.BREVO_LIST_NEWSLETTER), templateId: Number(process.env.BREVO_DOI_TEMPLATE_ID), redirectionUrl: `${process.env.SITE_URL || 'https://www.yachtsngulets.com'}/thank-you/` });
