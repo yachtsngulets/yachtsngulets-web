@@ -27,7 +27,7 @@ const enPath = Object.fromEntries(pairs.map(([a, b]) => [b, a])) as Record<strin
 
 // Old Turkish boat URLs were /tr/boats/<name>-gulet/ or /tr/boats/<name>-yat/.
 export const trBoatSlug = (y: Pick<Yacht, 'slug' | 'type'>) =>
-  /-(gulet|yat)$/.test(y.slug) ? y.slug : `${y.slug}-${y.type === 'Luxury Gulet' ? 'gulet' : 'yat'}`;
+  /-(gulet|yat)$/.test(y.slug) ? y.slug : `${y.slug}-${y.type === 'Luxury Gulet' || y.type === 'Gulet' ? 'gulet' : 'yat'}`;
 
 /** The same page in the other language, or null when there is no counterpart. */
 export function altPath(path: string, boats: Pick<Yacht, 'slug' | 'type'>[]): { en: string; tr: string } | null {
@@ -56,12 +56,12 @@ export const ui = {
     nlH: 'The inside track', nlP: 'A few emails a season: first word on newly listed yachts, priority weeks and itineraries off the beaten path. No fluff, unsubscribe anytime.',
     nlEmail: 'Email address', nlPh: 'Your email address', nlBtn: 'Join the list', nlNote: 'We will send a confirmation email first (double opt-in).',
     ftrAbout: (n: string, y: number) => `Private, crewed luxury yacht charters in Turkey, the Greek Islands and Croatia. ${n} is a licensed travel agency based in Marmaris since ${y}.`,
-    charter: 'Charter', explore: 'Explore', talk: 'Talk to us', gulets: 'Luxury Gulets', motor: 'Motor Yachts', itins: 'Itineraries',
+    charter: 'Charter', explore: 'Explore', talk: 'Talk to us', gulets: 'Gulets', motor: 'Motor Yachts', itins: 'Itineraries',
     turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia', journal: 'Journal', hours: 'Our office is open', hoursT: '9 am to 9 pm Turkey time',
     privacy: 'Privacy', terms: 'Terms', draft: 'Draft preview', wa: 'Hello, I would like to plan a private yacht charter.',
     from: 'From', per: { week: 'week', day: 'day' }, onReq: 'Price on request',
     m: 'm', cabins: 'cabins', guests: 'guests', crew: 'crew',
-    type: { 'Luxury Gulet': 'Luxury Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yacht' } as Record<string, string>,
+    type: { 'Luxury Gulet': 'Luxury Gulet', Gulet: 'Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yacht', Trawler: 'Trawler Yacht' } as Record<string, string>,
     fDest: 'Destination', fAny: 'Anywhere', fGuests: 'Guests', fAnyG: 'Any', fStyle: 'Style', fAll: 'All yachts', filter: 'Filter yachts',
     yachts: (n: number) => `${n} ${n === 1 ? 'yacht' : 'yachts'}`,
     none: 'No yachts match those filters yet. Tell us what you have in mind and we will find the right fit:',
@@ -72,12 +72,12 @@ export const ui = {
     nlH: 'Önce siz haberdar olun', nlP: 'Sezonda birkaç e-posta: filoya yeni katılan yatlar, öncelikli haftalar ve kalabalıktan uzak rotalar. Gereksiz hiçbir şey yok, dilediğiniz an ayrılabilirsiniz.',
     nlEmail: 'E-posta adresi', nlPh: 'E-posta adresiniz', nlBtn: 'Listeye katılın', nlNote: 'Önce bir onay e-postası göndeririz (çift onay).',
     ftrAbout: (n: string, y: number) => `Türkiye, Yunan Adaları ve Hırvatistan’da mürettebatlı, özel lüks yat kiralama. ${n}, ${y} yılından bu yana Marmaris merkezli lisanslı bir seyahat acentesidir.`,
-    charter: 'Kiralama', explore: 'Keşfedin', talk: 'Bize ulaşın', gulets: 'Lüks Guletler', motor: 'Motor Yatlar', itins: 'Rotalar',
+    charter: 'Kiralama', explore: 'Keşfedin', talk: 'Bize ulaşın', gulets: 'Guletler', motor: 'Motor Yatlar', itins: 'Rotalar',
     turkey: 'Türkiye', greece: 'Yunan Adaları', croatia: 'Hırvatistan', journal: 'Blog', hours: 'Ofisimiz açık:', hoursT: 'Türkiye saatiyle 09:00–21:00',
     privacy: 'Gizlilik', terms: 'Koşullar', draft: 'Taslak önizleme', wa: 'Merhaba, özel bir yat kiralamak istiyorum.',
     from: '', per: { week: 'haftalık', day: 'günlük' }, onReq: 'Fiyat için sorunuz',
     m: 'm', cabins: 'kabin', guests: 'misafir', crew: 'mürettebat',
-    type: { 'Luxury Gulet': 'Lüks Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yat' } as Record<string, string>,
+    type: { 'Luxury Gulet': 'Lüks Gulet', Gulet: 'Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yat', Trawler: 'Trawler Yat' } as Record<string, string>,
     fDest: 'Destinasyon', fAny: 'Tümü', fGuests: 'Misafir', fAnyG: 'Fark etmez', fStyle: 'Tip', fAll: 'Tüm yatlar', filter: 'Yatları filtreleyin',
     yachts: (n: number) => `${n} yat`,
     none: 'Bu filtrelere uyan yat şu an yok. Aklınızdakini anlatın, size en uygununu bulalım:',

@@ -5,7 +5,7 @@ import { ui, L, type Lang } from '../i18n';
 interface Props { list: Yacht[]; filters?: boolean; lang?: Lang }
 const { list, filters = true, lang = 'en' } = Astro.props;
 const t = ui[lang];
-const types = ['Luxury Gulet', 'Motor Sailer', 'Motor Yacht'];
+const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'];
 ---
 {filters && (
   <form class="flt" id="flt" aria-label={t.filter} data-lang={lang}>

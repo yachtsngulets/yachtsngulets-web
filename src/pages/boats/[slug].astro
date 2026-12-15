@@ -12,11 +12,11 @@ const { y } = Astro.props as { y: Yacht };
 const region = regionName[y.region];
 const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || o.region === y.region)).sort((a, b) => Math.abs(a.length - y.length) - Math.abs(b.length - y.length)).slice(0, 3);
 const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
-const kind = y.type === 'Motor Yacht' ? 'motor yacht' : y.type === 'Motor Sailer' ? 'motor sailer' : 'luxury gulet';
+const kind = ({ 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
 const title = `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`;
 const desc = `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From €${y.price.eur.toLocaleString('en-US')} per ${y.price.per}.` : 'Price on request.'}`.slice(0, 158);
 const facts = [
-  ['Length', `${y.length} m (${ft(y.length)} ft)`], ['Built / refit', y.built], ['Cabins', String(y.cabins)], ['Guests', y.guests && String(y.guests)],
+  ['Length', `${y.length} m (${ft(y.length)} ft)`], ['Built / refit', y.built?.replace(' / ', ', refit ')], ['Cabins', String(y.cabins)], ['Guests', y.guests && String(y.guests)],
   ['Crew', y.crew && String(y.crew)], ['Home port', y.port && `${y.port}, ${region}`], ['Cabin layout', y.cabinPlan],
 ].filter(([, v]) => v) as [string, string][];
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello, I am interested in ${y.name}.`)}`;
@@ -37,7 +37,7 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/boat-category/luxury-yachts/">The Fleet</a> / {y.name}</nav>
       <span class="eyebrow">{y.type}{y.port && ` · ${y.port}, ${region}`}</span>
       <h1>{y.name}</h1>
-      <ul class="specs"><li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}{y.built && <li>Built {y.built}</li>}</ul>
+      <ul class="specs"><li>{y.length} m ({ft(y.length)} ft)</li><li>{y.cabins} cabins</li>{y.guests && <li>{y.guests} guests</li>}{y.crew && <li>{y.crew} crew</li>}{y.built && <li>Built {y.built.replace(' / ', ', refit ')}</li>}</ul>
     </div>
   </section>
 

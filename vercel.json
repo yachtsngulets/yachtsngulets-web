@@ -49,57 +49,7 @@
   ],
   "redirects": [
     {
-      "source": "/boats/elara-1",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/tersane-8",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/boreas",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/queen-of-rtt",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
       "source": "/boats/s-nur-taylan",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/nevra-queen",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/motto-gulet",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/son-of-wind",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/north-wind",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/long-island",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/gulmaria",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
     },
@@ -109,27 +59,7 @@
       "permanent": true
     },
     {
-      "source": "/boats/silver-moon",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/simay-s",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
       "source": "/boats/maske-3",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/floki",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/calm-down",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
     },
@@ -145,11 +75,6 @@
     },
     {
       "source": "/boats/princess-alize",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/grande-mare",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
     },
@@ -174,52 +99,12 @@
       "permanent": true
     },
     {
-      "source": "/boats/freedom",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
       "source": "/boats/la-liberta",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
     },
     {
-      "source": "/boats/maske-5",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/wicked-felina",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/gul-sultan",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
       "source": "/boats/latife-sultan",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/love-boat",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/dea-del-mare",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/prenses-bugce",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/prenses-esila",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
     },
@@ -234,7 +119,7 @@
       "permanent": true
     },
     {
-      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:slug(meira|oguz-khan|all-about-u-2|cruise-to-turkey-king-of-the-sea|de-love|boa-kingdom|mare-nostrum|la-bella-vita|carpe-diem-v|esma-sultan|babylon|queen-of-makri|queen-of-salmakis|good-life|bella-mare|canaria|kaptan-kadir|lycian-queen-gulet|luce-del-mare-gulet|dolce-mare|kaptan-mehmet-bugra|omnia|son-de-mar|love-story|rara-avis|navilux|cataleya|morning-star|oriy|maia|acapella|ariela|deep-water|go|sanref-falcon-115|rem|archsea|tanway)",
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:slug(acapella|ada-deniz|all-about-u-2|almila|archsea|ariela|arif-kaptan-a|armonica|babylon|balu|bedia-sultan|bella-mare|belleza-del-mar|berrak-su|blu-dream|blue-heaven|boa-kingdom|bodrum-queen|boreas|buket|caferoglu-10|caferoglu-7|calm-down|can-brothers|canaria|caner-4|carpe-diem-v|cataleya|compass|coral|cruise-to-turkey-king-of-the-sea|de-love|dea-del-mare|dear-lila|deep-water|derya-deniz|dolce-mare|eagle-eyes|ece-berrak|elara-1|elena|esma-sultan|esmeralda|feyyaz-bey|floki|fortuna|freedom|gazella|go|golden-joy|golden-life|golden-story|good-life|grand-acar|grand-admiral|grand-sailor|grande-mare|gul-sultan|gulmaria|gumus-1|halil-aga-1|halil-aga-3|halil-aga-5|junior-simay|kaptan-kadir|kaptan-mehmet-bugra|kaptan-yilmaz-3|kasapoglu-5|kaya-guneri-1|kaya-guneri-2|kaya-guneri-4|kaya-guneri-5|la-bella-vita|larin-su|long-island|lotus|love-boat|love-story|luce-del-mare-gulet|lucky-you|lycian-queen-gulet|maia|mare-nostrum|maske-5|maya|mehmet-ayaz|meira|morning-star|motto-gulet|mozaik|mr-ceyhun|namaste|navilux|nevra-queen|north-wind|nurten-a|oggusto|oguz-bey|oguz-khan|omnia|optimist|oriy|parss|prenses-bugce|prenses-esila|prenses-selin|princess-melda|queen-lila|queen-of-makri|queen-of-rtt|queen-of-salmakis|rara-avis|rem|royal-rtt|salamander|sanref-falcon-115|segmen|sema-tuana|silver-moon|simay-f|simay-m|simay-s|simerenya|smyrna|son-de-mar|son-of-wind|sun-world-8|tanway|tersane-8|ugur|ulucinar|vesta-1-sevil|white-soul|wicked-felina|yuksel-deniz)",
       "destination": "/boats/:slug/",
       "permanent": true
     },
@@ -256,6 +141,36 @@
     {
       "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/:path*",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/son-of-wind-yat",
+      "destination": "/tr/boats/son-of-wind-gulet/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/yazz-yat",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/donna-marisa-gulet",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/elianora-gulet",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/gelidonya-ii-gulet",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/victoria-gulet",
+      "destination": "/tr/boat-category/luks-yatlar/",
       "permanent": true
     }
   ]

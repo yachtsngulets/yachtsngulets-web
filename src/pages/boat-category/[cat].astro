@@ -6,8 +6,8 @@ import { site } from '../../data/site';
 export function getStaticPaths() {
   return [
     { params: { cat: 'luxury-yachts' }, props: { h: 'Our Fleet', t: 'Our Fleet: Hand-Picked Crewed Yachts for Charter', d: 'Browse our hand-picked collection of luxury gulets, motor sailers and motor yachts in Turkey, Greece and Croatia. Every yacht personally inspected.', lede: 'Every yacht in our collection has been inspected by our team in person. Filter by destination, group size or style, or let your broker do the legwork.', types: [] } },
-    { params: { cat: 'gulets' }, props: { h: 'Luxury Gulets & Motor Sailers', t: 'Luxury Gulet Charter in Turkey: Crewed Gulets & Motor Sailers', d: 'Fully crewed luxury gulets and motor sailers from 27 to 55 meters. Spacious decks, en-suite cabins and private chefs. Get a tailored shortlist within 24 hours.', lede: 'Large, handsome and unhurried. A luxury gulet gives you vast decks, en-suite cabins and a crew that anticipates your every need.', types: ['Luxury Gulet', 'Motor Sailer'] } },
-    { params: { cat: 'motor-yachts' }, props: { h: 'Luxury Motor Yachts', t: 'Motor Yacht Charter in Turkey: Luxury Crewed Motor Yachts', d: 'Crewed luxury motor yachts from 26 to 53 meters in Bodrum, Marmaris and Split. See more islands in less time. Tailored shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a motor yacht turns a three-hour passage into a one-hour hop, with no compromise on comfort.', types: ['Motor Yacht'] } },
+    { params: { cat: 'gulets' }, props: { h: 'Gulets & Motor Sailers', t: 'Gulet Charter in Turkey: Crewed Gulets & Motor Sailers', d: 'Fully crewed gulets and motor sailers from 20 to 55 meters. Spacious decks, en-suite cabins and private chefs. Get a tailored shortlist within 24 hours.', lede: 'Handsome, unhurried and made for this coast. From intimate four-cabin gulets to 55-meter showpieces, a gulet gives you vast decks, en-suite cabins and a crew that anticipates your every need.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
+    { params: { cat: 'motor-yachts' }, props: { h: 'Motor Yachts & Trawlers', t: 'Motor Yacht Charter in Turkey: Crewed Motor Yachts & Trawlers', d: 'Crewed motor yachts and trawler yachts from 20 to 53 meters in Bodrum, Marmaris, Fethiye and Split. See more islands in less time. Tailored shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a motor yacht turns a three-hour passage into a one-hour hop, with no compromise on comfort.', types: ['Motor Yacht', 'Trawler'] } },
   ];
 }
 const { h, t, d, lede, types } = Astro.props;
@@ -28,7 +28,7 @@ const schema = [
       <p class="cats">
         <a href="/boat-category/luxury-yachts/" aria-current={Astro.params.cat === 'luxury-yachts' ? 'page' : undefined}>All yachts</a>
         <a href="/boat-category/gulets/" aria-current={Astro.params.cat === 'gulets' ? 'page' : undefined}>Gulets & motor sailers</a>
-        <a href="/boat-category/motor-yachts/" aria-current={Astro.params.cat === 'motor-yachts' ? 'page' : undefined}>Motor yachts</a>
+        <a href="/boat-category/motor-yachts/" aria-current={Astro.params.cat === 'motor-yachts' ? 'page' : undefined}>Motor yachts & trawlers</a>
       </p>
     </div>
   </section>

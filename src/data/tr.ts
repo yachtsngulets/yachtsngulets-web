@@ -1,5 +1,7 @@
 // Turkish copy. Original text, not translated from the other Mirya sites (no duplicate content).
+import { extraTr } from './fleet-extra';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
+  ...extraTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
@@ -56,7 +58,7 @@ export const termTr: Record<string, string> = {
   'Automatic gangway': 'Otomatik iskele', 'Shaded aft deck': 'Gölgeli kıç güverte', 'Shaded aft dining': 'Gölgeli kıç yemek alanı', 'Large bow sun area': 'Geniş baş güneşlenme alanı',
   'Watermaker': 'Su yapıcı', 'Ice maker': 'Buz makinesi', 'Outdoor cinema setup': 'Açık hava sineması', 'Daily housekeeping': 'Günlük kat hizmeti',
   'Finnish sauna': 'Fin saunası', 'Massage table': 'Masaj masası', 'Yoga & fitness gear': 'Yoga ve fitness ekipmanı', 'Beach club': 'Beach club',
-  'Wide swim platform': 'Geniş yüzme platformu', 'King-size beds': 'King-size yataklar', 'Modern interiors': 'Modern iç mekânlar',
+  'Wide swim platform': 'Geniş yüzme platformu', 'Sea scooter': 'Deniz scooter’ı', 'TV': 'TV', 'Barbecue': 'Mangal', 'Solar panels': 'Güneş panelleri', 'King-size beds': 'King-size yataklar', 'Modern interiors': 'Modern iç mekânlar',
 };
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos' };
@@ -168,3 +170,11 @@ export const faqsTr: [string, string][] = [
   ['Türkiye ve Yunanistan’ı birleştirebilir miyiz?', 'Evet. Evrak işlerini kaptan halleder; misafirlerimizin çoğu bir haftada iki ülkeyi gezer. Pasaportunuz için vize gerekip gerekmediğini kontrol etmeyi unutmayın.'],
   ['Ödemeler nasıl yapılır?', 'Sözleşme imzalandığında genellikle yüzde 50 kapora ile yat ayrılır; kalan tutar ve APA kiralamadan önce ödenir. Sözleşmeler euro üzerinden yapılır.'],
 ];
+
+// Turkish locative suffix for port names: Bodrum’da, Fethiye’de, Marmaris’te, Göcek’te.
+export function loc(w: string) {
+  const v = [...w.toLowerCase()].reverse().find((c) => 'aeıioöuü'.includes(c)) ?? 'a';
+  const back = 'aıou'.includes(v);
+  const hard = 'çfhkpsşt'.includes(w.slice(-1).toLowerCase());
+  return `${w}’${hard ? 't' : 'd'}${back ? 'a' : 'e'}`;
+}

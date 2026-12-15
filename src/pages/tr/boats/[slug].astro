@@ -6,7 +6,7 @@ import YachtCard from '../../../components/YachtCard.astro';
 import Price from '../../../components/Price.astro';
 import { yachts, type Yacht } from '../../../data/yachts';
 import { itineraries } from '../../../data/content';
-import { yachtTr, tt, portTr, regionTr, itinTr } from '../../../data/tr';
+import { yachtTr, tt, portTr, regionTr, itinTr, loc } from '../../../data/tr';
 import { site } from '../../../data/site';
 import { ui, trBoatSlug } from '../../../i18n';
 export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: trBoatSlug(y) }, props: { y } })); }
@@ -19,9 +19,9 @@ const type = t.type[y.type];
 const similar = yachts.filter((o) => o.slug !== y.slug && (o.type === y.type || o.region === y.region)).sort((a, b) => Math.abs(a.length - y.length) - Math.abs(b.length - y.length)).slice(0, 3);
 const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
 const title = `${y.name}: ${y.length} m ${type} Kiralama${port ? `, ${port}` : ''}`;
-const desc = `${y.name}: ${port ? `${port}’da konuşlu ` : ''}${y.length} metrelik ${type.toLowerCase()}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `€${y.price.eur.toLocaleString('en-US')}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`.slice(0, 158);
+const desc = `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${type.toLowerCase()}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `€${y.price.eur.toLocaleString('en-US')}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`.slice(0, 158);
 const facts = [
-  ['Boy', `${y.length} m`], ['Yapım / yenileme', y.built], ['Kabin', String(y.cabins)], ['Misafir', y.guests && String(y.guests)],
+  ['Boy', `${y.length} m`], ['Yapım / yenileme', y.built?.replace(' / ', ', yenileme ')], ['Kabin', String(y.cabins)], ['Misafir', y.guests && String(y.guests)],
   ['Mürettebat', y.crew && String(y.crew)], ['Bağlama limanı', port && `${port}, ${region}`], ['Kabin düzeni', tr.cabinPlan ?? y.cabinPlan],
 ].filter(([, v]) => v) as [string, string][];
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Merhaba, ${y.name} ile ilgileniyorum.`)}`;
@@ -42,7 +42,7 @@ const schema = [
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/tr/">Ana sayfa</a> / <a href="/tr/boat-category/luks-yatlar/">Filomuz</a> / {y.name}</nav>
       <span class="eyebrow">{type}{port && ` · ${port}, ${region}`}</span>
       <h1>{y.name}</h1>
-      <ul class="specs"><li>{y.length} m</li><li>{y.cabins} kabin</li>{y.guests && <li>{y.guests} misafir</li>}{y.crew && <li>{y.crew} mürettebat</li>}{y.built && <li>Yapım {y.built}</li>}</ul>
+      <ul class="specs"><li>{y.length} m</li><li>{y.cabins} kabin</li>{y.guests && <li>{y.guests} misafir</li>}{y.crew && <li>{y.crew} mürettebat</li>}{y.built && <li>Yapım {y.built.replace(' / ', ', yenileme ')}</li>}</ul>
     </div>
   </section>
 
@@ -50,7 +50,7 @@ const schema = [
     <div class="ymain">
       <section>
         <p class="lede big">{tr.tagline}</p>
-        <p>{y.name}, ekibimizin {port ? `${port}’da ` : ''}bizzat incelediği yatlardan biri. {y.crew ? `Deneyimli bir kaptan ve özel aşçının yönettiği ${y.crew} kişilik mürettebat ` : 'Kaptan ve özel aşçı dahil tam profesyonel bir mürettebat '}{y.guests ? `${y.guests} misafire kadar` : 'grubunuzu'} ağırlar; size yalnızca bir yüzüş daha mı, bir gün batımı daha mı diye karar vermek kalır.</p>
+        <p>{y.name}, ekibimizin {port ? `${loc(port)} ` : ''}bizzat incelediği yatlardan biri. {y.crew ? `Deneyimli bir kaptan ve özel aşçının yönettiği ${y.crew} kişilik mürettebat ` : 'Kaptan ve özel aşçı dahil tam profesyonel bir mürettebat '}{y.guests ? `${y.guests} misafire kadar` : 'grubunuzu'} ağırlar; size yalnızca bir yüzüş daha mı, bir gün batımı daha mı diye karar vermek kalır.</p>
         <p>Menüler binişten önce tercihlerinize göre hazırlanır, rota havaya ve keyfinize göre şekillenir, her akşam sakin bir koyda demirde sona erer. Danışmanınız kabin seçenekleri, örnek rotalar ve fiyata neyin dahil olduğunu tek tek anlatır.</p>
       </section>
 

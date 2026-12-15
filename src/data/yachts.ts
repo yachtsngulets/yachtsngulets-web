@@ -1,8 +1,9 @@
+import { extraYachts } from './fleet-extra';
 // Fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
 // Copy (taglines) is original to this site: do not paste text from other sites (duplicate content).
 export type Yacht = {
-  slug: string; name: string; type: 'Luxury Gulet' | 'Motor Sailer' | 'Motor Yacht';
+  slug: string; name: string; type: 'Luxury Gulet' | 'Gulet' | 'Motor Sailer' | 'Motor Yacht' | 'Trawler';
   length: number; built: string | null; guests: number | null; cabins: number | string; crew: number | null;
   price: { eur: number; per: 'week' | 'day' } | null;
   port: string | null; region: 'turkey' | 'greece' | 'croatia';
@@ -107,7 +108,7 @@ const Y: Yacht[] = [
   { slug: 'tanway', name: 'TanWay', type: 'Motor Yacht', length: 26, built: null, guests: 9, cabins: 4, crew: null, price: { eur: 21000, per: 'week' }, port: 'Marmaris', region: 'turkey',
     tagline: 'Nimble and private, the easiest way to treat a small family to a week of island-hopping.', tone: 1 },
 ];
-export const yachts = Y;
+export const yachts = [...Y, ...extraYachts];
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;

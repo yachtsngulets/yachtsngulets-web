@@ -7,8 +7,8 @@ import { boatUrl } from '../../../i18n';
 export function getStaticPaths() {
   return [
     { params: { cat: 'luks-yatlar' }, props: { h: 'Filomuz', t: 'Filomuz: Özenle Seçilmiş Mürettebatlı Kiralık Yatlar', d: 'Türkiye, Yunanistan ve Hırvatistan’da özenle seçilmiş lüks gulet, motor sailer ve motor yat koleksiyonumuz. Her yat ekibimizce yerinde incelendi.', lede: 'Koleksiyonumuzdaki her yat ekibimiz tarafından yerinde incelendi. Destinasyon, grup büyüklüğü veya tipe göre filtreleyin ya da işi danışmanınıza bırakın.', types: [] as string[] } },
-    { params: { cat: 'guletler' }, props: { h: 'Lüks Guletler ve Motor Sailer’lar', t: 'Lüks Gulet Kiralama: Mürettebatlı Guletler ve Motor Sailer’lar', d: '27 ile 55 metre arası tam mürettebatlı lüks guletler ve motor sailer’lar. Geniş güverteler, kabin içi banyolar ve özel aşçılar. 24 saatte kişiye özel teklif.', lede: 'Geniş, zarif ve telaşsız. Lüks bir gulet; uçsuz güverteler, banyolu kabinler ve her ihtiyacınızı önceden sezen bir mürettebat demektir.', types: ['Luxury Gulet', 'Motor Sailer'] } },
-    { params: { cat: 'motor-yatlar' }, props: { h: 'Lüks Motor Yatlar', t: 'Motor Yat Kiralama: Mürettebatlı Lüks Motor Yatlar', d: 'Bodrum, Marmaris ve Split’te 26 ile 53 metre arası mürettebatlı lüks motor yatlar. Daha kısa sürede daha çok ada. 24 saatte kişiye özel teklif.', lede: 'Daha çok yer görmek isteyenler için: motor yat, üç saatlik bir seyri bir saate indirir, konfordan hiç ödün vermeden.', types: ['Motor Yacht'] } },
+    { params: { cat: 'guletler' }, props: { h: 'Guletler ve Motor Sailer’lar', t: 'Gulet Kiralama: Mürettebatlı Guletler ve Motor Sailer’lar', d: '20 ile 55 metre arası tam mürettebatlı guletler ve motor sailer’lar. Geniş güverteler, kabin içi banyolar ve özel aşçılar. 24 saatte kişiye özel teklif.', lede: 'Zarif, telaşsız ve bu kıyılar için yapılmış. Dört kabinli samimi guletlerden 55 metrelik başyapıtlara kadar; uçsuz güverteler, banyolu kabinler ve her ihtiyacınızı önceden sezen bir mürettebat.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
+    { params: { cat: 'motor-yatlar' }, props: { h: 'Motor Yatlar ve Trawler’lar', t: 'Motor Yat Kiralama: Mürettebatlı Motor Yatlar ve Trawler’lar', d: 'Bodrum, Marmaris, Fethiye ve Split’te 20 ile 53 metre arası mürettebatlı motor yatlar ve trawler’lar. Daha kısa sürede daha çok ada. 24 saatte kişiye özel teklif.', lede: 'Daha çok yer görmek isteyenler için: motor yat, üç saatlik bir seyri bir saate indirir, konfordan hiç ödün vermeden.', types: ['Motor Yacht', 'Trawler'] } },
   ];
 }
 const { h, t, d, lede, types } = Astro.props;
@@ -29,7 +29,7 @@ const schema = [
       <p class="cats">
         <a href="/tr/boat-category/luks-yatlar/" aria-current={Astro.params.cat === 'luks-yatlar' ? 'page' : undefined}>Tüm yatlar</a>
         <a href="/tr/boat-category/guletler/" aria-current={Astro.params.cat === 'guletler' ? 'page' : undefined}>Guletler ve motor sailer’lar</a>
-        <a href="/tr/boat-category/motor-yatlar/" aria-current={Astro.params.cat === 'motor-yatlar' ? 'page' : undefined}>Motor yatlar</a>
+        <a href="/tr/boat-category/motor-yatlar/" aria-current={Astro.params.cat === 'motor-yatlar' ? 'page' : undefined}>Motor yatlar ve trawler’lar</a>
       </p>
     </div>
   </section>
