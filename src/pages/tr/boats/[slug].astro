@@ -10,6 +10,7 @@ import { yachts, type Yacht } from '../../../data/yachts';
 import { itineraries } from '../../../data/content';
 import { yachtTr, tt, portTr, regionTr, itinTr, loc } from '../../../data/tr';
 import { site } from '../../../data/site';
+import { yachtAlt } from '../../../data/alt';
 import { ui, trBoatSlug } from '../../../i18n';
 export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: trBoatSlug(y) }, props: { y } })); }
 const { y } = Astro.props as { y: Yacht };
@@ -39,7 +40,7 @@ const schema = [
 ---
 <Base lang="tr" title={title} description={desc} schema={schema}>
   <section class="yh">
-    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={`${y.name}, ${y.length} m ${type.toLowerCase()}`} eager sizes="100vw" />
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={yachtAlt(y, 'tr', photos[y.slug]?.[0])} eager sizes="100vw" />
     <div class="yh-c wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/tr/">Ana sayfa</a> / <a href="/tr/boat-category/luks-yatlar/">Filomuz</a> / {y.name}</nav>
       <span class="eyebrow">{type}{port && ` · ${port}, ${region}`}</span>

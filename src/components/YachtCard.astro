@@ -4,6 +4,8 @@ import Price from './Price.astro';
 import { ft, type Yacht } from '../data/yachts';
 import { ui, boatUrl, type Lang } from '../i18n';
 import { portTr } from '../data/tr';
+import { photos } from '../data/photos';
+import { yachtAlt } from '../data/alt';
 interface Props { y: Yacht; lang?: Lang }
 const { y, lang = 'en' } = Astro.props;
 const t = ui[lang];
@@ -12,7 +14,7 @@ const port = y.port && (lang === 'tr' ? portTr[y.port] ?? y.port : y.port);
 ---
 <article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-dest={y.region} data-port={y.port ?? ''}>
   <a href={href} class="yc-img" aria-hidden="true" tabindex="-1">
-    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={`${y.name}, ${y.length} m ${y.type.toLowerCase()}`} />
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} />
   </a>
   <div class="yc-b">
     <span class="yc-t">{t.type[y.type]}{port && ` · ${port}`}</span>

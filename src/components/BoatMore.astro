@@ -5,6 +5,7 @@ import type { Yacht } from '../data/yachts';
 import { ft } from '../data/yachts';
 import { photos, REMOTE } from '../data/photos';
 import { gallery } from '../data/gallery';
+import { yachtAlt } from '../data/alt';
 import { tt, portTr, regionTr, loc } from '../data/tr';
 import { ui, L, type Lang } from '../i18n';
 import BrokerCard from './BrokerCard.astro';
@@ -86,7 +87,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <div class="gal2" data-gallery>
       {pics.map((src, k) => (
         <a href={src} class:list={['gi', { big: k === 0 }]} data-i={k}>
-          <Image src={src} width={k === 0 ? 1200 : 640} height={k === 0 ? 800 : 427} fit="cover" widths={k === 0 ? [640, 1200] : [640]} sizes={k === 0 ? '(max-width: 960px) 100vw, 60vw' : '(max-width: 960px) 50vw, 25vw'} alt={tr ? `${y.name}, fotoğraf ${k + 1}` : `${y.name}, photo ${k + 1}`} format="webp" quality={74} loading="lazy" decoding="async" />
+          <Image src={src} width={k === 0 ? 1200 : 640} height={k === 0 ? 800 : 427} fit="cover" widths={k === 0 ? [640, 1200] : [640]} sizes={k === 0 ? '(max-width: 960px) 100vw, 60vw' : '(max-width: 960px) 50vw, 25vw'} alt={yachtAlt(y, lang, src, k)} format="webp" quality={74} loading="lazy" decoding="async" />
         </a>
       ))}
     </div>

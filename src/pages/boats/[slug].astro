@@ -9,6 +9,7 @@ import Price from '../../components/Price.astro';
 import { yachts, ft, regionName, type Yacht } from '../../data/yachts';
 import { itineraries } from '../../data/content';
 import { site } from '../../data/site';
+import { yachtAlt } from '../../data/alt';
 export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: y.slug }, props: { y } })); }
 const { y } = Astro.props as { y: Yacht };
 const region = regionName[y.region];
@@ -34,7 +35,7 @@ const schema = [
 ---
 <Base title={title} description={desc} schema={schema}>
   <section class="yh">
-    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={`${y.name}, ${y.length} m ${kind}`} eager sizes="100vw" />
+    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={yachtAlt(y, 'en', photos[y.slug]?.[0])} eager sizes="100vw" />
     <div class="yh-c wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/boat-category/luxury-yachts/">The Fleet</a> / {y.name}</nav>
       <span class="eyebrow">{y.type}{y.port && ` · ${y.port}, ${region}`}</span>
