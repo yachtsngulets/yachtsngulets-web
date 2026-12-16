@@ -90,28 +90,24 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 </section>
 
 <section id="specs">
-  <h2>{tr ? 'Teknik özellikler' : 'Technical specifications'}</h2>
-  <table class="spec"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+  <h2>{tr ? 'Teknik özellikler ve öne çıkanlar' : 'Technical specifications & key features'}</h2>
+  <table class="spec"><tbody>
+    {specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+    {y.amenities?.length && <tr><th scope="row">{tr ? 'Teknede' : 'On board'}</th><td>{y.amenities.map((a) => (tr ? tt(a) : a)).join(', ')}</td></tr>}
+    {y.toys?.length && <tr><th scope="row">{tr ? 'Su oyuncakları' : 'Water toys'}</th><td>{y.toys.map((a) => (tr ? tt(a) : a)).join(', ')}</td></tr>}
+  </tbody></table>
 </section>
-
-{(y.toys?.length || y.amenities?.length) && (
-  <section class="grid g2">
-    {y.amenities?.length && <div><h2>{tr ? 'Teknede' : 'On board'}</h2><ul class="tags">{y.amenities.map((a) => <li>{tr ? tt(a) : a}</li>)}</ul></div>}
-    {y.toys?.length && <div><h2>{tr ? 'Su oyuncakları' : 'Water toys'}</h2><ul class="tags">{y.toys.map((a) => <li>{tr ? tt(a) : a}</li>)}</ul></div>}
-  </section>
-)}
 
 <section id="rates">
-  <h2>{tr ? 'Sezon fiyatları' : 'Seasonal charter rates'}</h2>
+  <h2>{tr ? 'Kiralama fiyatları ve dahil olanlar' : 'Charter rates & what is included'}</h2>
   <table class="spec rates"><thead><tr><th scope="col">{tr ? 'Sezon' : 'Season'}</th><th scope="col">{tr ? 'Aylar' : 'Months'}</th><th scope="col">{tr ? 'Fiyat (yatın tamamı)' : 'Rate (whole yacht)'}</th></tr></thead>
     <tbody>{rates.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>)}</tbody></table>
-  <p class="small mute">{tr ? 'Fiyatlar kişi başı değil, yatın tamamı içindir. Sözleşme euro ile yapılır; diğer para birimleri yaklaşıktır.' : 'Prices are for the whole yacht, not per person. Contracts are in euros; other currencies are approximate.'}</p>
-</section>
-
-<section id="included" class="grid g2 incx">
-  <div><h2>{tr ? 'Fiyata dahil' : 'Included'}</h2><ul class="ok">{inc.map((x) => <li>{x}</li>)}</ul></div>
-  <div><h2>{tr ? 'Dahil olmayanlar' : 'Not included'}</h2><ul class="no">{exc.map((x) => <li>{x}</li>)}</ul></div>
+  <div class="incx" id="included">
+    <div class="ib ib-ok"><h3>{tr ? 'Kiralama bedeline dahil' : 'Included in the charter fee'}</h3><ul class="ok">{inc.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="ib ib-no"><h3>{tr ? 'Ayrıca ödenenler' : 'Paid on top'}</h3><ul class="no">{exc.map((x) => <li>{x}</li>)}</ul></div>
+  </div>
   <p class="small mute incn">{ct ? ct.note : terms === 'croatia' ? (tr ? 'Hırvatistan’da tüm işletme masrafları ayrıca ve her biri kendi ücretiyle faturalanır; yazılı teklifiniz her kalemi tek tek gösterir.' : 'In Croatia every running cost is billed separately, each at its own rate; your written offer itemizes them all.') : (tr ? 'Koşullar yattan yata küçük farklar gösterebilir; yazılı teklifiniz nelerin dahil olduğunu tek tek listeler.' : 'Terms vary slightly from yacht to yacht; your written offer lists exactly what is included.')} {apa && <a href={tr ? '/tr/apa-nedir/' : '/frequently-asked-questions/'}>{tr ? 'APA nedir?' : 'How the APA works'}</a>}</p>
+  <p class="small mute">{tr ? 'Fiyatlar kişi başı değil, yatın tamamı içindir. Sözleşme euro ile yapılır; diğer para birimleri yaklaşıktır.' : 'Prices are for the whole yacht, not per person. Contracts are in euros; other currencies are approximate.'}</p>
 </section>
 
 <BrokerCard lang={lang} />
@@ -133,11 +129,17 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { background: var(--sand); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+.incx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 12px; }
+.ib { border-radius: 16px; padding: 22px 24px; border: 1px solid; }
+.ib h3 { margin: 0 0 14px; font-size: 22px; }
+.ib-ok { background: #eef7f6; border-color: #bfe0dc; }
+.ib-no { background: #fdf4ec; border-color: #f3d6bd; }
 .incx ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .incx li { padding-left: 30px; position: relative; }
 .ok li::before { content: '✓'; position: absolute; left: 0; color: var(--sea); font-weight: 700; }
-.no li::before { content: '–'; position: absolute; left: 4px; color: var(--coral-d); font-weight: 700; }
-.incn { grid-column: 1 / -1; margin: 0; }
+.no li::before { content: '+'; position: absolute; left: 4px; color: var(--coral-d); font-weight: 700; }
+.incn { margin: 0 0 6px; }
+@media (max-width: 700px) { .incx { grid-template-columns: 1fr; } }
 .faq { display: grid; gap: 10px; }
 .faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
 .faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
