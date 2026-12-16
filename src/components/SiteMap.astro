@@ -1,0 +1,71 @@
+---
+// Human-readable sitemap (EN /sitemap/, TR /tr/site-haritasi/). The XML sitemap stays as is.
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { destinations, itineraries, posts, guides } from '../data/content';
+import { trPosts } from '../data/articles-tr';
+import { yachts } from '../data/yachts';
+import { destTr, itinTr } from '../data/tr';
+import { L, boatUrl, routeUrl, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+type Link = [string, string, string?];
+const port = (p: string) => `${L(lang, '/boat-category/luxury-yachts/')}?port=${encodeURIComponent(p)}`;
+const az = (a: Link, b: Link) => a[0].localeCompare(b[0], tr ? 'tr' : 'en');
+
+const typeOrder: [string, string, string][] = [
+  ['Luxury Gulet', 'Luxury gulets', 'Lüks guletler'], ['Gulet', 'Gulets', 'Guletler'], ['Motor Sailer', 'Motor sailers', 'Motorsailerlar'],
+  ['Motor Yacht', 'Motor yachts', 'Motoryatlar'], ['Trawler', 'Trawler yachts', 'Trawler yatlar'],
+];
+const fleet = typeOrder.map(([t, en, trn]) => [tr ? trn : en, yachts.filter((y) => y.type === t).map((y) => [y.name, boatUrl(lang, y), `${y.length} m`] as Link).sort(az)] as [string, Link[]]).filter(([, l]) => l.length);
+
+const sections: [string, Link[], boolean?][] = tr ? [
+  ['Ana sayfalar', [['Ana sayfa', '/tr/'], ['Filomuz', L(lang, '/boat-category/luxury-yachts/')], ['Guletler ve motorsailerlar', L(lang, '/boat-category/gulets/')], ['Motoryatlar ve trawlerlar', L(lang, '/boat-category/motor-yachts/')], ['Rotalar', L(lang, '/routes/')], ['Teklif isteyin', L(lang, '/request-a-quote/')], ['Blog', L(lang, '/blog/')], ['Sıkça sorulan sorular', L(lang, '/frequently-asked-questions/')], ['APA nedir?', '/tr/apa-nedir/'], ['Misafir yorumları', L(lang, '/testimonials/')]]],
+  ['Destinasyonlar', [...destinations.map((d) => [destTr[d.slug].name, destTr[d.slug].path] as Link), ['Bodrum’da yat kiralama', port('Bodrum')], ['Marmaris’te yat kiralama', port('Marmaris')], ['Fethiye ve Göcek’te yat kiralama', port('Fethiye,Göcek')], ['Split’te yat kiralama', port('Split')]]],
+  ['Rotalar', itineraries.map((r) => [itinTr[r.slug]?.name ?? r.name, routeUrl(lang, r.slug), `${r.nights} gece`] as Link)],
+  ['Blog yazıları', trPosts.map((p) => [p.title, `/tr/${p.slug}/`] as Link)],
+  ['Kurumsal ve yasal', [['Hakkımızda', L(lang, '/about-us/')], ['Acente iş birliği', L(lang, '/travel-and-yacht-agency-cooperation-with-mirya-yachting/')], ['Bize ulaşın', L(lang, '/contact-us/')], ['Gizlilik politikası', L(lang, '/privacy/')], ['Kullanım koşulları', L(lang, '/terms/')]]],
+] : [
+  ['Main pages', [['Home', '/'], ['Our Fleet', '/boat-category/luxury-yachts/'], ['Gulets & motor sailers', '/boat-category/gulets/'], ['Motor yachts & trawlers', '/boat-category/motor-yachts/'], ['Itineraries', '/routes/'], ['Plan my charter', '/request-a-quote/'], ['How booking works', '/how-to-book-a-private-blue-cruise-holiday/'], ['Journal', '/blog/'], ['FAQ', '/frequently-asked-questions/'], ['Guest reviews', '/testimonials/']]],
+  ['Destinations', [...destinations.map((d) => [`Yacht charter in ${d.name}`, `/${d.slug}/`] as Link), ['Yacht charter in Bodrum', port('Bodrum')], ['Yacht charter in Marmaris', port('Marmaris')], ['Yacht charter in Fethiye & Göcek', port('Fethiye,Göcek')], ['Yacht charter in Split', port('Split')]]],
+  ['Itineraries', itineraries.map((r) => [r.name, routeUrl(lang, r.slug), `${r.nights} nights`] as Link)],
+  ['Sailing guides', guides.map((p) => [p.h1 ?? p.title, `/${p.slug}/`] as Link).sort(az), true],
+  ['Journal', posts.map((p: any) => [p.title, `/${p.slug}/`] as Link).sort(az), true],
+  ['Company & legal', [['About us', '/about-us/'], ['Agency cooperation', '/travel-and-yacht-agency-cooperation-with-mirya-yachting/'], ['Contact us', '/contact-us/'], ['Privacy policy', '/privacy/'], ['Terms of use', '/terms/']]],
+];
+const count = yachts.length;
+---
+<Base lang={lang} title={tr ? 'Site haritası' : 'Sitemap: Every Page, Yacht and Guide'} description={tr ? `Mirya Yachting sitesindeki tüm sayfalar tek yerde: destinasyonlar, rotalar, blog yazıları ve ${count} teknelik filomuz.` : `Every page on the site in one place: destinations, itineraries, sailing guides, journal articles and all ${count} yachts in our fleet, A to Z.`}>
+  <PageHead lang={lang} h={tr ? 'Site haritası' : 'Sitemap'} lede={tr ? 'Sitedeki tüm sayfalar tek yerde.' : 'Every page on the site, in one place.'} />
+  <div class="band"><div class="wrap sm">
+    <nav class="sm-jump" aria-label={tr ? 'Bölümler' : 'Sections'}>
+      {[...sections.map(([h]) => h), tr ? 'Tekneler A–Z' : 'Yachts A to Z'].map((h, i) => <a href={`#s${i}`}>{h}</a>)}
+    </nav>
+    {sections.map(([h, links, wide], i) => (
+      <section id={`s${i}`}>
+        <h2>{h} <span class="sm-n">{links.length}</span></h2>
+        <ul class:list={['sm-l', { wide }]}>{links.map(([t, u, m]) => <li><a href={u}>{t}</a>{m && <span class="sm-m">{m}</span>}</li>)}</ul>
+      </section>
+    ))}
+    <section id={`s${sections.length}`}>
+      <h2>{tr ? 'Tekneler A–Z' : 'Yachts A to Z'} <span class="sm-n">{count}</span></h2>
+      {fleet.map(([h, links]) => (<><h3>{h}</h3><ul class="sm-l">{links.map(([t, u, m]) => <li><a href={u}>{t}</a><span class="sm-m">{m}</span></li>)}</ul></>))}
+    </section>
+  </div></div>
+</Base>
+<style>
+.sm section { padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.sm h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; }
+.sm h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--sea-d); margin: 26px 0 12px; }
+.sm-n { font: 600 13px/1 var(--sans, inherit); color: var(--gold, #C9A96E); }
+.sm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.sm-jump a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; }
+.sm-jump a:hover { border-color: var(--sea-d); color: var(--sea-d); }
+.sm-l { list-style: none; padding: 0; margin: 0; columns: 3 240px; column-gap: 36px; }
+.sm-l.wide { columns: 2 340px; }
+.sm-l li { break-inside: avoid; padding: 6px 0; display: flex; gap: 8px; align-items: baseline; justify-content: space-between; border-bottom: 1px dotted var(--line); }
+.sm-l a { color: var(--ink); text-decoration: none; }
+.sm-l a:hover { color: var(--sea-d); text-decoration: underline; }
+.sm-m { font-size: 13px; color: var(--mute, #6b7a85); white-space: nowrap; }
+</style>
