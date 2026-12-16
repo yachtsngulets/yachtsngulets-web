@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     const ua = String(req.headers['user-agent'] || '').slice(0, 300);
     const sender = { email: process.env.BREVO_SENDER_EMAIL, name: 'Mirya Yachting' };
     await brevo('/smtp/email', {
-      sender, to: [{ email: process.env.BROKER_EMAIL }], replyTo: { email: d.email, name: d.name },
+      sender, to: String(process.env.BROKER_EMAIL || '').split(',').map((e) => e.trim()).filter(isEmail).map((email) => ({ email })), replyTo: { email: d.email, name: d.name },
       subject: `New request ${ref} from ${d.page_title ? String(d.page_title).split(' | ')[0] : d.page_id || 'the website'} · ${d.name} (${m}${d.lang === 'tr' ? ', TR' : ''})`,
       htmlContent: leadEmail(d, { ref, site, market: m, ip, ua }),
     });
