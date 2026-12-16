@@ -16,7 +16,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'How
   <PageHead h="How it works" lede="Booking a private yacht should feel effortless. Here is exactly how it works, from first hello to smooth sailing." />
   <section class="band"><div class="wrap">
     <ol class="hs">{steps.map(([n, t]) => <li><b>{n}</b><p>{t}</p></li>)}</ol>
-    <p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></p>
+    <div class="hb-cta"><div><b>Ready for step one?</b><p>Our request form takes about two minutes, and your broker replies within 24 hours.</p></div><a class="btn btn-cta" href="/request-a-quote/">Request a quote</a></div>
   </div></section>
   <CtaBand img="croatia" />
 </Base>
@@ -26,4 +26,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HowTo', name: 'How
 .hs li::before { content: counter(s); display: block; font: 600 44px/1 var(--serif); color: var(--gold-d); margin-bottom: 8px; }
 .hs b { font: 600 26px/1.2 var(--serif); }
 .hs p { color: var(--mute); margin: 6px 0 0; }
+.hb-cta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; background: var(--deep); color: #d6e4ea; border-radius: var(--r); padding: 26px 30px; }
+.hb-cta b { color: #fff; font: 600 26px/1.2 var(--serif); }
+.hb-cta p { margin: 4px 0 0; }
 </style>

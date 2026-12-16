@@ -7,8 +7,9 @@ import { site } from '../data/site';
 import { destPhotos } from '../data/photos';
 import { reviews } from '../data/content';
 import { ui, L, type Lang } from '../i18n';
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
+// howto: the "How booking works" page = booking steps + the same quote form, trust strip and FAQ.
+interface Props { lang?: Lang; howto?: boolean }
+const { lang = 'en', howto = false } = Astro.props;
 const tr = lang === 'tr';
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
 const trust = tr
@@ -23,11 +24,45 @@ const faq: [string, string][] = tr ? [
   ['How is a booking confirmed?', 'Once you choose a yacht, we send the written charter agreement. When it is signed and the deposit is received, the yacht is yours.'],
   ['Is my information safe?', 'Your details are used only to answer your request and are never sold. See our privacy policy for the details.'],
 ];
+// Short version for the quote page; the full guide lives at /how-to-book-a-private-blue-cruise-holiday/.
+const steps: [string, string][] = tr ? [
+  ['Formu gönderin', 'Tarihler, kişi sayısı ve aklınızdaki bölge yeterli; gerisini birlikte netleştiririz.'],
+  ['Seçenekleri karşılaştırın', '24 saat içinde size uyan yatlar, örnek rota ve yazılı fiyatlarla gelir.'],
+  ['Opsiyon koyun', 'Grubunuz karar verirken beğendiğiniz yatı sizin için tutarız.'],
+  ['Sözleşme ve kapora', 'Sözleşmeyi imzalayıp kaporayı ödediğinizde haftanız kesinleşir.'],
+  ['Detayları planlayın', 'Menü, içecek, kutlama ve transfer isteklerinizi tercih formunda bildirirsiniz.'],
+  ['Marinada buluşalım', 'Kaptanınız ve mürettebatınız sizi teknede karşılar.'],
+] : [
+  ['Send the form', 'Your dates, group size and a rough idea of where is plenty; we fine-tune the rest together.'],
+  ['Compare your options', 'Within 24 hours you get yachts that fit, a sample route and prices in writing.'],
+  ['Put one on hold', 'While your group decides, we keep your favorite yacht reserved for you.'],
+  ['Contract and deposit', 'Sign the charter agreement and pay the deposit, and the week is yours.'],
+  ['Fine-tune the details', 'Menus, wines, celebrations and transfers go on your preference sheet.'],
+  ['Meet us at the marina', 'Your captain and crew welcome you aboard.'],
+];
+if (howto) faq.push(...((tr ? [
+  ['Ne kadar önceden rezervasyon yapmalıyım?', 'Temmuz ve ağustos için en çok tercih edilen yatlar genellikle kış aylarında dolar. Mayıs, haziran, eylül ve ekim için birkaç ay önceden yazmanız çoğu zaman yeterlidir.'],
+  ['Fiyata neler dahil?', 'Bu yata göre değişir: bazı yatlarda yakıt ve liman ücretleri dahildir, APA’lı yatlarda ise işletme giderleri ayrıca bir avans hesabından karşılanır. Her yat sayfasında dahil olan ve olmayanları açıkça yazıyoruz.'],
+  ['Rotayı ben mi seçiyorum?', 'Evet. Örnek rotalarımız birer başlangıç noktasıdır; kaptanınız günlük planı rüzgâra, hava durumuna ve sizin isteklerinize göre ayarlar.'],
+] : [
+  ['How far ahead should I book?', 'The most sought-after yachts for July and August are often spoken for over the winter. For May, June, September and October a few months’ notice is usually plenty, though earlier always means more choice.'],
+  ['What does the price include?', 'It depends on the yacht. Some include fuel and harbor fees; on APA yachts running costs come from an advance provisioning allowance. Every yacht page spells out what is and is not included.'],
+  ['Do I choose the route?', 'Yes. Our sample itineraries are a starting point; your captain shapes each day around the wind, the weather and what your group feels like doing.'],
+]) as [string, string][]));
+const schema = howto ? [{ '@context': 'https://schema.org', '@type': 'HowTo', name: tr ? 'Özel yat kiralama rezervasyonu nasıl yapılır' : 'How to book a private luxury yacht charter', step: steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [];
+
+const meta = howto ? (tr
+  ? { t: 'Teklif İsteyin: Size Özel Yat Seçenekleri ve Rezervasyon Adımları', d: 'Nereye, ne zaman ve kimlerle gideceğinizi anlatın; 24 saat içinde danışmanınız size uygun lüks yatları net fiyatlarla iletsin. Rezervasyonun adım adım nasıl işlediği de bu sayfada.', h: 'Teklif isteyin', l: 'Yaklaşık iki dakika. 24 saat içinde danışmanınız size özel yat, rota ve fiyat seçeneklerini gönderir. Hiçbir yükümlülük yok, ısrar yok.' }
+  : { t: 'Plan My Charter: Request a Quote & How Booking Works', d: 'Tell us where, when and who is coming along. Within 24 hours your broker sends a shortlist of luxury yachts with clear pricing. See exactly how booking a private yacht charter works, step by step.', h: 'Plan my charter', l: 'About two minutes. Within 24 hours your broker will send a tailored shortlist of yachts, routes and prices. No obligation, no hard sell.' })
+  : (tr
+  ? { t: 'Teklif İsteyin: Size Özel Yat Seçenekleri', d: 'Nereye, ne zaman ve kimlerle gideceğinizi anlatın. 24 saat içinde danışmanınız size uygun lüks yatları, dürüst önerilerle ve net fiyatlarla iletsin.', h: 'Teklif isteyin', l: 'Üç kısa adım, yaklaşık iki dakika. 24 saat içinde danışmanınız size özel yat, rota ve fiyat seçeneklerini gönderir. Hiçbir yükümlülük yok, ısrar yok.' }
+  : { t: 'Plan My Charter: Request a Tailored Yacht Shortlist', d: 'Tell us where, when and who is coming along. Within 24 hours your personal broker sends a shortlist of luxury yachts that fit, with honest advice and clear pricing.', h: 'Plan my charter', l: 'Three short steps, about two minutes. Within 24 hours your broker will send a tailored shortlist of yachts, routes and prices. No obligation, no hard sell.' });
 ---
-<Base lang={lang} overlay title={tr ? 'Teklif İsteyin: Size Özel Yat Seçenekleri' : 'Plan My Charter: Request a Tailored Yacht Shortlist'} description={tr ? 'Nereye, ne zaman ve kimlerle gideceğinizi anlatın. 24 saat içinde danışmanınız size uygun lüks yatları, dürüst önerilerle ve net fiyatlarla iletsin.' : 'Tell us where, when and who is coming along. Within 24 hours your personal broker sends a shortlist of luxury yachts that fit, with honest advice and clear pricing.'}>
-  <PageHead lang={lang} h={tr ? 'Teklif isteyin' : 'Plan my charter'} lede={tr ? 'Üç kısa adım, yaklaşık iki dakika. 24 saat içinde danışmanınız size özel yat, rota ve fiyat seçeneklerini gönderir. Hiçbir yükümlülük yok, ısrar yok.' : 'Three short steps, about two minutes. Within 24 hours your broker will send a tailored shortlist of yachts, routes and prices. No obligation, no hard sell.'} img={{ src: destPhotos.greece.src, alt: tr ? destPhotos.greece.tr : destPhotos.greece.alt }} />
+<Base lang={lang} overlay schema={schema} title={meta.t} description={meta.d}>
+  <PageHead lang={lang} h={meta.h} lede={meta.l} img={{ src: destPhotos.greece.src, alt: tr ? destPhotos.greece.tr : destPhotos.greece.alt }} />
   <div class="qtrust"><ul class="wrap">{trust.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></div>
-  <section class="band">
+  <section class="band" id="request">
     <div class="wrap q-lay">
       <div><QuoteForm lang={lang} /></div>
       <div class="qs">
@@ -49,7 +84,13 @@ const faq: [string, string][] = tr ? [
       </div>
     </div>
   </section>
-  <section class="band sand"><div class="wrap qfaq">
+  {howto && (
+    <section class="band sand" id="how-it-works"><div class="wrap">
+      <h2 class="q-h">{tr ? 'Rezervasyon nasıl işler?' : 'How booking works'}</h2><p class="mute q-l">{tr ? 'İlk mesajdan ilk yüzüşe kadar altı sade adım.' : 'Six simple steps, from first hello to your first swim.'} {!tr && <a href="/how-to-book-a-private-blue-cruise-holiday/">Read the full booking guide</a>}</p>
+      <ol class="hs">{steps.map(([n, t]) => <li><b>{n}</b><p>{t}</p></li>)}</ol>
+    </div></section>
+  )}
+  <section class={howto ? 'band' : 'band sand'}><div class="wrap qfaq">
     <h2>{tr ? 'Aklınıza takılabilecekler' : 'Good to know'}</h2>
     <div class="grid g3">{faq.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
   </div></section>
@@ -77,5 +118,12 @@ const faq: [string, string][] = tr ? [
 .qs-bd { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .qs-bd :global(.bdg) { border: 1px solid var(--line); }
 .qfaq h3 { font-size: 24px; }
+.hs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; counter-reset: s; }
+.hs li { counter-increment: s; background: var(--sand); border-radius: var(--r); padding: 26px; }
+.hs li::before { content: counter(s); display: block; font: 600 44px/1 var(--serif); color: var(--gold-d); margin-bottom: 8px; }
+.hs b { font: 600 26px/1.2 var(--serif); }
+.hs p { color: var(--mute); margin: 6px 0 0; }
+.q-h { margin: 0 0 4px; }
+.q-l { margin: 0 0 24px; }
 .qfaq p { color: var(--mute); margin: 0; }
 </style>
