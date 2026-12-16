@@ -1,7 +1,9 @@
 // Turkish copy. Original text, not translated from the other Mirya sites (no duplicate content).
 import { extraTr } from './fleet-extra';
+import { pruvaTr } from './fleet-pruva';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
+  ...pruvaTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
@@ -60,6 +62,7 @@ export const termTr: Record<string, string> = {
   'Finnish sauna': 'Fin saunası', 'Massage table': 'Masaj masası', 'Yoga & fitness gear': 'Yoga ve fitness ekipmanı', 'Beach club': 'Beach club',
   'Wide swim platform': 'Geniş yüzme platformu', 'Sea scooter': 'Deniz scooter’ı', 'TV': 'TV', 'Barbecue': 'Mangal', 'Solar panels': 'Güneş panelleri', 'King-size beds': 'King-size yataklar', 'Modern interiors': 'Modern iç mekânlar',
 };
+Object.assign(termTr, { 'Air conditioning throughout': 'Tamamında klima', 'Refitted in 2021': '2021’de yenilendi', 'Refitted in 2017': '2017’de yenilendi', 'Refitted in 2023': '2023’te yenilendi', 'Twin 500 HP engines': '2 x 500 HP motor', 'Up to 12 knots': '12 knota kadar hız', 'Tender (130 HP)': 'Bot (130 HP)', 'Tender (70 HP)': 'Bot (70 HP)', 'Tender (60 HP)': 'Bot (60 HP)', '2 Paddleboards': '2 SUP', '2 Ringos': '2 ringo', '2 Canoes': '2 kano', 'Big Mable': 'Big Mable', 'Snorkeling gear': 'Şnorkel ekipmanı' });
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };

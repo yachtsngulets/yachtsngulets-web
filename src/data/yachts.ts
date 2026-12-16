@@ -1,3 +1,4 @@
+import { pruvaYachts } from './fleet-pruva';
 import { extraYachts } from './fleet-extra';
 // Fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
@@ -108,7 +109,9 @@ const Y: Yacht[] = [
   { slug: 'tanway', name: 'TanWay', type: 'Motor Yacht', length: 26, built: null, guests: 9, cabins: 4, crew: null, price: { eur: 21000, per: 'week' }, port: 'Marmaris', region: 'turkey',
     tagline: 'Nimble and private, the easiest way to treat a small family to a week of island-hopping.', tone: 1 },
 ];
-export const yachts = [...Y, ...extraYachts];
+// Owner-supplied corrections on top of the generated list (Pruva 2027 calendar, Dec 2026).
+const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per: 'day' } } };
+export const yachts = [...Y, ...[...pruvaYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;
