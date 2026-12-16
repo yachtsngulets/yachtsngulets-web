@@ -1,5 +1,6 @@
 ---
 import CtaBand from '../../components/CtaBand.astro';
+import LongTail from '../../components/LongTail.astro';
 import Base from '../../layouts/Base.astro';
 import Fleet from '../../components/Fleet.astro';
 import { yachts } from '../../data/yachts';
@@ -34,6 +35,7 @@ const schema = [
     </div>
   </section>
   <section class="band"><div class="wrap"><Fleet list={list} /></div></section>
+  <LongTail topic={({ 'luxury-yachts': 'fleet', gulets: 'gulets', 'motor-yachts': 'motor' } as const)[Astro.params.cat as 'gulets']} />
   <CtaBand img="turkey" />
 </Base>
 <style>

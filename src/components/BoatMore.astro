@@ -75,6 +75,8 @@ const faq: [string, string][] = tr ? [
   [`Where does ${y.name} start from?`, port ? `${y.name} is based in ${port}. One-way routes and embarkation from other ports are often possible for a delivery fee.` : 'The embarkation port depends on your dates.'],
   ...(y.region === 'turkey' ? [['Can we sail to the Greek islands?', 'Yes. From Bodrum, Marmaris and Fethiye the Dodecanese are a short hop. You will need passports, the Greek cruising tax and a transit log; we arrange all the formalities.'] as [string, string]] : []),
   ['Can we book a single cabin?', `No. ${y.name} is chartered privately as a whole yacht, so your group has her entirely to itself.`],
+  [`Can we hire ${y.name} for a fortnight?`, `Yes. A two-week holiday on board is a lovely way to ${y.region === 'turkey' ? 'combine two cruising areas, or the Turkish coast with the Greek islands' : y.region === 'croatia' ? 'cover both the central and southern Dalmatian islands' : 'island-hop at an unhurried pace'}. Longer charters often come with a better weekly rate.`],
+  [`Can I rent ${y.name} for just a few days?`, `${per === 'day' ? `Often, yes. ${y.name} is priced by the day, so shorter charters of three to six nights are usually possible, especially outside July and August.` : `${y.name} is usually rented by the week in peak summer, but shorter charters are often possible in spring and autumn.`} Ask your broker to check your dates.`],
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---

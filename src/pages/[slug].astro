@@ -5,6 +5,7 @@ import { destPhotos } from '../data/photos';
 import { pickYachts } from '../data/pick';
 import BrokerCard from '../components/BrokerCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import LongTail from '../components/LongTail.astro';
 import PostAside from '../components/PostAside.astro';
 import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
@@ -57,6 +58,7 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
         <div class="req"><h2>Yachts in {d.name} are arranged on request</h2><p class="lede">We work with a small number of trusted partners here. Tell us your dates and group size, and your broker will come back with options within 24 hours.</p><a class="btn btn-cta" href="/request-a-quote/">Ask about {d.name}</a></div>
       )}
     </div></section>
+    <LongTail topic={d.slug} />
     <CtaBand img={d.slug} />
     <nav class="band sand" aria-label="Other destinations"><div class="wrap other">
       {destinations.filter((o) => o.slug !== d.slug).map((o) => <a href={`/${o.slug}/`}>{o.name}</a>)}

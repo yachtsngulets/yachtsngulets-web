@@ -1,0 +1,99 @@
+---
+// Long-tail questions in everyday UK / Australian / US phrasing (hire vs rent, holiday vs vacation,
+// fortnight, licence vs license). English pages only. Emits FAQPage schema.
+import { yachts, type Yacht } from '../data/yachts';
+type Topic = 'home' | 'turkey' | 'greece' | 'croatia' | 'italy' | 'gulets' | 'motor' | 'fleet' | 'routes';
+interface Props { topic: Topic; h?: string }
+const { topic, h } = Astro.props;
+
+const wk = (y: Yacht) => (y.price ? (y.price.per === 'day' ? y.price.eur * 7 : y.price.eur) : Infinity);
+const from = (f: (y: Yacht) => boolean) => {
+  const v = Math.min(...yachts.filter(f).map(wk));
+  return Number.isFinite(v) ? `€${(Math.floor(v / 500) * 500).toLocaleString('en-US')}` : 'on request';
+};
+const dayFrom = (f: (y: Yacht) => boolean) => {
+  const v = Math.min(...yachts.filter((y) => f(y) && y.price?.per === 'day').map((y) => y.price!.eur));
+  return Number.isFinite(v) ? `€${v.toLocaleString('en-US')}` : '';
+};
+const tk = (y: Yacht) => y.region === 'turkey';
+const gulet = (y: Yacht) => tk(y) && (y.type === 'Gulet' || y.type === 'Luxury Gulet');
+const motor = (y: Yacht) => y.type === 'Motor Yacht' || y.type === 'Trawler';
+const hr = (y: Yacht) => y.region === 'croatia';
+const big = Math.max(...yachts.map((y) => y.guests ?? 0));
+
+const noLicence = 'No. Every yacht we offer comes with a professional captain and crew, so nobody in your group needs a boating licence or any sailing experience. We do not offer bareboat (skipper-yourself) charters.';
+const months = 'June and September are the sweet spot: warm sea, long days and fewer boats. July and August are hottest and busiest, while May and October are quieter, cheaper and still lovely for swimming most days.';
+const sets: Record<Topic, [string, string][]> = {
+  home: [
+    ['How much does it cost to hire a gulet in Turkey for a week?', `A classic crewed gulet starts from around ${from(gulet)} for the whole boat for a week in low season, and our luxury gulets start from about €28,000. Food, drinks and fuel are usually on top, and your quote spells out exactly what is included.`],
+    ['Can I rent a private yacht with a captain in Turkey?', `Yes, that is all we do. Every yacht is rented with her own captain and crew, from a small gulet for a couple to yachts that sleep up to ${big} guests.`],
+    ['Do we need a boat licence to hire a yacht?', noLicence],
+    ['When is the best time for a yacht vacation in Turkey or Greece?', months],
+    ['Can we hire a boat for a fortnight and see Turkey and the Greek islands?', 'Absolutely. Two weeks is enough to combine the Turkish coast with the Dodecanese, for example Bodrum, Kos, Symi and Rhodes. One-way routes are possible too.'],
+  ],
+  turkey: [
+    ['How much is it to hire a gulet in Bodrum, Marmaris or Fethiye?', `Day rates for a crewed gulet start from ${dayFrom(gulet) || 'around €1,000'} for the whole boat, so roughly ${from(gulet)} a week in May or October. Peak summer weeks cost more; your broker will quote the exact rate for your dates.`],
+    ['Can I rent a yacht in Turkey for just a few days?', 'Often, yes. Many gulets take three- to six-night charters outside July and August, and some will in peak season if there is a gap in their calendar. Ask us and we will check.'],
+    ['Is a gulet holiday in Turkey good for families with kids?', 'Very. Gulets are wide and stable, the bays are calm and shallow, and the crew are used to children. Ask for nets on the rails and a cabin layout that keeps the family close together.'],
+    ['Do we need a sailing licence to hire a boat in Turkey?', noLicence],
+    ['What is the best month for a Turkey yacht vacation?', months],
+  ],
+  greece: [
+    ['Can we hire a Turkish gulet and island-hop in Greece?', 'Yes. From Bodrum, Marmaris or Fethiye the Dodecanese are a short hop, so you can visit Kos, Symi, Rhodes and smaller islands in the same week. Charters normally start and end in Turkey, and we handle the Greek cruising tax, port fees and passport formalities.'],
+    ['Is it cheaper to rent a yacht in Turkey than in Greece?', 'Week for week, a crewed gulet that starts in Turkey usually costs less than a similar yacht that starts in Greece, and you still see the Greek islands. Your broker can price both options side by side.'],
+    ['Do we need a passport to sail from Turkey to the Greek islands?', 'Yes. Everyone on board needs a valid passport, plus a visa if their nationality requires one for Greece. We check the details with you before the trip.'],
+    ['When is the best time to hire a yacht in the Greek islands?', 'June and September are ideal. July and August bring the meltemi wind to the Aegean, so we plan routes around it, often by staying in the sheltered Dodecanese close to the Turkish coast.'],
+  ],
+  croatia: [
+    ['How much does it cost to hire a crewed yacht in Croatia?', `Our crewed yachts in Croatia start from around ${from(hr)} a week for the whole yacht. Food, drinks, fuel and marina fees are usually covered by an APA on top of the charter fee.`],
+    ['Can I rent a yacht in Split for a week?', 'Yes. Most charters in Croatia run Saturday to Saturday from Split, cruising Hvar, Vis, Korčula and as far as Dubrovnik on a one-way route.'],
+    ['Do we need a licence to hire a boat in Croatia?', noLicence],
+    ['What is the best month for a Croatia yacht vacation?', 'June and September give you warm water and quieter harbours. July and August are lively and busy, so book early for those weeks.'],
+  ],
+  italy: [
+    ['Can we hire a crewed yacht in Italy through you?', 'Yes. In Italy we work with a small number of trusted partners on the Amalfi Coast, Sardinia and Sicily. Tell us your dates and group size and we will come back with options within 24 hours.'],
+    ['How far ahead should I rent a yacht for an Italian summer vacation?', 'For July and August, six to nine months ahead is wise, as the best yachts go early. June and September give more choice and calmer harbors.'],
+  ],
+  gulets: [
+    ['What is the difference between a gulet and a yacht?', 'A gulet is a traditional wooden Turkish yacht, wide and stable, with big shaded decks and en-suite cabins. It cruises gently under engine and sometimes sail, which suits swimming, eating and relaxing more than racing between islands.'],
+    ['How many people can you fit on a gulet?', `Our gulets sleep from 4 to ${Math.max(...yachts.filter((y) => y.type !== 'Motor Yacht' && y.type !== 'Trawler').map((y) => y.guests ?? 0))} guests, in two to twelve cabins. For bigger groups we can pair two yachts that cruise together.`],
+    ['Can I rent a gulet for a weekend?', 'Short charters of three or four nights are often possible in May, June, September and October. In July and August most gulets prefer full weeks.'],
+    ['How much does it cost to hire a gulet for a week?', `Crewed gulets start from around ${from(gulet)} a week for the whole boat in low season. Our luxury gulets start from about €28,000 a week.`],
+  ],
+  motor: [
+    ['How much does it cost to rent a motor yacht in Turkey?', `Our crewed motor yachts and trawlers in Turkey start from around ${from((y) => motor(y) && tk(y))} a week for the whole yacht, with fuel and food usually covered by an APA on top.`],
+    ['Can we hire a motor yacht for a day or a weekend?', 'Day trips are rarely offered on these yachts, but three- to five-night charters are often possible outside peak weeks. Ask your broker.'],
+    ['Is a motor yacht or a gulet better for a family holiday?', 'A gulet gives more deck space for the money and a slower rhythm; a motor yacht covers more ground and handles a busy itinerary. Many families choose a trawler as a happy middle ground.'],
+  ],
+  fleet: [
+    ['How do I choose the right yacht to hire?', 'Start with the number of guests and cabins you need, then the pace you like: gulets for space and a slow rhythm, motor yachts for range. Or simply tell us about your group and your broker will shortlist three to five yachts that fit.'],
+    ['Can I rent a yacht with a captain and a chef?', 'Every yacht on this site comes with a captain and crew, and nearly all of them include a chef who cooks on board.'],
+    ['Do we need a licence or any sailing experience?', noLicence],
+    ['How far in advance should we book a yacht vacation?', 'For July and August, six to nine months ahead gives you the best choice. For May, June, September and October, two to four months is usually enough.'],
+  ],
+  routes: [
+    ['How long should a yacht holiday in Turkey be?', 'Seven nights is the classic length and covers one cruising area comfortably. A fortnight lets you combine two areas, such as Göcek and the Lycian coast, or Bodrum and the Greek islands.'],
+    ['Can we change the itinerary once we are on board?', 'Yes. Routes are suggestions, not timetables. Your captain adjusts each day to the weather and your mood.'],
+    ['Can I rent a yacht for a one-way trip?', 'Often, yes. One-way routes such as Fethiye to Kaş or Bodrum to Marmaris are popular. A small delivery fee may apply.'],
+  ],
+};
+const qa = sets[topic];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<section class="band lt">
+  <div class="wrap">
+    <span class="eyebrow">Questions we hear every week</span>
+    <h2>{h ?? 'Good questions, straight answers'}</h2>
+    <div class="lt-g">{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+<style>
+.lt-g { display: grid; gap: 10px; max-width: 880px; }
+.lt details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px 22px; }
+.lt summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 14px; }
+.lt summary::-webkit-details-marker { display: none; }
+.lt summary::after { content: '+'; color: var(--sea-d); font-size: 22px; line-height: 1; }
+.lt details[open] summary::after { content: '–'; }
+.lt p { margin: 0 0 18px; max-width: 70ch; }
+</style>

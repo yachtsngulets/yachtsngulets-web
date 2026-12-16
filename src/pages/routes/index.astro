@@ -1,5 +1,6 @@
 ---
 import CtaBand from '../../components/CtaBand.astro';
+import LongTail from '../../components/LongTail.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { itineraries } from '../../data/content';
@@ -14,6 +15,7 @@ import { itineraries } from '../../data/content';
       </a>
     ))}
   </div></section>
+  <LongTail topic="routes" />
   <CtaBand img="greece" />
 </Base>
 <style>
