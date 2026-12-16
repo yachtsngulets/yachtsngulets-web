@@ -4,11 +4,13 @@ import { extraTr } from './fleet-extra';
 import { pruvaTr } from './fleet-pruva';
 import { ebTr } from './fleet-eblue';
 import { hrTr } from './fleet-hr';
+import { sandaTr } from './fleet-sanda';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
   ...pruvaTr,
   ...ebTr,
   ...hrTr,
+  ...sandaTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
@@ -146,3 +148,13 @@ export function loc(w: string) {
   const hard = 'çfhkpsşt'.includes(w.slice(-1).toLowerCase());
   return `${w}’${hard ? 't' : 'd'}${back ? 'a' : 'e'}`;
 }
+Object.assign(termTr, {
+  'Sea canoe': 'Deniz kanosu',
+  'Air conditioning in every cabin (8 hours a day)': 'Tüm kabinlerde klima (günde 8 saat)',
+  'Bar and music system': 'Bar ve müzik sistemi',
+  'Sunbeds and beach towels': 'Şezlonglar ve plaj havluları',
+  'Barbecue, ice maker and dishwasher in the galley': 'Mutfakta barbekü, buz makinesi ve bulaşık makinesi',
+  '500 HP MAN engine': '500 HP MAN motor',
+  'Beach towels': 'Plaj havluları',
+  '460 HP Iveco engine': '460 HP Iveco motor',
+});
