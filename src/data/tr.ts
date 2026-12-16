@@ -2,10 +2,12 @@
 import { extraTr } from './fleet-extra';
 import { pruvaTr } from './fleet-pruva';
 import { ebTr } from './fleet-eblue';
+import { hrTr } from './fleet-hr';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
   ...pruvaTr,
   ...ebTr,
+  ...hrTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },

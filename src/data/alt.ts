@@ -10,7 +10,7 @@ const regEn: Record<string, string> = { turkey: 'Turkey', greece: 'Greece', croa
 // [file-name pattern, English scene, Turkish scene] — first match wins, so specific before generic.
 const scenes: [RegExp, string, string][] = [
   [/jacuzzi/, 'deck jacuzzi', 'güvertedeki jakuzi'],
-  [/jet-?ski|seabob|water-?toys|kayak|paddle|\bsup\b|tender/, 'water toys', 'deniz oyuncakları'],
+  [/jet-?ski|seabob|water-?toys|kayak|paddle|(^|-)sups?(-|$)|tender/, 'water toys', 'deniz oyuncakları'],
   [/en-?suite|(^|-)(bath|bathroom|shower|wc|toilet)s?(-|$)/, 'en-suite bathroom', 'kabin banyosu'],
   [/master/, 'master cabin', 'master kabin'],
   [/vip/, 'VIP cabin', 'VIP kabin'],
@@ -19,14 +19,15 @@ const scenes: [RegExp, string, string][] = [
   [/saloon|salon|lounge-and|indoor/, 'saloon', 'salon'],
   [/galley|kitchen/, 'galley', 'mutfak'],
   [/dining|dinner|dinning|(^|-)table(-|$)/, 'alfresco dining on deck', 'güvertede açık hava yemek alanı'],
+  [/mat+ress/, 'sun mattresses', 'güneşlenme minderleri'],
   [/sun-?deck|flybridge/, 'sun deck', 'güneşlenme güvertesi'],
-  [/sunbed|sunbath|fore-?deck|front-deck|(^|-)bow(-|$)/, 'foredeck sun loungers', 'baş güverte minderleri'],
+  [/sunbed|sunbath|fore-?deck|front-deck|(^|-)(bow|front)(-|$)/, 'foredeck sun loungers', 'baş güverte minderleri'],
   [/aft-?deck|stern/, 'aft deck', 'kıç güverte'],
   [/night|sunset|lights/, 'lit up at dusk', 'akşam ışıklarıyla'],
   [/drone|aerial|dji/, 'aerial view at anchor', 'demirde, havadan görünüm'],
   [/under-sail|sailing/, 'under sail', 'yelken açmışken'],
-  [/corridor|interior/, 'interior', 'iç mekan'],
-  [/exterior|profile/, 'exterior', 'dış görünüm'],
+  [/corridor|hallway|interior/, 'interior', 'iç mekan'],
+  [/exterior|profile|(^|-)side(-|$)/, 'exterior', 'dış görünüm'],
 ];
 
 export function sceneOf(src = '') {

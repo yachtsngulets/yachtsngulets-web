@@ -1,5 +1,6 @@
 import { pruvaYachts } from './fleet-pruva';
 import { ebYachts } from './fleet-eblue';
+import { hrYachts } from './fleet-hr';
 import { extraYachts } from './fleet-extra';
 // Fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
@@ -115,7 +116,7 @@ const Y: Yacht[] = [
 const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per: 'day' } },
   smyrna: { price: { eur: 2000, per: 'day' }, seasons: [2000, 2500, 3200] }, // owner, 2026-12-16
 };
-export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
+export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;
