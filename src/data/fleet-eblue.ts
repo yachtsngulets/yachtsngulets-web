@@ -20,6 +20,12 @@ export const ebYachts: Yacht[] = [
   { slug: 'mar-mar', name: 'Mar & Mar', type: 'Gulet', length: 24, built: '1994 / 2021', guests: 6, cabins: 3, crew: null, price: { eur: 10500, per: 'week' }, port: 'Rhodes', region: 'greece',
     toys: ['Paddleboard', 'Fishing gear'], amenities: ['Refitted in 2021', 'Cruises at 9 knots'],
     tagline: 'Three cabins, a Rhodes base and an easy pace: an intimate gulet for six that makes island-hopping feel effortless.', tone: 3 },
+  // Golden Yachting 2027 booking chart (owner's request, Dec 2026); daily rates May/Oct, Jun/Sep, Jul/Aug. Not APA.
+  { slug: 'golden-glory', name: 'Golden Glory', type: 'Gulet', length: 24, built: null, guests: 12, cabins: 6, crew: null, price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250], port: 'Bodrum', region: 'turkey',
+    cabinPlan: '6 double cabins, all en-suite with air conditioning',
+    toys: ['Tender (50 HP)', '2 Canoes', '2 Paddleboards', 'Snorkeling & fishing gear'],
+    amenities: ['Air conditioning 6 hours a day', 'Flybridge', 'Teak decks', 'Saloon with bar, TV and music system', 'Watermaker and solar panels', 'Underwater lights', 'Wi-Fi in Turkish waters'],
+    tagline: 'Six double cabins on a classic 24-meter Bodrum gulet: room for twelve, a flybridge for sunset drinks and a price that keeps everyone smiling.', tone: 5 },
   // Added at the owner's request (Dec 2026) from the partner's brochure and listing; not an APA yacht.
   { slug: 'didi', name: 'Didi', type: 'Gulet', length: 24, built: '2010', guests: 8, cabins: 4, crew: 4, price: { eur: 2000, per: 'day' }, seasons: [2000, 2500, 3500], port: 'Bodrum', region: 'turkey',
     cabinPlan: '2 master, 1 double and 1 twin cabin, all en-suite with air conditioning and TV',
@@ -31,6 +37,7 @@ export const ebPhotos: Record<string, string[]> = {
   'dragon-fly': ['1-jpg-F0f', '2-jpg-4P5', '3-jpg-2OD', '4-jpg-yYW', '5-jpg-DTp', '6-jpg-Ayh', '7-jpg-coV', '8-jpg-3lq', '9-jpg-PEe', '10-jpg-NNq', '11-jpg-9TT', '12-jpg-44F'].map((s) => `${G}2022/10/21/goldenyachting_tekne-kiralama-dragon-fly-${s}.jpg`),
   virtuoso: [1, 2, 3, 4].map((n) => `${M}2026/11/virtuoso-gulet-${n}.jpg`),
   'aegean-schatz': ['jpg-89e', '(2)-jpg-zLU', '(1)-jpg-1T2', '(3)-jpg-cw1', '(5)-jpg-4dF', '(6)-jpg-t1R', '(4)-jpg-d06', '(7)-jpg-DRG', '(8)-jpg-i7b', '(9)-jpg-XN0', '(10)-jpg-a02', '(17)-jpg-RVh'].map((s) => `${G}2024/02/09/goldenyachting_aegean-schatz-gulet-${s}.jpg`),
+  'golden-glory': [1, 2, 3, 4, 5, 8, 12, 18, 24, 30, 40, 50].map((n) => `https://www.goldenyachting.com/img/golden/glory-${String(n).padStart(2, '0')}.jpg`),
   didi: ['(1)-jpg-c8v', '(2)-jpg-748', '(3)-jpg-XUV', '(4)-jpg-W88', '(5)-jpg-988', '(6)-jpg-L0C', '(7)-jpg-fr1', '(8)-jpg-4OP', '(9)-jpg-mN0', '(10)-jpg-C80', '(11)-jpg-xHX', '(12)-jpg-dfd'].map((s) => `${G}2019/12/24/goldenyachting_gulet-didi-${s}.jpg`),
   'mar-mar': ['master-04', '11', '02', '06', '13'].map((s) => `${A}${s}-1440-960.jpg`),
 };
@@ -38,6 +45,7 @@ export const ebTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   'dragon-fly': { tagline: 'Bodrum çıkışlı, yalnızca on misafir için otuz dokuz metre: ferah güverteleri ve güçlü motorlarıyla sakin koylara kolayca ulaşan bir gulet.', cabinPlan: '1 master, 2 çift kişilik, 2 twin kabin; hepsi banyolu' },
   virtuoso: { tagline: 'Atina’da konuşlu, ketch armalı bir gulet: Kiklad Adaları ve Saronik Körfezi’nde ağır, altın renkli haftalar için.', cabinPlan: '2 master, 3 VIP çift kişilik, 1 twin kabin' },
   'aegean-schatz': { tagline: 'İstanköy’den (Kos) kalkan bu 32 metrelik gulet, kuzeyde Patmos’tan güneyde Rodos’a kadar tüm Onikiadalar’ı elinizin altına getirir.', cabinPlan: '2 master, 2 çift kişilik, 1 twin kabin' },
+  'golden-glory': { tagline: 'Klasik, 24 metrelik bir Bodrum guleti üzerinde altı çift kişilik kabin: on iki kişiye yer, gün batımı için bir flybridge ve herkesi memnun eden bir fiyat.', cabinPlan: '6 çift kişilik kabin; hepsi banyolu ve klimalı' },
   didi: { tagline: 'İki master kabini ve modern dokunuşlarıyla 24 metrelik bir Bodrum gulet’i: iki çift ve arkadaşları ya da sekiz kişilik bir aile için tam ölçüsünde.', cabinPlan: '2 master, 1 çift kişilik, 1 twin kabin; hepsi banyolu, klimalı ve TV’li' },
   'mar-mar': { tagline: 'Üç kabin, Rodos üssü ve sakin bir tempo: ada ada gezmeyi zahmetsiz kılan, altı kişilik samimi bir gulet.' },
 };

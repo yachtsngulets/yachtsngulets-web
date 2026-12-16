@@ -115,6 +115,9 @@ const Y: Yacht[] = [
 // Owner-supplied corrections on top of the generated list (Pruva 2027 calendar, Dec 2026).
 const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per: 'day' } },
   smyrna: { price: { eur: 2000, per: 'day' }, seasons: [2000, 2500, 3200] }, // owner, 2026-12-16
+  // Golden Yachting 2027 booking chart (owner says its data is current)
+  'golden-life': { length: 21, price: { eur: 1000, per: 'day' }, seasons: [1000, 1300, 1500] },
+  'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
