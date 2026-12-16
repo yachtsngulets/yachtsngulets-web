@@ -101,44 +101,48 @@ const nav: [string, string][] = [
   ['overview', tr ? 'Genel bakış' : 'Overview'], ['specs', tr ? 'Özellikler' : 'Specs'], ['rates', tr ? 'Fiyatlar' : 'Rates'],
   ['included', tr ? 'Dahil olanlar' : 'What’s included'], ['faq', tr ? 'SSS' : 'FAQ'],
 ];
-const trust = tr ? ['TÜRSAB belgeli, no. 11615', '2011’den beri Marmaris’te', 'Özenle seçilmiş filo', '24 saatte kişisel yanıt'] : ['TÜRSAB licensed, No. 11615', 'Marmaris-based since 2011', 'Hand-picked fleet', 'Personal reply within 24 hours'];
+const ti = { cal: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5m-7 7 2 2 4-4', shield: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3zm-3 9 2 2 4-4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v5l3 2', star: 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z' };
+const trust: [string, string, string][] = tr
+  ? [[ti.shield, 'TÜRSAB belgeli', 'Belge no. 11615, TYBA üyesi'], [ti.cal, '2011’den beri', 'Marmaris merkezli yat kiralama'], [ti.star, 'Özenle seçilmiş filo', 'Her yat için dürüst artı ve eksiler'], [ti.clock, '24 saatte yanıt', 'Danışmanınızdan kişisel yanıt']]
+  : [[ti.shield, 'TÜRSAB licensed', 'Licence No. 11615, TYBA member'], [ti.cal, 'Since 2011', 'Marmaris-based charter specialists'], [ti.star, 'Hand-picked fleet', 'Honest pros and cons for every yacht'], [ti.clock, 'Reply in 24 hours', 'A personal answer from your broker']];
 ---
 <Base lang={lang} title={title} description={desc} schema={schema}>
   <section class="yh">
-    <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager sizes="100vw" />
-    <div class="yh-c wrap">
+    <div class="wrap">
       <nav class="crumbs" aria-label={tr ? 'Sayfa yolu' : 'Breadcrumb'}><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a> / <a href={fleetUrl}>{tr ? 'Filomuz' : 'The Fleet'}</a> / {y.name}</nav>
-      <span class="eyebrow">{typeLabel}{port && ` · ${port}, ${region}`}</span>
-      <h1>{y.name}</h1>
-      <ul class="specs"><li>{y.length} m{!tr && ` (${ft(y.length)} ft)`}</li><li>{y.cabins} {tr ? 'kabin' : 'cabins'}</li>{y.guests && <li>{y.guests} {tr ? 'misafir' : 'guests'}</li>}{y.crew && <li>{y.crew} {tr ? 'mürettebat' : 'crew'}</li>}</ul>
-      <div class="yh-cta">
-        <span class="yh-price"><Price p={y.price} lang={lang} /></span>
-        <a href={quote} class="btn btn-cta">{tr ? 'Müsaitliği sorun' : 'Check availability'}</a>
-        <a href={wa} class="btn yh-wa" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp</a>
+      <div class="yh-top">
+        <div>
+          <span class="yh-eb">{typeLabel}{port && ` · ${port}, ${region}`}</span>
+          <h1>{y.name}</h1>
+          <p class="yh-cap"><span class="yh-price"><Price p={y.price} lang={lang} /></span><a href="#rates">{tr ? 'Tüm fiyatlar' : 'See all prices'}</a><span class="yh-specs">{y.length} m · {y.cabins} {tr ? 'kabin' : 'cabins'}{y.guests && ` · ${y.guests} ${tr ? 'misafir' : 'guests'}`}</span></p>
+        </div>
+        <div class="yh-cta">
+          <a href={quote} class="btn btn-cta">{tr ? 'Müsaitliği sorun' : 'Check availability'}</a>
+          <a href={wa} class="btn yh-wa" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp</a>
+        </div>
       </div>
+      {pics.length > 1 ? (
+        <div id="photos" class="mos" data-gallery>
+          {pics.map((src, k) => (
+            <a href={src} class:list={['gi', { big: k === 0, more: k === 4 && pics.length > 5, xtra: k > 4 }]} data-i={k}>
+              <Image src={src} width={k === 0 ? 1400 : 700} height={k === 0 ? 933 : 467} fit="cover" widths={k === 0 ? [700, 1400] : [480, 700]} sizes={k === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k < 5 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
+              {k === 4 && pics.length > 5 && <span class="mo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z" /></svg>{tr ? `${pics.length} fotoğrafın tümü` : `View all ${pics.length} photos`}</span>}
+            </a>
+          ))}
+          <dialog class="lb" aria-label={tr ? 'Fotoğraf' : 'Photo'}>
+            <img alt="" />
+            <span class="lb-c" aria-live="polite"></span>
+            <button class="lb-x" type="button" aria-label={tr ? 'Kapat' : 'Close'}>×</button>
+            <button class="lb-p" type="button" aria-label={tr ? 'Önceki' : 'Previous'}>‹</button>
+            <button class="lb-n" type="button" aria-label={tr ? 'Sonraki' : 'Next'}>›</button>
+          </dialog>
+        </div>
+      ) : (
+        <div class="mos1"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} class="yh-a" alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+      )}
     </div>
   </section>
-  <div class="ytrust"><ul class="wrap">{trust.map((x) => <li>{x}</li>)}</ul></div>
-
-  {pics.length > 1 && (
-    <section id="photos" class="wrap ymos" aria-label={tr ? `${y.name} fotoğrafları` : `${y.name} photos`}>
-      <div class="mos" data-gallery>
-        {pics.map((src, k) => (
-          <a href={src} class:list={['gi', { big: k === 0, more: k === 4 && pics.length > 5, xtra: k > 4 }]} data-i={k}>
-            <Image src={src} width={k === 0 ? 1400 : 700} height={k === 0 ? 933 : 467} fit="cover" widths={k === 0 ? [700, 1400] : [480, 700]} sizes={k === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k < 5 ? 'eager' : 'lazy'} decoding="async" />
-            {k === 4 && pics.length > 5 && <span class="mo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z" /></svg>{tr ? `${pics.length} fotoğrafın tümü` : `View all ${pics.length} photos`}</span>}
-          </a>
-        ))}
-      </div>
-      <dialog class="lb" aria-label={tr ? 'Fotoğraf' : 'Photo'}>
-        <img alt="" />
-        <span class="lb-c" aria-live="polite"></span>
-        <button class="lb-x" type="button" aria-label={tr ? 'Kapat' : 'Close'}>×</button>
-        <button class="lb-p" type="button" aria-label={tr ? 'Önceki' : 'Previous'}>‹</button>
-        <button class="lb-n" type="button" aria-label={tr ? 'Sonraki' : 'Next'}>›</button>
-      </dialog>
-    </section>
-  )}
+  <div class="ytrust"><ul class="wrap">{trust.map(([ico, h, sub]) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ico} /></svg><span><b>{h}</b>{sub}</span></li>)}</ul></div>
 
   <nav class="ysub" aria-label={tr ? 'Bu sayfada' : 'On this page'}>
     <div class="wrap ysub-in">
@@ -219,7 +223,7 @@ const trust = tr ? ['TÜRSAB belgeli, no. 11615', '2011’den beri Marmaris’te
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
     const links = [...g.querySelectorAll<HTMLAnchorElement>('a.gi')];
-    const dlg = g.parentElement!.querySelector('dialog') as HTMLDialogElement;
+    const dlg = g.querySelector('dialog') as HTMLDialogElement;
     const img = dlg.querySelector('img') as HTMLImageElement;
     const cap = dlg.querySelector('.lb-c') as HTMLElement;
     let i = 0;
@@ -238,27 +242,37 @@ const trust = tr ? ['TÜRSAB belgeli, no. 11615', '2011’den beri Marmaris’te
 </script>
 
 <style>
-.yh { position: relative; min-height: min(80svh, 740px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
-.yh :global(.yh-a) { position: absolute; inset: 0; aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; }
-.yh::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,24,34,.15), transparent 30%, rgba(6,24,34,.82)); }
-.yh-c { position: relative; z-index: 1; width: 100%; padding-block: 120px 44px; }
-.yh .crumbs, .yh .crumbs a { color: #dbe9ee; }
-.yh .eyebrow { color: #9fe0e3; }
-.yh h1 { margin-bottom: 12px; }
-.yh .specs { color: #e8f2f5; font-size: 16px; }
-.yh-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 22px; }
-.yh-price { font: 600 clamp(20px, 2vw, 24px)/1.2 var(--serif); color: #fff; background: rgba(6,24,34,.45); border: 1px solid rgba(201,169,110,.55); backdrop-filter: blur(6px); padding: 10px 18px; border-radius: 999px; margin-right: 6px; }
-.yh-price :global(b) { color: var(--gold); }
-.yh-wa { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 8px; }
-.yh-wa:hover { background: #1fa855; border-color: #1fa855; color: #fff; }
+.yh { background: linear-gradient(180deg, var(--deep) 0%, #0f3a52 100%); color: #fff; padding-block: 26px clamp(28px, 4vw, 44px); }
+.yh .crumbs, .yh .crumbs a { color: #b9ccd4; font-size: 14px; }
+.yh-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; margin: 18px 0 22px; }
+.yh-eb { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.yh h1 { margin: 0 0 14px; color: #fff; font-size: clamp(38px, 5vw, 60px); line-height: 1.05; }
+.yh-cap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; background: rgba(255,255,255,.08); border: 1px solid rgba(201,169,110,.45); border-radius: 999px; padding: 8px 18px; font-size: 15px; }
+.yh-price { font-weight: 600; color: #fff; }
+.yh-price :global(b) { color: #fff; }
+.yh-cap a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.yh-cap a::before { content: '·'; margin-right: 10px; color: #8fb0bf; }
+.yh-cap a:hover { text-decoration: underline; }
+.yh-specs { color: #b9ccd4; }
+.yh-specs::before { content: '·'; margin-right: 10px; color: #8fb0bf; }
+.yh-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.yh-cta .btn { padding: 15px 26px; text-transform: uppercase; letter-spacing: .04em; font-size: 15px; }
+.yh-wa { background: #1fa855; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.yh-wa:hover { background: #178a45; color: #fff; }
 .yh-wa svg, .ybar-wa svg { width: 20px; height: 20px; fill: currentColor; }
-.ytrust { background: var(--deep); color: #d6e4ea; font-size: 14px; }
-.ytrust ul { list-style: none; margin: 0 auto; padding-block: 14px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.ytrust li::before { content: '✓'; color: var(--gold); margin-right: 8px; font-weight: 700; }
+.mos1 { border-radius: 14px; overflow: hidden; aspect-ratio: 2.35 / 1; }
+.mos1 :global(.yh-a) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+.ytrust { background: #fff; border-bottom: 1px solid var(--line); }
+.ytrust ul { list-style: none; margin: 0 auto; padding-block: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; }
+.ytrust li { display: flex; gap: 12px; align-items: flex-start; }
+.ytrust svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--gold-d, #a8874c); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ytrust span { display: grid; font-size: 13px; color: var(--mute); line-height: 1.35; }
+.ytrust b { font-size: 15px; color: var(--deep); font-weight: 600; }
+@media (max-width: 900px) { .ytrust ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .yh-cap { border-radius: 14px; } .yh-cap a::before { display: none; } .yh-cta { width: 100%; } .yh-cta .btn { flex: 1; padding-inline: 14px; } .yh-specs { display: none; } }
 
-.ymos { padding-top: clamp(20px, 3vw, 32px); }
 .mos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; aspect-ratio: 2.35 / 1; }
-.mos .gi { position: relative; display: block; overflow: hidden; border-radius: 12px; min-height: 0; }
+.mos .gi { position: relative; display: block; overflow: hidden; border-radius: 12px; min-height: 0; background: #0f3a52; }
 .mos .gi.big { grid-row: span 2; }
 .mos .gi.xtra { display: none; }
 .mos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
@@ -285,11 +299,12 @@ const trust = tr ? ['TÜRSAB belgeli, no. 11615', '2011’den beri Marmaris’te
 .lb-p { left: 12px; top: calc(50% - 24px); }
 .lb-n { right: 12px; top: calc(50% - 24px); }
 
-.ysub { position: sticky; top: 112px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-top: clamp(20px, 3vw, 32px); }
+.ysub { position: sticky; top: 112px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 @media (max-width: 560px) { .ysub { top: 76px; } }
 .ysub-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
 .ysub ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .ysub ul::-webkit-scrollbar { display: none; }
+.ysub li { flex: none; }
 .ysub ul a { display: block; padding: 18px 12px; color: var(--mute); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; border-bottom: 2px solid transparent; }
 .ysub ul a:hover, .ysub ul a.on { color: var(--deep); border-bottom-color: var(--gold); }
 .ysub-r { display: flex; align-items: center; gap: 16px; flex: none; }
