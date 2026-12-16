@@ -58,9 +58,45 @@ if (v) {
 }
 
 // Forms: post to Vercel functions (Brevo). In the static preview the API is absent, so we say so.
+// Lead source: remember the visit's landing page, external referrer, previous page and ad/UTM tags,
+// so every form submission shows where the request came from. Stored only in this browser.
+const SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'] as const;
+try {
+  const here = location.pathname + location.search;
+  if (!sessionStorage.getItem('ld')) {
+    sessionStorage.setItem('ld', here);
+    const ref = document.referrer && new URL(document.referrer).host !== location.host ? document.referrer : '';
+    sessionStorage.setItem('rf', ref);
+  }
+  const cur = sessionStorage.getItem('cur');
+  if (cur && cur !== here) sessionStorage.setItem('pv', cur);
+  sessionStorage.setItem('cur', here);
+  const q = new URLSearchParams(location.search);
+  if (SRC_KEYS.some((k) => q.get(k))) localStorage.setItem('src', JSON.stringify({ t: Date.now(), ...Object.fromEntries(SRC_KEYS.map((k) => [k, q.get(k) || ''])) }));
+} catch { /* storage blocked: the page URL is still sent */ }
+// Stable page ID, e.g. "yacht:maia", "route:bodrum-gokova", "tr/page:hakkimizda", "home".
+function pageId(): string {
+  const seg = location.pathname.split('/').filter(Boolean);
+  const tr = seg[0] === 'tr' ? (seg.shift(), 'tr/') : '';
+  const kinds: Record<string, string> = { boats: 'yacht', routes: 'route', rotalar: 'route', 'boat-category': 'category', blog: 'blog' };
+  if (!seg.length) return tr + 'home';
+  if (seg.length > 1 && kinds[seg[0]]) return tr + kinds[seg[0]] + ':' + seg.slice(1).join('/');
+  return tr + 'page:' + seg.join('/');
+}
+function sourceInfo(): Record<string, string> {
+  const o: Record<string, string> = { page: location.pathname + location.search, page_title: document.title, page_id: pageId() };
+  try {
+    o.previous_page = sessionStorage.getItem('pv') || '';
+    o.landing_page = sessionStorage.getItem('ld') || '';
+    o.referrer = sessionStorage.getItem('rf') || '';
+    const src = JSON.parse(localStorage.getItem('src') || 'null');
+    if (src && Date.now() - src.t < 90 * 864e5) for (const k of SRC_KEYS) if (src[k]) o[k] = src[k];
+  } catch { /* ignore */ }
+  return o;
+}
 async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | null, ok: string) {
-  const data = Object.fromEntries(new FormData(form).entries());
-  data.page = location.pathname;
+  const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form).entries()), ...sourceInfo() };
+  data.form = form.closest('.ymf') ? 'yacht page quick form' : form.dataset.form === 'newsletter' ? 'newsletter' : 'quote form';
   data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });

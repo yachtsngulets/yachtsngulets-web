@@ -13,13 +13,18 @@ export default async function handler(req, res) {
       attributes: { FIRSTNAME: String(d.name).split(' ')[0], LASTNAME: String(d.name).split(' ').slice(1).join(' '), SMS: d.phone || undefined, MARKET: m, TIMEZONE: d.tz, STAGE: 'Inquiry', INTEREST: d.style, DESTINATION: d.destination },
       listIds: ids(process.env.BREVO_LIST_INQUIRY),
     });
-    const rows = ['destination', 'start', 'flexible', 'nights', 'yacht', 'adults', 'children', 'style', 'budget', 'message', 'name', 'email', 'phone', 'country', 'channel', 'tz', 'lang', 'page']
-      .map((k) => `<tr><td style="padding:4px 12px 4px 0;color:#51656f">${k}</td><td>${esc(d[k])}</td></tr>`).join('');
+    const label = { destination: 'Destination', start: 'Start date', flexible: 'Flexible dates', nights: 'Nights', yacht: 'Yacht / route', adults: 'Adults', children: 'Children', style: 'Style', budget: 'Budget', message: 'Message', name: 'Name', email: 'Email', phone: 'Phone', country: 'Country', channel: 'Preferred contact', tz: 'Time zone', lang: 'Site language' };
+    const src = { form: 'Form', page_id: 'Page ID', page: 'Sent from page', page_title: 'Page title', previous_page: 'Page before that', landing_page: 'First page of the visit', referrer: 'Came from (referrer)', utm_source: 'utm_source', utm_medium: 'utm_medium', utm_campaign: 'utm_campaign', utm_term: 'utm_term', utm_content: 'utm_content', gclid: 'Google Ads click (gclid)', fbclid: 'Meta ad click (fbclid)' };
+    const site = process.env.SITE_URL || 'https://yachtsngulets.com';
+    const val = (k) => (/page$/.test(k) && d[k] && String(d[k]).startsWith('/') ? `<a href="${esc(site + d[k])}">${esc(d[k])}</a>` : esc(d[k]));
+    const rowsOf = (map) => Object.entries(map).filter(([k]) => d[k]).map(([k, l]) => `<tr><td style="padding:4px 12px 4px 0;color:#51656f">${l}</td><td>${val(k)}</td></tr>`).join('');
+    const rows = rowsOf(label);
+    const srcRows = rowsOf(src);
     const sender = { email: process.env.BREVO_SENDER_EMAIL, name: 'Mirya Yachting' };
     await brevo('/smtp/email', {
       sender, to: [{ email: process.env.BROKER_EMAIL }], replyTo: { email: d.email, name: d.name },
-      subject: `New charter request: ${d.name} (${m}${d.lang === 'tr' ? ', TR' : ''}) · ${d.destination || ''} ${d.start || ''}`,
-      htmlContent: `<h2>New charter request</h2><table>${rows}</table>`,
+      subject: `New charter request: ${d.name} (${m}${d.lang === 'tr' ? ', TR' : ''}) · ${d.destination || ''} ${d.start || ''} · from ${d.page_id || d.page || '?'}`,
+      htmlContent: `<h2>New charter request</h2><table>${rows}</table><h3>Where it came from</h3><table>${srcRows}</table>`,
     });
     const first = esc(String(d.name).split(' ')[0]);
     const tr = d.lang === 'tr';
