@@ -1,9 +1,11 @@
 // Turkish copy. Original text, not translated from the other Mirya sites (no duplicate content).
 import { extraTr } from './fleet-extra';
 import { pruvaTr } from './fleet-pruva';
+import { ebTr } from './fleet-eblue';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
   ...pruvaTr,
+  ...ebTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
@@ -64,7 +66,7 @@ export const termTr: Record<string, string> = {
 };
 Object.assign(termTr, { 'Air conditioning throughout': 'Tamamında klima', 'Refitted in 2021': '2021’de yenilendi', 'Refitted in 2017': '2017’de yenilendi', 'Refitted in 2023': '2023’te yenilendi', 'Twin 500 HP engines': '2 x 500 HP motor', 'Up to 12 knots': '12 knota kadar hız', 'Tender (130 HP)': 'Bot (130 HP)', 'Tender (70 HP)': 'Bot (70 HP)', 'Tender (60 HP)': 'Bot (60 HP)', '2 Paddleboards': '2 SUP', '2 Ringos': '2 ringo', '2 Canoes': '2 kano', 'Big Mable': 'Big Mable', 'Snorkeling gear': 'Şnorkel ekipmanı' });
 export const tt = (s: string) => termTr[s] ?? s;
-export const portTr: Record<string, string> = { Rhodes: 'Rodos' };
+export const portTr: Record<string, string> = { Rhodes: 'Rodos', Kos: 'İstanköy', Athens: 'Atina' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };
 
 export const destTr: Record<string, { path: string; name: string; title: string; h1: string; desc: string; lede: string; when: string; ports: string[]; highlights: [string, string][] }> = {

@@ -10,5 +10,5 @@ export default defineConfig({
   integrations: [sitemap({ filter: (p) => !/\/(thank-you|404|privacy|terms)\//.test(p) })],
   build: { inlineStylesheets: 'always' },
   compressHTML: true,
-  image: { domains: ['miryaguletcharter.com', 'yachtsngulets.com', 'ebluecruise.com', 'otiumyachts.com', 'foto.goldenyachting.com', 'tanwayyachting.com', 'imagedelivery.net'] },
+  image: { domains: ['miryaguletcharter.com', 'yachtsngulets.com', 'ebluecruise.com', 'otiumyachts.com', 'foto.goldenyachting.com', 'tanwayyachting.com', 'imagedelivery.net', 'akasiayachting.com'] },
 });
