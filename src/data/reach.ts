@@ -2,12 +2,16 @@
 // that photo is dropped (or the placeholder shown) instead of failing the whole Vercel build.
 const own = ['miryaguletcharter.com', 'yachtsngulets.com', 'ebluecruise.com'];
 const cache = new Map<string, Promise<boolean>>();
+// A photo counts as reachable only if it downloads AND decodes as an image (a host can answer 200 with an
+// HTML error page or a truncated file, which made the Vercel image step fail).
 const probe = async (u: string) => {
   try {
-    const r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(20000) });
-    if (r.ok) return true;
-    const g = await fetch(u, { headers: { Range: 'bytes=0-0' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
-    return g.ok;
+    const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    if (!r.ok) return false;
+    const buf = Buffer.from(await r.arrayBuffer());
+    const { default: sharp } = await import('sharp');
+    const m = await sharp(buf).metadata();
+    return !!(m.width && m.height);
   } catch {
     return false;
   }
