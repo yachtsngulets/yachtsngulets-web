@@ -165,7 +165,7 @@ export const itinTr: Record<string, { name: string; from: string; to: string; le
 };
 
 export const faqsTr: [string, string][] = [
-  ['Mürettebatlı yat kiralamaya neler dahil?', 'Yat, profesyonel mürettebat (kaptan, aşçı, tayfalar ve büyük yatlarda kamarotlar), nevresim ve havlular ile yata ait su oyuncakları. Yiyecek, içecek, yakıt ve liman ücretleri genellikle APA ile karşılanır. Neyin dahil olduğunu sözleşmeden önce net şekilde yazılı olarak iletiriz.'],
+  ['Mürettebatlı yat kiralamaya neler dahil?', 'Her zaman yatın tamamı, profesyonel mürettebat, nevresim ve havlular ile yata ait su oyuncakları. Gerisi yata göre değişir. Büyük motoryat ve motorsailerlarımızda yiyecek, içecek, yakıt ve liman ücretleri APA ile karşılanır. Klasik Türk guletlerinde normal seyir yakıtı ve Türk limanı ücretleri dahildir; yiyecek ve içecek ayrıca veya paket olarak fiyatlanır. Hırvatistan’da yakıt dahil tüm masraflar ayrı ayrı, kendi ücretiyle faturalanır. Her tekne sayfasında o yatın koşulları yazar ve sözleşmeden önce yazılı teklifinizde netleşir.'],
   ['APA nedir?', 'APA (Advance Provisioning Allowance), kiralama bedelinin genellikle yüzde 25 ile 35’i arasında peşin ödenen ve yiyecek, içecek, yakıt ve liman ücretleri için kullanılan avanstır. Kaptan şeffaf bir döküm tutar, harcanmayan tutar iade edilir. Ayrıntılar için <a href="/tr/apa-nedir/">APA nedir?</a> sayfamıza bakın.'],
   ['Ne kadar önceden rezervasyon yapmalıyız?', 'Temmuz ve ağustosta en çok talep gören yatlar için 9 ile 12 ay önce yaygındır. Haziran ve eylül için genellikle 3 ile 6 ay yeterlidir.'],
   ['Özel beslenme ihtiyaçlarımız karşılanabilir mi?', 'Elbette. Binişten önce bir tercih formu doldurursunuz, aşçı menüyü buna göre hazırlar: vegan, glütensiz, çocuk menüleri ve daha fazlası.'],

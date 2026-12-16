@@ -6,6 +6,7 @@ import { ft } from '../data/yachts';
 import { photos, REMOTE } from '../data/photos';
 import { gallery } from '../data/gallery';
 import { yachtAlt } from '../data/alt';
+import { termsOf } from '../data/terms';
 import { tt, portTr, regionTr, loc } from '../data/tr';
 import { ui, L, type Lang } from '../i18n';
 import BrokerCard from './BrokerCard.astro';
@@ -23,22 +24,25 @@ const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 // Photos: existing hero set first, then the wider gallery, no duplicates, max 12.
 const pics = [...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])].slice(0, 12);
 
-// Pricing model: weekly superyacht terms (APA) or Turkish gulet day-rate terms.
-const apa = y.price ? y.price.per === 'week' : y.type !== 'Gulet';
-const inc = tr
-  ? (apa
-    ? ['Seçtiğiniz tarihler için yatın tamamı', 'Kaptan ve tam profesyonel mürettebat', 'Nevresim, havlu ve günlük kabin temizliği', 'Yatta listelenen su oyuncakları', 'Yat sigortası']
-    : ['Yatın tamamı ve mürettebat', 'Normal seyir için yakıt', 'Türk sularında liman ücretleri', 'Yat sigortası', 'Nevresim, havlu ve günlük temizlik', 'Listelenen motorsuz su oyuncakları'])
-  : (apa
-    ? ['The whole yacht for your dates', 'Captain and a full professional crew', 'Bed linen, towels and daily housekeeping', 'The water toys listed for the yacht', 'Yacht insurance']
-    : ['The whole yacht and her crew', 'Fuel for normal cruising', 'Harbor fees in Turkish waters', 'Yacht insurance', 'Bed linen, towels and daily cleaning', 'The non-motorized water toys listed']);
-const exc = tr
-  ? (apa
-    ? ['APA (genellikle kiralama bedelinin %25–35’i): yiyecek, içecek, yakıt, liman ve marina ücretleri', 'Geçerli olduğu durumlarda KDV', 'Mürettebat bahşişi (genellikle %10–15)', 'Transferler; Yunan sularında seyir vergisi']
-    : ['Yiyecek ve içecek (tam pansiyon veya her şey dahil paket istenebilir)', 'KDV', 'Motorlu su sporları için yakıt', 'Yunanistan’a geçişte liman ücretleri, seyir vergisi ve transit log', 'Transferler ve mürettebat bahşişi'])
-  : (apa
-    ? ['APA (usually 25 to 35 percent of the charter fee) for food, drinks, fuel, port and marina fees', 'VAT where applicable', 'Crew gratuity (customarily 10 to 15 percent)', 'Transfers, and Greek cruising tax in Greek waters']
-    : ['Food and drinks (full board or all-inclusive packages on request)', 'VAT', 'Fuel for motorized water sports', 'Greek port fees, cruising tax and transit log if you cross to Greece', 'Transfers and crew gratuity']);
+// Pricing model per yacht (owner's list): APA yachts, Croatia (all running costs extra), Turkish gulet terms.
+const terms = termsOf(y);
+const apa = terms === 'apa';
+const inc = ({
+  apa: tr ? ['Seçtiğiniz tarihler için yatın tamamı', 'Kaptan ve tam profesyonel mürettebat', 'Nevresim, havlu ve günlük kabin temizliği', 'Yatta listelenen su oyuncakları', 'Yat sigortası']
+    : ['The whole yacht for your dates', 'Captain and a full professional crew', 'Bed linen, towels and daily housekeeping', 'The water toys listed for the yacht', 'Yacht insurance'],
+  croatia: tr ? ['Seçtiğiniz tarihler için yatın tamamı', 'Kaptan ve mürettebat', 'Nevresim ve havlular', 'Yat sigortası']
+    : ['The whole yacht for your dates', 'Captain and crew', 'Bed linen and towels', 'Yacht insurance'],
+  gulet: tr ? ['Yatın tamamı ve mürettebat', 'Normal seyir için yakıt', 'Türk sularında liman ücretleri', 'Yat sigortası', 'Nevresim, havlu ve günlük temizlik', 'Listelenen motorsuz su oyuncakları']
+    : ['The whole yacht and her crew', 'Fuel for normal cruising', 'Harbor fees in Turkish waters', 'Yacht insurance', 'Bed linen, towels and daily cleaning', 'The non-motorized water toys listed'],
+})[terms];
+const exc = ({
+  apa: tr ? ['APA (genellikle kiralama bedelinin %25–35’i): yiyecek, içecek, yakıt, liman ve marina ücretleri', 'Geçerli olduğu durumlarda KDV', 'Mürettebat bahşişi (genellikle %10–15)', 'Transferler; Yunan sularında seyir vergisi']
+    : ['APA (usually 25 to 35 percent of the charter fee) for food, drinks, fuel, port and marina fees', 'VAT where applicable', 'Crew gratuity (customarily 10 to 15 percent)', 'Transfers, and Greek cruising tax in Greek waters'],
+  croatia: tr ? ['Yakıt', 'Yiyecek ve içecek', 'Marina ve liman ücretleri', 'Turist vergisi ve son temizlik', 'Transferler ve mürettebat bahşişi']
+    : ['Fuel', 'Food and drinks', 'Marina and port fees', 'Tourist tax and final cleaning', 'Transfers and crew gratuity'],
+  gulet: tr ? ['Yiyecek ve içecek (tam pansiyon veya her şey dahil paket istenebilir)', 'KDV', 'Motorlu su sporları için yakıt', 'Yunanistan’a geçişte liman ücretleri, seyir vergisi ve transit log', 'Transferler ve mürettebat bahşişi']
+    : ['Food and drinks (full board or all-inclusive packages on request)', 'VAT', 'Fuel for motorized water sports', 'Greek port fees, cruising tax and transit log if you cross to Greece', 'Transfers and crew gratuity'],
+})[terms];
 
 const per = y.price && (tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per);
 const rates: [string, string, string][] = tr
@@ -66,13 +70,13 @@ const specs = (tr
 
 const faq: [string, string][] = tr ? [
   [`${y.name} kaç misafir alır?`, `${y.name}${y.guests ? `, ${y.cabins} kabinde ${y.guests} misafire kadar` : `, ${y.cabins} kabiniyle`} konaklama sunar${plan ? ` (${plan})` : ''}. Gündüz kullanımı için daha fazla misafir mümkün olabilir; danışmanınıza sorun.`],
-  [`${y.name} kiralamanın maliyeti nedir?`, `${y.price ? `Fiyatlar ${eur(y.price.eur)}’den başlar (${per === 'hafta' ? 'haftalık' : 'günlük'}, yatın tamamı için, kişi başı değil). ` : 'Fiyat tarihlerinize göre verilir. '}${apa ? 'Bunun üzerine yiyecek, içecek, yakıt ve liman ücretleri için APA eklenir.' : 'Yiyecek, içecek ve KDV ayrıca fiyatlandırılır.'} Kesin rakam teklifinizde yazar.`],
+  [`${y.name} kiralamanın maliyeti nedir?`, `${y.price ? `Fiyatlar ${eur(y.price.eur)}’den başlar (${per === 'hafta' ? 'haftalık' : 'günlük'}, yatın tamamı için, kişi başı değil). ` : 'Fiyat tarihlerinize göre verilir. '}${apa ? 'Bunun üzerine yiyecek, içecek, yakıt ve liman ücretleri için APA eklenir.' : terms === 'croatia' ? 'Yakıt, yiyecek, içecek ve marina ücretleri dahil tüm masraflar ayrıca ve her biri kendi ücretiyle faturalanır.' : 'Yiyecek, içecek ve KDV ayrıca fiyatlandırılır.'} Kesin rakam teklifinizde yazar.`],
   [`${y.name} nereden kalkar?`, port ? `${y.name}, ${loc(port)} konuşludur. Tek yön rotalar ve farklı limanlardan biniş, ek bir transfer ücretiyle çoğu zaman mümkündür.` : 'Kalkış limanı tarihlerinize göre belirlenir.'],
   ...(y.region === 'turkey' ? [['Yunan adalarına gidebilir miyiz?', 'Evet. Bodrum, Marmaris ve Fethiye’den Onikiadalar kısa bir mesafededir. Pasaport, Yunan seyir vergisi ve transit log gerekir; tüm işlemleri biz ayarlarız.'] as [string, string]] : []),
   ['Tek kabin kiralayabilir miyiz?', `Hayır. ${y.name} yalnızca bütün olarak, özel kiralanır; yat bütünüyle sizin grubunuza aittir.`],
 ] : [
   [`How many guests can ${y.name} take?`, `${y.name} sleeps ${y.guests ? `up to ${y.guests} guests in ${y.cabins} cabins` : `guests in ${y.cabins} cabins`}${plan ? ` (${plan})` : ''}. More guests may be possible for day use; ask your broker.`],
-  [`How much does it cost to charter ${y.name}?`, `${y.price ? `Rates start from ${eur(y.price.eur)} per ${per} for the whole yacht, not per person. ` : 'Rates are quoted for your dates. '}${apa ? 'An APA is added on top for food, drinks, fuel and port fees.' : 'Food, drinks and VAT are priced separately.'} Your written offer shows the exact figure.`],
+  [`How much does it cost to charter ${y.name}?`, `${y.price ? `Rates start from ${eur(y.price.eur)} per ${per} for the whole yacht, not per person. ` : 'Rates are quoted for your dates. '}${apa ? 'An APA is added on top for food, drinks, fuel and port fees.' : terms === 'croatia' ? 'All running costs, including fuel, food, drinks and marina fees, are billed separately, each at its own rate.' : 'Food, drinks and VAT are priced separately.'} Your written offer shows the exact figure.`],
   [`Where does ${y.name} start from?`, port ? `${y.name} is based in ${port}. One-way routes and embarkation from other ports are often possible for a delivery fee.` : 'The embarkation port depends on your dates.'],
   ...(y.region === 'turkey' ? [['Can we sail to the Greek islands?', 'Yes. From Bodrum, Marmaris and Fethiye the Dodecanese are a short hop. You will need passports, the Greek cruising tax and a transit log; we arrange all the formalities.'] as [string, string]] : []),
   ['Can we book a single cabin?', `No. ${y.name} is chartered privately as a whole yacht, so your group has her entirely to itself.`],
@@ -127,7 +131,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 <section class="grid g2 incx">
   <div><h2>{tr ? 'Fiyata dahil' : 'Included'}</h2><ul class="ok">{inc.map((x) => <li>{x}</li>)}</ul></div>
   <div><h2>{tr ? 'Dahil olmayanlar' : 'Not included'}</h2><ul class="no">{exc.map((x) => <li>{x}</li>)}</ul></div>
-  <p class="small mute incn">{tr ? 'Koşullar yattan yata küçük farklar gösterebilir; yazılı teklifiniz nelerin dahil olduğunu tek tek listeler.' : 'Terms vary slightly from yacht to yacht; your written offer lists exactly what is included.'} <a href={tr ? '/tr/apa-nedir/' : '/frequently-asked-questions/'}>{tr ? 'APA nedir?' : 'How the APA works'}</a></p>
+  <p class="small mute incn">{terms === 'croatia' ? (tr ? 'Hırvatistan’da tüm işletme masrafları ayrıca ve her biri kendi ücretiyle faturalanır; yazılı teklifiniz her kalemi tek tek gösterir.' : 'In Croatia every running cost is billed separately, each at its own rate; your written offer itemizes them all.') : (tr ? 'Koşullar yattan yata küçük farklar gösterebilir; yazılı teklifiniz nelerin dahil olduğunu tek tek listeler.' : 'Terms vary slightly from yacht to yacht; your written offer lists exactly what is included.')} {apa && <a href={tr ? '/tr/apa-nedir/' : '/frequently-asked-questions/'}>{tr ? 'APA nedir?' : 'How the APA works'}</a>}</p>
 </section>
 
 <BrokerCard lang={lang} />
