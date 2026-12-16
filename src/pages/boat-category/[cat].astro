@@ -7,9 +7,9 @@ import { yachts } from '../../data/yachts';
 import { site } from '../../data/site';
 export function getStaticPaths() {
   return [
-    { params: { cat: 'luxury-yachts' }, props: { h: 'Our Fleet', t: 'Our Fleet: Hand-Picked Crewed Yachts for Charter', d: 'Browse our hand-picked collection of luxury gulets, motor sailers and motor yachts in Turkey, Greece and Croatia. Every yacht personally inspected.', lede: 'Every yacht in our collection has been inspected by our team in person. Filter by destination, group size or style, or let your broker do the legwork.', types: [] } },
-    { params: { cat: 'gulets' }, props: { h: 'Gulets & Motor Sailers', t: 'Gulet Charter in Turkey: Crewed Gulets & Motor Sailers', d: 'Fully crewed gulets and motor sailers from 20 to 55 meters. Spacious decks, en-suite cabins and private chefs. Get a tailored shortlist within 24 hours.', lede: 'Handsome, unhurried and made for this coast. From intimate four-cabin gulets to 55-meter showpieces, a gulet gives you vast decks, en-suite cabins and a crew that anticipates your every need.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
-    { params: { cat: 'motor-yachts' }, props: { h: 'Motor Yachts & Trawlers', t: 'Motor Yacht Charter in Turkey: Crewed Motor Yachts & Trawlers', d: 'Crewed motor yachts and trawler yachts from 20 to 53 meters in Bodrum, Marmaris, Fethiye and Split. See more islands in less time. Shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a motor yacht turns a three-hour passage into a one-hour hop, with no compromise on comfort.', types: ['Motor Yacht', 'Trawler'] } },
+    { params: { cat: 'luxury-yachts' }, props: { h: 'Our Fleet', t: 'Our Fleet: Hand-Picked Crewed Yachts for Charter', d: 'Browse our hand-picked collection of crewed gulets, motor sailers and motor yachts in Turkey, Greece and Croatia, with honest advice on every yacht.', lede: 'Filter by destination, home port, group size or style, or let your broker do the legwork.', types: [] } },
+    { params: { cat: 'gulets' }, props: { h: 'Gulets & Motor Sailers', t: 'Gulet Charter in Turkey: Crewed Gulets & Motor Sailers', d: 'Fully crewed gulets and motor sailers from 20 to 55 meters. Spacious decks, en-suite cabins and fresh meals cooked on board. Get a tailored shortlist within 24 hours.', lede: 'Handsome, unhurried and made for this coast: from intimate four-cabin gulets to 55-meter showpieces.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
+    { params: { cat: 'motor-yachts' }, props: { h: 'Motor Yachts & Trawlers', t: 'Motor Yacht Charter in Turkey: Crewed Motor Yachts & Trawlers', d: 'Crewed motor yachts and trawler yachts from 20 to 53 meters in Bodrum, Marmaris, Fethiye and Split. See more islands in less time. Shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a three-hour passage becomes a one-hour hop.', types: ['Motor Yacht', 'Trawler'] } },
   ];
 }
 const { h, t, d, lede, types } = Astro.props;
@@ -25,22 +25,30 @@ const schema = [
   <section class="band sand pg-h">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {h}</nav>
-      <h1>{h}</h1>
-      <p class="lede">{lede}</p>
-      <p class="cats">
+      <div class="pg-hr">
+        <div><h1>{h}</h1><p class="lede">{lede}</p></div>
+        <p class="cats">
         <a href="/boat-category/luxury-yachts/" aria-current={Astro.params.cat === 'luxury-yachts' ? 'page' : undefined}>All yachts</a>
         <a href="/boat-category/gulets/" aria-current={Astro.params.cat === 'gulets' ? 'page' : undefined}>Gulets & motor sailers</a>
         <a href="/boat-category/motor-yachts/" aria-current={Astro.params.cat === 'motor-yachts' ? 'page' : undefined}>Motor yachts & trawlers</a>
-      </p>
+        </p>
+      </div>
     </div>
   </section>
-  <section class="band"><div class="wrap"><Fleet list={list} /></div></section>
+  <section class="fl-b"><div class="wrap"><Fleet list={list} /></div></section>
   <LongTail topic={({ 'luxury-yachts': 'fleet', gulets: 'gulets', 'motor-yachts': 'motor' } as const)[Astro.params.cat as 'gulets']} />
   <CtaBand img="turkey" />
 </Base>
 <style>
-.pg-h { padding-block: clamp(40px, 6vw, 80px); }
-.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
-.cats a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; }
+.pg-h { padding-block: 22px 20px; border-bottom: 1px solid var(--line); }
+.pg-hr { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; margin-top: 8px; }
+.pg-h .crumbs { font-size: 13px; }
+.pg-h h1 { font-size: clamp(30px, 3.2vw, 40px); margin: 0; line-height: 1.1; }
+.pg-h h1 small { font: 500 15px var(--sans, inherit); color: var(--mute); margin-left: 10px; letter-spacing: 0; }
+.pg-h .lede { font-size: 16px; margin: 6px 0 0; max-width: 62ch; color: var(--mute); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.cats a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; }
 .cats a[aria-current] { background: var(--deep); color: #fff; border-color: var(--deep); }
+@media (max-width: 600px) { .pg-h .lede { display: none; } .cats a { padding: 7px 12px; font-size: 13px; } }
+.fl-b { padding-block: 22px clamp(48px, 6vw, 80px); }
 </style>

@@ -7,9 +7,9 @@ import { site } from '../../../data/site';
 import { boatUrl } from '../../../i18n';
 export function getStaticPaths() {
   return [
-    { params: { cat: 'luks-yatlar' }, props: { h: 'Filomuz', t: 'Filomuz: Özenle Seçilmiş Mürettebatlı Kiralık Yatlar', d: 'Türkiye, Yunanistan ve Hırvatistan’da özenle seçilmiş lüks gulet, motor sailer ve motor yat koleksiyonumuz. Her yat ekibimizce yerinde incelendi.', lede: 'Koleksiyonumuzdaki her yat ekibimiz tarafından yerinde incelendi. Destinasyon, grup büyüklüğü veya tipe göre filtreleyin ya da işi danışmanınıza bırakın.', types: [] as string[] } },
-    { params: { cat: 'guletler' }, props: { h: 'Guletler ve Motor Sailer’lar', t: 'Gulet Kiralama: Mürettebatlı Guletler ve Motor Sailer’lar', d: '20 ile 55 metre arası tam mürettebatlı guletler ve motor sailer’lar. Geniş güverteler, kabin içi banyolar ve özel aşçılar. 24 saatte kişiye özel teklif.', lede: 'Zarif, telaşsız ve bu kıyılar için yapılmış. Dört kabinli samimi guletlerden 55 metrelik başyapıtlara kadar; uçsuz güverteler, banyolu kabinler ve her ihtiyacınızı önceden sezen bir mürettebat.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
-    { params: { cat: 'motor-yatlar' }, props: { h: 'Motor Yatlar ve Trawler’lar', t: 'Motor Yat Kiralama: Mürettebatlı Motor Yatlar ve Trawler’lar', d: 'Bodrum, Marmaris, Fethiye ve Split’te 20 ile 53 metre arası mürettebatlı motor yatlar ve trawler’lar. Daha kısa sürede daha çok ada. 24 saatte kişiye özel teklif.', lede: 'Daha çok yer görmek isteyenler için: motor yat, üç saatlik bir seyri bir saate indirir, konfordan hiç ödün vermeden.', types: ['Motor Yacht', 'Trawler'] } },
+    { params: { cat: 'luks-yatlar' }, props: { h: 'Filomuz', t: 'Filomuz: Özenle Seçilmiş Mürettebatlı Kiralık Yatlar', d: 'Türkiye, Yunanistan ve Hırvatistan’da özenle seçilmiş lüks gulet, motor sailer ve motor yat koleksiyonumuz. Her yat için dürüst tavsiye.', lede: 'Destinasyon, liman, grup büyüklüğü veya tipe göre filtreleyin ya da işi danışmanınıza bırakın.', types: [] as string[] } },
+    { params: { cat: 'guletler' }, props: { h: 'Guletler ve Motor Sailer’lar', t: 'Gulet Kiralama: Mürettebatlı Guletler ve Motor Sailer’lar', d: '20 ile 55 metre arası tam mürettebatlı guletler ve motor sailer’lar. Geniş güverteler, kabin içi banyolar ve teknede pişen taze yemekler. 24 saatte kişiye özel teklif.', lede: 'Zarif, telaşsız ve bu kıyılar için yapılmış: dört kabinli samimi guletlerden 55 metrelik başyapıtlara.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
+    { params: { cat: 'motor-yatlar' }, props: { h: 'Motor Yatlar ve Trawler’lar', t: 'Motor Yat Kiralama: Mürettebatlı Motor Yatlar ve Trawler’lar', d: 'Bodrum, Marmaris, Fethiye ve Split’te 20 ile 53 metre arası mürettebatlı motor yatlar ve trawler’lar. Daha kısa sürede daha çok ada. 24 saatte kişiye özel teklif.', lede: 'Daha çok yer görmek isteyenler için: üç saatlik seyir bir saate iner.', types: ['Motor Yacht', 'Trawler'] } },
   ];
 }
 const { h, t, d, lede, types } = Astro.props;
@@ -25,21 +25,29 @@ const schema = [
   <section class="band sand pg-h">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/tr/">Ana sayfa</a> / {h}</nav>
-      <h1>{h}</h1>
-      <p class="lede">{lede}</p>
-      <p class="cats">
+      <div class="pg-hr">
+        <div><h1>{h}</h1><p class="lede">{lede}</p></div>
+        <p class="cats">
         <a href="/tr/boat-category/luks-yatlar/" aria-current={Astro.params.cat === 'luks-yatlar' ? 'page' : undefined}>Tüm yatlar</a>
         <a href="/tr/boat-category/guletler/" aria-current={Astro.params.cat === 'guletler' ? 'page' : undefined}>Guletler ve motor sailer’lar</a>
         <a href="/tr/boat-category/motor-yatlar/" aria-current={Astro.params.cat === 'motor-yatlar' ? 'page' : undefined}>Motor yatlar ve trawler’lar</a>
-      </p>
+        </p>
+      </div>
     </div>
   </section>
-  <section class="band"><div class="wrap"><Fleet list={list} lang="tr" /></div></section>
+  <section class="fl-b"><div class="wrap"><Fleet list={list} lang="tr" /></div></section>
   <CtaBand lang="tr" img="turkey" />
 </Base>
 <style>
-.pg-h { padding-block: clamp(40px, 6vw, 80px); }
-.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
-.cats a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 15px; }
+.pg-h { padding-block: 22px 20px; border-bottom: 1px solid var(--line); }
+.pg-hr { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; margin-top: 8px; }
+.pg-h .crumbs { font-size: 13px; }
+.pg-h h1 { font-size: clamp(30px, 3.2vw, 40px); margin: 0; line-height: 1.1; }
+.pg-h h1 small { font: 500 15px var(--sans, inherit); color: var(--mute); margin-left: 10px; letter-spacing: 0; }
+.pg-h .lede { font-size: 16px; margin: 6px 0 0; max-width: 62ch; color: var(--mute); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.cats a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; }
 .cats a[aria-current] { background: var(--deep); color: #fff; border-color: var(--deep); }
+@media (max-width: 600px) { .pg-h .lede { display: none; } .cats a { padding: 7px 12px; font-size: 13px; } }
+.fl-b { padding-block: 22px clamp(48px, 6vw, 80px); }
 </style>

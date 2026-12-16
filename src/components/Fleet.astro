@@ -52,6 +52,7 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
 .flt label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
 .flt select { font: 16px var(--sans); min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-width: 170px; }
 .flt p { margin: 0 0 12px auto; }
+@media (max-width: 600px) { .flt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; } .flt select { min-width: 0; width: 100%; min-height: 42px; font-size: 15px; } .flt label { font-size: 13px; } .flt p { grid-column: 1 / -1; margin: 0; } }
 :global(.yc[hidden]) { display: none !important; }
 .none { margin-top: 20px; }
 </style>
