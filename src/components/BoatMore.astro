@@ -6,6 +6,7 @@ import { ft } from '../data/yachts';
 import { photos, REMOTE } from '../data/photos';
 import { gallery } from '../data/gallery';
 import { yachtAlt } from '../data/alt';
+import { onlyReachable } from '../data/reach';
 import { termsOf, customTerms } from '../data/terms';
 import { tt, portTr, regionTr, loc } from '../data/tr';
 import { ui, L, type Lang } from '../i18n';
@@ -22,7 +23,7 @@ const plan = cabinPlan ?? y.cabinPlan;
 const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 
 // Photos: existing hero set first, then the wider gallery, no duplicates, max 12.
-const pics = [...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])].slice(0, 12);
+const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
 
 // Pricing model per yacht (owner's list): APA yachts, Croatia (all running costs extra), Turkish gulet terms.
 const terms = termsOf(y);
