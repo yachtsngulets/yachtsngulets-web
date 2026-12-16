@@ -6,7 +6,7 @@ import type { Yacht } from './yachts';
 export const apaSlugs = new Set([
   'carpe-diem-v', 'dragon-fly', 'good-life', 'virtuoso', 'aegean-schatz', 'mar-mar', 'coral', 'oguz-khan', 'meira',
   'all-about-u-2', 'queen-of-makri', 'boa-kingdom', 'canaria', 'calm-down', 'archsea', 'deep-water', 'tanway', 'ariela',
-  'sanref-falcon-115', 'go', 'rem', 'tersane-8',
+  'sanref-falcon-115', 'go', 'rem', 'tersane-8', 'puravida',
 ]);
 export type Terms = 'apa' | 'croatia' | 'gulet';
 export const termsOf = (y: Pick<Yacht, 'slug' | 'region'>): Terms => (y.region === 'croatia' ? 'croatia' : apaSlugs.has(y.slug) ? 'apa' : 'gulet');

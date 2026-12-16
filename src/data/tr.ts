@@ -5,12 +5,14 @@ import { pruvaTr } from './fleet-pruva';
 import { ebTr } from './fleet-eblue';
 import { hrTr } from './fleet-hr';
 import { sandaTr } from './fleet-sanda';
+import { barbarosTr } from './fleet-barbaros';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
   ...pruvaTr,
   ...ebTr,
   ...hrTr,
   ...sandaTr,
+  ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
@@ -157,4 +159,15 @@ Object.assign(termTr, {
   '500 HP MAN engine': '500 HP MAN motor',
   'Beach towels': 'Plaj havluları',
   '460 HP Iveco engine': '460 HP Iveco motor',
+});
+Object.assign(termTr, {
+  'Built in 2025': '2025 yapımı',
+  'Twin Volvo Penta D8 engines (1,200 HP)': '2 x Volvo Penta D8 motor (toplam 1.200 HP)',
+  'Cruises at 15 knots, up to 25': '15 knot seyir, 25 knot azami hız',
+  'Burmese teak decks': 'Birmanya tiki güverte',
+  'Swim platform': 'Yüzme platformu',
+  'Deck sound system': 'Güverte ses sistemi',
+  'Smart TV': 'Akıllı TV',
+  'Laundry': 'Çamaşır makinesi',
+  'Up to 8 guests on day charters': 'Günlük turlarda 8 misafire kadar',
 });
