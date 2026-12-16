@@ -10,6 +10,7 @@ export type Yacht = {
   price: { eur: number; per: 'week' | 'day' } | null;
   port: string | null; region: 'turkey' | 'greece' | 'croatia';
   cabinPlan?: string; toys?: string[]; amenities?: string[];
+  seasons?: [number, number, number]; // owner-confirmed rates: low (May, Oct), mid (Jun, Sep), high (Jul, Aug), same unit as price.per
   tagline: string; featured?: boolean; tone: number;
 };
 const Y: Yacht[] = [
@@ -111,7 +112,9 @@ const Y: Yacht[] = [
     tagline: 'Nimble and private, the easiest way to treat a small family to a week of island-hopping.', tone: 1 },
 ];
 // Owner-supplied corrections on top of the generated list (Pruva 2027 calendar, Dec 2026).
-const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per: 'day' } } };
+const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per: 'day' } },
+  smyrna: { price: { eur: 2000, per: 'day' }, seasons: [2000, 2500, 3200] }, // owner, 2026-12-16
+};
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);

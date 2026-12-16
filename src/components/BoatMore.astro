@@ -45,9 +45,11 @@ const exc = ({
 })[terms];
 
 const per = y.price && (tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per);
+const sz = y.seasons;
+const rv = (k: 0 | 1 | 2) => (sz ? (tr ? `${eur(sz[k])} / ${per}` : `${eur(sz[k])} / ${per}`) : k === 0 ? (y.price ? (tr ? `${eur(y.price.eur)}’den başlayan / ${per}` : `From ${eur(y.price.eur)} / ${per}`) : (tr ? 'Sorunuz' : 'On request')) : (tr ? 'Tarihlerinize göre fiyatlandırılır' : 'Quoted for your dates'));
 const rates: [string, string, string][] = tr
-  ? [['Düşük sezon', 'Mayıs, Ekim', y.price ? `${eur(y.price.eur)}’den başlayan / ${per}` : 'Sorunuz'], ['Orta sezon', 'Haziran, Eylül', 'Tarihlerinize göre fiyatlandırılır'], ['Yüksek sezon', 'Temmuz, Ağustos', 'Tarihlerinize göre fiyatlandırılır']]
-  : [['Low season', 'May, October', y.price ? `From ${eur(y.price.eur)} / ${per}` : 'On request'], ['Mid season', 'June, September', 'Quoted for your dates'], ['High season', 'July, August', 'Quoted for your dates']];
+  ? [['Düşük sezon', 'Mayıs, Ekim', rv(0)], ['Orta sezon', 'Haziran, Eylül', rv(1)], ['Yüksek sezon', 'Temmuz, Ağustos', rv(2)]]
+  : [['Low season', 'May, October', rv(0)], ['Mid season', 'June, September', rv(1)], ['High season', 'July, August', rv(2)]];
 
 const g = y.guests ?? 0;
 const best: string[] = [];
