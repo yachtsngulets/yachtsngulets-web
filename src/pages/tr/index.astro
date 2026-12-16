@@ -98,8 +98,8 @@ const steps = [
         <a href="/tr/rotalar/" class="btn btn-ghost">Tüm rotalar</a>
       </div>
       <div class="grid g3">
-        {itineraries.map((it) => { const r = itinTr[it.slug]; return (
-          <a class="itc" href={`/tr/rotalar/${it.slug}/`}>
+        {itineraries.slice(0, 3).map((it) => { const r = itinTr[it.slug]; return (
+          <a class="itc" href={it.trUrl}>
             <span class="small mute">{it.nights} gece · {r.from} – {r.to}</span>
             <h3>{r.name}</h3>
             <p>{r.lede}</p>

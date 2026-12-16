@@ -1,5 +1,6 @@
 // English (default, no prefix) and Turkish (/tr/). Turkish URLs keep the old site's Turkish slugs.
 import type { Yacht } from './data/yachts';
+import { routes, routePath } from './data/routes';
 export type Lang = 'en' | 'tr';
 
 // EN path -> TR path for every page that exists in both languages.
@@ -25,6 +26,8 @@ const pairs: [string, string][] = [
   ['/sitemap/', '/tr/site-haritasi/'],
   ['/travel-and-yacht-agency-cooperation-with-mirya-yachting/', '/tr/travel-and-yacht-agency-cooperation-with-mirya-yachting/'],
 ];
+// every itinerary, including those kept at legacy URLs
+pairs.push(...routes.map((r) => [routePath(r), routePath(r, 'tr')] as [string, string]));
 export const trPath = Object.fromEntries(pairs) as Record<string, string>;
 const enPath = Object.fromEntries(pairs.map(([a, b]) => [b, a])) as Record<string, string>;
 

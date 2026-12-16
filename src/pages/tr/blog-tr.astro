@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { destTr, itinTr } from '../../data/tr';
+import { destTr } from '../../data/tr';
+import { routes, routePath } from '../../data/routes';
 import { trPosts } from '../../data/articles-tr';
 const links: [string, string, string][] = [
   ...trPosts.map((p) => [`/tr/${p.slug}/`, p.title, p.excerpt] as [string, string, string]),
   ['/tr/apa-nedir/', 'APA nedir?', 'Yat kiralamada avans erzak bedeli nasıl işler, nelere harcanır, nasıl iade edilir.'],
   ...Object.values(destTr).map((d) => [d.path, d.h1, d.desc] as [string, string, string]),
-  ...Object.entries(itinTr).map(([s, r]) => [`/tr/rotalar/${s}/`, r.name, r.lede] as [string, string, string]),
+  ...routes.map((r) => [routePath(r, 'tr'), r.name[1], r.lede[1]] as [string, string, string]),
   ['/tr/sikca-sorulan-sorular/', 'Sıkça sorulan sorular', 'Rezervasyon, ödeme, uçuşlar ve beslenme tercihleri hakkında net yanıtlar.'],
 ];
 ---

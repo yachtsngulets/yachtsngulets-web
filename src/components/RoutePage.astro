@@ -1,0 +1,186 @@
+---
+// Shared EN/TR itinerary page (layout modeled on the owner's ebluecruise.com route pages, in Mirya colors).
+import Base from '../layouts/Base.astro';
+import Fleet from './Fleet.astro';
+import BrokerCard from './BrokerCard.astro';
+import CtaBand from './CtaBand.astro';
+import { routes, routePath, routeMap, stopsOf, placeName, t, type Route } from '../data/routes';
+import { yachts } from '../data/yachts';
+import { site } from '../data/site';
+import { L, ui, type Lang } from '../i18n';
+interface Props { r: Route; lang?: Lang }
+const { r, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const name = t(r.name, lang);
+const from = t(r.from, lang), to = t(r.to, lang);
+const h1 = tr ? `${name} ${r.region === 'turkey' ? 'Mavi Yolculuğu' : 'Yat Kiralama Rotası'}` : `${name} ${r.region === 'turkey' ? 'Blue Cruise' : 'Yacht Charter'}`;
+const regionName = tr ? { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' }[r.region] : { turkey: 'Turkey', greece: 'Greece', croatia: 'Croatia' }[r.region];
+const title = tr
+  ? `${name}: 7 Gece ${r.oneway ? 'Tek Yön' : 'Gidiş Dönüş'} ${r.region === 'turkey' ? 'Mavi Yolculuk' : 'Yat'} Rotası`
+  : `${name}: 7-Night ${r.oneway ? 'One-Way' : 'Round-Trip'} ${r.region === 'turkey' ? 'Gulet & Yacht' : 'Yacht Charter'} Itinerary`;
+const desc = t(r.lede, lang);
+const quote = `${L(lang, '/request-a-quote/')}?route=${encodeURIComponent(name)}`;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent((tr ? 'Merhaba, şu rota ile ilgileniyorum: ' : 'Hello, I am interested in this itinerary: ') + name)}`;
+const stops = stopsOf(r);
+const ports = r.port === 'Göcek' || r.port === 'Fethiye' ? ['Fethiye', 'Göcek'] : r.port === 'Bozburun' ? ['Marmaris', 'Bozburun'] : [r.port];
+const fit = (r.region === 'croatia' ? yachts.filter((y) => y.region === 'croatia')
+  : r.region === 'greece' && (r.port === 'Kos' || r.port === 'Rhodes') ? yachts.filter((y) => y.region === 'greece' || y.port === 'Bodrum')
+  : yachts.filter((y) => y.region === 'turkey' && ports.includes(y.port ?? ''))).slice(0, 6);
+const portQ = r.region === 'croatia' ? 'Split' : ports.join(',');
+const more = routes.filter((x) => x.port === r.port && x.id !== r.id);
+const moreAlt = more.length ? more : routes.filter((x) => x.region === r.region && x.id !== r.id).slice(0, 4);
+const trust = tr
+  ? [['TÜRSAB belgeli', 'Belge no. 11615'], ['2011’den beri', '15 sezonluk deneyim'], ['Yerinde incelenmiş yatlar', 'Her yatı ekibimiz bizzat kontrol etti'], ['24 saatte yanıt', 'Kişisel danışmanınızdan']]
+  : [['TÜRSAB licensed', 'Licence No. 11615'], ['Since 2011', 'Fifteen seasons on these coasts'], ['Inspected yachts', 'Every yacht personally checked'], ['Reply in 24 hours', 'From your personal broker']];
+const icons = [
+  '<path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  '<path d="M3 12l5 5L21 4"/>',
+  '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+];
+const facts: [string, string, string][] = tr
+  ? [['Süre', '7 gece / 8 gün', 'moon'], ['Rota tipi', r.oneway ? 'Tek yön' : 'Gidiş dönüş', 'arrow'], ['Biniş', `${from}, öğleden sonra`, 'pin'], ['İniş', `${to}, sabah`, 'flag']]
+  : [['Duration', '7 nights / 8 days', 'moon'], ['Route type', r.oneway ? 'One way' : 'Round trip', 'arrow'], ['Embarkation', `${from}, afternoon`, 'pin'], ['Disembarkation', `${to}, morning`, 'flag']];
+const fi: Record<string, string> = {
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  pin: '<path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  flag: '<path d="M5 21V4h11l-1.5 4L16 12H5"/>',
+};
+const url = `${site.url}${routePath(r, lang)}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'TouristTrip', name: h1, description: desc, inLanguage: lang, url, provider: { '@id': `${site.url}/#org` },
+    itinerary: { '@type': 'ItemList', itemListElement: r.days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: tr ? d[2] : d[1], description: tr ? d[4] : d[3] } })) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: tr ? 'Ana sayfa' : 'Home', item: `${site.url}${L(lang, '/')}` },
+    { '@type': 'ListItem', position: 2, name: tr ? 'Rotalar' : 'Itineraries', item: `${site.url}${L(lang, '/routes/')}` },
+    { '@type': 'ListItem', position: 3, name, item: url }] },
+];
+---
+<Base lang={lang} title={title} description={desc} schema={schema}>
+  <header class="rh">
+    <div class="wrap rh-g">
+      <div class="rh-t">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={L(lang, '/')}>{ui[lang].home}</a> / <a href={L(lang, '/routes/')}>{tr ? 'Rotalar' : 'Itineraries'}</a> / <a href={`${L(lang, '/routes/')}#${r.port.toLowerCase().replace('ö', 'o')}`}>{tr && r.port === 'Kos' ? 'İstanköy' : tr && r.port === 'Rhodes' ? 'Rodos' : r.port}</a> / {name}</nav>
+        <p class="rh-e">{tr ? `Örnek rota · ${regionName}` : `Sample itinerary · ${regionName}`}</p>
+        <h1>{h1}</h1>
+        <p class="rh-l">{desc}</p>
+        <p class="rh-b"><b>{tr ? 'Kimler için ideal:' : 'Best for:'}</b> {t(r.best, lang)}</p>
+      </div>
+      <div class="rh-m">
+        <a href={routeMap(r, lang)} class="rh-map" target="_blank" rel="noopener"><img src={routeMap(r, lang)} width="800" height="560" alt={tr ? `${name} rotasının haritası: ${stops.map((s) => placeName(s, 'tr')).filter((v, i, a) => a.indexOf(v) === i).join(', ')}` : `Map of the ${name} itinerary: ${stops.map((s) => placeName(s)).filter((v, i, a) => a.indexOf(v) === i).join(', ')}`} loading="eager" /></a>
+        <a class="btn btn-cta rh-btn" href={quote}>{tr ? 'Bu rota için teklif alın' : 'Get a quote for this route'}</a>
+        <a class="btn rh-ghost" href="#yachts">{tr ? 'Bu rotaya uygun yatlar' : 'Yachts for this route'}</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="rf">{facts.map(([k, v, ic]) => <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={fi[ic]} /><span><small>{k}</small><b>{v}</b></span></li>)}</ul>
+      <ul class="rchips">{r.days.map((d, i) => <li><a href={`#day-${i + 1}`}>{tr ? `${i + 1}. gün: ${d[2]}` : `Day ${i + 1}: ${d[1]}`}</a></li>)}</ul>
+    </div>
+  </header>
+  <div class="rtrust"><ul class="wrap">{trust.map(([a, b], i) => <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[i]} /><span><b>{a}</b><small>{b}</small></span></li>)}</ul></div>
+
+  <section class="band rb"><div class="wrap rb-g">
+    <div>
+      <h2>{tr ? 'Gün gün rota' : 'Day-by-day itinerary'}</h2>
+      <ol class="rdays">{r.days.map((d, i) => (
+        <li id={`day-${i + 1}`}><span class="rn" aria-hidden="true">{i + 1}</span><div class="rc"><h3>{tr ? `${i + 1}. gün: ${d[2]}` : `Day ${i + 1}: ${d[1]}`}</h3><p>{tr ? d[4] : d[3]}</p></div></li>
+      ))}</ol>
+      <p class="rnote">{tr
+        ? 'Bu bir örnek plandır. Kaptanınız her günü rüzgâra, hava durumuna ve grubunuzun isteklerine göre ayarlar; Yunan adalarını içeren rotalarda giriş ve çıkış işlemleri ayrıca planlanır.'
+        : 'This is a sample plan. Your captain shapes each day around the wind, the weather and what your group feels like doing; routes that include the Greek islands also allow time for entry and exit formalities.'}</p>
+    </div>
+    <aside class="ra">
+      <form class="rs" action={L(lang, '/boat-category/luxury-yachts/')} method="get">
+        <p class="rs-h">{tr ? 'Yatınızı bulun' : 'Find your yacht'}</p>
+        <p class="small mute">{tr ? 'Mürettebatlı özel gulet ve yatlar, net fiyatlarla.' : 'Private crewed gulets and yachts, with clear pricing.'}</p>
+        <input type="hidden" name="port" value={portQ} />
+        <label>{tr ? 'Tekne tipi' : 'Boat type'}<select name="type"><option value="">{tr ? 'Tümü' : 'Any boat'}</option><option value="Luxury Gulet">{tr ? 'Lüks gulet' : 'Luxury gulet'}</option><option value="Gulet">Gulet</option><option value="Motor Sailer">{tr ? 'Motorsailer' : 'Motor sailer'}</option><option value="Motor Yacht">{tr ? 'Motoryat' : 'Motor yacht'}</option></select></label>
+        <button class="btn btn-cta" type="submit">{tr ? `${r.port === 'Kos' ? 'İstanköy' : r.port === 'Rhodes' ? 'Rodos' : r.port} yatlarını görün` : `See yachts for ${r.port}`}</button>
+      </form>
+      <BrokerCard lang={lang} compact />
+      <a class="btn btn-wa ra-wa" href={wa} target="_blank" rel="noopener">{tr ? 'WhatsApp’tan sorun' : 'Ask on WhatsApp'}</a>
+    </aside>
+  </div></section>
+
+  <section class="band sand" id="yachts"><div class="wrap">
+    <div class="head"><div><span class="eyebrow">{tr ? 'Filomuzdan' : 'From our fleet'}</span><h2>{tr ? `${name} rotasına uygun yatlar` : `Yachts for the ${name} route`}</h2></div><a class="btn btn-cta" href={quote}>{tr ? 'Bu rotayı planlayın' : 'Plan this route'}</a></div>
+    {fit.length ? <Fleet list={fit} filters={false} lang={lang} /> : <p>{tr ? 'Bu bölgedeki yatları talebe göre ayarlıyoruz.' : 'Yachts for this area are arranged on request.'} <a href={quote}>{tr ? 'Bize yazın' : 'Ask your broker'}</a></p>}
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>{more.length ? (tr ? `${r.port === 'Kos' ? 'İstanköy' : r.port === 'Rhodes' ? 'Rodos' : r.port} çıkışlı diğer rotalar` : `More routes from ${r.port}`) : (tr ? 'Diğer rotalar' : 'More itineraries')}</h2>
+    <div class="rmore">{moreAlt.map((x) => (
+      <a href={routePath(x, lang)}><span class="small mute">{tr ? (x.oneway ? '7 gece · tek yön' : '7 gece · gidiş dönüş') : (x.oneway ? '7 nights · one way' : '7 nights · round trip')}</span><b>{t(x.name, lang)}</b><span class="more">{tr ? 'Gün gün planı görün →' : 'See the day-by-day plan →'}</span></a>
+    ))}</div>
+    <p><a href={L(lang, '/routes/')}>{tr ? 'Tüm rotalar' : 'All itineraries'}</a></p>
+  </div></section>
+  <CtaBand lang={lang} img={r.region === 'croatia' ? 'croatia' : r.region === 'greece' ? 'greece' : 'turkey'} />
+</Base>
+<style>
+.rh { background: linear-gradient(150deg, var(--deep) 0%, #0f3a4f 55%, #13505f 100%); color: #d6e4ea; padding: 26px 0 28px; }
+.rh .crumbs { font-size: 13.5px; color: #9fb9c4; margin: 0 0 22px; }
+.rh .crumbs a { color: #cfe0e6; }
+.rh-g { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; }
+.rh-e { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 8px; }
+.rh h1 { color: #fff; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; margin: 0 0 16px; }
+.rh-l { font-size: 17.5px; line-height: 1.6; margin: 0 0 14px; }
+.rh-b { font-size: 15px; color: #b5cbd3; margin: 0; }
+.rh-b b { color: #fff; }
+.rh-m { display: grid; gap: 12px; }
+.rh-map { display: block; border-radius: 16px; overflow: hidden; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.rh-map img { display: block; width: 100%; height: auto; }
+.rh-btn, .rh-ghost { width: 100%; justify-content: center; text-align: center; }
+.rh-ghost { border: 2px solid rgba(255,255,255,.75); color: #fff; background: transparent; }
+.rh-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+.rf { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rf li { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 14px 16px; }
+.rf svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rf small { display: block; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #9fb9c4; }
+.rf b { color: #fff; font-size: 15.5px; }
+.rchips { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rchips a { display: inline-block; font-size: 13px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.1); color: #e3eef2; text-decoration: none; }
+.rchips a:hover { background: rgba(255,255,255,.2); color: #fff; }
+.rtrust { background: #fff; border-bottom: 1px solid var(--line); }
+.rtrust ul { list-style: none; margin: 0 auto; padding-block: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.rtrust li { display: flex; gap: 10px; align-items: center; }
+.rtrust svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--coral, #F2694A); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rtrust b { display: block; font-size: 14.5px; color: var(--ink); }
+.rtrust small { font-size: 12.5px; color: var(--mute); }
+.rb { background: var(--sand); }
+.rb-g { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+.rdays { list-style: none; margin: 24px 0 0; padding: 0; position: relative; }
+.rdays::before { content: ''; position: absolute; left: 17px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--gold), var(--sea)); }
+.rdays li { position: relative; display: flex; gap: 18px; margin-bottom: 18px; scroll-margin-top: 130px; }
+.rn { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--sand); }
+.rc { flex: 1; background: #fff; border-radius: 16px; padding: 20px 24px; box-shadow: 0 2px 10px rgba(11,43,60,.06); }
+.rc h3 { margin: 0 0 6px; font-size: 22px; color: var(--deep); }
+.rc p { margin: 0; color: var(--mute); line-height: 1.65; }
+.rnote { font-size: 14.5px; color: var(--mute); margin: 8px 0 0 54px; }
+.ra { position: sticky; top: 120px; display: grid; gap: 16px; }
+.rs { background: #fff; border-radius: 16px; padding: 22px; display: grid; gap: 10px; box-shadow: 0 2px 10px rgba(11,43,60,.06); }
+.rs-h { font: 600 24px/1.2 var(--serif); margin: 0; color: var(--deep); }
+.rs .small { margin: 0 0 4px; }
+.rs label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.rs select { font: inherit; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--sand); }
+.ra-wa { background: #1fa855; color: #fff; justify-content: center; }
+.ra-wa:hover { background: #178a45; color: #fff; }
+.rmore { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; margin: 18px 0; }
+.rmore a { display: grid; gap: 6px; padding: 20px; border-radius: 14px; background: var(--sand); color: var(--ink); text-decoration: none; border-top: 3px solid var(--sea); }
+.rmore a:hover { background: var(--sand2); color: var(--ink); }
+.rmore b { font: 600 21px/1.2 var(--serif); }
+.rmore .more { color: var(--sea-d); font-weight: 600; font-size: 14.5px; }
+@media (max-width: 980px) {
+  .rh-g, .rb-g { grid-template-columns: 1fr; }
+  .ra { position: static; }
+  .rf, .rtrust ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .rf { gap: 8px; }
+  .rf li { padding: 10px 12px; }
+  .rchips { display: none; }
+  .rtrust ul { gap: 12px; }
+  .rc { padding: 16px 18px; }
+  .rnote { margin-left: 0; }
+}
+</style>

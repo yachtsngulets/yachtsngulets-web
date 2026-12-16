@@ -14,10 +14,10 @@ export const batch3: Article[] = [
   ]),
   D('top-5-gulet-charter-routes-in-turkey', '2026-12-09', 'The Top 5 Gulet Charter Routes in Turkey',
     'Five classic weeks on the Turkish coast, from calm family cruising in Göcek to two-country routes from Bodrum.', [
-    ['1. Göcek and the Twelve Islands', 'Sheltered and easy: the family favorite. [See the route](/routes/gocek-twelve-islands/).'],
-    ['2. Fethiye to Kekova', 'A one-way voyage along the Lycian coast with sunken ruins and castle villages. [See the route](/routes/fethiye-kekova/).'],
+    ['1. Göcek and the Twelve Islands', 'Sheltered and easy: the family favorite. [See the route](/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/).'],
+    ['2. Fethiye to Kekova', 'A one-way voyage along the Lycian coast with sunken ruins and castle villages. [See the route](/routes/fethiye-kas-kekova/).'],
     ['3. Marmaris and the Gulf of Hisarönü', 'Quiet villages and clear water. [See the route](/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/).'],
-    ['4. Bodrum and the Dodecanese', 'Two countries in a week. [See the route](/routes/bodrum-greek-islands/).'],
+    ['4. Bodrum and the Dodecanese', 'Two countries in a week. [See the route](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).'],
     ['5. Bodrum to Göcek one way', 'The whole Turquoise Coast in one voyage. [See the route](/7-nights-8-days-bodrum-to-gocek-one-way-itinerary/).'],
   ]),
   D('12-things-to-do-on-a-holiday-in-turkey', '2026-12-09', '12 Things to Do on a Holiday in Turkey',
@@ -161,7 +161,7 @@ export const batch3: Article[] = [
     'Dramatic cliffs, a sponge-diving heritage and some of the best seafood in the Dodecanese.', [
     ['Heritage', 'Kalymnos was long the center of the Aegean sponge-diving trade; sponges are still sold in Pothia harbor.'],
     ['Cliffs', 'Its limestone cliffs have made it a renowned rock-climbing destination.'],
-    ['By yacht', 'A short hop from Kos and Bodrum. See [Bodrum to the Dodecanese](/routes/bodrum-greek-islands/).'],
+    ['By yacht', 'A short hop from Kos and Bodrum. See [Bodrum to the Dodecanese](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).'],
   ]),
   D('which-island-group-is-ideal-for-your-greece-yacht-holiday', '2026-12-05', 'Which Greek Island Group Is Right for Your Yacht Holiday?',
     'Dodecanese, Cyclades, Ionian or Saronic: how the Greek island groups compare for a yacht charter.', [

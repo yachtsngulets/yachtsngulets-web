@@ -1,26 +1,4 @@
 ---
-import CtaBand from '../../../components/CtaBand.astro';
-import Base from '../../../layouts/Base.astro';
-import PageHead from '../../../components/PageHead.astro';
-import { itineraries } from '../../../data/content';
-import { itinTr } from '../../../data/tr';
+import RoutesHub from '../../../components/RoutesHub.astro';
 ---
-<Base lang="tr" title="Mavi Yolculuk Rotaları: Türkiye ve Yunanistan’da 7 Gecelik Yat Rotaları" description="Turkuaz Kıyı ve Onikiadalar’da gün gün lüks yat kiralama rotaları; her sezon bu suları gezen danışmanlarımız tarafından planlandı.">
-  <PageHead lang="tr" h="Öne çıkan rotalar" lede="Her rota bir başlangıç noktasıdır, senaryo değil. Kaptanınız her günü rüzgâra, havaya ve keyfinize göre ayarlar." />
-  <section class="band"><div class="wrap grid g3">
-    {itineraries.map((it) => { const r = itinTr[it.slug]; return (
-      <a class="it" href={`/tr/rotalar/${it.slug}/`}>
-        <span class="small mute">{it.nights} gece · {r.from} – {r.to}</span>
-        <h2>{r.name}</h2><p>{r.lede}</p><span class="more">Gün gün planı görün</span>
-      </a>
-    ); })}
-  </div></section>
-  <CtaBand lang="tr" img="greece" />
-</Base>
-<style>
-.it { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; }
-.it h2 { font-size: 30px; margin: 0; }
-.it p { color: var(--mute); margin: 0; }
-.it .more { margin-top: auto; padding-top: 10px; color: var(--sea-d); font-weight: 600; }
-.it:hover { background: var(--sand2); color: var(--ink); }
-</style>
+<RoutesHub lang="tr" />

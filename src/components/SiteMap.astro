@@ -2,7 +2,8 @@
 // Human-readable sitemap (EN /sitemap/, TR /tr/site-haritasi/). The XML sitemap stays as is.
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
-import { destinations, itineraries, posts, guides } from '../data/content';
+import { destinations, posts, guides } from '../data/content';
+import { routes, routePath } from '../data/routes';
 import { trPosts } from '../data/articles-tr';
 import { yachts } from '../data/yachts';
 import { destTr, itinTr } from '../data/tr';
@@ -23,13 +24,13 @@ const fleet = typeOrder.map(([t, en, trn]) => [tr ? trn : en, yachts.filter((y) 
 const sections: [string, Link[], boolean?][] = tr ? [
   ['Ana sayfalar', [['Ana sayfa', '/tr/'], ['Filomuz', L(lang, '/boat-category/luxury-yachts/')], ['Guletler ve motorsailerlar', L(lang, '/boat-category/gulets/')], ['Motoryatlar ve trawlerlar', L(lang, '/boat-category/motor-yachts/')], ['Rotalar', L(lang, '/routes/')], ['Teklif isteyin', L(lang, '/request-a-quote/')], ['Blog', L(lang, '/blog/')], ['Sıkça sorulan sorular', L(lang, '/frequently-asked-questions/')], ['APA nedir?', '/tr/apa-nedir/'], ['Misafir yorumları', L(lang, '/testimonials/')]]],
   ['Destinasyonlar', [...destinations.map((d) => [destTr[d.slug].name, destTr[d.slug].path] as Link), ['Bodrum’da yat kiralama', port('Bodrum')], ['Marmaris’te yat kiralama', port('Marmaris')], ['Fethiye ve Göcek’te yat kiralama', port('Fethiye,Göcek')], ['Split’te yat kiralama', port('Split')]]],
-  ['Rotalar', itineraries.map((r) => [itinTr[r.slug]?.name ?? r.name, routeUrl(lang, r.slug), `${r.nights} gece`] as Link)],
+  ['Rotalar', routes.map((r) => [r.name[1], routePath(r, 'tr'), r.oneway ? '7 gece, tek yön' : '7 gece, gidiş dönüş'] as Link), true],
   ['Blog yazıları', trPosts.map((p) => [p.title, `/tr/${p.slug}/`] as Link)],
   ['Kurumsal ve yasal', [['Hakkımızda', L(lang, '/about-us/')], ['Acente iş birliği', L(lang, '/travel-and-yacht-agency-cooperation-with-mirya-yachting/')], ['Bize ulaşın', L(lang, '/contact-us/')], ['Gizlilik politikası', L(lang, '/privacy/')], ['Kullanım koşulları', L(lang, '/terms/')]]],
 ] : [
   ['Main pages', [['Home', '/'], ['Our Fleet', '/boat-category/luxury-yachts/'], ['Gulets & motor sailers', '/boat-category/gulets/'], ['Motor yachts & trawlers', '/boat-category/motor-yachts/'], ['Itineraries', '/routes/'], ['Plan my charter', '/request-a-quote/'], ['How booking works', '/how-to-book-a-private-blue-cruise-holiday/'], ['Journal', '/blog/'], ['FAQ', '/frequently-asked-questions/'], ['Guest reviews', '/testimonials/']]],
   ['Destinations', [...destinations.map((d) => [`Yacht charter in ${d.name}`, `/${d.slug}/`] as Link), ['Yacht charter in Bodrum', port('Bodrum')], ['Yacht charter in Marmaris', port('Marmaris')], ['Yacht charter in Fethiye & Göcek', port('Fethiye,Göcek')], ['Yacht charter in Split', port('Split')]]],
-  ['Itineraries', itineraries.map((r) => [r.name, routeUrl(lang, r.slug), `${r.nights} nights`] as Link)],
+  ['Itineraries', routes.map((r) => [r.name[0], routePath(r), r.oneway ? '7 nights, one way' : '7 nights, round trip'] as Link), true],
   ['Sailing guides', guides.map((p) => [p.h1 ?? p.title, `/${p.slug}/`] as Link).sort(az), true],
   ['Journal', posts.map((p: any) => [p.title, `/${p.slug}/`] as Link).sort(az), true],
   ['Company & legal', [['About us', '/about-us/'], ['Agency cooperation', '/travel-and-yacht-agency-cooperation-with-mirya-yachting/'], ['Contact us', '/contact-us/'], ['Privacy policy', '/privacy/'], ['Terms of use', '/terms/']]],

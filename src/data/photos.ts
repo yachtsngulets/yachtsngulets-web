@@ -63,7 +63,7 @@ export const destPhotos: Record<string, { src: string; alt: string; tr: string }
   italy: { src: Y + '2025/07/elianora-gulet-2.jpg', alt: 'A gulet under way on clear Mediterranean water, seen from above', tr: 'Berrak Akdeniz sularında seyreden bir gulet, yukarıdan' },
 };
 export const routePhotos: Record<string, { src: string; alt: string; tr: string }> = {
-  'gocek-twelve-islands': { src: M + '2023/01/gocek1.jpg', alt: 'Pine-covered islands and sheltered coves in the Gulf of Göcek', tr: 'Göcek Körfezi’nde çamlarla kaplı adalar ve korunaklı koylar' },
-  'bodrum-greek-islands': { src: M + '2022/12/Rhodes-Island.jpg', alt: 'A limestone bay on the island of Rhodes in the Dodecanese', tr: 'Onikiadalar’da Rodos adasında kireçtaşı bir koy' },
-  'fethiye-kekova': { src: M + '2025/12/turkey-destination.jpg', alt: 'The lagoon of Ölüdeniz near Fethiye, start of the Lycian coast', tr: 'Likya kıyısının başlangıcı, Fethiye yakınlarında Ölüdeniz lagünü' },
+  'gocek-round': { src: M + '2023/01/gocek1.jpg', alt: 'Pine-covered islands and sheltered coves in the Gulf of Göcek', tr: 'Göcek Körfezi’nde çamlarla kaplı adalar ve korunaklı koylar' },
+  'bodrum-north-dodecanese': { src: M + '2022/12/Rhodes-Island.jpg', alt: 'A limestone bay on the island of Rhodes in the Dodecanese', tr: 'Onikiadalar’da Rodos adasında kireçtaşı bir koy' },
+  'gocek-to-kekova': { src: M + '2025/12/turkey-destination.jpg', alt: 'The lagoon of Ölüdeniz near Fethiye, start of the Lycian coast', tr: 'Likya kıyısının başlangıcı, Fethiye yakınlarında Ölüdeniz lagünü' },
 };

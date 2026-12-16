@@ -170,8 +170,8 @@ const trust: [string, string, string][] = tr
         <section>
           <h2>{tr ? `${y.name} ile gidebileceğiniz rotalar` : `Where ${y.name} can take you`}</h2>
           <div class="grid g2">{routes.map((r) => tr
-            ? <a class="rt" href={`/tr/rotalar/${r.slug}/`}><span class="small mute">{r.nights} gece · {itinTr[r.slug].from} çıkışlı</span><b>{itinTr[r.slug].name}</b><span>{itinTr[r.slug].lede}</span></a>
-            : <a class="rt" href={`/routes/${r.slug}/`}><span class="small mute">{r.nights} nights · from {r.from}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
+            ? <a class="rt" href={r.trUrl}><span class="small mute">{r.nights} gece · {itinTr[r.slug].from} çıkışlı</span><b>{itinTr[r.slug].name}</b><span>{itinTr[r.slug].lede}</span></a>
+            : <a class="rt" href={r.url}><span class="small mute">{r.nights} nights · from {r.from}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
         </section>
       )}
     </div>

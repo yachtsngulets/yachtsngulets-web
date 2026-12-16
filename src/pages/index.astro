@@ -98,8 +98,8 @@ const steps = [
         <a href="/routes/" class="btn btn-ghost">All itineraries</a>
       </div>
       <div class="grid g3">
-        {itineraries.map((it) => (
-          <a class="itc" href={`/routes/${it.slug}/`}>
+        {itineraries.slice(0, 3).map((it) => (
+          <a class="itc" href={it.url}>
             <span class="small mute">{it.nights} nights · {it.from} to {it.to}</span>
             <h3>{it.name}</h3>
             <p>{it.lede}</p>

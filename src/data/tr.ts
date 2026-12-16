@@ -1,3 +1,4 @@
+import { routes } from './routes';
 // Turkish copy. Original text, not translated from the other Mirya sites (no duplicate content).
 import { extraTr } from './fleet-extra';
 import { pruvaTr } from './fleet-pruva';
@@ -125,50 +126,8 @@ export const destTr: Record<string, { path: string; name: string; title: string;
   },
 };
 
-export const itinTr: Record<string, { name: string; from: string; to: string; lede: string; days: [string, string][] }> = {
-  'gocek-twelve-islands': {
-    name: 'Göcek ve On İki Adalar', from: 'Göcek', to: 'Göcek',
-    lede: 'Yedi gece boyunca sakin deniz, çam kokulu koylar ve demirde uzun, keyifli öğle yemekleri. İlk yat tatili için ideal, ailelerin favorisi.',
-    days: [
-      ['Göcek', 'Öğleden sonra biniş, yerleşme ve yıldızların altındaki ilk akşam yemeği için sakin bir koyda demir.'],
-      ['Yassıca Adaları', 'Sığ turkuaz suda sabah yüzüşü, ardından eski tersane kalıntılarıyla Tersane Adası.'],
-      ['Kızılkuyruk ve Duvar Koyu', 'Gün batımına doğru Duvar Koyu’nun üstündeki kalıntılara yürüyüş, akşam yemeği yalnızca denizden ulaşılan bir restoranda.'],
-      ['Ölüdeniz ve Kelebekler Vadisi', 'SUP ile ünlü lagüne süzülün ya da botla Kelebekler Vadisi’nin gizli şelalesine gidin.'],
-      ['Gemiler Adası', 'Adayı taçlandıran Bizans kiliseleri. Manzara için tırmanın, öğle yemeğine yüzerek dönün.'],
-      ['Fethiye', 'İsteğe bağlı pazar sabahı ya da Likya kaya mezarları, ardından adalara dönüş.'],
-      ['Boynuz Bükü', 'Korunaklı bir koyda son gece; mürettebatın güvertede veda yemeği.'],
-      ['Göcek', 'Teknede kahvaltı ve sabah ortasında ayrılış.'],
-    ],
-  },
-  'bodrum-greek-islands': {
-    name: 'Bodrum’dan Onikiadalar’a', from: 'Bodrum', to: 'Bodrum',
-    lede: 'Bir haftada iki ülke: Bodrum’un zarafeti, ardından İstanköy, Pserimos ve Kalimnos. Pasaport işlemleri teknede halledilir.',
-    days: [
-      ['Bodrum', 'Bodrum Kalesi’nin altından biniş ve akşam yemeği için yakın bir koya seyir.'],
-      ['İstanköy (Kos)', 'Yunan gümrüğünden geçiş; eski şehirde Hipokrat çınarı ve liman kafeleri.'],
-      ['Pserimos', 'Tek köylü minik bir ada ve uzun kumsal. Saf huzur.'],
-      ['Kalimnos', 'Sünger avcılarının adası; dramatik kayalıklar ve enfes balık tavernaları.'],
-      ['Leros', 'İtalyan dönemi mimarisi ve pek az teknenin ulaştığı sakin koylar.'],
-      ['İstanköy (Kos)', 'Son Yunan öğle yemeği, ardından çıkış işlemleri.'],
-      ['Gümüşlük', 'Bodrum’un en sevimli balıkçı köylerinden birinde gün batımı yemeği.'],
-      ['Bodrum', 'Teknede kahvaltı ve sabah ortasında ayrılış.'],
-    ],
-  },
-  'fethiye-kekova': {
-    name: 'Fethiye’den Kekova’ya: Likya Kıyısı', from: 'Fethiye', to: 'Kaş / Kekova',
-    lede: 'Batık şehirler, kaleli köyler ve Akdeniz’in en berrak sularından bazıları boyunca antik Likya kıyısında tek yön bir yolculuk.',
-    days: [
-      ['Fethiye', 'Biniş ve akşam yüzüşü için Gemiler Adası’na seyir.'],
-      ['Ölüdeniz', 'Sabah lagünde, öğleden sonra Kelebekler Vadisi’nde.'],
-      ['Kalkan', 'Teras restoranlarıyla şık bir yamaç kasabası. Akşam yemeği karada olmalı.'],
-      ['Kaş', 'Canlı, bohem ve kıyının dalış başkenti.'],
-      ['Kekova', 'Batık Likya şehrinin üzerinden süzülüp Simena kalesinin altında demir.'],
-      ['Üçağız', 'Ağır bir gün: yüz, oku, tekrarla. İsteğe bağlı kano turu.'],
-      ['Kaş', 'Koyun ışıkları yanarken teknede son akşam yemeği.'],
-      ['Kaş', 'Kahvaltı ve ayrılış. Dalaman veya Antalya havalimanına transfer ayarlanabilir.'],
-    ],
-  },
-};
+export const itinTr: Record<string, { name: string; from: string; to: string; lede: string; days: [string, string][] }> = Object.fromEntries(
+  routes.map((r) => [r.id, { name: r.name[1], from: r.from[1], to: r.to[1], lede: r.lede[1], days: r.days.map((d) => [d[2], d[4]] as [string, string]) }]));
 
 export const faqsTr: [string, string][] = [
   ['Mürettebatlı yat kiralamaya neler dahil?', 'Her zaman yatın tamamı, profesyonel mürettebat, nevresim ve havlular ile yata ait su oyuncakları. Gerisi yata göre değişir. Büyük motoryat ve motorsailerlarımızda yiyecek, içecek, yakıt ve liman ücretleri APA ile karşılanır. Klasik Türk guletlerinde normal seyir yakıtı ve Türk limanı ücretleri dahildir; yiyecek ve içecek ayrıca veya paket olarak fiyatlanır. Hırvatistan’da yakıt dahil tüm masraflar ayrı ayrı, kendi ücretiyle faturalanır. Her tekne sayfasında o yatın koşulları yazar ve sözleşmeden önce yazılı teklifinizde netleşir.'],

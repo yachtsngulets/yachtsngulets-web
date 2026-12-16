@@ -39,7 +39,7 @@ export const batch4: Article[] = [
     ['Turkish side', 'Mezze, grilled fish, olive-oil vegetables and baklava.'],
     ['Greek side', 'Moussaka, grilled octopus, fava and Greek salad with feta.'],
     ['Shared tastes', 'Both coasts love olive oil, fresh herbs, yogurt and grilled fish.'],
-    ['Sail both', 'See [Bodrum to the Dodecanese](/routes/bodrum-greek-islands/).'],
+    ['Sail both', 'See [Bodrum to the Dodecanese](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).'],
   ]),
   D('6-reasons-to-visit-cappadocia', '2026-12-03', 'Six Reasons to Add Cappadocia to Your Turkey Trip',
     'Balloons at sunrise, fairy chimneys and cave hotels: why Cappadocia pairs so well with a coastal charter.', [
@@ -62,7 +62,7 @@ export const batch4: Article[] = [
     ['The Lycian Way', 'A long-distance footpath of more than 500 km that starts near Fethiye. You can walk short sections between anchorages.'],
     ['The Blue Lagoon', 'Swim at Ölüdeniz early in the morning. See [what to expect](/what-to-expect-at-the-blue-lagoon/).'],
     ['Butterfly Valley', 'A short walk to a waterfall. [Guide](/fethiye-to-butterfly-valley-an-informational-guide/).'],
-    ['Sample week', 'See [Fethiye to Kekova](/routes/fethiye-kekova/).'],
+    ['Sample week', 'See [Fethiye to Kekova](/routes/fethiye-kas-kekova/).'],
   ]),
   D('where-is-the-most-popular-kitesurfing-places-in-turkey', '2026-12-03', 'The Best Kitesurfing Spots in Turkey',
     'Where kitesurfers head in Turkey, and how to fit a session into a yacht charter.', [
@@ -175,7 +175,7 @@ export const batch4: Article[] = [
     ['Bodrum and Gökova', '[Read more](/blue-cruise-bodrum/).'],
     ['Datça and Hisarönü', '[Read more](/makes-gulf-hisaronu-alluring-gulet-cruising/).'],
     ['Göcek and Fethiye', '[Read more](/blue-cruise-gocek/).'],
-    ['Kaş and Kekova', '[Read more](/routes/fethiye-kekova/).'],
+    ['Kaş and Kekova', '[Read more](/routes/fethiye-kas-kekova/).'],
   ]),
   D('how-to-choose-the-right-blue-cruising-boat', '2026-12-01', 'How to Choose the Right Boat for a Blue Cruise',
     'Gulet, motor sailer, trawler or motor yacht: matching the boat to your group and your pace.', [

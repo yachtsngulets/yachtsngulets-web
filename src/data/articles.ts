@@ -15,7 +15,7 @@ export const guides: Article[] = [
     body: [
       ['A tradition, reimagined', 'The blue cruise began in the 1950s, when a circle of Turkish writers and artists hired sponge-fishing boats out of Bodrum and drifted from cove to cove for days on end. The idea stuck. Today the same coastline is sailed aboard handcrafted [luxury gulets](/boat-category/gulets/) with air-conditioned suites, a chef in the galley and a crew whose only brief is your comfort.'],
       ['How a day unfolds', 'Breakfast is served on deck while the anchor is still down. You swim before the bay wakes up, then the captain moves on for an hour or two while you read in the shade. Lunch is at anchor somewhere new; the afternoon is for paddleboards, a village walk or simply a nap. Dinner is long and unhurried, often under the stars.'],
-      ['Where to go', 'Three cruising grounds account for almost every itinerary: the sheltered pine-clad bays of [Göcek and Fethiye](/blue-cruise-gocek/), the ancient ruins and sunken cities around [Kekova](/routes/fethiye-kekova/), and the livelier [Bodrum peninsula](/blue-cruise-bodrum/), with the Greek Dodecanese a short hop away. [Marmaris](/blue-cruise-marmaris/) sits in the middle and opens onto the Bozburun and Datça peninsulas.'],
+      ['Where to go', 'Three cruising grounds account for almost every itinerary: the sheltered pine-clad bays of [Göcek and Fethiye](/blue-cruise-gocek/), the ancient ruins and sunken cities around [Kekova](/routes/fethiye-kas-kekova/), and the livelier [Bodrum peninsula](/blue-cruise-bodrum/), with the Greek Dodecanese a short hop away. [Marmaris](/blue-cruise-marmaris/) sits in the middle and opens onto the Bozburun and Datça peninsulas.'],
       ['Private, not shared', 'Every yacht we offer is chartered on an exclusive basis: your group, your crew, your pace. There are no cabin charters and no strangers at the dinner table. If you are coming as a couple, a smaller gulet or [motor yacht](/boat-category/motor-yachts/) gives you the same privacy at a sensible scale.'],
       ['When to go', 'Late May to mid-October. June and September are the sweet spots: warm water, quieter bays and softer prices. Our [month-by-month guide](/best-time-to-charter-a-yacht-in-turkey/) goes into detail.'],
       ['Ready to plan?', 'Browse [our fleet](/boat-category/luxury-yachts/), look through [signature itineraries](/routes/) or simply [tell us your dates](/request-a-quote/). A broker who knows every boat personally will come back to you within 24 hours.'],
@@ -92,7 +92,7 @@ export const guides: Article[] = [
     body: [
       ['Why Göcek', 'Göcek sits at the head of Fethiye Bay, 25 minutes from Dalaman airport. The bay is studded with islands and pine-wrapped coves, so the water stays calm even when the wind picks up elsewhere. Short distances mean more swimming and less sailing.'],
       ['Highlights', 'Tersane Island’s ruined shipyard, the sunken baths at Cleopatra’s Bay, Gemiler Island’s Byzantine churches, Butterfly Valley’s waterfall and the lagoon at Ölüdeniz, better known as the [Blue Lagoon](/how-far-is-fethiye-to-the-blue-lagoon/).'],
-      ['Sample week', 'Our [Göcek and Twelve Islands itinerary](/routes/gocek-twelve-islands/) is a good template, though your captain will tailor it to the weather and your tastes.'],
+      ['Sample week', 'Our [Göcek and Twelve Islands itinerary](/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/) is a good template, though your captain will tailor it to the weather and your tastes.'],
       ['Yachts based here', 'Many of our [gulets](/boat-category/gulets/) and [motor yachts](/boat-category/motor-yachts/) base in Göcek during the season. [Ask us](/request-a-quote/) which are free for your dates.'],
     ],
   },
@@ -103,7 +103,7 @@ export const guides: Article[] = [
     excerpt: 'Bodrum pairs a lively harbor town with some of the clearest water in the Aegean. Routes, seasons and tips for a Bodrum charter.',
     body: [
       ['The setting', 'Bodrum, ancient Halicarnassus, wraps around a castle-crowned harbor. Ashore there are beach clubs, fine restaurants and boutiques; afloat, the Gulf of Gökova offers secluded coves and remarkably clear water.'],
-      ['Gökova or the Greek islands', 'Head east into Gökova for English Harbor, Seven Islands and Cleopatra’s Island, or cross to Kos, Kalymnos and Pserimos for a taste of the Dodecanese. Our [Bodrum to the Greek islands route](/routes/bodrum-greek-islands/) shows how the two combine.'],
+      ['Gökova or the Greek islands', 'Head east into Gökova for English Harbor, Seven Islands and Cleopatra’s Island, or cross to Kos, Kalymnos and Pserimos for a taste of the Dodecanese. Our [Bodrum to the Greek islands route](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/) shows how the two combine.'],
       ['A word on wind', 'Bodrum sees the summer [meltemi](/meltemi-winds/) more than the southern coast. A good captain plans around it so that the afternoons are spent in sheltered bays.'],
       ['Yachts in Bodrum', 'Some of the largest yachts in [our fleet](/boat-category/luxury-yachts/) are based in Bodrum, including several motor sailers over 50 meters.'],
     ],
@@ -164,7 +164,7 @@ export const guides: Article[] = [
     body: [
       ['Why sail Greece by gulet', 'A gulet gives you the deck space and the crew of a much larger yacht, which makes island-hopping feel like a house party at sea.'],
       ['Three good combinations', '**Bodrum, Kos, Pserimos, Kalymnos**: compact and varied. **Marmaris, Symi, Rhodes**: postcard harbors and medieval Rhodes. **Kos, Nisyros, Tilos**: quieter islands with volcanic scenery.'],
-      ['Practicalities', 'Greek port fees and cruising taxes apply once you enter Greek waters; we quote them up front. Our [Bodrum to the Greek islands itinerary](/routes/bodrum-greek-islands/) shows a typical week.'],
+      ['Practicalities', 'Greek port fees and cruising taxes apply once you enter Greek waters; we quote them up front. Our [Bodrum to the Greek islands itinerary](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/) shows a typical week.'],
       ['Book', 'Start with [our gulets](/boat-category/gulets/) or [ask us directly](/request-a-quote/).'],
     ],
   },
@@ -216,8 +216,8 @@ export const legacyPosts: Article[] = [
     title: 'The Closest Greek Islands to Turkey',
     excerpt: 'Some Greek islands lie only a few miles off the Turkish coast. Here are the closest, and how to visit them by yacht.',
     body: [
-      ['Kastellorizo (Meis)', 'Just over a mile off Kaş, Kastellorizo is the easternmost Greek island and the easiest to reach: around 20 minutes by boat. Its pastel harbor makes for a memorable lunch stop on a [Kekova itinerary](/routes/fethiye-kekova/).'],
-      ['Kos', 'Opposite Bodrum, Kos is within easy reach by sea. Expect long sandy beaches, a lively harbor and the Asklepion ruins. It features on our [Bodrum to the Greek islands route](/routes/bodrum-greek-islands/).'],
+      ['Kastellorizo (Meis)', 'Just over a mile off Kaş, Kastellorizo is the easternmost Greek island and the easiest to reach: around 20 minutes by boat. Its pastel harbor makes for a memorable lunch stop on a [Kekova itinerary](/routes/fethiye-kas-kekova/).'],
+      ['Kos', 'Opposite Bodrum, Kos is within easy reach by sea. Expect long sandy beaches, a lively harbor and the Asklepion ruins. It features on our [Bodrum to the Greek islands route](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).'],
       ['Rhodes and Symi', 'Rhodes lies off Marmaris, with the walled medieval old town as its centerpiece. Symi, off the Datça peninsula, has one of the prettiest harbors in Greece. See our [Marmaris blue cruise guide](/blue-cruise-marmaris/).'],
       ['Samos and Chios', 'Further north, Samos sits off Kuşadası and Chios off Çeşme. Both are reachable by ferry, and suit longer itineraries.'],
       ['Crossing by yacht', 'Entering Greece means clearing passport control at an official port of entry. We handle the formalities. Read more about a [blue cruise in Greece](/blue-cruise-greece/).'],
@@ -255,7 +255,7 @@ export const legacyPosts: Article[] = [
     body: [
       ['Bodrum', 'Lively, stylish and close to the Greek islands. [Blue cruise from Bodrum](/blue-cruise-bodrum/).'],
       ['Göcek', 'Sheltered, calm and ideal for families. [Blue cruise from Göcek](/blue-cruise-gocek/).'],
-      ['Fethiye', 'Gateway to the Blue Lagoon and Lycian coast. [Fethiye to Kekova](/routes/fethiye-kekova/).'],
+      ['Fethiye', 'Gateway to the Blue Lagoon and Lycian coast. [Fethiye to Kekova](/routes/fethiye-kas-kekova/).'],
       ['Marmaris', 'Our home port, opening onto Bozburun, Datça and Rhodes. [Blue cruise from Marmaris](/blue-cruise-marmaris/).'],
     ],
   },
@@ -266,7 +266,7 @@ export const legacyPosts: Article[] = [
     body: [
       ['By road', 'Ölüdeniz is roughly 14 km from Fethiye town, about 25 minutes by car.'],
       ['By sea', 'From Fethiye harbor, the lagoon is a short cruise along the coast. On a charter you can anchor nearby early in the morning, before the day-trip boats arrive.'],
-      ['Nearby', 'Butterfly Valley and Gemiler Island are close by and feature on our [Göcek itinerary](/routes/gocek-twelve-islands/).'],
+      ['Nearby', 'Butterfly Valley and Gemiler Island are close by and feature on our [Göcek itinerary](/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/).'],
       ['Why Dead Sea?', 'Ölüdeniz means Dead Sea in Turkish, a nod to how still the lagoon’s water is. More in our article on the [Dead Sea of Turkey](/dead-sea-turkey/).'],
     ],
   },

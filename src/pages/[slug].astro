@@ -13,15 +13,19 @@ import { destinations, itineraries, posts, guides } from '../data/content';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 import { yachts } from '../data/yachts';
+import RoutePage from '../components/RoutePage.astro';
+import { routes as allRoutes } from '../data/routes';
 import { site } from '../data/site';
 export function getStaticPaths() {
   return [
     ...destinations.map((d) => ({ params: { slug: d.slug }, props: { kind: 'dest', d } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
     ...guides.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
+    // itineraries that keep their legacy root URL
+    ...allRoutes.filter((r) => r.en).map((r) => ({ params: { slug: r.en!.slice(1, -1) }, props: { kind: 'route', r } })),
   ];
 }
-const { kind, d, p } = Astro.props as any;
+const { kind, d, p, r } = Astro.props as any;
 const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name, item: `${site.url}${Astro.url.pathname}` }] });
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
@@ -30,7 +34,7 @@ const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any)
 const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
 if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
 ---
-{kind === 'dest' ? (
+{kind === 'route' ? <RoutePage r={r} /> : kind === 'dest' ? (
   <Base overlay title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
     <PageHead h={d.h1 ?? d.title} lede={d.lede} img={destPhotos[d.slug]} />
     <section class="band">
@@ -50,7 +54,7 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
     {routes.length > 0 && (
       <section class="band sand"><div class="wrap">
         <h2>Signature itineraries</h2>
-        <div class="grid g2">{routes.map((r) => <a class="rt" href={`/routes/${r.slug}/`}><span class="small mute">{r.nights} nights · {r.from} to {r.to}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
+        <div class="grid g2">{routes.map((r) => <a class="rt" href={r.url}><span class="small mute">{r.nights} nights · {r.from} to {r.to}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
       </div></section>
     )}
     <section class="band"><div class="wrap">

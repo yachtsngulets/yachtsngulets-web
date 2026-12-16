@@ -1,3 +1,4 @@
+import { routeById, routePath } from './routes';
 export const destinations = [
   {
     slug: 'turkey', name: 'Turkey', title: 'Where to Sail in Turkey: Bodrum, Göcek, Fethiye & Marmaris',
@@ -48,50 +49,12 @@ export const destinations = [
   },
 ];
 
-export const itineraries = [
-  {
-    slug: 'gocek-twelve-islands', name: 'Göcek & the Twelve Islands', from: 'Göcek', to: 'Göcek', nights: 7, dest: 'turkey',
-    lede: 'Seven nights of calm water, pine-scented coves and long, lazy lunches at anchor. The ideal first charter, and a favorite for families.',
-    days: [
-      ['Göcek', 'Board in the afternoon, settle in, and drop anchor in a quiet bay for your first dinner under the stars.'],
-      ['Yassıca Islands', 'A morning swim in shallow turquoise water, then on to Tersane Island and its old shipyard ruins.'],
-      ['Kızılkuyruk & Wall Bay', 'Hike to the ruins above Wall Bay at golden hour, then dinner at a waterfront restaurant reached only by sea.'],
-      ['Ölüdeniz & Butterfly Valley', 'Paddleboard into the famous lagoon, or take the tender to Butterfly Valley’s hidden waterfall.'],
-      ['Gemiler Island', 'Byzantine churches crown the island. Climb up for the view, swim back down for lunch.'],
-      ['Fethiye', 'Optional market morning or a visit to the Lycian rock tombs, then sail back into the islands.'],
-      ['Boynuz Bükü', 'A final night in a sheltered cove, with the crew’s farewell dinner on deck.'],
-      ['Göcek', 'Breakfast on board and disembark mid-morning.'],
-    ],
-  },
-  {
-    slug: 'bodrum-greek-islands', name: 'Bodrum to the Dodecanese', from: 'Bodrum', to: 'Bodrum', nights: 7, dest: 'greece',
-    lede: 'Two countries in one week: Bodrum’s polish, then the Greek islands of Kos, Pserimos and Kalymnos. Passport control is handled on board.',
-    days: [
-      ['Bodrum', 'Embark beneath the Castle of St. Peter and sail to a nearby cove for dinner.'],
-      ['Kos', 'Clear Greek customs and stroll the old town’s Hippocrates plane tree and harbor cafés.'],
-      ['Pserimos', 'A tiny island with a single village and a long sandy beach. Pure peace and quiet.'],
-      ['Kalymnos', 'The sponge-diving island, with dramatic cliffs and excellent seafood tavernas.'],
-      ['Leros', 'Italian-era architecture and quiet bays few charterers ever reach.'],
-      ['Kos', 'Last Greek lunch, then clear back out.'],
-      ['Gümüşlük', 'Sunset dinner in one of Bodrum’s most charming fishing villages.'],
-      ['Bodrum', 'Breakfast on board and disembark mid-morning.'],
-    ],
-  },
-  {
-    slug: 'fethiye-kekova', name: 'Fethiye to Kekova: The Lycian Coast', from: 'Fethiye', to: 'Kaş / Kekova', nights: 7, dest: 'turkey',
-    lede: 'A one-way voyage along the ancient Lycian shore, past sunken cities, castle-topped villages and some of the clearest water in the Mediterranean.',
-    days: [
-      ['Fethiye', 'Board and sail to Gemiler Island for an evening swim.'],
-      ['Ölüdeniz', 'Morning in the lagoon, afternoon at Butterfly Valley.'],
-      ['Kalkan', 'A stylish hillside town with rooftop restaurants. Dinner ashore is a must.'],
-      ['Kaş', 'Lively, bohemian and the diving capital of the coast.'],
-      ['Kekova', 'Glide over the sunken Lycian city and anchor below the castle of Simena.'],
-      ['Üçağız', 'A slow day: swim, read, repeat. Optional sea-kayak tour over the ruins.'],
-      ['Kaş', 'Final dinner on board as the lights come on across the bay.'],
-      ['Kaş', 'Breakfast and disembark. Transfers to Dalaman or Antalya airport can be arranged.'],
-    ],
-  },
-];
+// Featured itineraries (home page, destination pages, yacht pages). All 37 routes live in ./routes.
+const featured = ['gocek-round', 'bodrum-north-dodecanese', 'gocek-to-kekova', 'bodrum-gokova', 'marmaris-south-dodecanese', 'split-to-dubrovnik'];
+export const itineraries = featured.map((id) => {
+  const r = routeById(id)!;
+  return { slug: r.id, url: routePath(r), trUrl: routePath(r, 'tr'), name: r.name[0], from: r.from[0], to: r.to[0], nights: 7, dest: r.region, lede: r.lede[0], days: r.days.map((d) => [d[1], d[3]] as [string, string]) };
+}).filter((r, i) => i < 3 || r.dest !== 'turkey');
 
 export const faqs = [
   ['What does a crewed yacht charter include?', 'Always the whole yacht, a professional crew, linens and towels, and the water toys listed for her. The rest depends on the yacht. On our larger motor yachts and motor sailers an APA covers food, drinks, fuel and port fees. On classic Turkish gulets, fuel for normal cruising and Turkish harbor fees are included, and food and drinks are priced separately or as a package. In Croatia every running cost, fuel included, is billed separately at its own rate. Each yacht page shows her terms, and your written offer spells them out before you sign.'],

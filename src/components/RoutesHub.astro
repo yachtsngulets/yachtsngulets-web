@@ -1,0 +1,133 @@
+---
+// Itineraries hub (EN /routes/, TR /tr/rotalar/), modeled on miryaguletcharter.com's itinerary page.
+import Base from '../layouts/Base.astro';
+import LongTail from './LongTail.astro';
+import CtaBand from './CtaBand.astro';
+import { routes, routePath, routeById, portGroups, stopsOf, placeName, t } from '../data/routes';
+import { site } from '../data/site';
+import { L, ui, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const anchor = (p: string) => p.toLowerCase().replace('ö', 'o');
+const portName = (p: string) => (tr ? ({ Kos: 'İstanköy', Rhodes: 'Rodos' } as Record<string, string>)[p] ?? p : p);
+const regions: [string, string, string][] = tr
+  ? [['turkey', 'Türkiye', 'Türkiye mavi yolculuk rotaları'], ['greece', 'Yunan adaları', 'Yunan adaları rotaları'], ['croatia', 'Hırvatistan', 'Hırvatistan rotaları']]
+  : [['turkey', 'Turkey', 'Turkey blue cruise itineraries'], ['greece', 'Greek islands', 'Greek island itineraries'], ['croatia', 'Croatia', 'Croatia yacht itineraries']];
+const pick: [string, string, string[]][] = tr ? [
+  ['Çocuklu aileler', 'Göcek ve Fethiye adaları', ['gocek-round', 'fethiye-gocek-islands']],
+  ['Aileler ve su sporları', 'Hisarönü Körfezi', ['marmaris-hisaronu', 'bodrum-hisaronu']],
+  ['İlk mavi yolculuğunuz', 'Gökova Körfezi', ['bodrum-gokova']],
+  ['Türkiye + Yunanistan', 'Sömbeki ve Rodos ya da İstanköy ve Patmos', ['marmaris-south-dodecanese', 'bodrum-north-dodecanese']],
+  ['Tarih ve antik kentler', 'Göcek’ten Kekova’ya ya da Fethiye’den Kekova’ya', ['gocek-to-kekova', 'fethiye-kas-kekova']],
+  ['Tek yön, daha çok kıyı', 'Bodrum’dan Marmaris’e, Göcek’e ya da Fethiye’ye', ['bodrum-to-marmaris', 'bodrum-to-gocek', 'bodrum-to-fethiye']],
+  ['Huzur ve köy hayatı', 'Bozburun yarımadası', ['bozburun-round']],
+  ['Eski şehirler ve şarap', 'Split’ten Dubrovnik’e', ['split-to-dubrovnik']],
+] : [
+  ['Families with children', 'The Göcek & Fethiye islands', ['gocek-round', 'fethiye-gocek-islands']],
+  ['Families & water sports', 'The Gulf of Hisarönü', ['marmaris-hisaronu', 'bodrum-hisaronu']],
+  ['Your first blue cruise', 'The Gulf of Gökova', ['bodrum-gokova']],
+  ['Turkey + Greece', 'Symi & Rhodes, or Kos & Patmos', ['marmaris-south-dodecanese', 'bodrum-north-dodecanese']],
+  ['History & ancient sites', 'Göcek or Fethiye to Kekova', ['gocek-to-kekova', 'fethiye-kas-kekova']],
+  ['One way, more coastline', 'Bodrum to Marmaris, Göcek or Fethiye', ['bodrum-to-marmaris', 'bodrum-to-gocek', 'bodrum-to-fethiye']],
+  ['Peace & village life', 'The Bozburun peninsula', ['bozburun-round']],
+  ['Old towns & wine', 'Split to Dubrovnik', ['split-to-dubrovnik']],
+];
+const portsCount = portGroups.length;
+const title = tr ? 'Mavi Yolculuk Rotaları: Türkiye, Yunanistan ve Hırvatistan’da 7 Gecelik Gulet ve Yat Rotaları' : 'Blue Cruise Itineraries: 7-Night Gulet & Yacht Routes in Turkey, Greece & Croatia';
+const desc = tr
+  ? `Bodrum, Marmaris, Fethiye, Göcek, Bozburun, Rodos, İstanköy, Split ve Dubrovnik çıkışlı ${routes.length} örnek mavi yolculuk rotası. Gün gün planlar, haritalar ve rotaya uygun yatlar.`
+  : `${routes.length} sample 7-night itineraries from Bodrum, Marmaris, Fethiye, Göcek, Bozburun, Kos, Rhodes, Split and Dubrovnik, with day-by-day plans, route maps and the yachts that suit each one.`;
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: routes.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}${routePath(r, lang)}`, name: t(r.name, lang) })) }];
+---
+<Base lang={lang} title={title} description={desc} schema={schema}>
+  <section class="hh"><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={L(lang, '/')}>{ui[lang].home}</a> / {tr ? 'Rotalar' : 'Itineraries'}</nav>
+    <h1>{tr ? `Mavi yolculuk rotaları: ${routes.length} örnek 7 gecelik plan` : `Blue cruise itineraries: ${routes.length} sample 7-night routes`}</h1>
+    <p class="hh-l">{tr
+      ? 'Türkiye’nin Turkuaz Kıyısı’ndan Yunan adalarına ve Dalmaçya kıyısına, en sevdiğimiz rotaları karşılaştırın. Her rota bir başlangıç noktasıdır; kaptanınız günleri rüzgâra, hava durumuna ve grubunuza göre ayarlar.'
+      : 'Compare our favorite routes, from Turkey’s Turquoise Coast to the Greek islands and the Dalmatian coast. Every route is a starting point, not a script: your captain tailors each day to the wind, the weather and your group.'}</p>
+    <ul class="hh-c">
+      <li>{tr ? `${routes.length} rota` : `${routes.length} routes`}</li>
+      <li>{tr ? `${portsCount} kalkış limanı` : `${portsCount} departure ports`}</li>
+      <li>{tr ? '7 gece' : '7 nights'}</li>
+      <li>{tr ? 'Türkiye, Yunanistan ve Hırvatistan' : 'Turkey, Greece & Croatia'}</li>
+      <li>{tr ? 'TÜRSAB belgeli, 2011’den beri' : 'TÜRSAB licensed since 2011'}</li>
+    </ul>
+    <nav class="hh-p" aria-label={tr ? 'Kalkış limanları' : 'Departure ports'}>{portGroups.map((g) => <a href={`#${anchor(g.port)}`}>{portName(g.port)}</a>)}</nav>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>{tr ? 'Hangi rota size uygun?' : 'Which route suits you?'}</h2>
+    <p class="mute">{tr ? 'Nereden başlayacağınızdan emin değil misiniz? Grubunuz için en önemli olanı seçin.' : 'Not sure where to start? Pick what matters most to your group.'}</p>
+    <div class="pk">{pick.map(([a, b, ids], i) => (
+      <a class={`pk-${i % 3}`} href={routePath(routeById(ids[0])!, lang)}><small>{a}</small><b>{b}</b></a>
+    ))}</div>
+  </div></section>
+
+  {regions.map(([reg, short, h]) => (
+    <section class="band rg" id={reg}><div class="wrap">
+      <span class="eyebrow">{short}</span>
+      <h2 class="rg-h">{h}</h2>
+      {portGroups.filter((g) => g.region === reg).map((g) => {
+        const list = routes.filter((r) => r.port === g.port && (r.region === reg || (reg === 'turkey' && r.region === 'greece' && g.region === 'turkey')));
+        return (
+          <div class="pg" id={anchor(g.port)}>
+            <div class={`pg-b pg-${reg}`}><h3>{t(g.h, lang)}</h3><p>{t(g.p, lang)}</p></div>
+            <div class="rcs">{list.map((r) => (
+              <article class="rcd">
+                <h4><a href={routePath(r, lang)}>{t(r.name, lang)}</a></h4>
+                <p class="rcd-c"><span>{tr ? '7 gece' : '7 nights'}</span><span>{tr ? (r.oneway ? 'Tek yön' : 'Gidiş dönüş') : (r.oneway ? 'One way' : 'Round trip')}</span>{r.region !== g.region && <span class="gr">{tr ? '+ Yunan adaları' : '+ Greek islands'}</span>}</p>
+                <p class="rcd-b"><b>{tr ? 'Kimler için:' : 'Best for:'}</b> {t(r.best, lang)}</p>
+                <ol class="rcd-s">{stopsOf(r).filter((s, i, a) => a.indexOf(s) === i || i === a.length - 1).map((s) => <li>{placeName(s, lang)}</li>)}</ol>
+                <a class="more" href={routePath(r, lang)}>{tr ? 'Gün gün planı görün →' : 'See the day-by-day plan →'}</a>
+              </article>
+            ))}</div>
+          </div>
+        );
+      })}
+    </div></section>
+  ))}
+  {lang === 'en' && <LongTail topic="routes" />}
+  <CtaBand lang={lang} img="turkey" />
+</Base>
+<style>
+.hh { background: linear-gradient(150deg, var(--deep) 0%, #0f3a4f 55%, #13505f 100%); color: #d6e4ea; padding: 26px 0 34px; }
+.hh .crumbs { font-size: 13.5px; color: #9fb9c4; margin: 0 0 20px; }
+.hh .crumbs a { color: #cfe0e6; }
+.hh h1 { color: #fff; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; max-width: 22ch; }
+.hh-l { font-size: 17.5px; line-height: 1.6; max-width: 70ch; margin: 0 0 18px; }
+.hh-c { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hh-c li { font-size: 13.5px; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); color: #fff; }
+.hh-p { display: flex; flex-wrap: wrap; gap: 8px; }
+.hh-p a { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 10px; background: var(--gold); color: var(--deep); text-decoration: none; }
+.hh-p a:hover { background: #fff; color: var(--deep); }
+.pk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin-top: 18px; }
+.pk a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--sea); color: var(--ink); text-decoration: none; }
+.pk a.pk-1 { border-left-color: var(--deep); }
+.pk a.pk-2 { border-left-color: #F2694A; }
+.pk a:hover { box-shadow: 0 6px 20px rgba(11,43,60,.1); color: var(--ink); }
+.pk small { color: var(--mute); font-size: 13px; }
+.pk b { font-size: 16px; color: var(--deep); }
+.rg:nth-of-type(odd) { background: var(--sand); }
+.rg-h { margin: 4px 0 22px; }
+.pg { margin-bottom: 36px; scroll-margin-top: 120px; }
+.pg-b { border-radius: 16px; padding: 22px 26px; color: #fff; margin-bottom: 14px; background: linear-gradient(120deg, var(--sea-d, #16727a), var(--sea)); }
+.pg-b.pg-greece { background: linear-gradient(120deg, #1d4f7a, #2e6fa3); }
+.pg-b.pg-croatia { background: linear-gradient(120deg, var(--deep), #1d5266); }
+.pg-b h3 { color: #fff; margin: 0 0 6px; font-size: 28px; }
+.pg-b p { margin: 0; color: #e6f2f3; max-width: 80ch; }
+.rcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.rcd { background: #fff; border-radius: 14px; border-top: 4px solid var(--sea); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 2px 10px rgba(11,43,60,.06); }
+.rcd h4 { margin: 0; font: 600 23px/1.2 var(--serif); }
+.rcd h4 a { color: var(--deep); text-decoration: none; }
+.rcd-c { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.rcd-c span { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: #e4f2f2; color: var(--sea-d, #16727a); }
+.rcd-c span.gr { background: #e5eef7; color: #1d4f7a; }
+.rcd-b { margin: 0; font-size: 14px; color: var(--mute); }
+.rcd-b b { color: var(--ink); }
+.rcd-s { list-style: none; margin: 2px 0 4px; padding: 0; counter-reset: s; display: grid; gap: 3px; }
+.rcd-s li { counter-increment: s; display: flex; gap: 10px; align-items: center; font-size: 14.5px; }
+.rcd-s li::before { content: counter(s); width: 20px; height: 20px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.rcd .more { margin-top: auto; font-weight: 600; color: var(--sea-d, #16727a); font-size: 14.5px; }
+</style>
