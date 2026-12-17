@@ -46,7 +46,6 @@ const portName = (p: string | null) => (p ? (tr ? portTr[p] ?? p : p) : '');
 
 // Lifestyle bands: secondary shots from yachts with deep galleries.
 const band = (slug: string, i: number) => { const y = yachts.find((x) => x.slug === slug); const src = photos[slug]?.[i]; return y && src ? { src, alt: yachtAlt(y, lang, src) } : undefined; };
-const b1 = band('maia', 2) ?? band(featured[0]?.slug, 1);
 const b2 = band('all-about-u-2', 3) ?? band(featured[1]?.slug, 2);
 const b3 = band('oguz-khan', 2) ?? band(featured[2]?.slug, 3);
 
@@ -62,15 +61,15 @@ const routes = itineraries.map((it) => {
   return { href: tr ? it.trUrl : it.url, name: x?.name ?? it.name, from: x?.from ?? it.from, to: x?.to ?? it.to, lede: x?.lede ?? it.lede, map: r ? routeMap(r, lang) : '' };
 });
 const why = tr ? [
-  ['Önce dinleriz', 'Nasıl tatil yaptığınızı, kimlerle geldiğinizi ve neyi sevdiğinizi anlamadan tek bir yat önermeyiz.'],
-  ['Doğru yatı seçeriz', 'Yüzlerce ilan yerine size gerçekten uyan üç beş yat: artıları ve eksileriyle, açık yüreklilikle.'],
-  ['Yerinde inceleriz', 'Listemizdeki her yata ekibimiz bizzat çıktı; kaptanı tanıyoruz, şefin mutfağını biliyoruz.'],
-  ['Baştan sona yanınızdayız', 'İlk e-postadan veda yemeğine kadar tek bir danışman. Denizdeyken bile bir mesaj uzağınızdayız.'],
+  ['Uzaktan değil, buradan', 'Ofisimiz Marmaris’te, marinalara birkaç dakika mesafede. Kaptanları adıyla, koyları mevsimiyle tanırız.'],
+  ['Kendi gözümüzle gördük', 'Sitedeki her yat, kabinlerinden mutfağına kadar ekibimiz tarafından yerinde incelendi.'],
+  ['Kısa ve dürüst bir liste', 'Size uyan birkaç yat ve her biri için açık notlar; içinde kaybolacağınız bir katalog değil.'],
+  ['Baştan sona tek danışman', 'Haftanızı planlayan kişi, siz denizdeyken mesajınızı yanıtlayan kişiyle aynıdır.'],
 ] : [
-  ['We listen first', '... to how you like to travel, who is coming along and what makes a perfect day for you, before we suggest a single yacht.'],
-  ['We hand-pick the match', '... three to five yachts that genuinely fit, with candid notes on each, rather than a catalog of hundreds.'],
-  ['We have been aboard', '... every yacht we offer. Our own team inspects them in person, meets the captains and knows the galleys.'],
-  ['We stay with you', '... from the first email to the farewell dinner. One broker, one number, and an answer even while you are at sea.'],
+  ['Local, not remote', 'Our office is in Marmaris, minutes from the marinas. We know the captains by name and the coves by season.'],
+  ['Seen with our own eyes', 'Every yacht on this site has been inspected in person by our team, from the cabins to the galley.'],
+  ['A short list, honestly told', 'A handful of well-matched yachts with frank notes on each, never a catalog to wade through.'],
+  ['One broker, start to finish', 'The person who plans your week is the same one who answers while you are at sea.'],
 ];
 const journal = tr ? [] : posts.slice(0, 6);
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -153,36 +152,44 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     </div>
   </section>
 
-  <section class="cw-band">
-    <div class="cw-band-i">{b1 && <Photo src={b1.src} alt={b1.alt} w={2000} h={800} tone={1} class="cw-ph" />}</div>
-    <div class="cw-panel dark">
-      <h2 class="cw-h">{T('New to our fleet', 'Filomuzdaki yeni yatlar')}</h2>
-      <p>{T('Recently built and freshly refitted yachts, each one inspected by our team before it joins the collection. These are the weeks that tend to go first.', 'Yeni inşa edilmiş ya da baştan yenilenmiş yatlar; her biri koleksiyona katılmadan önce ekibimizce incelendi. Genellikle ilk dolan haftalar bunlar.')}</p>
-    </div>
-    <div class="cw-w cw-car on-dark" data-car>
-      <div class="cw-track">
-        {newest.map((y) => (
-          <article class="cw-y cw-card">
-            <a href={boatUrl(lang, y)} class="cw-y-i" tabindex="-1" aria-hidden="true"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} sizes="(max-width: 760px) 85vw, 33vw" /></a>
-            <h3><a href={boatUrl(lang, y)}>{y.name}</a></h3>
-            <p class="cw-m">{meta(y)}</p>
-            <p class="cw-m"><Price p={y.price} lang={lang} /></p>
-            <a href={boatUrl(lang, y)} class="cw-ul">{T('View yacht', 'Yatı inceleyin')}</a>
-          </article>
-        ))}
+  <section class="cw-fresh">
+    <div class="cw-w">
+      <div class="cw-fresh-h">
+        <div>
+          <span class="cw-eb">{T('Just launched & freshly refitted', 'Yeni denize indi, yeni yenilendi')}</span>
+          <h2 class="cw-h">{T('New to our fleet', 'Filomuzdaki yeni yatlar')}</h2>
+        </div>
+        <div class="cw-fresh-r">
+          <p>{T('Yachts built or rebuilt in recent seasons, each inspected by our team before it joins the collection. Their summer calendars tend to fill first.', 'Son sezonlarda inşa edilen ya da baştan yenilenen yatlar; her biri koleksiyona katılmadan önce ekibimizce incelendi. Yaz takvimleri genellikle ilk bunlarda dolar.')}</p>
+          <div class="cw-arr"><button class="prev" type="button" aria-label={T('Previous', 'Önceki')}>←</button><button class="next" type="button" aria-label={T('Next', 'Sonraki')}>→</button></div>
+        </div>
       </div>
-      <button class="cw-nav prev" type="button" aria-label={T('Previous', 'Önceki')}>‹</button><button class="cw-nav next" type="button" aria-label={T('Next', 'Sonraki')}>›</button>
+      <div class="cw-car cw-fc" data-car>
+        <div class="cw-track">
+          {newest.map((y) => (
+            <article class="cw-card cw-fy">
+              <a href={boatUrl(lang, y)} class="cw-fy-i" tabindex="-1" aria-hidden="true"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} sizes="(max-width: 760px) 80vw, 30vw" />{year(y) > 0 && <span class="cw-yr">{year(y)}</span>}</a>
+              <div class="cw-fy-b">
+                <h3><a href={boatUrl(lang, y)}>{y.name}</a></h3>
+                <p class="cw-m">{[`${y.length} m`, t.type[y.type], y.guests ? `${y.guests} ${t.guests}` : ''].filter(Boolean).join(' · ')}</p>
+                <div class="cw-fy-f"><span class="cw-m"><Price p={y.price} lang={lang} /></span><a href={boatUrl(lang, y)} class="cw-go" aria-label={`${y.name}`}>→</a></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="cw-band cw-why">
-    <div class="cw-band-i">{b2 && <Photo src={b2.src} alt={b2.alt} w={2000} h={800} tone={3} class="cw-ph" />}</div>
-    <div class="cw-panel dark">
-      <h2 class="cw-h">{T('Why Mirya Yachting', 'Neden Mirya Yachting')}</h2>
-      <p>{T('A small, seasoned team who live on this coast and personally inspect every yacht we offer, so our advice comes from experience, not brochures.', 'Bu kıyıda yaşayan, önerdiği her yatı bizzat inceleyen küçük ve deneyimli bir ekibiz. Tavsiyelerimiz broşürlerden değil, deneyimden gelir.')}</p>
-    </div>
-    <div class="cw-w cw-why-g">
-      {why.map(([b, s]) => <p><b>{b}</b> {s}</p>)}
+  <section class="cw-w cw-diff">
+    <div class="cw-diff-i">{b2 && <Photo src={b2.src} alt={b2.alt} w={1000} h={1250} tone={3} class="cw-ph" sizes="(max-width: 900px) 100vw, 45vw" widths={[600, 1000]} />}</div>
+    <div>
+      <span class="cw-eb">{T('The Mirya difference', 'Mirya farkı')}</span>
+      <h2 class="cw-h">{T('Advice from people who know the boats', 'Tekneleri yakından tanıyan bir ekipten tavsiye')}</h2>
+      <p class="cw-diff-l">{T('Choosing a yacht online is a leap of faith. With us it is not: we live on this coast, we have walked these decks, and we tell you plainly what each yacht does best.', 'İnternetten yat seçmek çoğu zaman bir risktir. Bizimle değil: bu kıyıda yaşıyoruz, bu güvertelerde bizzat yürüdük ve her yatın en iyi yaptığı şeyi açıkça söylüyoruz.')}</p>
+      <ol class="cw-diff-n">
+        {why.map(([b, s], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><b>{b}</b><p>{s}</p></div></li>)}
+      </ol>
     </div>
   </section>
 
@@ -254,10 +261,11 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 <script>
   document.querySelectorAll<HTMLElement>('[data-car]').forEach((c) => {
     const tr = c.querySelector<HTMLElement>('.cw-track')!;
+    const host = c.closest('.cw-fresh') ?? c;
     const step = () => (tr.firstElementChild as HTMLElement)?.offsetWidth + 24 || 300;
-    c.querySelector('.prev')?.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
-    c.querySelector('.next')?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
-    const upd = () => { c.classList.toggle('at-s', tr.scrollLeft < 8); c.classList.toggle('at-e', tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8); };
+    host.querySelector('.prev')?.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+    host.querySelector('.next')?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => { host.classList.toggle('at-s', tr.scrollLeft < 8); host.classList.toggle('at-e', tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8); };
     tr.addEventListener('scroll', upd, { passive: true }); upd();
   });
 </script>
@@ -342,19 +350,44 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .cw-panel.dark p { color: #d5e2e7; margin: 0; }
 .cw-panel.light { background: #fff; margin: 0 auto -110px; z-index: 1; }
 .cw-panel.light p { margin: 0; }
-.cw-band:has(.dark) + .cw-band, .cw-band .on-dark { position: relative; }
-.on-dark { margin-top: 0; }
-.cw-band > .on-dark::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: 0; height: 130px; background: var(--navy); z-index: -1; }
-.cw-band:has(.on-dark) { isolation: isolate; }
-.on-dark .cw-track { padding-top: 0; }
-.on-dark .cw-nav { top: 22%; }
-.cw-why-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: -1px; position: relative; }
-.cw-why-g::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: 0; height: 50px; background: var(--navy); z-index: -1; }
-.cw-why { isolation: isolate; }
-.cw-why-g p { background: #fff; padding: 30px 28px; margin: 0; font-size: 15px; box-shadow: 0 1px 0 #e4eaec; }
-.cw-why-g b { color: var(--navy); font-weight: 600; }
-.cw-trust { padding-top: clamp(50px, 6vw, 90px); }
+.cw-band > .cw-band:has(.cw-trust { padding-top: clamp(50px, 6vw, 90px); }
 .cw-trust .cw-panel.light { box-shadow: 0 30px 60px -40px rgba(11,43,60,.35); }
+
+/* New to our fleet */
+.cw-eb { display: block; font: 600 11.5px/1 var(--b); letter-spacing: .22em; text-transform: uppercase; color: #1F8F95; margin-bottom: 14px; }
+.cw-fresh { background: linear-gradient(#F4EFE7, #EFE7DA); padding-block: clamp(64px, 8vw, 110px); border-top: 1px solid #e6dccb; border-bottom: 1px solid #e6dccb; }
+.cw-fresh-h { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px 60px; align-items: end; margin-bottom: 40px; }
+.cw-fresh-h .cw-h { margin: 0; font-size: clamp(32px, 3.6vw, 46px); }
+.cw-fresh-r p { margin: 0 0 18px; }
+.cw-arr { display: flex; gap: 10px; }
+.cw-arr button { width: 52px; height: 52px; border: 1px solid #0B2B3C; background: transparent; color: #0B2B3C; font-size: 20px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.cw-arr button:hover { background: #0B2B3C; color: #F4EFE7; }
+.cw-fresh.at-s .prev, .cw-fresh.at-e .next { opacity: .3; pointer-events: none; }
+.cw-fc .cw-track { grid-auto-columns: calc((100% - 48px) / 3); }
+.cw-fy { background: #fff; display: flex; flex-direction: column; box-shadow: 0 30px 50px -40px rgba(11,43,60,.5); }
+.cw-fy-i { position: relative; display: block; overflow: hidden; }
+.cw-fy-i :global(.ph), .cw-fy-i :global(.art) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .6s; }
+.cw-fy:hover .cw-fy-i :global(.ph) { transform: scale(1.04); }
+.cw-yr { position: absolute; top: 16px; left: 16px; background: #C9A96E; color: #0B2B3C; font: 600 12px/1 var(--b); letter-spacing: .14em; padding: 8px 11px; }
+.cw-fy-b { padding: 22px 24px 20px; border-top: 3px solid #C9A96E; display: flex; flex-direction: column; flex: 1; }
+.cw-fy-b h3 { font: 500 17px/1.3 var(--n); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; }
+.cw-fy-b h3 a { text-decoration: none; }
+.cw-fy-f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid #eee6d8; }
+.cw-go { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #0B2B3C; color: #fff !important; text-decoration: none; transition: background .2s; }
+.cw-go:hover { background: #1F8F95; }
+
+/* The Mirya difference */
+.cw-diff { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 6vw, 90px); align-items: center; padding-block: clamp(70px, 8vw, 120px); }
+.cw-diff-i { position: relative; }
+.cw-diff-i::before { content: ''; position: absolute; inset: 26px -26px -26px 26px; border: 1px solid #C9A96E; z-index: 0; }
+.cw-diff-i :global(.cw-ph), .cw-diff-i :global(.art) { position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.cw .cw-diff-l { font-size: 16.5px; margin: 0 0 30px; }
+.cw-diff-n { list-style: none; margin: 0; padding: 0; }
+.cw-diff-n li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 20px 0; border-top: 1px solid #e3e8ea; }
+.cw-diff-n li:last-child { border-bottom: 1px solid #e3e8ea; }
+.cw-diff-n span { font: 300 30px/1 var(--h); color: #1F8F95; }
+.cw-diff-n b { display: block; font: 500 14.5px/1.4 var(--n); text-transform: uppercase; letter-spacing: .03em; color: #0B2B3C; margin-bottom: 4px; }
+.cw-diff-n p { margin: 0; font-size: 15px; line-height: 1.7; }
 
 /* Reviews */
 .cw-rv { padding-block: clamp(40px, 5vw, 70px) clamp(60px, 7vw, 100px); }
@@ -373,11 +406,9 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
   .cw-g3 { grid-template-columns: 1fr 1fr; }
   .cw-side { grid-template-columns: 1fr; gap: 24px; }
   .cw-track { grid-auto-columns: 78%; }
-  .cw-why-g { grid-template-columns: 1fr 1fr; }
-}
+  }
 @media (max-width: 600px) {
-  .cw-g3, .cw-why-g { grid-template-columns: 1fr; }
-  .cw-panel { margin-top: -60px; }
+  .cw-g3,   .cw-panel { margin-top: -60px; }
   .cw-panel.light { margin-bottom: -60px; }
   .cw-nav { display: none; }
 }
