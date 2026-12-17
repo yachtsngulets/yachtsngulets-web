@@ -1,0 +1,46 @@
+---
+// One answer from the old site's FAQ, kept at its original URL (/faqs/<slug>/ or /tr/faqs/<slug>/).
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import CtaBand from './CtaBand.astro';
+import { legacyFaqs, faqCatOf, type LegacyFaq } from '../data/faq-legacy';
+import { site } from '../data/site';
+import type { Lang } from '../i18n';
+interface Props { f: LegacyFaq; lang: Lang }
+const { f, lang } = Astro.props;
+const tr = lang === 'tr';
+const x = f[lang];
+const cat = faqCatOf(f.cat);
+const catUrl = tr ? `/tr/faq-category/${cat.tr}/` : `/faq-category/${cat.en}/`;
+const hub = tr ? '/tr/sikca-sorulan-sorular/' : '/frequently-asked-questions/';
+const url = (g: LegacyFaq) => (tr ? `/tr/faqs/${g.tr.slug}/` : `/faqs/${g.en.slug}/`);
+const more = legacyFaqs.filter((g) => g.cat === f.cat && g !== f).slice(0, 6);
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: tr ? 'tr' : 'en', mainEntity: [{ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: strip(x.a.join(' ')) } }] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: tr ? 'Ana sayfa' : 'Home', item: `${site.url}${tr ? '/tr/' : '/'}` },
+    { '@type': 'ListItem', position: 2, name: tr ? 'Sıkça sorulan sorular' : 'FAQ', item: site.url + hub },
+    { '@type': 'ListItem', position: 3, name: x.q, item: `${site.url}${Astro.url.pathname}` }] },
+];
+const desc = strip(x.a[0]);
+---
+<Base lang={lang} title={tr ? `${x.q} | Yat Kiralama SSS` : `${x.q} | Yacht Charter FAQ`} description={desc} schema={schema}>
+  <PageHead lang={lang} h={x.q} crumbs={[[tr ? 'Sıkça sorulan sorular' : 'FAQ', hub], [tr ? cat.nameTr : cat.nameEn, catUrl]]} />
+  <section class="band"><div class="wrap lf">
+    <div class="prose">{x.a.map((p) => <p set:html={p} />)}
+      <p class="small mute">{tr ? 'Başka bir sorunuz mu var? ' : 'Have another question? '}<a href={tr ? '/tr/bize-ulasin/' : '/contact-us/'}>{tr ? 'Danışmanınıza sorun' : 'Ask your broker'}</a>{tr ? ' ya da ' : ' or browse '}<a href={hub}>{tr ? 'tüm soruları görün' : 'all our FAQs'}</a>.</p>
+    </div>
+    {more.length > 0 && <aside class="lf-more"><h2>{tr ? cat.nameTr : cat.nameEn}</h2><ul>{more.map((g) => <li><a href={url(g)}>{g[lang].q}</a></li>)}</ul><a class="small" href={catUrl}>{tr ? 'Bu konudaki tüm sorular' : 'All questions on this topic'} →</a></aside>}
+  </div></section>
+  <CtaBand img="turkey" lang={lang} />
+</Base>
+<style>
+.lf { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+.lf .prose { max-width: 70ch; }
+.lf-more { background: var(--sand); border-radius: var(--r); padding: 24px 26px; }
+.lf-more h2 { font-size: 24px; margin: 0 0 12px; }
+.lf-more ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
+.lf-more li a { color: inherit; }
+@media (max-width: 900px) { .lf { grid-template-columns: 1fr; } }
+</style>

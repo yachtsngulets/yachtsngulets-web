@@ -1,0 +1,6 @@
+---
+import LegacyFaqCat from '../../../components/LegacyFaqCat.astro';
+import { faqCats } from '../../../data/faq-legacy';
+export function getStaticPaths() { return faqCats.map((c) => ({ params: { cat: c.tr }, props: { c } })); }
+---
+<LegacyFaqCat c={Astro.props.c} lang="tr" />

@@ -1,4 +1,5 @@
 ---
+import { faqCats } from '../data/faq-legacy';
 import CtaBand from '../components/CtaBand.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -9,6 +10,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
   <PageHead h="Frequently asked questions" lede="Straight answers to the questions our guests ask most. Anything else, just ask your broker." />
   <section class="band"><div class="wrap faq">
     {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <h2 class="ft">Browse by topic</h2><nav class="fcats">{faqCats.map((c) => <a href={`/faq-category/${c.en}/`}>{c.nameEn}</a>)}</nav>
   </div></section>
   <CtaBand img="turkey" />
 </Base>
@@ -20,4 +22,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
 .faq summary::after { content: '+'; position: absolute; right: 6px; top: 16px; font: 400 30px var(--sans); color: var(--gold-d); }
 .faq details[open] summary::after { content: '–'; }
 .faq p { color: var(--mute); padding-bottom: 20px; margin: 0; max-width: 70ch; }
+.ft { margin: 40px 0 14px; font-size: 28px; }
+.fcats { display: flex; flex-wrap: wrap; gap: 10px; }
+.fcats a { background: var(--sand); border-radius: 999px; padding: 8px 16px; color: inherit; text-decoration: none; }
 </style>
