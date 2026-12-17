@@ -113,33 +113,36 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 
   <main id="main"><slot /></main>
 
-  <section class="nl deep">
-    <div class="wrap nl-in">
-      <div>
-        <h2>{t.nlH}</h2>
-        <p class="lede">{t.nlP}</p>
+  <footer class="ftr">
+    <div class="wrap ftr-top">
+      <div class="ftr-hl">
+        <span class="eyebrow">{lang === 'tr' ? 'Planlamaya başlayın' : 'Start planning'}</span>
+        <p class="ftr-big">{lang === 'tr' ? 'Size özel yat, özenle seçilmiş' : 'Your private yacht, personally chosen'}</p>
+        <div class="ftr-ctas">
+          <a href={L(lang, '/request-a-quote/')} class="ftr-btn">{lang === 'tr' ? 'Ücretsiz teklif alın' : 'Request a free quote'}</a>
+          <a href={wa} rel="noopener" target="_blank" class="ftr-btn ftr-btn-l">WhatsApp</a>
+        </div>
       </div>
       <form class="nl-f" data-form="newsletter" novalidate>
-        <label for="nl-email" class="sr">{t.nlEmail}</label>
-        <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={t.nlPh} />
-        <button class="btn btn-cta" type="submit">{t.nlBtn}</button>
+        <p class="ftr-h">{t.nlH}</p>
+        <p class="nl-p">{t.nlP}</p>
+        <div class="nl-row">
+          <label for="nl-email" class="sr">{t.nlEmail}</label>
+          <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={t.nlPh} />
+          <button type="submit">{t.nlBtn}</button>
+        </div>
         <p class="small nl-msg" role="status" aria-live="polite">{t.nlNote}</p>
       </form>
     </div>
-  </section>
-
-  <footer class="ftr">
     <div class="wrap ftr-g">
       <div class="ftr-a">
         <a href={L(lang, '/')} class="logo"><span class="lg-n">Mirya <span>Yachting</span></span><span class="lg-t">{lang === 'tr' ? 'Özel yat kiralama' : 'Private yacht charter'}</span></a>
         <p>{t.ftrAbout(site.name, site.since)}</p>
         <ul class="ftr-c">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>{site.address.street}, 48700 {site.address.city}, {site.address.region}, Türkiye</span></li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><a href={wa} rel="noopener" target="_blank">WhatsApp {site.phones[0].display}</a></li>
-          {site.phones.map((p) => <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><a href={`tel:${p.tel}`}>{p.display} <small>({p.label})</small></a></li>)}
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.2l4.5 2.7-.8 1.2-5.2-3.1V7z"/></svg><span>{t.hours} <span data-hours>{t.hoursT}</span></span></li>
+          <li><span class="ftr-k">{lang === 'tr' ? 'Ofis' : 'Office'}</span><span>{site.address.street}, 48700 {site.address.city}, {site.address.region}, Türkiye</span></li>
+          {site.phones.map((p) => <li><span class="ftr-k">{p.label}</span><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+          <li><span class="ftr-k">{lang === 'tr' ? 'Saatler' : 'Hours'}</span><span>{t.hours} <span data-hours>{t.hoursT}</span></span></li>
         </ul>
-        <a href={L(lang, '/request-a-quote/')} class="btn btn-cta">{lang === 'tr' ? 'Ücretsiz teklif alın' : 'Request a free quote'} <span aria-hidden="true">→</span></a>
       </div>
       <div>
         <h3>{lang === 'tr' ? 'Yat kiralama' : 'Yacht charter'}</h3>
@@ -221,7 +224,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 .tb-r svg { width: 14px; height: 14px; fill: currentColor; }
 .tb-note { color: var(--gold); }
 .logo { display: grid; flex: none; color: inherit; text-decoration: none; line-height: 1; }
-.lg-n { font: 600 28px/1 var(--serif); letter-spacing: .01em; white-space: nowrap; }
+.lg-n { font: 600 28px/1 var(--logo); letter-spacing: .01em; white-space: nowrap; }
 .lg-n span { color: var(--gold); }
 .lg-t { font: 600 10px/1 var(--sans); letter-spacing: .2em; white-space: nowrap; text-transform: uppercase; color: #a9c2cc; margin-top: 6px; }
 .logo:hover { color: inherit; }
@@ -273,38 +276,47 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 @media (max-width: 1080px) { .tb-trust span:nth-child(3) { display: none; } }
 @media (max-width: 900px) { .tb-trust span:nth-child(n+2), .tb-note { display: none; } }
 @media (max-width: 560px) { .hdr-cta { display: none; } .topbar { display: none; } }
-.nl { padding-block: clamp(48px, 6vw, 80px); }
-.nl-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 48px; align-items: center; }
-.nl h2 { margin-bottom: .25em; }
-.nl-f { display: flex; flex-wrap: wrap; gap: 10px; }
-.nl-f input { flex: 1 1 240px; font: 16px var(--sans); padding: 14px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; min-height: 48px; }
-.nl-f input::placeholder { color: #a9c2cc; }
-.nl-msg { flex-basis: 100%; color: #a9c2cc; margin: 0; }
-.ftr { background: #071d29; color: #c6d6dc; padding-top: 64px; }
-.ftr a { color: #dbe7eb; text-decoration: none; display: block; padding: 5px 0; }
-.ftr a:hover { color: var(--gold); }
-.ftr .logo { color: #fff; margin-bottom: 18px; display: inline-grid; }
-.ftr h3 { font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-.ftr-g { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.1fr; gap: 40px; padding-bottom: 48px; }
-@media (max-width: 1000px) { .ftr-g { grid-template-columns: 1fr 1fr; } }
+.ftr { background: var(--sand); color: var(--ink); border-top: 1px solid #e3d9c8; }
+.ftr-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 80px; padding-block: clamp(56px, 7vw, 96px) clamp(40px, 5vw, 64px); border-bottom: 1px solid #dfd3bf; align-items: end; }
+.ftr-big { font: 300 clamp(30px, 3.6vw, 48px)/1.15 var(--serif); text-transform: uppercase; letter-spacing: .02em; color: var(--deep); margin: 0 0 28px; max-width: 18ch; }
+.ftr-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ftr .ftr-btn { display: inline-block; background: var(--deep); color: #fff; font: 600 12.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 17px 26px; border: 1px solid var(--deep); text-decoration: none; }
+.ftr .ftr-btn:hover { background: transparent; color: var(--deep); }
+.ftr .ftr-btn-l { background: transparent; color: var(--deep); }
+.ftr .ftr-btn-l:hover { background: var(--deep); color: #fff; }
+.ftr-h { font: 400 15px/1.3 var(--serif); letter-spacing: .18em; text-transform: uppercase; color: var(--deep); margin: 0 0 10px; }
+.nl-p { font-size: 14.5px; color: var(--mute); margin: 0 0 16px; }
+.nl-row { display: flex; border-bottom: 1px solid var(--deep); }
+.nl-row input { flex: 1; font: 15px var(--sans); padding: 14px 0; border: 0; background: transparent; color: var(--ink); min-height: 48px; }
+.nl-row input:focus { outline: none; }
+.nl-row button { border: 0; background: transparent; font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--deep); cursor: pointer; padding: 0 0 0 16px; }
+.nl-row button:hover { color: var(--sea-d); }
+.nl-msg { color: var(--mute); margin: 10px 0 0; }
+.ftr a { color: var(--ink); text-decoration: none; display: block; padding: 4px 0; font-size: 14.5px; }
+.ftr a:hover { color: var(--sea-d); }
+.ftr .logo { color: var(--deep); margin-bottom: 16px; display: inline-grid; }
+.ftr .lg-t { color: var(--gold-d); }
+.ftr h3 { font: 400 14px/1.3 var(--serif); letter-spacing: .18em; text-transform: uppercase; color: var(--deep); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--gold); display: inline-block; }
+.ftr-g { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.1fr; gap: 40px; padding-block: 56px 48px; }
+@media (max-width: 1000px) { .ftr-g { grid-template-columns: 1fr 1fr; } .ftr-top { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .ftr-g { grid-template-columns: 1fr; } }
-.ftr-a p { margin: 0 0 18px; font-size: 15px; }
-.ftr-c { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; font-size: 15px; }
-.ftr-c li { display: flex; gap: 10px; align-items: flex-start; }
-.ftr-c svg { width: 16px; height: 16px; fill: var(--gold); flex: none; margin-top: 4px; }
+.ftr-a p { margin: 0 0 18px; font-size: 14.5px; color: var(--mute); }
+.ftr-c { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14.5px; }
+.ftr-c li { display: grid; gap: 1px; }
+.ftr-k { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-d); }
 .ftr-c a { display: inline; padding: 0; }
-.ftr-c small { color: #8fa8b2; }
-.ftr-a .btn { display: inline-flex; color: #fff; padding: 12px 22px; }
 .bdgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.mem { display: grid; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; font-size: 14px; }
-.mem b { color: #fff; font-weight: 600; }
-.mem span { color: #8fa8b2; font-size: 13px; }
+.mem { display: grid; border-left: 2px solid var(--gold); padding: 4px 0 4px 12px; margin: 0 0 12px; font-size: 14px; }
+.mem b { color: var(--deep); font-weight: 600; }
+.mem span { color: var(--mute); font-size: 13px; }
 .stars { margin-top: 6px; font-weight: 600; }
-.stars span { color: var(--gold); letter-spacing: 2px; }
-.ftr-b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #16384a; padding-block: 20px 28px; color: #8fa8b2; }
+.stars span { color: var(--gold-d); letter-spacing: 2px; }
+.ftr-b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px 24px; color: #a9bdc5; background: var(--deep); max-width: none; padding-inline: max(5vw, 18px); font-size: 13px; letter-spacing: .04em; }
+.ftr .ftr-b a { color: #dbe7eb; font-size: 13px; }
+.ftr-b a:hover { color: var(--gold); }
 .ftr-s { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .ftr-s a { display: inline-flex; }
-.ftr-s svg { width: 20px; height: 20px; }
+.ftr-s svg { width: 18px; height: 18px; }
 .ftr-s svg:not([fill]) { fill: currentColor; }
 @media (min-width: 861px) { .ftr-b { padding-bottom: 96px; } }
 .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 56; display: inline-flex; align-items: center; gap: 10px; background: #1fa855; color: #fff; text-decoration: none; padding: 12px 18px 12px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); }

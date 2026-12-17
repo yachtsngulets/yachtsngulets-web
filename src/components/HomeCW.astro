@@ -47,7 +47,6 @@ const portName = (p: string | null) => (p ? (tr ? portTr[p] ?? p : p) : '');
 // Lifestyle bands: secondary shots from yachts with deep galleries.
 const band = (slug: string, i: number) => { const y = yachts.find((x) => x.slug === slug); const src = photos[slug]?.[i]; return y && src ? { src, alt: yachtAlt(y, lang, src) } : undefined; };
 const b2 = band('all-about-u-2', 3) ?? band(featured[1]?.slug, 2);
-const b3 = band('oguz-khan', 2) ?? band(featured[2]?.slug, 3);
 
 const dests = destinations.map((d) => ({
   href: tr ? destTr[d.slug]?.path ?? `/${d.slug}/` : `/${d.slug}/`,
@@ -193,65 +192,73 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     </div>
   </section>
 
-  <section class="cw-band cw-trust">
-    <div class="cw-panel light">
-      <h2 class="cw-h">{T('Trusted on the water since ' + site.since, site.since + '’den beri denizde güvenle')}</h2>
-      <p>{T('Licensed by the Association of Turkish Travel Agencies (TÜRSAB, no. 11615) · Every yacht inspected in person · A tailored shortlist within 24 hours · Clear rates and a transparent APA ledger', 'TÜRSAB lisanslı seyahat acentesi (belge no. 11615) · Her yat yerinde incelendi · 24 saat içinde kişiye özel teklif · Açık fiyatlar ve şeffaf APA hesabı')}</p>
+  <section class="cw-cred">
+    <div class="cw-w cw-cred-in">
+      <div class="cw-cred-h">
+        <span class="cw-eb">{T('Credentials', 'Güvenceler')}</span>
+        <h2 class="cw-h">{T('Trusted on the water since ' + site.since, site.since + '’den beri denizde güvenle')}</h2>
+      </div>
+      <dl class="cw-cred-g">
+        <div><dt>{site.since}</dt><dd>{T('Founded in Marmaris, on the coast we sail', 'Yelken açtığımız kıyıda, Marmaris’te kuruldu')}</dd></div>
+        <div><dt>11615</dt><dd>{T('TÜRSAB licensed travel agency', 'TÜRSAB belgeli seyahat acentesi')}</dd></div>
+        <div><dt>{yachts.length}</dt><dd>{T('Yachts, each inspected in person by our team', 'Yat; her biri ekibimizce yerinde incelendi')}</dd></div>
+        <div><dt>24 h</dt><dd>{T('From your first message to a tailored shortlist', 'İlk mesajınızdan size özel teklife kadar')}</dd></div>
+      </dl>
     </div>
-    <div class="cw-band-i">{b3 && <Photo src={b3.src} alt={b3.alt} w={2000} h={800} tone={2} class="cw-ph" />}</div>
   </section>
 
-  <section class="cw-w cw-rv">
-    <h2 class="cw-h">{T('What our guests say', 'Misafirlerimiz ne diyor')}</h2>
-    <div class="cw-g3">
-      {reviews.map((r) => (
-        <figure><blockquote>{r.quote}</blockquote><figcaption><b>{T('Charter in', 'Rota:')} {tr ? ({ Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } as Record<string, string>)[r.trip] ?? r.trip : r.trip}</b><span>{r.who}, {r.from}</span></figcaption></figure>
-      ))}
-    </div>
-    <p class="c"><a href={tr ? '/tr/yorumlar/' : '/testimonials/'} class="cw-btn">{T('Read all reviews', 'Tüm yorumları okuyun')}</a></p>
-  </section>
-
-  <section class="cw-side cw-w">
-    <div class="cw-side-t">
-      <h2 class="cw-h">{T('Signature itineraries', 'Seçkin rotalar')}</h2>
-      <p>{T('Seven nights, planned day by day by people who sail these routes every summer.', 'Her yaz bu rotalarda yelken açan bir ekip tarafından gün gün planlanmış yedi gece.')}</p>
-      <a href={tr ? '/tr/rotalar/' : '/routes/'} class="cw-btn cw-btn-l">{T('All itineraries', 'Tüm rotalar')}</a>
-    </div>
-    <div class="cw-car" data-car>
-      <div class="cw-track">
-        {routes.map((r) => (
-          <article class="cw-card">
-            <a href={r.href} tabindex="-1" aria-hidden="true" class="cw-map">{r.map && <img src={r.map} alt="" width="900" height="620" loading="lazy" decoding="async" />}</a>
-            <span class="cw-k">{T('7 nights', '7 gece')} · {r.from} – {r.to}</span>
-            <h3><a href={r.href}>{r.name}</a></h3>
-            <p class="cw-x">{r.lede}</p>
-            <a href={r.href} class="cw-ul">{T('View itinerary', 'Rotayı görün')}</a>
-          </article>
+  <section class="cw-voice">
+    <div class="cw-w">
+      <span class="cw-eb c">{T('In our guests’ words', 'Misafirlerimizin sözleriyle')}</span>
+      <div class="cw-vq" data-vq>
+        {reviews.map((r, i) => (
+          <figure class:list={[{ on: i === 0 }]}>
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>{r.who}, {r.from} · {tr ? ({ Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } as Record<string, string>)[r.trip] ?? r.trip : r.trip}</figcaption>
+          </figure>
         ))}
       </div>
-      <button class="cw-nav prev" type="button" aria-label={T('Previous', 'Önceki')}>‹</button><button class="cw-nav next" type="button" aria-label={T('Next', 'Sonraki')}>›</button>
+      <div class="cw-dots" role="tablist" aria-label={T('Guest reviews', 'Misafir yorumları')}>{reviews.map((_, i) => <button type="button" aria-label={`${i + 1}`} class:list={[{ on: i === 0 }]}></button>)}</div>
+      <p class="c"><a href={tr ? '/tr/yorumlar/' : '/testimonials/'} class="cw-ul">{T('Read all reviews', 'Tüm yorumları okuyun')}</a></p>
+    </div>
+  </section>
+
+  <section class="cw-w cw-rt">
+    <div class="cw-rt-h">
+      <div><span class="cw-eb">{T('Seven nights, day by day', 'Gün gün yedi gece')}</span><h2 class="cw-h">{T('Signature itineraries', 'Seçkin rotalar')}</h2></div>
+      <a href={tr ? '/tr/rotalar/' : '/routes/'} class="cw-ul">{T('All itineraries', 'Tüm rotalar')}</a>
+    </div>
+    <div class="cw-rt-g">
+      {routes.slice(0, 3).map((r, i) => (
+        <a href={r.href} class="cw-rc">
+          <span class="cw-rn">{String(i + 1).padStart(2, '0')}</span>
+          {r.map && <img src={r.map} alt="" width="900" height="620" loading="lazy" decoding="async" />}
+          <span class="cw-k">{T('7 nights', '7 gece')} · {r.from} – {r.to}</span>
+          <b>{r.name}</b>
+          <span class="cw-x">{r.lede}</span>
+        </a>
+      ))}
     </div>
   </section>
 
   {journal.length > 0 && (
-    <section class="cw-side cw-w">
-      <div class="cw-side-t">
-        <h2 class="cw-h">The journal</h2>
-        <p>Insider notes on seasons, routes and life aboard, written by our brokers.</p>
-        <a href="/blog/" class="cw-btn cw-btn-l">All articles</a>
-      </div>
-      <div class="cw-car cw-jc" data-car>
-        <div class="cw-track">
-          {journal.map((p: any) => (
-            <article class="cw-card cw-post">
-              <span class="cw-k">{fmt(p.date)}</span>
-              <h3><a href={`/${p.slug}/`}>{p.title}</a></h3>
-              <p class="cw-x">{p.excerpt}</p>
-              <a href={`/${p.slug}/`} class="cw-ul">Read the article</a>
-            </article>
-          ))}
+    <section class="cw-jr">
+      <div class="cw-w cw-jr-in">
+        <div class="cw-jr-f">
+          <span class="cw-eb">The journal</span>
+          <h2 class="cw-h">Plan like an insider</h2>
+          <a href={`/${journal[0].slug}/`} class="cw-jr-lead">
+            <span class="cw-k">{fmt(journal[0].date)}</span>
+            <b>{journal[0].title}</b>
+            <span>{journal[0].excerpt}</span>
+          </a>
+          <a href="/blog/" class="cw-ul">All articles</a>
         </div>
-        <button class="cw-nav prev" type="button" aria-label="Previous">‹</button><button class="cw-nav next" type="button" aria-label="Next">›</button>
+        <ul class="cw-jr-l">
+          {journal.slice(1, 6).map((p: any) => (
+            <li><a href={`/${p.slug}/`}><span class="cw-k">{fmt(p.date)}</span><b>{p.title}</b><i aria-hidden="true">→</i></a></li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
@@ -267,6 +274,12 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     host.querySelector('.next')?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
     const upd = () => { host.classList.toggle('at-s', tr.scrollLeft < 8); host.classList.toggle('at-e', tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8); };
     tr.addEventListener('scroll', upd, { passive: true }); upd();
+  });
+  document.querySelectorAll<HTMLElement>('[data-vq]').forEach((q) => {
+    const figs = [...q.querySelectorAll('figure')]; const dots = [...(q.nextElementSibling?.querySelectorAll('button') ?? [])];
+    let i = 0; const show = (n: number) => { i = n; figs.forEach((f, k) => f.classList.toggle('on', k === n)); dots.forEach((d, k) => d.classList.toggle('on', k === n)); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); clearInterval(tm); }));
+    const tm = setInterval(() => show((i + 1) % figs.length), 7000);
   });
 </script>
 
@@ -342,16 +355,6 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .cw-nav.prev { left: 12px; } .cw-nav.next { right: 12px; }
 .cw-car.at-s .prev, .cw-car.at-e .next { opacity: 0; pointer-events: none; }
 
-/* Photo bands with overlapping panels */
-.cw-band { position: relative; padding-bottom: clamp(50px, 6vw, 90px); }
-.cw-band-i :global(.cw-ph), .cw-band-i :global(.art) { width: 100%; height: clamp(260px, 34vw, 440px); object-fit: cover; display: block; }
-.cw-panel { position: relative; width: min(1100px, 100% - 40px); margin: -110px auto 0; padding: clamp(30px, 4vw, 54px) clamp(24px, 6vw, 72px); }
-.cw-panel.dark { background: var(--navy); color: #fff; }
-.cw-panel.dark p { color: #d5e2e7; margin: 0; }
-.cw-panel.light { background: #fff; margin: 0 auto -110px; z-index: 1; }
-.cw-panel.light p { margin: 0; }
-.cw-band > .cw-band:has(.cw-trust { padding-top: clamp(50px, 6vw, 90px); }
-.cw-trust .cw-panel.light { box-shadow: 0 30px 60px -40px rgba(11,43,60,.35); }
 
 /* New to our fleet */
 .cw-eb { display: block; font: 600 11.5px/1 var(--b); letter-spacing: .22em; text-transform: uppercase; color: #1F8F95; margin-bottom: 14px; }
@@ -389,6 +392,57 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .cw-diff-n b { display: block; font: 500 14.5px/1.4 var(--n); text-transform: uppercase; letter-spacing: .03em; color: #0B2B3C; margin-bottom: 4px; }
 .cw-diff-n p { margin: 0; font-size: 15px; line-height: 1.7; }
 
+/* Credentials */
+.cw-cred { background: #0B2B3C; color: #fff; padding-block: clamp(60px, 7vw, 96px); }
+.cw-cred-in { display: grid; grid-template-columns: 1fr 2fr; gap: 40px 70px; align-items: center; }
+.cw-cred .cw-eb { color: #C9A96E; }
+.cw-cred .cw-h { margin: 0; color: #fff; }
+.cw-cred-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; }
+.cw-cred-g div { border-left: 1px solid rgba(201,169,110,.55); padding-left: 20px; }
+.cw-cred-g dt { font: 200 clamp(34px, 3.4vw, 46px)/1 var(--h); color: #C9A96E; margin-bottom: 12px; }
+.cw-cred-g dd { margin: 0; font-size: 13.5px; line-height: 1.6; color: #c9d8de; }
+
+/* Guest voice */
+.cw-voice { background: #F4EFE7; padding-block: clamp(70px, 8vw, 110px); text-align: center; }
+.cw-vq { display: grid; max-width: 860px; margin: 10px auto 0; }
+.cw-vq figure { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.cw-vq figure.on { opacity: 1; pointer-events: auto; }
+.cw-vq blockquote { margin: 0 0 22px; font: 300 clamp(26px, 3.2vw, 40px)/1.3 var(--h); color: #0B2B3C; }
+.cw-vq blockquote::before { content: '“'; display: block; font: 300 80px/0.6 var(--h); color: #C9A96E; margin-bottom: 18px; }
+.cw-vq figcaption { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: #6b7f89; }
+.cw-dots { display: flex; justify-content: center; gap: 10px; margin: 30px 0 30px; }
+.cw-dots button { width: 34px; height: 3px; border: 0; padding: 0; background: #d8ccb8; cursor: pointer; }
+.cw-dots button.on { background: #0B2B3C; }
+
+/* Itineraries grid */
+.cw-rt { padding-block: clamp(70px, 8vw, 110px); }
+.cw-rt-h { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+.cw-rt-h .cw-h { margin: 0; }
+.cw-rt-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid #e3e8ea; border-left: 1px solid #e3e8ea; }
+.cw-rc { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px; border-right: 1px solid #e3e8ea; border-bottom: 1px solid #e3e8ea; text-decoration: none; color: #0B2B3C; transition: background .3s; }
+.cw-rc:hover { background: #F4EFE7; }
+.cw-rc img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 8px; }
+.cw-rn { position: absolute; top: 34px; left: 34px; z-index: 1; font: 300 22px/1 var(--h); color: #0B2B3C; background: rgba(255,255,255,.9); padding: 8px 10px; }
+.cw-rc .cw-k { margin: 0; }
+.cw-rc b { font: 500 16px/1.35 var(--n); text-transform: uppercase; letter-spacing: .02em; }
+.cw-rc .cw-x { font-size: 14px; line-height: 1.65; color: #4a5f6a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Journal */
+.cw-jr { border-top: 1px solid #e3e8ea; padding-block: clamp(70px, 8vw, 110px); }
+.cw-jr-in { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 80px; }
+.cw-jr-lead { display: grid; gap: 10px; text-decoration: none; color: #0B2B3C; padding: 26px 0 28px; border-top: 2px solid #C9A96E; margin: 10px 0 26px; }
+.cw-jr-lead b { font: 300 clamp(24px, 2.4vw, 32px)/1.25 var(--h); text-transform: uppercase; }
+.cw-jr-lead span:last-child { font-size: 15px; color: #4a5f6a; line-height: 1.75; }
+.cw-jr-lead:hover b { color: #1F8F95; }
+.cw-jr-l { list-style: none; margin: 0; padding: 0; align-self: center; }
+.cw-jr-l a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 0; border-bottom: 1px solid #e3e8ea; text-decoration: none; color: #0B2B3C; }
+.cw-jr-l li:first-child a { border-top: 1px solid #e3e8ea; }
+.cw-jr-l .cw-k { grid-column: 1; margin: 0; }
+.cw-jr-l b { grid-column: 1; font: 500 15px/1.4 var(--n); text-transform: uppercase; letter-spacing: .02em; }
+.cw-jr-l i { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 20px; color: #C9A96E; transition: transform .3s; }
+.cw-jr-l a:hover i { transform: translateX(6px); }
+.cw-jr-l a:hover b { color: #1F8F95; }
+
 /* Reviews */
 .cw-rv { padding-block: clamp(40px, 5vw, 70px) clamp(60px, 7vw, 100px); }
 .cw-rv figure { margin: 0; border: 1px solid #e2e8ea; padding: 40px 34px 30px; display: flex; flex-direction: column; }
@@ -400,16 +454,18 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .cw-rv .c { margin-top: 44px; }
 
 @media (max-width: 960px) {
-  .cw-intro { grid-template-columns: 1fr; }
+  .cw-intro, .cw-fresh-h, .cw-diff, .cw-cred-in, .cw-jr-in { grid-template-columns: 1fr; }
   .cw-q { grid-template-columns: 1fr 1fr; }
   .cw-q .cw-btn { grid-column: 1 / -1; }
-  .cw-g3 { grid-template-columns: 1fr 1fr; }
+  .cw-g3, .cw-cred-g, .cw-rt-g { grid-template-columns: 1fr 1fr; }
   .cw-side { grid-template-columns: 1fr; gap: 24px; }
   .cw-track { grid-auto-columns: 78%; }
-  }
+  .cw-fc .cw-track { grid-auto-columns: 75%; }
+  .cw-diff-i::before { inset: 16px -12px -16px 12px; }
+}
 @media (max-width: 600px) {
-  .cw-g3,   .cw-panel { margin-top: -60px; }
-  .cw-panel.light { margin-bottom: -60px; }
+  .cw-g3, .cw-rt-g { grid-template-columns: 1fr; }
+  .cw-fc .cw-track { grid-auto-columns: 86%; }
   .cw-nav { display: none; }
 }
 </style>
