@@ -1164,6 +1164,26 @@
       "permanent": true
     },
     {
+      "source": "/the-closest-greek-islands-to-turkey/",
+      "destination": "/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/",
+      "permanent": true
+    },
+    {
+      "source": "/the-closest-greek-islands-to-turkey/:slug/",
+      "destination": "/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/",
+      "permanent": true
+    },
+    {
+      "source": "/the-closest-greek-island-to-turkey-your-gateway-to-paradise/",
+      "destination": "/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/",
+      "permanent": true
+    },
+    {
+      "source": "/the-closest-greek-islets-to-turkey/",
+      "destination": "/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/",
+      "permanent": true
+    },
+    {
       "source": "/top-3-bodrum-based-greek-islands/",
       "destination": "/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/",
       "permanent": true
