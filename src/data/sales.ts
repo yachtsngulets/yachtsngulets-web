@@ -7,7 +7,7 @@ export type Sec = { id: string; eb: string; h: string; t: string };
 export type SalesPage = {
   slug: string; title: string; desc: string; eb: string; h1: string; lede: string;
   pool: 'turkey' | 'greek';
-  heroSlug?: string; leadDaily?: number; picksH: string; picksSub: string;
+  heroSlug?: string; leadDaily?: number; leadCabins?: number; leadSlugs?: string[]; picksH: string; picksSub: string;
   secs: Sec[]; faq: [string, string][]; ports: [string, string, string][];
 };
 
@@ -73,15 +73,15 @@ export const salesPages: SalesPage[] = [
     ports: portsTurkey,
   },
   {
-    slug: 'gulet-cruises-turkey',
+    slug: 'gulet-cruises-turkey', leadCabins: 8, // owner 2026-12-17: 8-cabin gulets, six on top
     title: 'Gulet Cruises in Turkey: Private Routes, Prices and Yachts',
     desc: 'Private gulet cruises along the Turkish coast from Bodrum, Marmaris, Göcek and Fethiye: classic 7-night routes, weekly prices, what to expect on board and a shortlist within 24 hours.',
     eb: 'Private gulet cruise · Turkish coast',
     h1: 'Gulet cruises in Turkey',
     lede: 'Seven nights, a different bay every day and nobody on board but your own group. These are the routes we love on the Turkish coast and the gulets that sail them best.',
     pool: 'turkey',
-    picksH: 'Gulets that sail these routes',
-    picksSub: 'Based in Bodrum, Marmaris, Göcek and Fethiye; all inspected in person by our team.',
+    picksH: 'Eight-cabin gulets for larger groups',
+    picksSub: 'Room for big families, friends and celebrations, with a cabin for everyone. Based in Bodrum, Marmaris and Fethiye; all inspected in person by our team.',
     secs: [
       { id: 'routes', eb: 'Where to go', h: 'Four classic gulet cruises', t: '- **Göcek and the Twelve Islands:** the gentlest cruising in Turkey, with short hops between pine-clad islands and Roman ruins at the water’s edge. Ideal for families. [See the route](/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/).\n- **Fethiye to Kekova:** Butterfly Valley, Kaş and the sunken city of Simena. A little more distance, a lot more history. [See the route](/one-week-blue-cruise-from-gocek-to-kekova-and-sunken-city-of-simena/).\n- **Bodrum and the Gulf of Gökova:** deep green bays, Cleopatra’s Island and long lazy lunches at anchor. [See the route](/7-nights-8-days-bodrum-gulf-of-hisaronu-itinerary/).\n- **Marmaris and the Hisarönü Gulf:** Bozburun’s boatyards, Selimiye’s waterfront and the remote coves of the Datça peninsula. [See the route](/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/).\n\nAll 37 itineraries are on our [routes page](/routes/).' },
       { id: 'pace', eb: 'The rhythm', h: 'How a gulet cruise unfolds', t: 'Passages are short, usually one to three hours, and most of each day is spent at anchor. You swim before breakfast, move on mid-morning, lunch in a new bay and decide over dinner whether tomorrow should be busier or lazier. The captain adapts the route to the wind and to you, so no two weeks are quite the same.' },
@@ -98,7 +98,7 @@ export const salesPages: SalesPage[] = [
     ports: portsTurkey,
   },
   {
-    slug: 'gulet-greek-islands',
+    slug: 'gulet-greek-islands', leadSlugs: ['prenses-bugce', 'kaptan-mehmet-bugra', 'luce-del-mare-gulet', 'bella-mare', 'wicked-felina', 'dea-del-mare'], // owner 2026-12-17
     title: 'Gulet Charter in the Greek Islands: Sail from Bodrum or Marmaris',
     desc: 'Combine Turkey and the Greek islands on a private gulet from Bodrum or Marmaris: Kos, Symi, Rhodes and the Dodecanese, transit formalities, Greek fees and gulets that make the crossing.',
     eb: 'Gulets for the Greek islands',
@@ -106,7 +106,7 @@ export const salesPages: SalesPage[] = [
     lede: 'From Bodrum or Marmaris, the Dodecanese are only a few hours away. Sail a Turkish gulet across to Kos, Symi or Rhodes, and come home with two countries in a single week.',
     pool: 'greek',
     picksH: 'Gulets that make the crossing',
-    picksSub: 'Based in Bodrum and Marmaris, the two best starting points for the Greek islands.',
+    picksSub: 'Hand-chosen gulets based a short sail from the Dodecanese, each one inspected in person by our team.',
     secs: [
       { id: 'why', eb: 'Two countries, one week', h: 'Why sail the Greek islands by gulet', t: 'A gulet gives you the deck space and crew of a much larger yacht, and Turkish gulets are usually better value than comparable yachts based in Greece. Starting in Turkey also means you can mix quiet Turkish bays with the whitewashed harbors of the Dodecanese, all without changing boats.' },
       { id: 'routes', eb: 'Where to go', h: 'Three island combinations we love', t: '- **Bodrum, Kos, Pserimos and Kalymnos:** short crossings, sponge-diving harbors and excellent seafood. [See the route](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).\n- **Bodrum, Nisyros, Tilos and Symi:** a volcano crater, near-empty islands and the prettiest harbor in the Aegean. [See the route](/7-nights-8-days-bodrum-south-dodecanese-islands-itinerary/).\n- **Marmaris, Symi and Rhodes:** neoclassical Symi and the medieval old town of Rhodes, then back to the Turkish coast.' },

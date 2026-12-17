@@ -31,7 +31,11 @@ const bands = ([[2, 4, '2 to 4 cabins', 'Couples, families, small groups'], [5, 
     const w = list.map(weekly).filter((x): x is number => !!x).sort((x, y) => x - y);
     return { id: `c${a}`, label, sub, list: [...list].sort((x, y) => wk(x) - wk(y)), count: list.length, from: w[0], typical: w[Math.floor(w.length / 2)] };
   }).filter((b) => b.count > 0);
-const lead = p.leadDaily ? pool.filter((y) => y.price?.per === 'day' && y.price.eur === p.leadDaily && photos[y.slug]?.length).sort((a, b) => b.length - a.length).slice(0, 6) : [];
+const leadAll = p.leadSlugs ? p.leadSlugs.map((s) => yachts.find((y) => y.slug === s)).filter((y): y is Yacht => !!y)
+  : p.leadCabins ? pool.filter((y) => /Gulet/.test(y.type) && y.cabins === p.leadCabins && photos[y.slug]?.length).sort((a, b) => wk(b) - wk(a))
+  : p.leadDaily ? pool.filter((y) => y.price?.per === 'day' && y.price.eur === p.leadDaily && photos[y.slug]?.length).sort((a, b) => b.length - a.length) : [];
+const lead = leadAll.slice(0, 6);
+const leadMore = leadAll.slice(6);
 const picks = lead.length ? lead : [...pool].filter((y) => weekly(y)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a)).filter((y) => photos[y.slug]?.length).slice(0, 6);
 // Gulet pages open on a classic wooden gulet (never a motor sailer).
 const isGulet = (y: Yacht) => y.type === 'Luxury Gulet' || y.type === 'Gulet';
@@ -79,6 +83,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
         <h2>{p.picksH}</h2>
         <p class="sg-sub">{p.picksSub}</p>
         <div class="sg-grid">{picks.map((y) => <YachtCard y={y} />)}</div>
+        {leadMore.length > 0 && <details class="sg-more"><summary>Show all {leadAll.length} gulets with {p.leadCabins} cabins</summary><div class="sg-grid">{leadMore.map((y) => <YachtCard y={y} />)}</div></details>}
         <p class="sg-all"><a href="/boat-category/gulets/">See every gulet and motor sailer →</a></p>
       </div>
     </section>
