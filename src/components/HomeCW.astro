@@ -1,0 +1,384 @@
+---
+// Homepage, editorial layout: full-bleed hero, quiet intro, quick search + featured grid,
+// side-titled carousels, photo bands with overlapping panels.
+import '@fontsource/outfit/300.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/unbounded/500.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import { Image } from 'astro:assets';
+import YachtArt from './YachtArt.astro';
+import YachtPhoto from './YachtPhoto.astro';
+import Photo from './Photo.astro';
+import Price from './Price.astro';
+import { HERO, REMOTE, photos, destPhotos } from '../data/photos';
+import { yachts, ft, type Yacht } from '../data/yachts';
+import { destinations, itineraries, reviews, posts } from '../data/content';
+import { destTr, itinTr, portTr } from '../data/tr';
+import { routeById, routeMap } from '../data/routes';
+import { yachtAlt } from '../data/alt';
+import { site } from '../data/site';
+import { ui, boatUrl, type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const t = ui[lang];
+const T = (en: string, trs: string) => (tr ? trs : en);
+const fleet = tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/';
+const quote = tr ? '/tr/teklif-isteyin/' : '/request-a-quote/';
+const v = site.heroVideo;
+
+const hasPh = (y: Yacht) => (photos[y.slug]?.length ?? 0) > 0;
+const weekly = (y: Yacht) => (y.price ? y.price.eur * (y.price.per === 'day' ? 7 : 1) : 0);
+const year = (y: Yacht) => Math.max(0, ...String(y.built ?? '').match(/\d{4}/g)?.map(Number) ?? [0]);
+const pool = yachts.filter(hasPh);
+const featured = [...pool.filter((y) => y.featured), ...pool.filter((y) => !y.featured && y.type !== 'Gulet').sort((a, b) => weekly(b) - weekly(a))]
+  .slice(0, 9).sort((a, b) => weekly(b) - weekly(a));
+const newest = pool.filter((y) => !featured.includes(y) && year(y) >= 2015).sort((a, b) => year(b) - year(a) || weekly(b) - weekly(a)).slice(0, 9);
+const meta = (y: Yacht) => [
+  `${y.length} m${tr ? '' : ` (${ft(y.length)} ft)`}`,
+  t.type[y.type],
+  year(y) ? String(year(y)) : '',
+  y.guests ? `${y.guests} ${t.guests}` : '',
+].filter(Boolean).join(' · ');
+const portName = (p: string | null) => (p ? (tr ? portTr[p] ?? p : p) : '');
+
+// Lifestyle bands: secondary shots from yachts with deep galleries.
+const band = (slug: string, i: number) => { const y = yachts.find((x) => x.slug === slug); const src = photos[slug]?.[i]; return y && src ? { src, alt: yachtAlt(y, lang, src) } : undefined; };
+const b1 = band('maia', 2) ?? band(featured[0]?.slug, 1);
+const b2 = band('all-about-u-2', 3) ?? band(featured[1]?.slug, 2);
+const b3 = band('oguz-khan', 2) ?? band(featured[2]?.slug, 3);
+
+const dests = destinations.map((d) => ({
+  href: tr ? destTr[d.slug]?.path ?? `/${d.slug}/` : `/${d.slug}/`,
+  name: tr ? destTr[d.slug]?.name ?? d.name : d.name,
+  lede: tr ? destTr[d.slug]?.lede ?? d.lede : d.lede,
+  ph: destPhotos[d.slug],
+}));
+const routes = itineraries.map((it) => {
+  const r = routeById(it.slug);
+  const x = tr ? itinTr[it.slug] : undefined;
+  return { href: tr ? it.trUrl : it.url, name: x?.name ?? it.name, from: x?.from ?? it.from, to: x?.to ?? it.to, lede: x?.lede ?? it.lede, map: r ? routeMap(r, lang) : '' };
+});
+const why = tr ? [
+  ['Önce dinleriz', 'Nasıl tatil yaptığınızı, kimlerle geldiğinizi ve neyi sevdiğinizi anlamadan tek bir yat önermeyiz.'],
+  ['Doğru yatı seçeriz', 'Yüzlerce ilan yerine size gerçekten uyan üç beş yat: artıları ve eksileriyle, açık yüreklilikle.'],
+  ['Yerinde inceleriz', 'Listemizdeki her yata ekibimiz bizzat çıktı; kaptanı tanıyoruz, şefin mutfağını biliyoruz.'],
+  ['Baştan sona yanınızdayız', 'İlk e-postadan veda yemeğine kadar tek bir danışman. Denizdeyken bile bir mesaj uzağınızdayız.'],
+] : [
+  ['We listen first', '... to how you like to travel, who is coming along and what makes a perfect day for you, before we suggest a single yacht.'],
+  ['We hand-pick the match', '... three to five yachts that genuinely fit, with candid notes on each, rather than a catalog of hundreds.'],
+  ['We have been aboard', '... every yacht we offer. Our own team inspects them in person, meets the captains and knows the galleys.'],
+  ['We stay with you', '... from the first email to the farewell dinner. One broker, one number, and an answer even while you are at sea.'],
+];
+const journal = tr ? [] : posts.slice(0, 6);
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
+---
+<div class="cw">
+  <section class="cw-hero">
+    <div class="hero-m">
+      {REMOTE ? (
+        <Image src={HERO.src} inferSize alt={tr ? 'Lüks yat Maia, çamlarla çevrili turkuaz bir koyda demirli' : HERO.alt} class="hero-poster" widths={[800, 1200, 1600, 2000]} sizes="100vw" format="webp" quality={80} loading="eager" fetchpriority="high" />
+      ) : (
+        <YachtArt tone={0} class="hero-poster" label={HERO.alt} />
+      )}
+      {v.mp4 && <video muted loop playsinline preload="none" data-src={v.mp4} data-mobile={v.mobileMp4 || v.mp4} aria-hidden="true"></video>}
+    </div>
+    <div class="cw-hero-c">
+      <h1>{tr ? <>Türkiye’de lüks<br />yat kiralama</> : <>Luxury yacht charter<br />in Turkey</>}</h1>
+      <p>{T('From the Turquoise Coast to the Greek Islands and Croatia,', 'Turkuaz Kıyı’dan Yunan Adalarına ve Hırvatistan’a,')}<br />{T('your private yacht, personally chosen', 'size özel, özenle seçilmiş yatınız')}</p>
+      <a href={fleet} class="cw-btn cw-btn-o">{T('Discover yachts', 'Yatları keşfedin')}</a>
+    </div>
+  </section>
+
+  <section class="cw-intro cw-w">
+    <div>
+      <p class="cw-stack">{tr ? <>Kişisel danışmanlık<br />Yerinde incelenmiş yatlar<br />Unutulmaz haftalar</> : <>Personal advice<br />Yachts we know firsthand<br />Weeks you never forget</>}</p>
+      <a href={tr ? '/tr/hakkimizda/' : '/about-us/'} class="cw-ul">{T('About us', 'Hakkımızda')}</a>
+    </div>
+    <div class="cw-txt">
+      {tr ? <>
+        <p>Mirya Yachting, {site.since}’den bu yana yalnızca tek bir işe odaklanıyor: Türkiye, <a href="/tr/yunanistan-destinasyonu/">Yunan Adaları</a> ve <a href="/tr/hirvatistan-destinasyonu/">Hırvatistan</a> sularında tam mürettebatlı, size özel yat kiralama. Bodrum, Göcek, Fethiye ve Marmaris’ten kalkan <a href="/tr/boat-category/guletler/">guletler</a> ve <a href="/tr/boat-category/motor-yatlar/">motor yatlar</a> arasından size uygun olanı birlikte seçiyoruz.</p>
+        <p>Marmaris’teki ofisimizden çalışıyor, önerdiğimiz her yata bizzat çıkıyoruz. Büyük bir katalog yerine butik bir hizmet: kendi ailemiz için seçeceğimiz yatları öneriyoruz.</p>
+      </> : <>
+        <p>Since {site.since}, Mirya Yachting has done one thing and done it well: private, fully crewed yacht charter in Turkey, <a href="/greece/">the Greek Islands</a> and <a href="/croatia/">Croatia</a>. Whether you have your heart set on a <a href="/boat-category/gulets/">luxury gulet charter</a> out of Bodrum or a sleek <a href="/boat-category/motor-yachts/">motor yacht charter in Turkey</a> from Göcek, we shape every week around you, whether it is a one-week holiday or a fortnight's vacation.</p>
+        <p>We work from our office in Marmaris and step aboard every yacht we recommend. Think of us as a boutique, not a catalog: we only suggest the yachts we would book for our own family.</p>
+      </>}
+    </div>
+  </section>
+
+  <section class="cw-feat cw-w">
+    <h2 class="cw-h c">{T('Featured yachts · Quick search', 'Öne çıkan yatlar · Hızlı arama')}</h2>
+    <form class="cw-q" action={fleet} method="get" role="search" aria-label={T('Find a yacht', 'Yat bulun')}>
+      <label><span class="sr">{t.fDest}</span><select name="dest"><option value="">{T('All destinations', 'Tüm destinasyonlar')}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select></label>
+      <label><span class="sr">{T('Home port', 'Kalkış limanı')}</span><select name="port"><option value="">{T('All ports', 'Tüm limanlar')}</option>{ports.map((p) => <option value={p}>{p.replace(',', ' & ')}</option>)}</select></label>
+      <label><span class="sr">{t.fStyle}</span><select name="type"><option value="">{T('All types', 'Tüm tipler')}</option>{['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'].map((x) => <option value={x}>{t.type[x]}</option>)}</select></label>
+      <label><span class="sr">{t.fGuests}</span><select name="guests"><option value="">{T('Guests', 'Misafir')}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="16">16+</option></select></label>
+      <button class="cw-btn" type="submit">{T('Search', 'Ara')}</button>
+    </form>
+    <div class="cw-g3">
+      {featured.map((y, i) => (
+        <article class="cw-y">
+          <a href={boatUrl(lang, y)} class="cw-y-i" tabindex="-1" aria-hidden="true"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager={i < 3} sizes="(max-width: 760px) 100vw, 33vw" /></a>
+          <h3><a href={boatUrl(lang, y)}>{y.name}</a></h3>
+          <p class="cw-m">{meta(y)}{y.port && <> · {portName(y.port)}</>}</p>
+          <p class="cw-m"><Price p={y.price} lang={lang} /></p>
+          <a href={boatUrl(lang, y)} class="cw-ul">{T('View yacht', 'Yatı inceleyin')}</a>
+        </article>
+      ))}
+    </div>
+    <p class="c"><a href={fleet} class="cw-btn">{T('See the full fleet', 'Tüm filoyu görün')}</a></p>
+  </section>
+
+  <section class="cw-side cw-w">
+    <div class="cw-side-t">
+      <h2 class="cw-h">{T('Where to charter', 'Nerede yat kiralanır')}</h2>
+      <p>{T('The right coastline matters as much as the right yacht. Here is where we sail, and why our guests keep coming back.', 'Doğru kıyı, doğru yat kadar önemli. İşte yelken açtığımız sular ve misafirlerimizin neden tekrar döndüğü.')}</p>
+      <a href={tr ? '/tr/turkiye-destinasyonu/' : '/turkey/'} class="cw-btn cw-btn-l">{T('Discover destinations', 'Destinasyonları keşfedin')}</a>
+    </div>
+    <div class="cw-car" data-car>
+      <div class="cw-track">
+        {dests.map((d, i) => (
+          <article class="cw-card">
+            <a href={d.href} tabindex="-1" aria-hidden="true">{d.ph && <Photo src={d.ph.src} alt={tr ? d.ph.tr : d.ph.alt} w={900} h={620} tone={i + 2} class="cw-ph" sizes="(max-width: 760px) 85vw, 34vw" widths={[480, 900]} />}</a>
+            <h3><a href={d.href}>{d.name}</a></h3>
+            <p class="cw-x">{d.lede}</p>
+            <a href={d.href} class="cw-ul">{T('View destination', 'Destinasyonu görün')}</a>
+          </article>
+        ))}
+      </div>
+      <button class="cw-nav prev" type="button" aria-label={T('Previous', 'Önceki')}>‹</button><button class="cw-nav next" type="button" aria-label={T('Next', 'Sonraki')}>›</button>
+    </div>
+  </section>
+
+  <section class="cw-band">
+    <div class="cw-band-i">{b1 && <Photo src={b1.src} alt={b1.alt} w={2000} h={800} tone={1} class="cw-ph" />}</div>
+    <div class="cw-panel dark">
+      <h2 class="cw-h">{T('New to our fleet', 'Filomuzdaki yeni yatlar')}</h2>
+      <p>{T('Recently built and freshly refitted yachts, each one inspected by our team before it joins the collection. These are the weeks that tend to go first.', 'Yeni inşa edilmiş ya da baştan yenilenmiş yatlar; her biri koleksiyona katılmadan önce ekibimizce incelendi. Genellikle ilk dolan haftalar bunlar.')}</p>
+    </div>
+    <div class="cw-w cw-car on-dark" data-car>
+      <div class="cw-track">
+        {newest.map((y) => (
+          <article class="cw-y cw-card">
+            <a href={boatUrl(lang, y)} class="cw-y-i" tabindex="-1" aria-hidden="true"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} sizes="(max-width: 760px) 85vw, 33vw" /></a>
+            <h3><a href={boatUrl(lang, y)}>{y.name}</a></h3>
+            <p class="cw-m">{meta(y)}</p>
+            <p class="cw-m"><Price p={y.price} lang={lang} /></p>
+            <a href={boatUrl(lang, y)} class="cw-ul">{T('View yacht', 'Yatı inceleyin')}</a>
+          </article>
+        ))}
+      </div>
+      <button class="cw-nav prev" type="button" aria-label={T('Previous', 'Önceki')}>‹</button><button class="cw-nav next" type="button" aria-label={T('Next', 'Sonraki')}>›</button>
+    </div>
+  </section>
+
+  <section class="cw-band cw-why">
+    <div class="cw-band-i">{b2 && <Photo src={b2.src} alt={b2.alt} w={2000} h={800} tone={3} class="cw-ph" />}</div>
+    <div class="cw-panel dark">
+      <h2 class="cw-h">{T('Why Mirya Yachting', 'Neden Mirya Yachting')}</h2>
+      <p>{T('A small, seasoned team who live on this coast and personally inspect every yacht we offer, so our advice comes from experience, not brochures.', 'Bu kıyıda yaşayan, önerdiği her yatı bizzat inceleyen küçük ve deneyimli bir ekibiz. Tavsiyelerimiz broşürlerden değil, deneyimden gelir.')}</p>
+    </div>
+    <div class="cw-w cw-why-g">
+      {why.map(([b, s]) => <p><b>{b}</b> {s}</p>)}
+    </div>
+  </section>
+
+  <section class="cw-band cw-trust">
+    <div class="cw-panel light">
+      <h2 class="cw-h">{T('Trusted on the water since ' + site.since, site.since + '’den beri denizde güvenle')}</h2>
+      <p>{T('Licensed by the Association of Turkish Travel Agencies (TÜRSAB, no. 11615) · Every yacht inspected in person · A tailored shortlist within 24 hours · Clear rates and a transparent APA ledger', 'TÜRSAB lisanslı seyahat acentesi (belge no. 11615) · Her yat yerinde incelendi · 24 saat içinde kişiye özel teklif · Açık fiyatlar ve şeffaf APA hesabı')}</p>
+    </div>
+    <div class="cw-band-i">{b3 && <Photo src={b3.src} alt={b3.alt} w={2000} h={800} tone={2} class="cw-ph" />}</div>
+  </section>
+
+  <section class="cw-w cw-rv">
+    <h2 class="cw-h">{T('What our guests say', 'Misafirlerimiz ne diyor')}</h2>
+    <div class="cw-g3">
+      {reviews.map((r) => (
+        <figure><blockquote>{r.quote}</blockquote><figcaption><b>{T('Charter in', 'Rota:')} {tr ? ({ Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } as Record<string, string>)[r.trip] ?? r.trip : r.trip}</b><span>{r.who}, {r.from}</span></figcaption></figure>
+      ))}
+    </div>
+    <p class="c"><a href={tr ? '/tr/yorumlar/' : '/testimonials/'} class="cw-btn">{T('Read all reviews', 'Tüm yorumları okuyun')}</a></p>
+  </section>
+
+  <section class="cw-side cw-w">
+    <div class="cw-side-t">
+      <h2 class="cw-h">{T('Signature itineraries', 'Seçkin rotalar')}</h2>
+      <p>{T('Seven nights, planned day by day by people who sail these routes every summer.', 'Her yaz bu rotalarda yelken açan bir ekip tarafından gün gün planlanmış yedi gece.')}</p>
+      <a href={tr ? '/tr/rotalar/' : '/routes/'} class="cw-btn cw-btn-l">{T('All itineraries', 'Tüm rotalar')}</a>
+    </div>
+    <div class="cw-car" data-car>
+      <div class="cw-track">
+        {routes.map((r) => (
+          <article class="cw-card">
+            <a href={r.href} tabindex="-1" aria-hidden="true" class="cw-map">{r.map && <img src={r.map} alt="" width="900" height="620" loading="lazy" decoding="async" />}</a>
+            <span class="cw-k">{T('7 nights', '7 gece')} · {r.from} – {r.to}</span>
+            <h3><a href={r.href}>{r.name}</a></h3>
+            <p class="cw-x">{r.lede}</p>
+            <a href={r.href} class="cw-ul">{T('View itinerary', 'Rotayı görün')}</a>
+          </article>
+        ))}
+      </div>
+      <button class="cw-nav prev" type="button" aria-label={T('Previous', 'Önceki')}>‹</button><button class="cw-nav next" type="button" aria-label={T('Next', 'Sonraki')}>›</button>
+    </div>
+  </section>
+
+  {journal.length > 0 && (
+    <section class="cw-side cw-w">
+      <div class="cw-side-t">
+        <h2 class="cw-h">The journal</h2>
+        <p>Insider notes on seasons, routes and life aboard, written by our brokers.</p>
+        <a href="/blog/" class="cw-btn cw-btn-l">All articles</a>
+      </div>
+      <div class="cw-car cw-jc" data-car>
+        <div class="cw-track">
+          {journal.map((p: any) => (
+            <article class="cw-card cw-post">
+              <span class="cw-k">{fmt(p.date)}</span>
+              <h3><a href={`/${p.slug}/`}>{p.title}</a></h3>
+              <p class="cw-x">{p.excerpt}</p>
+              <a href={`/${p.slug}/`} class="cw-ul">Read the article</a>
+            </article>
+          ))}
+        </div>
+        <button class="cw-nav prev" type="button" aria-label="Previous">‹</button><button class="cw-nav next" type="button" aria-label="Next">›</button>
+      </div>
+    </section>
+  )}
+  <p class="sr"><a href={quote}>{T('Request a quote', 'Teklif isteyin')}</a></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-car]').forEach((c) => {
+    const tr = c.querySelector<HTMLElement>('.cw-track')!;
+    const step = () => (tr.firstElementChild as HTMLElement)?.offsetWidth + 24 || 300;
+    c.querySelector('.prev')?.addEventListener('click', () => tr.scrollBy({ left: -step(), behavior: 'smooth' }));
+    c.querySelector('.next')?.addEventListener('click', () => tr.scrollBy({ left: step(), behavior: 'smooth' }));
+    const upd = () => { c.classList.toggle('at-s', tr.scrollLeft < 8); c.classList.toggle('at-e', tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 8); };
+    tr.addEventListener('scroll', upd, { passive: true }); upd();
+  });
+</script>
+
+<style>
+.cw { --h: 'Outfit', var(--sans); --n: 'Unbounded', var(--sans); --b: 'Montserrat', var(--sans); --navy: #0B2B3C; --gl: #C9A96E;
+  font-family: var(--b); color: var(--navy); background: #fff; }
+.cw p { font-size: 15.5px; line-height: 1.85; color: #3d5562; }
+.cw a { color: inherit; }
+.cw-w { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.c { text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cw-h { font: 300 clamp(26px, 3vw, 38px)/1.18 var(--h); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 18px; color: inherit; }
+
+/* Hero */
+.cw-hero { position: relative; height: min(100svh, 960px); min-height: 560px; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: var(--navy); }
+.hero-m { position: absolute; inset: 0; }
+.hero-m :global(.hero-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+.hero-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+.hero-m :global(video.on) { opacity: 1; }
+.cw-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,24,34,.45), rgba(6,24,34,.25) 40%, rgba(6,24,34,.5)); }
+.cw-hero-c { position: relative; z-index: 2; padding: 120px 20px 60px; }
+.cw-hero h1 { font: 300 clamp(36px, 5.4vw, 70px)/1.12 var(--h); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 22px; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.3); }
+.cw-hero p { font: 300 clamp(16px, 1.6vw, 19px)/1.6 var(--b); letter-spacing: .03em; color: #e9f1f4; margin: 0 0 38px; }
+
+/* Buttons & links */
+.cw-btn { display: inline-block; background: var(--navy); color: #fff !important; font: 600 12.5px/1 var(--b); letter-spacing: .16em; text-transform: uppercase; padding: 17px 26px; border: 1px solid var(--navy); text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+.cw-btn:hover { background: #fff; color: var(--navy) !important; }
+.cw-btn-o { background: transparent; border-color: rgba(255,255,255,.85); padding: 18px 40px; font-weight: 500; }
+.cw-btn-o:hover { background: #fff; }
+.cw-btn-l { background: transparent; color: var(--navy) !important; }
+.cw-btn-l:hover { background: var(--navy); color: #fff !important; }
+.cw-ul { display: inline-block; font: 500 13.5px/1 var(--b); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding-bottom: 7px; border-bottom: 2px solid var(--gl); color: var(--navy); }
+.cw-ul:hover { border-bottom-color: var(--navy); }
+
+/* Intro */
+.cw-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 70px; padding-block: clamp(56px, 7vw, 96px) 40px; align-items: start; }
+.cw-stack { font: 300 clamp(24px, 2.6vw, 33px)/1.32 var(--h) !important; text-transform: uppercase; color: var(--navy) !important; margin: 0 0 26px; letter-spacing: .01em; }
+.cw-txt p { margin: 0 0 18px; }
+.cw-txt a { text-decoration-color: var(--gl); text-underline-offset: 3px; }
+
+/* Featured */
+.cw-feat { padding-block: 40px 30px; }
+.cw-q { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 10px 14px; align-items: end; margin: 30px 0 36px; }
+.cw-q select { width: 100%; border: 0; border-bottom: 1px solid #c3ced3; background: transparent; font: 500 12.5px var(--b); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); padding: 12px 0; cursor: pointer; }
+.cw-g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 26px; }
+.cw-y h3 { font: 500 17px/1.3 var(--n); text-transform: uppercase; letter-spacing: .03em; margin: 18px 0 6px; }
+.cw-y h3 a { text-decoration: none; }
+.cw-y-i { display: block; overflow: hidden; }
+.cw-y-i :global(.ph), .cw-y-i :global(.art) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: transform .6s; }
+.cw-y:hover .cw-y-i :global(.ph), .cw-y:hover .cw-y-i :global(.art) { transform: scale(1.04); }
+.cw .cw-m { font-size: 13.5px; line-height: 1.6; margin: 0 0 4px; color: #4a5f6a; }
+.cw .cw-m :global(b) { font-weight: 500; }
+.cw-y .cw-ul { margin-top: 14px; }
+.cw-feat .c { margin-top: 56px; }
+
+/* Side-titled carousels */
+.cw-side { display: grid; grid-template-columns: 250px 1fr; gap: 40px; padding-block: clamp(60px, 7vw, 100px); align-items: center; }
+.cw-side-t p { margin: 0 0 26px; }
+.cw-car { position: relative; min-width: 0; }
+.cw-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 2.4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.cw-track::-webkit-scrollbar { display: none; }
+.cw-card { scroll-snap-align: start; }
+.cw-card :global(.cw-ph), .cw-card :global(.art) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.cw-card h3 { font: 500 19px/1.3 var(--n); text-transform: uppercase; letter-spacing: .02em; margin: 18px 0 8px; }
+.cw-card h3 a { text-decoration: none; }
+.cw .cw-x { font-size: 14.5px; line-height: 1.7; margin: 0 0 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cw-k { display: block; font-size: 12.5px; letter-spacing: .06em; color: #6b7f89; margin-top: 16px; }
+.cw-map { display: block; background: #F4EFE7; }
+.cw-map img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.cw-jc .cw-nav { top: -70px; width: 44px; height: 44px; font-size: 24px; } .cw-jc .cw-nav.prev { left: auto; right: 64px; } .cw-jc.at-s .prev, .cw-jc.at-e .next { opacity: .35; pointer-events: none; }
+.cw-post { border-top: 2px solid var(--gl); padding-top: 4px; }
+.cw-nav { position: absolute; top: 28%; width: 54px; height: 54px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--navy); font-size: 30px; line-height: 1; box-shadow: 0 6px 24px rgba(11,43,60,.18); cursor: pointer; transition: opacity .2s; }
+.cw-nav.prev { left: 12px; } .cw-nav.next { right: 12px; }
+.cw-car.at-s .prev, .cw-car.at-e .next { opacity: 0; pointer-events: none; }
+
+/* Photo bands with overlapping panels */
+.cw-band { position: relative; padding-bottom: clamp(50px, 6vw, 90px); }
+.cw-band-i :global(.cw-ph), .cw-band-i :global(.art) { width: 100%; height: clamp(260px, 34vw, 440px); object-fit: cover; display: block; }
+.cw-panel { position: relative; width: min(1100px, 100% - 40px); margin: -110px auto 0; padding: clamp(30px, 4vw, 54px) clamp(24px, 6vw, 72px); }
+.cw-panel.dark { background: var(--navy); color: #fff; }
+.cw-panel.dark p { color: #d5e2e7; margin: 0; }
+.cw-panel.light { background: #fff; margin: 0 auto -110px; z-index: 1; }
+.cw-panel.light p { margin: 0; }
+.cw-band:has(.dark) + .cw-band, .cw-band .on-dark { position: relative; }
+.on-dark { margin-top: 0; }
+.cw-band > .on-dark::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: 0; height: 130px; background: var(--navy); z-index: -1; }
+.cw-band:has(.on-dark) { isolation: isolate; }
+.on-dark .cw-track { padding-top: 0; }
+.on-dark .cw-nav { top: 22%; }
+.cw-why-g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: -1px; position: relative; }
+.cw-why-g::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: 0; height: 50px; background: var(--navy); z-index: -1; }
+.cw-why { isolation: isolate; }
+.cw-why-g p { background: #fff; padding: 30px 28px; margin: 0; font-size: 15px; box-shadow: 0 1px 0 #e4eaec; }
+.cw-why-g b { color: var(--navy); font-weight: 600; }
+.cw-trust { padding-top: clamp(50px, 6vw, 90px); }
+.cw-trust .cw-panel.light { box-shadow: 0 30px 60px -40px rgba(11,43,60,.35); }
+
+/* Reviews */
+.cw-rv { padding-block: clamp(40px, 5vw, 70px) clamp(60px, 7vw, 100px); }
+.cw-rv figure { margin: 0; border: 1px solid #e2e8ea; padding: 40px 34px 30px; display: flex; flex-direction: column; }
+.cw-rv blockquote { margin: 0 0 26px; font: italic 400 17px/1.7 var(--b); color: #2f4652; position: relative; padding-top: 38px; }
+.cw-rv blockquote::before { content: '“'; position: absolute; top: -14px; left: -4px; font: 400 76px/1 Georgia, serif; color: #d2d9dc; }
+.cw-rv figcaption { margin-top: auto; border-top: 2px solid var(--gl); padding-top: 14px; display: grid; gap: 2px; font-size: 13.5px; }
+.cw-rv figcaption b { font-weight: 600; color: var(--navy); }
+.cw-rv figcaption span { color: #7a8c95; }
+.cw-rv .c { margin-top: 44px; }
+
+@media (max-width: 960px) {
+  .cw-intro { grid-template-columns: 1fr; }
+  .cw-q { grid-template-columns: 1fr 1fr; }
+  .cw-q .cw-btn { grid-column: 1 / -1; }
+  .cw-g3 { grid-template-columns: 1fr 1fr; }
+  .cw-side { grid-template-columns: 1fr; gap: 24px; }
+  .cw-track { grid-auto-columns: 78%; }
+  .cw-why-g { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .cw-g3, .cw-why-g { grid-template-columns: 1fr; }
+  .cw-panel { margin-top: -60px; }
+  .cw-panel.light { margin-bottom: -60px; }
+  .cw-nav { display: none; }
+}
+</style>
