@@ -4,17 +4,14 @@ export type Col = { h: string; links: [string, string][] };
 export type Card = { href: string; label: string; sub: string; img: { src: string; alt: string } };
 export type Item = { label: string; href: string; cols: Col[]; cards?: Card[]; note?: [string, string, string] };
 const F = '/boat-category/luxury-yachts/';
-const q = (k: string, v: string) => `${F}?${k}=${encodeURIComponent(v)}`;
 const FT = '/tr/boat-category/luks-yatlar/';
-const qt = (k: string, v: string) => `${FT}?${k}=${encodeURIComponent(v)}`;
 const dc = (slug: string, href: string, label: string, sub: string, tr = false): Card => ({ href, label, sub, img: { src: destPhotos[slug].src, alt: tr ? destPhotos[slug].tr : destPhotos[slug].alt } });
 
 export const menu: Record<'en' | 'tr', Item[]> = {
   en: [
     { label: 'Yachts', href: F, cols: [
-      { h: 'By style', links: [[F, 'The full fleet'], [q('type', 'Luxury Gulet'), 'Luxury gulets'], [q('type', 'Gulet'), 'Classic gulets'], [q('type', 'Motor Sailer'), 'Motor sailers'], ['/boat-category/motor-yachts/', 'Motor yachts & trawlers']] },
-      { h: 'By home port', links: [[q('port', 'Bodrum'), 'Bodrum'], [q('port', 'Marmaris'), 'Marmaris'], [q('port', 'Fethiye,Göcek'), 'Fethiye & Göcek'], [q('port', 'Split'), 'Split, Croatia']] },
-      { h: 'By group size', links: [[q('guests', '6'), 'Couples & small groups'], [q('guests', '10'), '10 guests or more'], [q('guests', '12'), '12 guests or more'], [q('guests', '16'), 'Large groups, 16+']] },
+      { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts']] },
+      { h: 'Gulet charter guides', links: [['/gulet-charter/', 'Gulet charter'], ['/turkish-gulets/', 'Turkish gulets'], ['/gulet-cruises-turkey/', 'Gulet cruises in Turkey'], ['/gulet-greek-islands/', 'Gulets in the Greek islands']] },
     ], note: ['Not sure where to start?', 'Tell us your dates and group, and your broker will shortlist the right yachts within 24 hours.', '/request-a-quote/'] },
     { label: 'Destinations', href: '/turkey/', cols: [
       { h: 'Turkey guides', links: [['/blue-cruise-turkey/', 'Blue cruise Turkey'], ['/blue-cruise-bodrum/', 'Blue cruise from Bodrum'], ['/blue-cruise-marmaris/', 'Blue cruise from Marmaris'], ['/blue-cruise-gocek/', 'Blue cruise from Göcek'], ['/gulet-cruises-turkey/', 'Gulet cruises in Turkey']] },
@@ -34,9 +31,7 @@ export const menu: Record<'en' | 'tr', Item[]> = {
   ],
   tr: [
     { label: 'Yatlar', href: FT, cols: [
-      { h: 'Tipe göre', links: [[FT, 'Tüm filo'], [qt('type', 'Luxury Gulet'), 'Lüks guletler'], [qt('type', 'Gulet'), 'Klasik guletler'], [qt('type', 'Motor Sailer'), 'Motor sailer'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar ve trawler']] },
-      { h: 'Limana göre', links: [[qt('port', 'Bodrum'), 'Bodrum'], [qt('port', 'Marmaris'), 'Marmaris'], [qt('port', 'Fethiye,Göcek'), 'Fethiye ve Göcek'], [qt('port', 'Split'), 'Split, Hırvatistan']] },
-      { h: 'Kişi sayısına göre', links: [[qt('guests', '6'), 'Çiftler ve küçük gruplar'], [qt('guests', '10'), '10 kişi ve üzeri'], [qt('guests', '12'), '12 kişi ve üzeri'], [qt('guests', '16'), 'Büyük gruplar, 16+']] },
+      { h: 'Yatlarımız', links: [[FT, 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar']] },
     ], note: ['Nereden başlayacağınızdan emin değil misiniz?', 'Tarihlerinizi ve grubunuzu yazın, danışmanınız 24 saat içinde size uygun yatları seçsin.', '/tr/teklif-isteyin/'] },
     { label: 'Destinasyonlar', href: '/tr/turkiye-destinasyonu/', cols: [
       { h: 'Türkiye rehberleri', links: [['/tr/bodrum-baslangicli-mavi-yolculuk-turlari/', 'Bodrum’dan mavi yolculuk'], ['/tr/marmaris-baslangicli-mavi-tur/', 'Marmaris’ten mavi tur'], ['/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/', 'Ege’nin en güzel koyları'], ['/tr/apa-nedir/', 'APA nedir?']] },
