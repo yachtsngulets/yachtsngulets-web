@@ -1322,6 +1322,106 @@
       "source": "/tr/boats/maske-3-yat/",
       "destination": "/tr/boat-category/luks-yatlar/",
       "permanent": true
+    },
+    {
+      "source": "/about-turkey-guide/",
+      "destination": "/turkey/",
+      "permanent": true
+    },
+    {
+      "source": "/blue-cruise-turkey.html/",
+      "destination": "/blue-cruise-turkey/",
+      "permanent": true
+    },
+    {
+      "source": "/gulet-cruises-turkey.html/",
+      "destination": "/gulet-cruises-turkey/",
+      "permanent": true
+    },
+    {
+      "source": "/boat-category/guletler/",
+      "destination": "/tr/boat-category/guletler/",
+      "permanent": true
+    },
+    {
+      "source": "/boat-category/luks-yatlar/",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/boat-category/motor-yatlar/",
+      "destination": "/tr/boat-category/motor-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/yazz-yacht/",
+      "destination": "/boat-category/luxury-yachts/",
+      "permanent": true
+    },
+    {
+      "source": "/bodrum-blue-cruise/",
+      "destination": "/blue-cruise-bodrum/",
+      "permanent": true
+    },
+    {
+      "source": "/destinations-turkey/marmaris/",
+      "destination": "/tr/marmaris-baslangicli-mavi-tur/",
+      "permanent": true
+    },
+    {
+      "source": "/itineraries/",
+      "destination": "/routes/",
+      "permanent": true
+    },
+    {
+      "source": "/marmaris-blue-cruise/",
+      "destination": "/blue-cruise-marmaris/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/all-boats/",
+      "destination": "/tr/butun-tekneler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/travel-and-yacht-agency-cooperation-with-mirya-yachting/",
+      "destination": "/tr/ortak-calisma/",
+      "permanent": true
+    },
+    {
+      "source": "/turkey-breaks-record-blue-cruise-gulet-charters/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/page/:n(\\d+)/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/author/:slug/",
+      "destination": "/tr/hakkimizda/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/page/:n(\\d+)/",
+      "destination": "/tr/butun-tekneler/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/faqs/page/:n(\\d+)/",
+      "destination": "/tr/sikca-sorulan-sorular/",
+      "permanent": true
+    },
+    {
+      "source": "/review/page/:n(\\d+)/",
+      "destination": "/testimonials/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/page/:n(\\d+)/",
+      "destination": "/:path*/",
+      "permanent": true
     }
   ]
 }
