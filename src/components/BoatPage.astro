@@ -15,10 +15,11 @@ import { gallery } from '../data/gallery';
 import { yachts, ft, type Yacht } from '../data/yachts';
 import { yachtTr, tt, portTr, regionTr, itinTr, loc } from '../data/tr';
 import { itineraries } from '../data/content';
+import { routes as allRoutes, routePath } from '../data/routes';
 import { site } from '../data/site';
 import { yachtAlt } from '../data/alt';
 import { onlyReachable } from '../data/reach';
-import { termsOf } from '../data/terms';
+import { termsOf, customTerms } from '../data/terms';
 import { ui, L, boatUrl, type Lang } from '../i18n';
 interface Props { y: Yacht; lang?: Lang }
 const { y, lang = 'en' } = Astro.props;
@@ -54,7 +55,11 @@ const schema = [
 
 const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
 const score = (o: Yacht) => (o.region === y.region ? 0 : 1000) + (o.type === y.type ? 0 : 20) + Math.abs(o.length - y.length);
-const routes = itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2);
+// Greek and Croatian yachts based where our routes start show those routes (e.g. Rhodes/Kos); others keep the featured set.
+const ownPort = y.region !== 'turkey' ? allRoutes.filter((r) => r.region === y.region && r.port === y.port) : [];
+const routes = ownPort.length
+  ? ownPort.slice(0, 2).map((r) => ({ url: routePath(r), trUrl: routePath(r, 'tr'), nights: r.days.length - 1, from: r.from[0], name: r.name[0], lede: r.lede[0], trv: { from: r.from[1], name: r.name[1], lede: r.lede[1] } }))
+  : itineraries.filter((r) => r.dest === y.region || (y.region === 'turkey' && r.dest === 'greece' && y.port === 'Bodrum')).slice(0, 2).map((r) => ({ ...r, trv: itinTr[r.slug] }));
 const similar = yachts.filter((o) => o.slug !== y.slug).sort((a, b) => score(a) - score(b)).slice(0, 6);
 
 const quote = `${L(lang, '/request-a-quote/')}?yacht=${encodeURIComponent(y.name)}`;
@@ -143,6 +148,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
         </div>
         <p class="sp-note">{terms === 'croatia'
           ? (tr ? 'Hırvatistan’da fiyat yatın tamamı içindir; yakıt, yiyecek ve marina ücretleri ayrıca faturalanır.' : 'Rates are for the whole yacht; in Croatia fuel, food and marina fees are billed separately.')
+          : customTerms[y.slug] ? (tr ? 'Fiyat yatın tamamı içindir; dahil olan ve ayrıca ödenen kalemler aşağıda.' : 'Rates are for the whole yacht; see below for exactly what is included and what is extra.')
           : terms === 'apa' ? (tr ? 'Fiyat yatın tamamı içindir; üzerine APA eklenir.' : 'Rates are for the whole yacht, plus APA for running costs.')
           : (tr ? 'Fiyat yatın tamamı içindir; normal seyir yakıtı ve Türk limanı ücretleri dahildir.' : 'Rates are for the whole yacht, with cruising fuel and Turkish harbor fees included.')}</p>
 
@@ -204,7 +210,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
           <section class="sp-sec">
             <h2>{tr ? `${y.name} ile gidebileceğiniz rotalar` : `Where ${y.name} can take you`}</h2>
             <div class="sp-rts">{routes.map((r) => tr
-              ? <a class="rt" href={r.trUrl}><span>{r.nights} gece · {itinTr[r.slug].from} çıkışlı</span><b>{itinTr[r.slug].name}</b><span>{itinTr[r.slug].lede}</span></a>
+              ? <a class="rt" href={r.trUrl}><span>{r.nights} gece · {r.trv.from} çıkışlı</span><b>{r.trv.name}</b><span>{r.trv.lede}</span></a>
               : <a class="rt" href={r.url}><span>{r.nights} nights · from {r.from}</span><b>{r.name}</b><span>{r.lede}</span></a>)}</div>
           </section>
         )}
