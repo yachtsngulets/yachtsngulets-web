@@ -1,8 +1,10 @@
 ---
 import BoatPage from '../../../components/BoatPage.astro';
+import BoatPageSplit from '../../../components/BoatPageSplit.astro';
+import { splitTrial } from '../../../data/trial';
 import { yachts, type Yacht } from '../../../data/yachts';
 import { trBoatSlug } from '../../../i18n';
 export function getStaticPaths() { return yachts.map((y) => ({ params: { slug: trBoatSlug(y) }, props: { y } })); }
 const { y } = Astro.props as { y: Yacht };
 ---
-<BoatPage y={y} lang="tr" />
+{splitTrial.includes(y.slug) ? <BoatPageSplit y={y} lang="tr" /> : <BoatPage y={y} lang="tr" />}

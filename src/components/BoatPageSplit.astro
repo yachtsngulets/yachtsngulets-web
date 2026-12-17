@@ -1,0 +1,396 @@
+---
+// Trial yacht page layout (user request 2026-12-17): split screen, text column on the left and a tall stack
+// of photos on the right, then highlights, accordions, the shared rate/included sections, similar yachts and
+// two closing tiles. Typography follows the homepage (Outfit headings, Unbounded yacht names, Montserrat body).
+// Used only for the yachts listed in src/data/trial.ts.
+import '@fontsource/unbounded/500.css';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import YachtPhoto from './YachtPhoto.astro';
+import YachtCard from './YachtCard.astro';
+import BoatMore from './BoatMore.astro';
+import Price from './Price.astro';
+import { photos, REMOTE } from '../data/photos';
+import { gallery } from '../data/gallery';
+import { yachts, ft, type Yacht } from '../data/yachts';
+import { yachtTr, tt, portTr, regionTr, loc } from '../data/tr';
+import { site } from '../data/site';
+import { yachtAlt } from '../data/alt';
+import { onlyReachable } from '../data/reach';
+import { termsOf } from '../data/terms';
+import { ui, L, boatUrl, type Lang } from '../i18n';
+interface Props { y: Yacht; lang?: Lang }
+const { y, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const t = ui[lang];
+const trx = yachtTr[y.slug] ?? { tagline: y.tagline };
+const tagline = tr ? trx.tagline : y.tagline;
+const cabinPlan = tr ? trx.cabinPlan ?? y.cabinPlan : y.cabinPlan;
+const regionEn = ({ turkey: 'Turkey', greece: 'Greece', croatia: 'Croatia' } as Record<string, string>)[y.region];
+const region = tr ? regionTr[y.region] : regionEn;
+const port = y.port && (tr ? portTr[y.port] ?? y.port : y.port);
+const typeLabel = t.type[y.type];
+const kind = tr ? typeLabel.toLowerCase() : ({ 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
+const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
+const terms = termsOf(y);
+
+// SEO (same as the standard yacht page, so the trial changes nothing for search)
+const title = tr ? `${y.name}: ${y.length} m ${typeLabel} Kiralama${port ? `, ${port}` : ''}` : `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`;
+const desc = tr
+  ? `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${kind}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `${eur(y.price.eur)}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`
+  : `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From ${eur(y.price.eur)} per ${y.price.per}.` : 'Price on request.'}`;
+const self = `${site.url}${boatUrl(lang, y)}`;
+const fleetUrl = L(lang, '/boat-category/luxury-yachts/');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Product', name: tr ? `${y.name} ${typeLabel} kiralama` : `${y.name} ${y.type} charter`, description: tagline, category: typeLabel, brand: { '@type': 'Brand', name: site.name },
+    ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: self,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: y.price.eur, priceCurrency: 'EUR', unitText: y.price.per === 'week' ? 'WEEK' : 'DAY' } } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: tr ? 'Ana sayfa' : 'Home', item: site.url + (tr ? '/tr/' : '/') },
+    { '@type': 'ListItem', position: 2, name: tr ? 'Filomuz' : 'The Fleet', item: site.url + fleetUrl },
+    { '@type': 'ListItem', position: 3, name: y.name, item: self } ] },
+];
+
+const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
+const shown = pics.slice(0, 7);
+const score = (o: Yacht) => (o.region === y.region ? 0 : 1000) + (o.type === y.type ? 0 : 20) + Math.abs(o.length - y.length);
+const similar = yachts.filter((o) => o.slug !== y.slug).sort((a, b) => score(a) - score(b)).slice(0, 6);
+
+const quote = `${L(lang, '/request-a-quote/')}?yacht=${encodeURIComponent(y.name)}`;
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(tr ? `Merhaba, ${y.name} ile ilgileniyorum.` : `Hello, I am interested in ${y.name}.`)}`;
+const builtYear = y.built?.split(' / ')[0];
+const refit = y.built?.split(' / ')[1];
+
+// Highlights, written from the yacht's own data
+const toys = (y.toys ?? []).map((x) => (tr ? tt(x) : x));
+const onboard = (y.amenities ?? []).map((x) => (tr ? tt(x) : x));
+const highlights = (tr ? [
+  builtYear && `${builtYear} yapımı${refit ? `, ${refit} yenilemesi` : ''}, ${y.length} metrelik ${kind}`,
+  `${y.cabins} kabinde ${y.guests ? `${y.guests} misafire kadar` : 'grubunuza özel'} konaklama${cabinPlan ? ` (${cabinPlan})` : ''}`,
+  y.crew && `${y.crew} kişilik profesyonel mürettebat, kaptanı dahil`,
+  toys.length > 0 && `Su oyuncakları: ${toys.slice(0, 4).join(', ')}`,
+  port && `${loc(port)} çıkışlı; ${y.region === 'croatia' ? 'Dalmaçya adaları' : y.region === 'turkey' ? 'Türkiye kıyıları ve Yunan adaları' : 'Yunan adaları'} için ideal`,
+  'Ekibimiz tarafından yerinde incelendi',
+] : [
+  builtYear && `${builtYear === '2025' || builtYear === '2026' ? 'Delivered in' : 'Built in'} ${builtYear}${refit ? `, refitted ${refit}` : ''}: ${y.length} m (${ft(y.length)} ft) of ${kind}`,
+  `${y.cabins} cabins for ${y.guests ? `up to ${y.guests} guests` : 'your group'}${cabinPlan ? ` (${cabinPlan})` : ''}`,
+  y.crew && `A professional crew of ${y.crew}, captain included`,
+  toys.length > 0 && `Toys on board: ${toys.slice(0, 4).join(', ')}`,
+  port && `Based in ${port}, ideally placed for ${y.region === 'croatia' ? 'the Dalmatian islands' : y.region === 'turkey' ? 'the Turkish coast and the Greek islands' : 'the Greek islands'}`,
+  'Personally inspected by our team',
+]).filter(Boolean) as string[];
+
+const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z';
+---
+<Base lang={lang} title={title} description={desc} schema={schema}>
+  <div class="sp">
+    <section class="sp-split">
+      <div class="sp-pics" data-gallery>
+        {shown.length > 0 ? shown.map((src, k) => (
+          <a href={src} class:list={['gi', { full: k % 3 === 0 }]} data-i={k}>
+            <Image src={src} width={k % 3 === 0 ? 1400 : 700} height={k % 3 === 0 ? 933 : 525} fit="cover" widths={k % 3 === 0 ? [800, 1400] : [480, 700]} sizes={k % 3 === 0 ? '(max-width: 999px) 88vw, 54vw' : '(max-width: 999px) 70vw, 27vw'} alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k < 2 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
+          </a>
+        )) : <div class="gi full"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager sizes="54vw" /></div>}
+        {pics.slice(7).map((src, k) => <a href={src} class="gi xtra" data-i={k + 7} data-alt={yachtAlt(y, lang, src, k + 7)} aria-hidden="true" tabindex="-1"></a>)}
+        {pics.length > 1 && <button type="button" class="sp-all">{tr ? `${pics.length} fotoğrafın tümü` : `View all ${pics.length} photos`}</button>}
+        <dialog class="lb" aria-label={tr ? 'Fotoğraf' : 'Photo'}>
+          <img alt="" />
+          <span class="lb-c" aria-live="polite"></span>
+          <button class="lb-x" type="button" aria-label={tr ? 'Kapat' : 'Close'}>×</button>
+          <button class="lb-p" type="button" aria-label={tr ? 'Önceki' : 'Previous'}>‹</button>
+          <button class="lb-n" type="button" aria-label={tr ? 'Sonraki' : 'Next'}>›</button>
+        </dialog>
+      </div>
+
+      <div class="sp-txt">
+        <nav class="sp-crumbs" aria-label={tr ? 'Sayfa yolu' : 'Breadcrumb'}><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a><span>/</span><a href={fleetUrl}>{tr ? 'Filomuz' : 'The Fleet'}</a><span>/</span>{y.name}</nav>
+        <h1><span class="sp-name">{y.name}</span><span class="sp-sub">{tr ? `Kiralık ${typeLabel.toLowerCase()}` : `${y.type} for charter`}</span></h1>
+        <dl class="sp-line">
+          <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{tr ? `${y.length} m` : `${ft(y.length)}′ (${y.length} m)`}</dd></div>
+          {builtYear && <div><dt>{tr ? 'Yapım' : 'Built'}</dt><dd>{builtYear}{refit && ` / ${refit}`}</dd></div>}
+          {port && <div><dt>{tr ? 'Liman' : 'Home port'}</dt><dd>{port}</dd></div>}
+        </dl>
+        <dl class="sp-key">
+          {y.guests && <div><dt>{tr ? 'Misafir' : 'Guests'}</dt><dd>{y.guests}</dd></div>}
+          <div><dt>{tr ? 'Kabin' : 'Cabins'}</dt><dd>{y.cabins}</dd></div>
+          {y.crew && <div><dt>{tr ? 'Mürettebat' : 'Crew'}</dt><dd>{y.crew}</dd></div>}
+          <div class="sp-rate"><dt>{tr ? 'Başlangıç fiyatı' : 'Rates from'}</dt><dd>{y.price ? <>{eur(y.price.eur)}<small>/{tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : (y.price.per === 'week' ? 'wk' : 'day')}</small></> : (tr ? 'Sorunuz' : 'On request')}</dd></div>
+        </dl>
+        <a href="#rates" class="sp-more">{tr ? 'Fiyat ayrıntıları' : 'View pricing details'}</a>
+        <div class="sp-cta">
+          <a href="#enquire" class="btn btn-cta">{tr ? 'Danışmana ulaşın' : 'Contact a broker'}</a>
+          <a href={wa} class="sp-wa" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp</a>
+        </div>
+        <p class="sp-note">{terms === 'croatia'
+          ? (tr ? 'Hırvatistan’da fiyat yatın tamamı içindir; yakıt, yiyecek ve marina ücretleri ayrıca faturalanır.' : 'Rates are for the whole yacht; in Croatia fuel, food and marina fees are billed separately.')
+          : terms === 'apa' ? (tr ? 'Fiyat yatın tamamı içindir; üzerine APA eklenir.' : 'Rates are for the whole yacht, plus APA for running costs.')
+          : (tr ? 'Fiyat yatın tamamı içindir; normal seyir yakıtı ve Türk limanı ücretleri dahildir.' : 'Rates are for the whole yacht, with cruising fuel and Turkish harbor fees included.')}</p>
+
+        <div class="sp-desc" data-more>
+          <p class="sp-lede">{tagline}</p>
+          {tr ? <>
+            <p>{y.name}, {port ? `${loc(port)} konuşlu ` : ''}{y.length} metrelik bir {kind}. Yalnızca sizin grubunuza özel, kendi kaptanı ve {y.crew ? `${y.crew} kişilik ` : ''}mürettebatıyla kiralanır; {y.guests ? `${y.guests} misafire kadar` : 'grubunuzu'} {y.cabins} kabinde ağırlar.</p>
+            <p>Günler, siz nasıl isterseniz öyle akar: sabah erkenden sakin bir koyda yüzüş, öğlen bir adada uzun bir sofra, akşam demirde gün batımı. Rota havaya ve keyfinize göre şekillenir; danışmanınız kabin seçeneklerini, örnek rotaları ve fiyata neyin dahil olduğunu tek tek anlatır.</p>
+            <p>Bu yatı ekibimiz yerinde inceledi. Size anlattıklarımız broşürden değil, güverteden edindiğimiz izlenimlerdir.</p>
+          </> : <>
+            <p>{y.name} is a {y.length}-meter {kind}{y.port ? ` based in ${y.port}, ${region}` : ''}, chartered privately with her own captain and crew{y.crew ? ` of ${y.crew}` : ''}. She sleeps {y.guests ? `up to ${y.guests} guests` : 'your group'} in {y.cabins} cabins, and the whole yacht is yours for the week.</p>
+            <p>Days run at whatever pace suits you: an early swim in a glassy cove, a long lunch ashore on an island, sundowners at anchor with nobody else in sight. The route bends to the weather and your mood, and your broker will walk you through cabin choices, sample itineraries and exactly what the rate covers.</p>
+            <p>Our team has inspected her in person, so what we tell you comes from time spent on deck, not from a brochure. Whether you call it a holiday or a vacation, this is the kind of week people talk about for years.</p>
+          </>}
+          <button type="button" class="sp-cont">{tr ? 'Devamını okuyun' : 'Continue reading'}</button>
+        </div>
+
+        <section class="sp-sec">
+          <h2>{tr ? 'Öne çıkanlar' : 'Highlights'}</h2>
+          <ul class="sp-dash">{highlights.map((h) => <li>{h}</li>)}</ul>
+        </section>
+
+        <section class="sp-sec">
+          <h2>{tr ? 'Kiralama ayrıntıları' : 'Charter details'}</h2>
+          <div class="sp-acc">
+            {onboard.length > 0 && <details open><summary>{tr ? 'Teknede' : 'On board'}</summary><ul class="sp-ico">{onboard.map((a) => <li>{a}</li>)}</ul><p class="sp-fine">{tr ? 'Tam donanım listesi ve ek ekipman fiyatları için danışmanınıza sorun.' : 'For the full equipment list, or to hire extra gear, just ask your broker.'}</p></details>}
+            <details><summary>{tr ? 'Konaklama' : 'Accommodation'}</summary>
+              <dl class="sp-dl">
+                <div><dt>{tr ? 'Kabin' : 'Cabins'}</dt><dd>{y.cabins}</dd></div>
+                {y.guests && <div><dt>{tr ? 'Misafir (gece)' : 'Guests (overnight)'}</dt><dd>{y.guests}</dd></div>}
+                {cabinPlan && <div><dt>{tr ? 'Düzen' : 'Layout'}</dt><dd>{cabinPlan}</dd></div>}
+                {y.crew && <div><dt>{tr ? 'Mürettebat' : 'Crew'}</dt><dd>{y.crew}</dd></div>}
+              </dl>
+            </details>
+            <details><summary>{tr ? 'Özellikler' : 'Specifications'}</summary>
+              <dl class="sp-dl">
+                <div><dt>{tr ? 'Yat tipi' : 'Type'}</dt><dd>{typeLabel}</dd></div>
+                <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length} m ({ft(y.length)} ft)</dd></div>
+                {y.built && <div><dt>{tr ? 'Yapım / yenileme' : 'Built / refit'}</dt><dd>{y.built}</dd></div>}
+                {port && <div><dt>{tr ? 'Bağlama limanı' : 'Home port'}</dt><dd>{port}, {region}</dd></div>}
+              </dl>
+            </details>
+          </div>
+        </section>
+
+        {toys.length > 0 && (
+          <section class="sp-sec">
+            <h2>{tr ? 'Su oyuncakları ve botlar' : 'Toys & tenders'}</h2>
+            <ul class="sp-dash">{toys.map((x) => <li>{x}</li>)}</ul>
+          </section>
+        )}
+
+        <div class="sp-more-sec"><BoatMore y={y} lang={lang} cabinPlan={cabinPlan} /></div>
+
+        <section id="enquire" class="sp-sec sp-enq">
+          <h2>{tr ? `${y.name} için müsaitlik` : `Check ${y.name}’s availability`}</h2>
+          <p>{tr ? 'Tarihlerinizi yazın, danışmanınız 24 saat içinde kişisel olarak yanıtlasın.' : 'Tell us your dates and your broker will reply personally within 24 hours.'}</p>
+          <form class="ymf" data-form="inquiry" novalidate>
+            <div class="ymf-2">
+              <label>{tr ? 'Ad soyad' : 'Full name'}<input type="text" name="name" required autocomplete="name" /></label>
+              <label>{tr ? 'E-posta' : 'Email'}<input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <div class="ymf-2">
+              <label>{tr ? 'Başlangıç tarihi' : 'Start date'}<input type="date" name="start" /></label>
+              <label>{tr ? 'Misafir' : 'Guests'}<input type="number" name="adults" min="1" max={y.guests ?? 40} value={Math.min(6, y.guests ?? 6)} inputmode="numeric" /></label>
+            </div>
+            <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>{tr ? 'Bu talep hakkında benimle iletişime geçilmesini kabul ediyorum. ' : 'I agree to be contacted about this request. '}<a href={L(lang, '/privacy/')}>{tr ? 'Gizlilik' : 'Privacy'}</a></span></label>
+            <input type="hidden" name="yacht" value={y.name} />
+            <input type="hidden" name="destination" value={region} />
+            <input type="hidden" name="lang" value={lang} />
+            <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            <button type="submit" class="btn btn-cta">{tr ? 'Talebi gönder' : 'Send request'}</button>
+            <p class="small mute q-msg" role="status" aria-live="polite">{tr ? 'Ücretsiz ve bağlayıcı değildir.' : 'Free and no obligation.'}</p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="sp-sim">
+      <div class="wrap">
+        <div class="sp-sim-h"><h2>{tr ? 'Benzer yatlar' : 'Similar yachts for charter'}</h2><span class="sp-arr"><button type="button" data-d="-1" aria-label={tr ? 'Önceki' : 'Previous'}>←</button><button type="button" data-d="1" aria-label={tr ? 'Sonraki' : 'Next'}>→</button></span><a href={fleetUrl}>{tr ? 'Tümünü gör' : 'View all'}</a></div>
+        <div class="sp-row">{similar.map((s) => <div class="sp-cell"><YachtCard y={s} lang={lang} /></div>)}</div>
+      </div>
+    </section>
+
+    <section class="sp-tiles">
+      <div class="wrap sp-tiles-in">
+        <div class="sp-tile"><p class="sp-tk">{tr ? 'Hayalinizdeki tatil' : 'The holiday of a lifetime'}</p><p>{tr ? 'Danışmanlarımız rotanızı, yatınızı ve her ayrıntıyı sizinle birlikte planlar.' : 'Our brokers plan the yacht, the route and every detail with you.'}</p><a href={quote}>{tr ? 'Planlamaya başlayın' : 'Let’s start planning'}</a></div>
+        <div class="sp-tile"><p class="sp-tk">{tr ? 'İlk kez mi kiralıyorsunuz?' : 'New to charter?'}</p><p>{tr ? 'Rezervasyondan ödemeye, bilmeniz gereken her şey tek rehberde.' : 'From booking to payment, everything you need to know in one guide.'}</p><a href={L(lang, '/how-to-book-a-private-blue-cruise-holiday/')}>{tr ? 'Rehberi okuyun' : 'Read the guide'}</a></div>
+      </div>
+    </section>
+  </div>
+
+  <a href="#enquire" class="sp-float">{tr ? 'Danışmana ulaşın' : 'Contact a broker'}</a>
+  <div class="ybar" aria-label={tr ? 'Hızlı iletişim' : 'Quick contact'}>
+    <span class="ybar-p"><Price p={y.price} lang={lang} /></span>
+    <a href={wa} class="ybar-wa" rel="noopener" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg></a>
+    <a href="#enquire" class="btn btn-cta">{tr ? 'Müsaitlik' : 'Check availability'}</a>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const links = [...g.querySelectorAll<HTMLAnchorElement>('a.gi')];
+    const dlg = g.querySelector('dialog') as HTMLDialogElement;
+    if (!dlg || !links.length) return;
+    const img = dlg.querySelector('img') as HTMLImageElement;
+    const cap = dlg.querySelector('.lb-c') as HTMLElement;
+    let i = 0;
+    const altOf = (a: HTMLAnchorElement) => a.querySelector('img')?.alt || a.dataset.alt || '';
+    const show = (n: number) => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = altOf(links[i]); cap.textContent = `${i + 1} / ${links.length}`; };
+    links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
+    g.querySelector('.sp-all')?.addEventListener('click', () => { show(0); dlg.showModal(); });
+    dlg.querySelector('.lb-x')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('.lb-p')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.lb-n')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  });
+  document.querySelectorAll<HTMLElement>('[data-more]').forEach((d) => {
+    const b = d.querySelector('.sp-cont') as HTMLButtonElement;
+    if (d.scrollHeight <= d.clientHeight + 8) { d.classList.add('open'); return; }
+    b.addEventListener('click', () => d.classList.add('open'));
+  });
+  const row = document.querySelector<HTMLElement>('.sp-row');
+  document.querySelectorAll<HTMLButtonElement>('.sp-arr button').forEach((b) => b.addEventListener('click', () => row?.scrollBy({ left: Number(b.dataset.d) * row.clientWidth * 0.9, behavior: 'smooth' })));
+  const fl = document.querySelector<HTMLElement>('.sp-float');
+  const cta = document.querySelector('.sp-cta');
+  const enq = document.querySelector('#enquire');
+  if (fl && cta && enq) {
+    const vis = new Set<Element>();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); fl.classList.toggle('on', vis.size === 0); });
+    io.observe(cta); io.observe(enq);
+  }
+</script>
+
+<style>
+.sp { --h: 'Outfit', var(--sans); --n: 'Unbounded', var(--sans); --navy: #0B2B3C; --gl: #C9A96E; }
+.sp :global(section[id]) { scroll-margin-top: 130px; }
+.sp-split { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; }
+.sp-pics { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: relative; }
+.sp-pics .gi { display: block; overflow: hidden; background: #0f3a52; aspect-ratio: 4 / 3; }
+.sp-pics .gi.full { grid-column: span 2; aspect-ratio: 3 / 2; }
+.sp-pics .gi.xtra { display: none; }
+.sp-pics img, .sp-pics :global(.gi img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.sp-pics .gi:hover img { transform: scale(1.03); }
+.sp-all { position: absolute; right: 18px; top: 18px; background: rgba(11,43,60,.78); color: #fff; border: 1px solid rgba(201,169,110,.6); padding: 10px 16px; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
+.sp-all:hover { background: var(--navy); }
+
+.sp-txt { order: 1; padding: clamp(28px, 3.6vw, 56px) clamp(22px, 4vw, 64px) 56px max(22px, calc((100vw - 1240px) / 2)); }
+.sp-crumbs { font-size: 13px; color: var(--mute); letter-spacing: .04em; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.sp-crumbs a { color: var(--mute); text-decoration: none; }
+.sp-crumbs a:hover { color: var(--deep); }
+.sp h1 { margin: 0 0 26px; display: grid; gap: 8px; }
+.sp-name { font: 500 clamp(36px, 4.4vw, 58px)/1.02 var(--n); letter-spacing: .02em; color: var(--navy); text-transform: uppercase; }
+.sp-sub { font: 300 clamp(15px, 1.4vw, 18px)/1.3 var(--h); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.sp dl { margin: 0; }
+.sp-line { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sp-line div { display: flex; gap: 10px; align-items: baseline; }
+.sp-line dt, .sp-key dt { font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.sp-line dd { margin: 0; font: 400 17px var(--h); color: var(--navy); letter-spacing: .04em; }
+.sp-key { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 18px 34px; padding: 22px 0 10px; }
+.sp-key dd { margin: 4px 0 0; font: 300 30px/1.1 var(--h); color: var(--navy); }
+.sp-key dd small { font-size: 15px; color: var(--mute); margin-left: 2px; }
+.sp-rate dd { color: var(--navy); }
+.sp-more { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); padding-bottom: 2px; }
+.sp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 14px; }
+.sp-cta .btn { padding: 15px 30px; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; border-radius: 0; }
+.sp-wa { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; font-weight: 500; }
+.sp-wa:hover { background: var(--navy); color: #fff; }
+.sp-wa svg, .ybar-wa svg { width: 18px; height: 18px; fill: currentColor; }
+.sp-note { font-size: 13px; color: var(--mute); border-left: 2px solid var(--gl); padding-left: 12px; margin: 0 0 34px; }
+
+.sp-desc { position: relative; max-height: 330px; overflow: hidden; }
+.sp-desc::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(255,255,255,0), var(--bg, #fff) 75%); pointer-events: none; }
+.sp-desc.open { max-height: none; }
+.sp-desc.open::after, .sp-desc.open .sp-cont { display: none; }
+.sp-lede { font: 300 clamp(21px, 1.9vw, 26px)/1.4 var(--h); color: var(--navy); margin-top: 0; }
+.sp-cont { position: absolute; left: 0; bottom: 4px; z-index: 1; background: none; border: 0; padding: 0; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--coral, #F2694A); cursor: pointer; }
+
+.sp-sec { margin-top: 52px; }
+.sp-sec h2, .sp-more-sec :global(h2) { margin: 0 0 20px; }
+.sp-dash { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+.sp-dash li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; }
+.sp-dash li::before { content: ''; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--gl); }
+.sp-acc details { border-bottom: 1px solid var(--line); }
+.sp-acc details:first-child { border-top: 1px solid var(--line); }
+.sp-acc summary { list-style: none; cursor: pointer; padding: 18px 0; font: 400 15px var(--h); letter-spacing: .16em; text-transform: uppercase; color: var(--navy); display: flex; justify-content: space-between; }
+.sp-acc summary::-webkit-details-marker { display: none; }
+.sp-acc summary::after { content: '+'; font: 300 22px/1 var(--h); color: var(--gl); }
+.sp-acc details[open] summary::after { content: '–'; }
+.sp-ico { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.sp-ico li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+.sp-ico li::before { content: ''; width: 8px; height: 8px; border: 1px solid var(--gl); transform: rotate(45deg); flex: none; }
+.sp-fine { font-size: 13px; color: var(--mute); margin: 0 0 18px; }
+.sp-dl { display: grid; gap: 0; margin-bottom: 16px !important; }
+.sp-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+.sp-dl dt { color: var(--mute); }
+.sp-dl dd { margin: 0; color: var(--navy); font-weight: 500; text-align: right; }
+.sp-more-sec { display: grid; gap: 52px; margin-top: 52px; }
+.sp-enq > p { color: var(--mute); margin-top: -8px; }
+.ymf { background: var(--sand); padding: 24px; display: grid; gap: 12px; }
+.ymf label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.ymf input:not([type=checkbox]) { width: 100%; padding: 12px; border: 1px solid var(--line); background: #fff; font: inherit; }
+.ymf-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ymf .chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; }
+.ymf .chk input { margin-top: 3px; }
+.ymf .hp { position: absolute; left: -9999px; }
+.ymf p { margin: 0; }
+.ymf .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .1em; }
+
+.sp-sim { background: var(--sand); padding-block: clamp(48px, 6vw, 84px); }
+.sp-sim-h { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.sp-sim-h h2 { margin: 0; flex: 1; }
+.sp-sim-h > a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); }
+.sp-arr { display: flex; gap: 8px; }
+.sp-arr button { width: 44px; height: 44px; border: 1px solid var(--navy); background: transparent; color: var(--navy); cursor: pointer; font-size: 18px; }
+.sp-arr button:hover { background: var(--navy); color: #fff; }
+.sp-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.sp-row::-webkit-scrollbar { display: none; }
+.sp-cell { scroll-snap-align: start; }
+.sp-cell :global(h3) { font: 500 19px/1.2 var(--n); text-transform: uppercase; letter-spacing: .02em; }
+.sp-tiles { background: #fff; padding-block: clamp(40px, 5vw, 72px); }
+.sp-tiles-in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sp-tile { background: var(--navy); color: #d6e2e8; padding: clamp(32px, 4vw, 56px); display: grid; gap: 14px; align-content: start; position: relative; }
+.sp-tile::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(201,169,110,.35); pointer-events: none; }
+.sp-tile p { margin: 0; max-width: 42ch; }
+.sp-tk { font: 300 clamp(26px, 2.6vw, 36px)/1.15 var(--h) !important; letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+.sp-tile a { justify-self: start; margin-top: 10px; color: #fff; text-decoration: none; border: 1px solid var(--gl); padding: 13px 24px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; position: relative; }
+.sp-tile a:hover { background: var(--gl); color: var(--navy); }
+
+.sp-float { position: fixed; right: 24px; bottom: 24px; z-index: 50; background: var(--navy); color: #fff; text-decoration: none; padding: 15px 26px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--gl); box-shadow: 0 18px 40px -18px rgba(11,43,60,.8); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.sp-float.on { opacity: 1; transform: none; pointer-events: auto; }
+.sp-float:hover { background: var(--gl); color: var(--navy); }
+
+.lb { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; overflow: visible; }
+.lb::backdrop { background: rgba(4,16,24,.94); }
+.lb img { max-width: 96vw; max-height: 86vh; display: block; }
+.lb-c { position: absolute; left: 0; top: -44px; color: #fff; font-size: 14px; letter-spacing: .06em; }
+.lb button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 30px; line-height: 1; cursor: pointer; }
+.lb-x { top: -56px; right: 0; }
+.lb-p { left: 12px; top: calc(50% - 24px); }
+.lb-n { right: 12px; top: calc(50% - 24px); }
+
+.ybar { display: none; }
+@media (max-width: 999px) {
+  .sp-split { grid-template-columns: 1fr; }
+  .sp-pics { order: 0; display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .sp-pics::-webkit-scrollbar { display: none; }
+  .sp-pics .gi, .sp-pics .gi.full { grid-column: auto; aspect-ratio: 4 / 3; scroll-snap-align: start; }
+  .sp-all { top: auto; bottom: 12px; right: 12px; }
+  .sp-txt { padding: 26px 22px 48px; }
+  .sp-row { grid-auto-columns: 78%; }
+}
+@media (max-width: 860px) {
+  .sp-float { display: none; }
+  .ybar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -18px rgba(11,43,60,.6); }
+  .ybar-p { flex: 1; font: 500 15px/1.2 var(--h); color: var(--deep); }
+  .ybar-wa { width: 46px; height: 46px; border-radius: 50%; background: #1fa855; color: #fff; display: grid; place-items: center; flex: none; }
+  .ybar .btn { padding: 12px 16px; }
+  :global(.mbar) { display: none !important; }
+  .sp-tiles-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sp-key { grid-template-columns: repeat(3, auto); }
+  .sp-rate { grid-column: 1 / -1; }
+  .sp-dash, .sp-ico, .ymf-2 { grid-template-columns: 1fr; }
+  .sp-cta .btn { flex: 1; text-align: center; }
+  .sp-sim-h .sp-arr { display: none; }
+}
+</style>
