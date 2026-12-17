@@ -2,13 +2,10 @@
 import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { reviews } from '../../data/content';
+import Reviews from '../../components/Reviews.astro';
 ---
 <Base lang="tr" title="Misafir Yorumları: Yat Kiralama Misafirlerimiz Ne Diyor?" description="Türkiye ve Hırvatistan’da bizimle yat kiralayan misafirlerimizin kendi sözleri.">
-  <PageHead lang="tr" h="Misafirlerimizin sözleriyle" lede="Gerçek misafirlerimizden, izinleriyle paylaşılan kısa notlar." />
-  <section class="band"><div class="wrap grid g3">
-    {reviews.map((r) => <figure class="rv" lang="en"><blockquote>“{r.quote}”</blockquote><figcaption>{r.who}, {r.from} · {r.trip}</figcaption></figure>)}
-  </div></section>
+  <PageHead lang="tr" h="Misafirlerimizin sözleriyle" lede="Bir haftayı yatta geçiren misafirlerimizin kendi sözleri: mürettebat, yemekler, yatlar ve koylar." />
+  <Reviews lang="tr" />
   <CtaBand lang="tr" img="greece" />
 </Base>
-<style>.rv { margin: 0; background: var(--sand); border-radius: var(--r); padding: 28px; } .rv blockquote { margin: 0 0 14px; font: 500 26px/1.25 var(--serif); } .rv figcaption { color: var(--mute); font-size: 15px; }</style>

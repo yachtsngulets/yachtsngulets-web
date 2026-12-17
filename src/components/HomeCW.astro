@@ -15,6 +15,7 @@ import Price from './Price.astro';
 import { HERO, REMOTE, photos, destPhotos } from '../data/photos';
 import { yachts, ft, type Yacht } from '../data/yachts';
 import { destinations, itineraries, reviews, posts } from '../data/content';
+const homeReviews = reviews.filter((r) => r.home);
 import { destTr, itinTr, portTr } from '../data/tr';
 import { routeById, routeMap } from '../data/routes';
 import { yachtAlt } from '../data/alt';
@@ -211,14 +212,14 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     <div class="cw-w">
       <span class="cw-eb c">{T('In our guests’ words', 'Misafirlerimizin sözleriyle')}</span>
       <div class="cw-vq" data-vq>
-        {reviews.map((r, i) => (
+        {homeReviews.map((r, i) => (
           <figure class:list={[{ on: i === 0 }]}>
             <blockquote>{r.quote}</blockquote>
-            <figcaption>{r.who}, {r.from} · {tr ? ({ Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } as Record<string, string>)[r.trip] ?? r.trip : r.trip}</figcaption>
+            <figcaption>{[r.who, r.from].filter(Boolean).join(', ')}{r.yacht ? ` · ${r.yacht}` : ''} · {tr ? ({ Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } as Record<string, string>)[r.trip] ?? r.trip : r.trip}</figcaption>
           </figure>
         ))}
       </div>
-      <div class="cw-dots" role="tablist" aria-label={T('Guest reviews', 'Misafir yorumları')}>{reviews.map((_, i) => <button type="button" aria-label={`${i + 1}`} class:list={[{ on: i === 0 }]}></button>)}</div>
+      <div class="cw-dots" role="tablist" aria-label={T('Guest reviews', 'Misafir yorumları')}>{homeReviews.map((_, i) => <button type="button" aria-label={`${i + 1}`} class:list={[{ on: i === 0 }]}></button>)}</div>
       <p class="c"><a href={tr ? '/tr/yorumlar/' : '/testimonials/'} class="cw-ul">{T('Read all reviews', 'Tüm yorumları okuyun')}</a></p>
     </div>
   </section>

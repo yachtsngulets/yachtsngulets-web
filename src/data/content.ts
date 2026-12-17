@@ -66,8 +66,21 @@ export const faqs = [
   ['How do payments work?', 'A deposit (usually 50 percent) secures the yacht once the contract is signed, with the balance and APA due before the charter. Charters are contracted in euros.'],
 ];
 
-export const reviews = [
-  { quote: 'Morning Star had been nothing short of exceptional.', who: 'S.S.', from: 'South Africa', trip: 'Croatia' },
+// Real guest words (old yachtsngulets site, ebluecruise.com/testimonials, miryaguletcharter.com/gulet-tour-reviews/; user OK'd using all, 2026-12-17).
+// Quotes are verbatim. `slug` links the yacht page when the yacht is in our fleet.
+export type Review = { quote: string; who: string; from?: string; trip: 'Turkey' | 'Croatia' | 'Greece'; yacht?: string; slug?: string; home?: boolean };
+export const reviews: Review[] = [
+  { quote: 'Our Bella Mare gulet experience was truly memorable. The boat was charming, spotless, and very comfortable. The crew went out of their way to be friendly and helpful.', who: 'Mrs. Galina', from: 'Russia', trip: 'Turkey', yacht: 'Bella Mare', slug: 'bella-mare', home: true },
+  { quote: 'We absolutely loved our trip! The boat was fantastic, the crew were so lovely and we loved Croatia. It couldn’t have been a nicer holiday. We are hoping to book again next year.', who: 'K.W.', from: 'Australia', trip: 'Croatia', yacht: 'Blue Eyes', home: true },
+  { quote: 'The 4* gulet was overall excellent, food was wonderful. The change of sheets during the week was very pleasing. The crew was excellent and responsible in large measure for the enjoyment we experienced.', who: 'A.H.', from: 'Australia', trip: 'Turkey', yacht: 'Kaptan Mehmet Bugra', slug: 'kaptan-mehmet-bugra', home: true },
+  { quote: 'We had an amazing gulet vacation with Mirya Yachting this year! Thank you so much, Broker Baris, for your professional service and kind support. We’ll definitely book another yacht again in 2026!', who: 'Özgür Ö.', trip: 'Turkey', home: true },
+  { quote: 'We have had the most wonderful week on The Queen of Karia. The crew have been brilliant and the food excellent. All in all a very successful holiday and we are sad to leave the boat.', who: 'Victoria', from: 'UK', trip: 'Turkey', yacht: 'Queen of Karia', home: true },
+  { quote: 'The boat is stunning and exceeded our expectations, the crew are lovely and the itinerary is perfect! What more could we ask?! Thank you for setting everything up.', who: 'Ian', from: 'UK', trip: 'Croatia', yacht: 'Carpe Diem 7', home: true },
+  { quote: 'The boat was very comfortable, but even more important the crew were pleasant and professional. Thank you for the jet ski — water toys make a big difference when you travel with children!', who: 'V.B.', from: 'Italy', trip: 'Turkey', yacht: 'Kaptan Mehmet Bugra', slug: 'kaptan-mehmet-bugra' },
+  { quote: 'We had a great experience overall. The gulet was amazing, the crew incredibly nice and willing, and the food great. Cruising Turkey is unique. We loved our first visit and the trip with Prenses Bugce.', who: 'Guest', trip: 'Turkey', yacht: 'Prenses Bugce', slug: 'prenses-bugce' },
+  { quote: 'The head chef was fantastic and very accommodating, adapting the menu to preferences and dietary needs. The itinerary revealed stunning coastal scenery and calm bays. A few minor organizational details could be smoother, but the week stayed enjoyable overall.', who: 'Guest', trip: 'Turkey', yacht: 'Bella Mare', slug: 'bella-mare' },
+  { quote: 'Everything is perfect, also the captain and the crew are very nice and professional… the boat is very beautiful and in perfect condition.', who: 'C.B.', from: 'Germany', trip: 'Croatia', yacht: 'Angelica' },
+  { quote: 'Morning Star had been nothing short of exceptional.', who: 'S.S.', from: 'South Africa', trip: 'Croatia', yacht: 'Morning Star', slug: 'morning-star' },
   { quote: 'We are having a fantastic trip.', who: 'K.B.', from: 'United Kingdom', trip: 'Turkey' },
   { quote: 'Thank you for great organization of our vacation.', who: 'Vladimir', from: 'Serbia', trip: 'Turkey' },
 ];

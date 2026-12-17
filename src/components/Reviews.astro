@@ -1,0 +1,44 @@
+---
+// Guest reviews page (EN + TR): all real guest quotes, verbatim, with the yacht linked when it is in our fleet.
+import { reviews } from '../data/content';
+import { boatUrl } from '../i18n';
+import { yachts } from '../data/yachts';
+interface Props { lang?: 'en' | 'tr' }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const place: Record<string, string> = tr ? { Turkey: 'Türkiye', Croatia: 'Hırvatistan', Greece: 'Yunanistan' } : { Turkey: 'Turkey', Croatia: 'Croatia', Greece: 'Greece' };
+const ctry: Record<string, string> = { Russia: 'Rusya', UK: 'İngiltere', 'United Kingdom': 'İngiltere', Australia: 'Avustralya', Italy: 'İtalya', Germany: 'Almanya', 'South Africa': 'Güney Afrika', Serbia: 'Sırbistan' };
+const google = 'https://maps.google.com/?cid=7591072775366939012';
+---
+<section class="band rvs">
+  <div class="wrap">
+    <p class="rvs-g"><a href={google} rel="noopener" target="_blank"><span aria-hidden="true">★★★★★</span> {tr ? 'Mirya Yachting’in Google yorumlarını okuyun' : 'Read Mirya Yachting’s reviews on Google'} →</a></p>
+    <div class="rvs-grid">
+      {reviews.map((r) => {
+        const y = r.slug ? yachts.find((b) => b.slug === r.slug) : undefined;
+        return (
+          <figure class="rv">
+            <span class="rv-q" aria-hidden="true">“</span>
+            <blockquote lang="en">{r.quote}</blockquote>
+            <figcaption>
+              <b>{tr && r.who === 'Guest' ? 'Misafirimiz' : r.who}</b>
+              <span>{[r.from && (tr ? ctry[r.from] ?? r.from : r.from), place[r.trip]].filter(Boolean).join(' · ')}{r.yacht && <> · {y ? <a href={boatUrl(lang, y)} lang="en">{r.yacht}</a> : <span lang="en">{r.yacht}</span>}</>}</span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<style>
+.rvs-g { margin: 0 0 28px; }
+.rvs-g a { color: var(--navy, #0B2B3C); text-decoration: none; font-weight: 600; border-bottom: 1px solid #C9A96E; }
+.rvs-g span { color: #C9A96E; letter-spacing: 2px; }
+.rvs-grid { columns: 3 300px; column-gap: 22px; }
+.rv { break-inside: avoid; margin: 0 0 22px; background: var(--sand); padding: 30px 28px 26px; position: relative; border-top: 3px solid #C9A96E; }
+.rv-q { position: absolute; top: 6px; right: 20px; font: 300 72px/1 'Outfit', var(--sans); color: #C9A96E; opacity: .5; }
+.rv blockquote { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.rv figcaption { display: grid; gap: 3px; font-size: 14px; color: var(--mute); }
+.rv figcaption b { color: #0B2B3C; font-size: 15px; }
+.rv figcaption a { color: #0B2B3C; }
+</style>

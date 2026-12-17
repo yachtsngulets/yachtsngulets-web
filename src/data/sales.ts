@@ -6,7 +6,8 @@
 export type Sec = { id: string; eb: string; h: string; t: string };
 export type SalesPage = {
   slug: string; title: string; desc: string; eb: string; h1: string; lede: string;
-  pool: 'turkey' | 'greek'; picksH: string; picksSub: string;
+  pool: 'turkey' | 'greek';
+  heroSlug?: string; picksH: string; picksSub: string;
   secs: Sec[]; faq: [string, string][]; ports: [string, string, string][];
 };
 
@@ -19,7 +20,7 @@ const portsTurkey: [string, string, string][] = [
 
 export const salesPages: SalesPage[] = [
   {
-    slug: 'turkish-gulets',
+    slug: 'turkish-gulets', heroSlug: 'bella-mare',
     title: 'Turkish Gulets for Charter: Private Wooden Gulets with Crew',
     desc: 'Charter a Turkish gulet with captain, chef and crew from Bodrum, Marmaris, Göcek or Fethiye. Compare gulets by cabin count, see weekly prices and get a shortlist within 24 hours.',
     eb: 'Turkish gulet charter · 2027 season',
