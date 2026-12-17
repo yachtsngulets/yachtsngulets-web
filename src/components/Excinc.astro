@@ -1,0 +1,64 @@
+---
+// The old site's "included / excluded" pages, kept at their URLs:
+// /excinc/ (overview), /excinc/include-exclude-for-gulets/, /excinc/include-exclude-for-yachts/ and the /tr/ versions.
+// Lists mirror the default terms shown on each yacht page (BoatMore.astro).
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import CtaBand from './CtaBand.astro';
+import type { Lang } from '../i18n';
+interface Props { kind: 'index' | 'gulets' | 'yachts'; lang: Lang }
+const { kind, lang } = Astro.props;
+const tr = lang === 'tr';
+const T = {
+  gulet: {
+    h: tr ? 'Guletlerde dahil olanlar ve ekstralar' : 'Gulet charters: what is included and extra',
+    p: tr ? 'Klasik Türk guletlerinde fiyat yatın tamamı içindir; normal seyir yakıtı ve Türk sularındaki liman ücretleri dahildir.' : 'On classic Turkish gulets the rate is for the whole yacht, with fuel for normal cruising and harbor fees in Turkish waters included.',
+    inc: tr ? ['Yatın tamamı ve mürettebat', 'Normal seyir için yakıt', 'Türk sularında liman ücretleri', 'Yat sigortası', 'Nevresim, havlu ve günlük temizlik', 'Listelenen motorsuz su oyuncakları'] : ['The whole yacht and her crew', 'Fuel for normal cruising', 'Harbor fees in Turkish waters', 'Yacht insurance', 'Bed linen, towels and daily cleaning', 'The non-motorized water toys listed'],
+    exc: tr ? ['Yiyecek ve içecek (tam pansiyon veya her şey dahil paket istenebilir)', 'KDV', 'Motorlu su sporları için yakıt', 'Yunanistan’a geçişte liman ücretleri, seyir vergisi ve transit log', 'Özel marina ücretleri', 'Transferler ve mürettebat bahşişi'] : ['Food and drinks (full board or all-inclusive packages on request)', 'VAT', 'Fuel for motorized water sports', 'Greek port fees, cruising tax and transit log if you cross to Greece', 'Private marina fees', 'Transfers and crew gratuity'],
+  },
+  apa: {
+    h: tr ? 'Motor yat ve APA’lı yatlarda dahil olanlar ve ekstralar' : 'Motor yachts and APA charters: what is included and extra',
+    p: tr ? 'Motor yatlarımızın ve büyük motor sailer’larımızın çoğu APA ile kiralanır: kiralama bedelinin üzerine yiyecek, içecek, yakıt ve liman ücretleri için bir avans ödenir. Kaptan şeffaf bir defter tutar, kalan tutar iade edilir.' : 'Most of our motor yachts and larger motor sailers are chartered with an APA: an advance on top of the charter fee that covers food, drinks, fuel and port fees. The captain keeps a transparent ledger and any balance is refunded.',
+    inc: tr ? ['Seçtiğiniz tarihler için yatın tamamı', 'Kaptan ve tam profesyonel mürettebat', 'Nevresim, havlu ve günlük kabin temizliği', 'Yatta listelenen su oyuncakları', 'Yat sigortası'] : ['The whole yacht for your dates', 'Captain and a full professional crew', 'Bed linen, towels and daily housekeeping', 'The water toys listed for the yacht', 'Yacht insurance'],
+    exc: tr ? ['APA (genellikle kiralama bedelinin %25–35’i): yiyecek, içecek, yakıt, liman ve marina ücretleri', 'Geçerli olduğu durumlarda KDV', 'Mürettebat bahşişi (genellikle %10–15)', 'Transferler; Yunan sularında seyir vergisi'] : ['APA (usually 25 to 35 percent of the charter fee) for food, drinks, fuel, port and marina fees', 'VAT where applicable', 'Crew gratuity (customarily 10 to 15 percent)', 'Transfers, and Greek cruising tax in Greek waters'],
+  },
+  croatia: {
+    h: tr ? 'Hırvatistan' : 'Croatia',
+    p: tr ? 'Hırvatistan’da kiralama bedeli yatı, mürettebatı, nevresim-havluları ve sigortayı kapsar. Yakıt, yiyecek ve içecek, marina ve liman ücretleri, turist vergisi ve son temizlik dahil tüm işletme masrafları ayrıca ve her biri kendi ücretiyle faturalanır.' : 'In Croatia the charter fee covers the yacht, her crew, linens and insurance. Every running cost, including fuel, food and drinks, marina and port fees, tourist tax and final cleaning, is billed separately, each at its own rate.',
+  },
+};
+const list = (k: 'gulet' | 'apa') => T[k];
+const blocks: ('gulet' | 'apa')[] = kind === 'gulets' ? ['gulet'] : kind === 'yachts' ? ['apa'] : ['gulet', 'apa'];
+const base = tr ? '/tr/excinc/' : '/excinc/';
+const h = kind === 'index' ? (tr ? 'Fiyata neler dahil, neler ekstra?' : 'What is included in the price, and what is extra?') : T[blocks[0]].h;
+const title = kind === 'index' ? (tr ? 'Yat Kiralama Fiyatına Neler Dahil? Dahil Olanlar ve Ekstralar' : 'What Is Included in a Yacht Charter? Inclusions & Extras') : kind === 'gulets' ? (tr ? 'Gulet Kiralamada Fiyata Neler Dahil, Neler Ekstra?' : 'Gulet Charter Inclusions & Extras: What the Price Covers') : (tr ? 'Motor Yat Kiralamada Dahil Olanlar, Ekstralar ve APA' : 'Motor Yacht Charter Inclusions, Extras & APA Explained');
+const desc = tr ? 'Gulet, motor yat ve Hırvatistan kiralamalarında fiyata neyin dahil olduğu, neyin ayrıca ödendiği ve APA’nın nasıl işlediği.' : 'What the charter fee covers on gulets, motor yachts and in Croatia, what is paid on top, and how the APA works. No small print.';
+---
+<Base lang={lang} title={title} description={desc}>
+  <PageHead lang={lang} h={h} lede={tr ? 'Her yatın kendi koşulları vardır; yazılı teklifiniz her kalemi imzadan önce tek tek gösterir.' : 'Every yacht has her own terms, and your written offer itemizes them before you sign. Here is how it usually works.'} crumbs={kind === 'index' ? [] : [[tr ? 'Dahil olanlar ve ekstralar' : 'Included & extra', base]]} />
+  <section class="band"><div class="wrap ex">
+    {blocks.map((k) => (
+      <div class="exb">
+        {kind === 'index' && <h2><a href={k === 'gulet' ? `${base}include-exclude-for-gulets${tr ? '-tr' : ''}/` : `${base}include-exclude-for-yachts${tr ? '-tr' : ''}/`}>{list(k).h}</a></h2>}
+        <p class="prose">{list(k).p}</p>
+        <div class="incx">
+          <div class="ib ib-ok"><h3>{tr ? 'Kiralama bedeline dahil' : 'Included in the charter fee'}</h3><ul>{list(k).inc.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="ib ib-no"><h3>{tr ? 'Ayrıca ödenenler' : 'Paid on top'}</h3><ul>{list(k).exc.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </div>
+    ))}
+    {kind !== 'gulets' && <div class="exb"><h2>{T.croatia.h}</h2><p class="prose">{T.croatia.p}</p></div>}
+    <p class="small mute">{tr ? 'Hangi yatın hangi koşullarla kiralandığını her yat sayfasında görebilirsiniz. ' : 'Each yacht page shows which terms apply to her. '}<a href={tr ? '/tr/apa-nedir/' : '/faqs/what-is-included-in-the-yacht-rental-price/'}>{tr ? 'APA nedir?' : 'More on what is included'}</a> · <a href={tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/'}>{tr ? 'Filomuz' : 'Browse the fleet'}</a></p>
+  </div></section>
+  <CtaBand img="turkey" lang={lang} />
+</Base>
+<style>
+.ex { max-width: 980px; display: grid; gap: 40px; }
+.exb h2 { margin: 0 0 10px; }
+.exb h2 a { color: inherit; }
+.incx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.ib { background: var(--sand); border-radius: var(--r); padding: 22px 24px; }
+.ib h3 { margin: 0 0 12px; font-size: 20px; }
+.ib ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+@media (max-width: 700px) { .incx { grid-template-columns: 1fr; } }
+</style>

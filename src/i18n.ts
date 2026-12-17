@@ -1,6 +1,7 @@
 // English (default, no prefix) and Turkish (/tr/). Turkish URLs keep the old site's Turkish slugs.
 import type { Yacht } from './data/yachts';
 import { routes, routePath } from './data/routes';
+import { legacyFaqs, faqCats } from './data/faq-legacy';
 export type Lang = 'en' | 'tr';
 
 // EN path -> TR path for every page that exists in both languages.
@@ -24,16 +25,31 @@ const pairs: [string, string][] = [
   ['/privacy/', '/tr/gizlilik-politikasi/'],
   ['/terms/', '/tr/kullanim-kosullari/'],
   ['/sitemap/', '/tr/site-haritasi/'],
-  ['/travel-and-yacht-agency-cooperation-with-mirya-yachting/', '/tr/travel-and-yacht-agency-cooperation-with-mirya-yachting/'],
+  ['/travel-and-yacht-agency-cooperation-with-mirya-yachting/', '/tr/ortak-calisma/'],
+  ['/all-boats/', '/tr/butun-tekneler/'],
+  ['/excinc/', '/tr/excinc/'],
+  ['/excinc/include-exclude-for-gulets/', '/tr/excinc/include-exclude-for-gulets-tr/'],
+  ['/excinc/include-exclude-for-yachts/', '/tr/excinc/include-exclude-for-yachts-tr/'],
+  ['/team/baris-erdemir/', '/tr/team/baris-erdemir-2/'],
+  ['/team/burcu-avci-erdemir/', '/tr/team/burcu-avci-erdemir-2/'],
 ];
 // every itinerary, including those kept at legacy URLs
+// old FAQ answers and FAQ categories, kept at their legacy URLs
+pairs.push(...legacyFaqs.map((f) => [`/faqs/${f.en.slug}/`, `/tr/faqs/${f.tr.slug}/`] as [string, string]));
+pairs.push(...faqCats.map((c) => [`/faq-category/${c.en}/`, `/tr/faq-category/${c.tr}/`] as [string, string]));
 pairs.push(...routes.map((r) => [routePath(r), routePath(r, 'tr')] as [string, string]));
 export const trPath = Object.fromEntries(pairs) as Record<string, string>;
 const enPath = Object.fromEntries(pairs.map(([a, b]) => [b, a])) as Record<string, string>;
 
 // Old Turkish boat URLs were /tr/boats/<name>-gulet/ or /tr/boats/<name>-yat/.
-export const trBoatSlug = (y: Pick<Yacht, 'slug' | 'type'>) =>
-  /-(gulet|yat)$/.test(y.slug) ? y.slug : `${y.slug}-${y.type === 'Luxury Gulet' || y.type === 'Gulet' ? 'gulet' : 'yat'}`;
+// Live Turkish URLs whose slug does not follow the -gulet/-yat rule below (kept exactly as on the old site).
+const trBoatLegacy: Record<string, string> = {
+  'all-about-u-2': 'all-about-u2-yat', ariela: 'ariela-2', 'dolce-mare': 'dolce-mare-yat', 'esma-sultan': 'esma-sultan-yat',
+  gulmaria: 'gulmaria-yat', 'long-island': 'long-island-yat', 'love-boat': 'love-boat-gulet', 'nevra-queen': 'nevra-queen-gulet',
+  'north-wind': 'north-wind-yat', 'prenses-esila': 'prenses-esila-gulet-2', 'queen-of-makri': 'queen-of-makri-yat',
+};
+export const trBoatSlug = (y: Pick<Yacht, 'slug' | 'type'>) => trBoatLegacy[y.slug] ??
+  (/-(gulet|yat)$/.test(y.slug) ? y.slug : `${y.slug}-${y.type === 'Luxury Gulet' || y.type === 'Gulet' ? 'gulet' : 'yat'}`);
 
 /** The same page in the other language, or null when there is no counterpart. */
 export function altPath(path: string, boats: Pick<Yacht, 'slug' | 'type'>[]): { en: string; tr: string } | null {

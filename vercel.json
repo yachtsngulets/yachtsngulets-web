@@ -1212,6 +1212,116 @@
       "source": "/tr/instagramda-trend-olan-mavi-yolculuk-noktalari",
       "destination": "/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/",
       "permanent": true
+    },
+    {
+      "source": "/boats/",
+      "destination": "/all-boats/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/",
+      "destination": "/tr/butun-tekneler/",
+      "permanent": true
+    },
+    {
+      "source": "/port/",
+      "destination": "/all-boats/",
+      "permanent": true
+    },
+    {
+      "source": "/faqs/",
+      "destination": "/frequently-asked-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/faqs/",
+      "destination": "/tr/sikca-sorulan-sorular/",
+      "permanent": true
+    },
+    {
+      "source": "/review/",
+      "destination": "/testimonials/",
+      "permanent": true
+    },
+    {
+      "source": "/review/:slug/",
+      "destination": "/testimonials/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/category/croatia/",
+      "destination": "/croatia/",
+      "permanent": true
+    },
+    {
+      "source": "/category/greece/",
+      "destination": "/greece/",
+      "permanent": true
+    },
+    {
+      "source": "/category/turkey/",
+      "destination": "/turkey/",
+      "permanent": true
+    },
+    {
+      "source": "/category/marmaris/",
+      "destination": "/blue-cruise-marmaris/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/category/turkey-tr/",
+      "destination": "/tr/turkiye-destinasyonu/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/category/yunanistan/",
+      "destination": "/tr/yunanistan-destinasyonu/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/category/:slug/",
+      "destination": "/tr/blog-tr/",
+      "permanent": true
+    },
+    {
+      "source": "/test-form/",
+      "destination": "/request-a-quote/",
+      "permanent": true
+    },
+    {
+      "source": "/link-insertion-policy/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/s-nur-taylan-gulet/",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/la-liberta-gulet/",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/maske-3-yat/",
+      "destination": "/tr/boat-category/luks-yatlar/",
+      "permanent": true
     }
   ]
 }

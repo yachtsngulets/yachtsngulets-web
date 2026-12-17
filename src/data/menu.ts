@@ -49,7 +49,7 @@ export const menu: Record<'en' | 'tr', Item[]> = {
       { h: 'Rezervasyondan önce', links: [['/tr/sikca-sorulan-sorular/', 'Sıkça sorulan sorular'], ['/tr/apa-nedir/', 'APA nedir?'], ['/tr/teklif-isteyin/', 'Teklif isteyin'], ['/tr/blog-tr/', 'Blog ve rehberler']] },
     ], note: ['Bir danışmanla planlayın', 'Bu kıyılarda on beş sezon. Kabinlerden çocuklara, menüden rotaya her şeyi sorabilirsiniz.', '/tr/teklif-isteyin/'] },
     { label: 'Kurumsal', href: '/tr/hakkimizda/', cols: [
-      { h: 'Mirya Yachting', links: [['/tr/hakkimizda/', 'Hakkımızda'], ['/tr/yorumlar/', 'Misafir yorumları'], ['/tr/travel-and-yacht-agency-cooperation-with-mirya-yachting/', 'Acenteler için'], ['/tr/bize-ulasin/', 'Bize ulaşın']] },
+      { h: 'Mirya Yachting', links: [['/tr/hakkimizda/', 'Hakkımızda'], ['/tr/yorumlar/', 'Misafir yorumları'], ['/tr/ortak-calisma/', 'Acenteler için'], ['/tr/bize-ulasin/', 'Bize ulaşın']] },
     ] },
   ],
 };

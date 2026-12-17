@@ -15,8 +15,8 @@ import { site } from '../data/site';
       <p>{site.legalName} is a licensed travel agency registered in Türkiye. Charter agreements follow the industry-standard contract, and payments are made to the yacht or our licensed agency, never to a private account.</p>
     </div>
     <div class="team">
-      {site.phones.map((p) => (
-        <div class="tm"><div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div><div><b>{p.label}</b><span>Charter broker</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
+      {site.phones.map((p, i) => (
+        <div class="tm"><div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div><div><b><a href={["/team/baris-erdemir/", "/team/burcu-avci-erdemir/"][i]}>{p.label}</a></b><span>Charter broker</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
       ))}
       <p class="small mute">Broker photos and short bios to be added.</p>
     </div>
@@ -28,5 +28,6 @@ import { site } from '../data/site';
 .tm { display: flex; gap: 18px; align-items: center; background: var(--sand); border-radius: var(--r); padding: 20px; }
 .av { width: 72px; height: 72px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-content: center; font: 600 26px var(--serif); flex: none; }
 .tm b { display: block; font: 600 24px/1.2 var(--serif); }
+.tm b a { color: inherit; text-decoration: none; }
 .tm span { display: block; color: var(--mute); font-size: 15px; }
 </style>

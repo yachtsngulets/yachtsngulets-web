@@ -1,4 +1,5 @@
 ---
+import { faqCats } from '../../data/faq-legacy';
 import CtaBand from '../../components/CtaBand.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
@@ -10,6 +11,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLangua
   <PageHead lang="tr" h="Sıkça sorulan sorular" lede="Misafirlerimizin en çok sorduğu sorulara net yanıtlar. Başka bir sorunuz varsa danışmanınıza sorun." />
   <section class="band"><div class="wrap faq">
     {faqsTr.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}
+    <h2 class="ft">Konuya göre</h2><nav class="fcats">{faqCats.map((c) => <a href={`/tr/faq-category/${c.tr}/`}>{c.nameTr}</a>)}</nav>
   </div></section>
   <CtaBand lang="tr" img="turkey" />
 </Base>
@@ -21,4 +23,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLangua
 .faq summary::after { content: '+'; position: absolute; right: 6px; top: 16px; font: 400 30px var(--sans); color: var(--gold-d); }
 .faq details[open] summary::after { content: '–'; }
 .faq p { color: var(--mute); padding-bottom: 20px; margin: 0; max-width: 70ch; }
+.ft { margin: 40px 0 14px; font-size: 28px; }
+.fcats { display: flex; flex-wrap: wrap; gap: 10px; }
+.fcats a { background: var(--sand); border-radius: 999px; padding: 8px 16px; color: inherit; text-decoration: none; }
 </style>
