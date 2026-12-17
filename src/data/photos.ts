@@ -9,10 +9,8 @@ import { barbarosPhotos } from './fleet-barbaros';
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
 const Y = 'https://yachtsngulets.com/wp-content/uploads/';
 const O = 'https://otiumyachts.com/wp-content/uploads/';
-// Homepage hero (owner's pick, 2026-12-17): Boa Kingdom from the air, deep blue water, slide and sea pool out.
-// Trial for the owner: /?hero=night shows this instead (comparison only).
-export const HERO_NIGHT = { src: M + '2026/11/boa-kingdom-motorsailer-2-scaled.jpg', alt: 'Sailing yacht Boa Kingdom at dusk, her deck and masts lit, in a calm bay below dark hills', trAlt: 'Alacakaranlıkta, güvertesi ve direkleri ışıklı Boa Kingdom; koyu tepelerin önündeki sakin bir koyda' };
-export const HERO = { src: M + '2026/11/boa-kingdom-motorsailer-1-scaled.jpg', alt: 'Aerial view of the sailing yacht Boa Kingdom at anchor in deep blue water, with her water slide and sea pool out', trAlt: 'Derin mavi suda demirli yelkenli yat Boa Kingdom’un havadan görünümü; su kaydırağı ve deniz havuzu açık' };
+// Homepage hero (owner's pick, 2026-12-17): Boa Kingdom at dusk, deck and masts lit.
+export const HERO = { src: M + '2026/11/boa-kingdom-motorsailer-2-scaled.jpg', alt: 'Sailing yacht Boa Kingdom at dusk, her deck and masts lit, in a calm bay below dark hills', trAlt: 'Alacakaranlıkta, güvertesi ve direkleri ışıklı Boa Kingdom; koyu tepelerin önündeki sakin bir koyda' };
 export const photos: Record<string, string[]> = {
   ...extraPhotos,
   ...pruvaPhotos,
