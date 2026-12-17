@@ -4,6 +4,7 @@ import { site, DRAFT, fx } from '../data/site';
 import { menu } from '../data/menu';
 import Photo from '../components/Photo.astro';
 import Badge from '../components/Badge.astro';
+import Member from '../components/Member.astro';
 import { ui, altPath, L, type Lang } from '../i18n';
 import { yachts } from '../data/yachts';
 interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang }
@@ -177,8 +178,8 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
           <Badge src="https://miryaguletcharter.com/wp-content/uploads/2026/11/tursab-logo.webp" alt="TÜRSAB" label={lang === 'tr' ? 'Belge no. 11615' : 'Licence No. 11615'} />
           <Badge src="https://miryaguletcharter.com/wp-content/uploads/2026/11/tyba-logo.png" alt="TYBA" label={lang === 'tr' ? 'Üye' : 'Member'} />
         </div>
-        <p class="mem"><b>{lang === 'tr' ? 'Deniz Ticaret Odası' : 'Chamber of Shipping'}</b><span>{lang === 'tr' ? 'Kayıtlı üye' : 'Registered member'}</span></p>
-        <p class="mem"><b>{lang === 'tr' ? 'Marmaris Ticaret Odası' : 'Marmaris Chamber of Commerce'}</b><span>{lang === 'tr' ? 'Kayıtlı üye' : 'Registered member'}</span></p>
+        <Member src="https://www.denizticaretodasi.org.tr/Media/fav/android-icon-192x192.png" alt="İMEAK Deniz Ticaret Odası logo" name={lang === 'tr' ? 'Deniz Ticaret Odası' : 'Chamber of Shipping (Turkey)'} note={lang === 'tr' ? 'Kayıtlı üye' : 'Registered member'} />
+        <Member src="https://mto.org.tr/wp-content/uploads/2026/08/logo.jpg" alt="Marmaris Ticaret Odası logo" name={lang === 'tr' ? 'Marmaris Ticaret Odası' : 'Marmaris Chamber of Commerce'} note={lang === 'tr' ? 'Kayıtlı üye' : 'Registered member'} />
         <a class="stars" href={L(lang, '/testimonials/')}><span aria-hidden="true">★★★★★</span> {lang === 'tr' ? 'Misafir yorumlarını okuyun' : 'Read guest reviews'} →</a>
       </div>
     </div>
@@ -306,9 +307,6 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 .ftr-k { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-d); }
 .ftr-c a { display: inline; padding: 0; }
 .bdgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-.mem { display: grid; border-left: 2px solid var(--gold); padding: 4px 0 4px 12px; margin: 0 0 12px; font-size: 14px; }
-.mem b { color: var(--deep); font-weight: 600; }
-.mem span { color: var(--mute); font-size: 13px; }
 .stars { margin-top: 6px; font-weight: 600; }
 .stars span { color: var(--gold-d); letter-spacing: 2px; }
 .ftr-b { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px 24px; color: #a9bdc5; background: var(--deep); max-width: none; padding-inline: max(5vw, 18px); font-size: 13px; letter-spacing: .04em; }

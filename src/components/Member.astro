@@ -1,0 +1,21 @@
+---
+// Footer membership line with the organisation's logo (logo fetched at build; text-only if the host is down).
+import { Image } from 'astro:assets';
+import { REMOTE } from '../data/photos';
+import { reachable } from '../data/reach';
+interface Props { src: string; alt: string; name: string; note: string }
+const { src, alt, name, note } = Astro.props;
+const show = REMOTE && (await reachable(src));
+---
+<p class="mem">
+  {show && <span class="mem-l"><Image src={src} alt={alt} width={96} height={96} fit="inside" format="webp" quality={85} loading="lazy" decoding="async" /></span>}
+  <span class="mem-t"><b>{name}</b><span>{note}</span></span>
+</p>
+<style>
+.mem { display: flex; align-items: center; gap: 12px; border-left: 2px solid var(--gold); padding: 4px 0 4px 12px; margin: 0 0 12px; font-size: 14px; }
+.mem-l { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 1px 4px rgba(11,43,60,.12); }
+.mem-l img { width: 40px; height: 40px; object-fit: contain; }
+.mem-t { display: grid; }
+.mem-t b { color: var(--deep); font-weight: 600; }
+.mem-t span { color: var(--mute); font-size: 13px; }
+</style>
