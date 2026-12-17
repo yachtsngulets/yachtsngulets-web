@@ -18,7 +18,7 @@ const port = y.port && (lang === 'tr' ? portTr[y.port] ?? y.port : y.port);
   </a>
   <div class="yc-b">
     <span class="yc-t">{t.type[y.type]}{port && ` · ${port}`}</span>
-    <h3><a href={href}>{y.name}</a></h3>
+    <h3 lang="en"><a href={href}>{y.name}</a></h3>
     <ul class="specs">
       <li>{y.length} m{lang === 'en' && ` (${ft(y.length)} ft)`}</li><li>{y.cabins} {t.cabins}</li>{y.guests && <li>{y.guests} {t.guests}</li>}{y.crew && <li>{y.crew} {t.crew}</li>}
     </ul>

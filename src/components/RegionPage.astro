@@ -1,0 +1,414 @@
+---
+// Region page under "Destinations" (EN + TR): hero with live "from" price, trust strip, every yacht based in
+// the region with cabin filters and sorting, at-a-glance facts, why here, itineraries with maps, bays/islands,
+// ashore (sights, food, evenings), weather table, getting there, FAQ (schema), enquiry form, other regions.
+import '@fontsource/unbounded/500.css';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import YachtCard from './YachtCard.astro';
+import YachtPhoto from './YachtPhoto.astro';
+import { yachts, weekly, type Yacht } from '../data/yachts';
+import { photos, destPhotos, REMOTE } from '../data/photos';
+import { yachtAlt } from '../data/alt';
+import { site } from '../data/site';
+import { routes as allRoutes, routePath } from '../data/routes';
+import { regions, type Region } from '../data/regions';
+interface Props { r: Region; lang?: 'en' | 'tr' }
+const { r, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const i = tr ? 1 : 0;
+const c = r.l[lang];
+const self = tr ? r.tr : r.en;
+const home = tr ? '/tr/' : '/';
+const nf = (n: number) => n.toLocaleString(tr ? 'tr-TR' : 'en-US');
+const eur = (n: number) => `€${nf(n)}`;
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const inl = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const md = (t: string) => t.split(/\n\n+/).map((b) => `<p>${inl(b)}</p>`).join('');
+const T = tr ? {
+  home: 'Ana sayfa', dest: 'Destinasyonlar', from: 'Başlangıç', perWk: 'haftalık, mürettebatlı yatın tamamı', quote: 'Kişisel teklif alın', see: (n: number) => `${n} yatı görün`,
+  s1: 'yat bu bölgede', s2: 'kişisel teklif, yükümlülük yok', s3: 'ekibimiz yerinde inceledi', s4: 'TÜRSAB belge no.',
+  yEb: 'Bölgedeki yatlar', yH: (n: number) => `${r.name[1]} bölgesinde ${n} özel yat`, ySub: 'Her yat kaptanı ve mürettebatıyla yalnızca sizin grubunuza kiralanır. Fiyatlar yatın tamamı için en düşük haftalık fiyattır.',
+  all: 'Tümü', f1: '2–4 kabin', f2: '5–6 kabin', f3: '7+ kabin', sort: 'Sırala', so: ['Önerilen', 'Fiyat: düşükten yükseğe', 'Fiyat: yüksekten düşüğe', 'Kabin sayısı'], more: (n: number) => `Tüm ${n} yatı göster`,
+  none: 'Bu bölgedeki yatlar talep üzerine ayarlanır', noneT: 'Tarihlerinizi ve grubunuzu yazın; danışmanınız 24 saat içinde güvendiğimiz partnerlerden seçeneklerle dönsün.',
+  glance: 'Bir bakışta', glanceH: 'Yola çıkmadan bilmeniz gerekenler', rEb: 'Rotalar', rH: 'Buradan başlayan rotalar', rAll: 'Tüm rotalar', nights: '7 gece', ashore: 'Karada', ashoreH: 'Yattan inince',
+  wEb: 'Hava', month: 'Ay', air: 'Gündüz', sea: 'Deniz', what: 'Ne beklemeli', months: ['Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim'],
+  gEb: 'Ulaşım', qEb: 'Sorular', qH: 'Sıkça sorulanlar', eEb: 'Size özel teklif', eH: 'Seyahatinizi anlatın', eT: 'Tarihler, kişi sayısı ve hayal ettiğiniz tatil. Danışmanınız 24 saat içinde size uygun iki üç yatı fiyatlarıyla birlikte kişisel olarak iletir.',
+  trust: 'TÜRSAB belge no. 11615 · 2011’den beri Marmaris’te · Her yat yerinde incelendi', name: 'Ad soyad', email: 'E-posta', start: 'Başlangıç tarihi', guests: 'Kişi sayısı', msg: 'Bilmemiz gereken bir şey var mı?',
+  consent: 'Bu talep için benimle iletişime geçilmesini kabul ediyorum.', privacy: 'Gizlilik', send: 'Talebimi gönder', free: 'Ücretsiz ve yükümlülüksüz.', other: 'Diğer bölgeler',
+} : {
+  home: 'Home', dest: 'Destinations', from: 'From', perWk: 'per week, whole yacht with crew', quote: 'Get my shortlist', see: (n: number) => `See the ${n} yachts`,
+  s1: 'yachts based here', s2: 'personal shortlist, no obligation', s3: 'inspected in person by our team', s4: 'TÜRSAB licence',
+  yEb: 'Yachts based here', yH: (n: number) => `${n} private yachts in ${r.name[0]}`, ySub: 'Every yacht is chartered privately, with her own captain and crew, for your group only. Prices are the lowest weekly rate for the whole yacht.',
+  all: 'All', f1: '2–4 cabins', f2: '5–6 cabins', f3: '7+ cabins', sort: 'Sort', so: ['Recommended', 'Price: low to high', 'Price: high to low', 'Most cabins'], more: (n: number) => `Show all ${n} yachts`,
+  none: `Yachts in ${r.name[0]} are arranged on request`, noneT: 'We work with a small number of trusted partners here. Tell us your dates and group size, and your broker will come back with options within 24 hours.',
+  glance: 'At a glance', glanceH: 'Good to know before you go', rEb: 'Itineraries', rH: 'Routes from here', rAll: 'All itineraries', nights: '7 nights', ashore: 'Ashore', ashoreH: 'When you step off the yacht',
+  wEb: 'Weather', month: 'Month', air: 'Daytime', sea: 'Sea', what: 'What to expect', months: ['May', 'June', 'July', 'August', 'September', 'October'],
+  gEb: 'Getting there', qEb: 'Questions', qH: 'Frequently asked', eEb: 'Your shortlist', eH: 'Tell us about your trip', eT: 'Dates, number of guests and the feel you are after. Your broker replies personally within 24 hours with two or three yachts that suit you, with prices.',
+  trust: 'TÜRSAB licence 11615 · Marmaris-based since 2011 · Every yacht inspected in person', name: 'Full name', email: 'Email', start: 'Start date', guests: 'Guests', msg: 'Anything we should know?',
+  consent: 'I agree to be contacted about this request.', privacy: 'Privacy', send: 'Send my request', free: 'Free and no obligation.', other: 'Other destinations',
+};
+
+const wk = (y: Yacht) => weekly(y) ?? Infinity;
+const pool = yachts.filter(r.pool);
+const ranked = [...pool].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (Number.isFinite(wk(a)) ? 0 : 1) - (Number.isFinite(wk(b)) ? 0 : 1) || wk(a) - wk(b));
+const minWk = Math.min(...pool.map(wk));
+// Country pages show a curated dozen across the ports (priced, with photos, most refined first) and link to the fleet.
+const curated = (() => {
+  if (!r.limit) return ranked;
+  const ok = [...pool].filter((y) => weekly(y) && photos[y.slug]?.length).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a));
+  const groups = [...new Set(ok.map((y) => y.port))].map((p) => ok.filter((y) => y.port === p));
+  const out: Yacht[] = [];
+  for (let k = 0; out.length < r.limit && groups.some((g) => g[k]); k++) for (const g of groups) if (g[k] && out.length < r.limit) out.push(g[k]);
+  return out;
+})();
+const fleetUrl = tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/';
+const showcase = [...pool].filter((y) => weekly(y) && photos[y.slug]?.length).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a));
+const heroY = showcase[0];
+const heroImg = r.img ? { src: destPhotos[r.img].src, alt: tr ? destPhotos[r.img].tr : destPhotos[r.img].alt } : heroY && photos[heroY.slug]?.[0] ? { src: photos[heroY.slug][0], alt: yachtAlt(heroY, lang, photos[heroY.slug][0], 0) } : undefined;
+const sideY = showcase[1] ?? showcase[0];
+const band = (y: Yacht) => (y.cabins <= 4 ? 'a' : y.cabins <= 6 ? 'b' : 'c');
+const counts = { a: pool.filter((y) => band(y) === 'a').length, b: pool.filter((y) => band(y) === 'b').length, c: pool.filter((y) => band(y) === 'c').length };
+const rk = (x: { id: string }) => { const n = r.order?.indexOf(x.id) ?? -1; return n < 0 ? 99 : n; };
+const rts = allRoutes.filter(r.routes).sort((a, b) => rk(a) - rk(b)).slice(0, 6);
+const others = regions.filter((o) => o.key !== r.key);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: T.home, item: site.url + home }, { '@type': 'ListItem', position: 2, name: c.h1, item: site.url + self }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) },
+  ...(ranked.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: T.yH(pool.length), itemListElement: curated.slice(0, 12).map((y, n) => ({ '@type': 'ListItem', position: n + 1, url: `${site.url}${tr ? '/tr' : ''}/boats/${y.slug}/`, name: y.name })) }] : []),
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} schema={schema}>
+  <div class="rg">
+    <section class="rg-hero">
+      {heroImg && (REMOTE ? <Image src={heroImg.src} alt={heroImg.alt} width={2000} height={1000} fit="cover" widths={[900, 1400, 2000]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" class="rg-bg" />
+        : heroY ? <YachtPhoto slug={heroY.slug} tone={heroY.tone} class="rg-bg" alt={heroImg.alt} eager sizes="100vw" /> : <div class="rg-bg rg-ph" />)}
+      <div class="wrap rg-hin">
+        <nav class="rg-crumbs" aria-label="Breadcrumb"><a href={home}>{T.home}</a><span>/</span><span>{T.dest}</span><span>/</span>{r.name[i]}</nav>
+        <p class="rg-eb">{c.eb}</p>
+        <h1>{c.h1}</h1>
+        <p class="rg-lede">{c.lede}</p>
+        {Number.isFinite(minWk) && <p class="rg-from"><span>{T.from}</span><b>{eur(minWk)}</b><span>{T.perWk}</span></p>}
+        <div class="rg-cta">
+          <a href="#enquire" class="btn btn-cta">{T.quote}</a>
+          {pool.length > 0 && <a href="#yachts" class="rg-ghost">{r.limit ? (tr ? 'Yatları görün' : 'See the yachts') : T.see(pool.length)}</a>}
+        </div>
+      </div>
+    </section>
+
+    <ul class="rg-stats wrap">
+      <li><b>{pool.length || '–'}</b><span>{T.s1}</span></li>
+      <li><b>24 h</b><span>{T.s2}</span></li>
+      <li><b>100%</b><span>{T.s3}</span></li>
+      <li><b>11615</b><span>{T.s4}</span></li>
+    </ul>
+
+    <section class="band" id="yachts">
+      <div class="wrap">
+        <p class="eyebrow">{T.yEb}</p>
+        {pool.length ? (<>
+          <h2>{r.limit ? (tr ? `${r.name[1]}’de seçtiğimiz yatlar` : `Hand-picked yachts in ${r.name[0]}`) : T.yH(pool.length)}</h2>
+          <p class="rg-sub">{r.limit ? (tr ? `${pool.length} yatlık filomuzdan, her limandan öne çıkan birkaç seçim. Fiyatlar yatın tamamı için en düşük haftalık fiyattır.` : `A few standouts from each port, chosen from our ${pool.length} yachts in ${r.name[0]}. Prices are the lowest weekly rate for the whole yacht.`) : T.ySub}</p>
+          {!r.limit && <div class="rg-bar" data-rg-ctl>
+            <div class="rg-chips" role="group" aria-label={T.yEb}>
+              <button type="button" data-f="" aria-pressed="true">{T.all} <span>{pool.length}</span></button>
+              {counts.a > 0 && <button type="button" data-f="a" aria-pressed="false">{T.f1} <span>{counts.a}</span></button>}
+              {counts.b > 0 && <button type="button" data-f="b" aria-pressed="false">{T.f2} <span>{counts.b}</span></button>}
+              {counts.c > 0 && <button type="button" data-f="c" aria-pressed="false">{T.f3} <span>{counts.c}</span></button>}
+            </div>
+            <label class="rg-sort">{T.sort}<select data-sort>{T.so.map((o, n) => <option value={n}>{o}</option>)}</select></label>
+          </div>}
+          <div class="rg-grid" data-rg-list={r.limit ? undefined : ''}>
+            {curated.map((y, n) => <div class="rg-it" data-b={band(y)} data-p={Number.isFinite(wk(y)) ? wk(y) : ''} data-c={y.cabins} data-o={n}><YachtCard y={y} lang={lang} /></div>)}
+          </div>
+          {r.limit && <p class="rg-morep"><a class="rg-more" href={fleetUrl}>{tr ? `Tüm ${pool.length} yatı görün` : `See all ${pool.length} yachts`} →</a></p>}
+          {!r.limit && pool.length > 9 && <p class="rg-morep"><button type="button" class="rg-more" data-more>{T.more(pool.length)}</button></p>}
+        </>) : (
+          <div class="rg-none"><h2>{T.none}</h2><p>{T.noneT}</p><a class="btn btn-cta" href="#enquire">{T.quote}</a></div>
+        )}
+      </div>
+    </section>
+
+    <section class="band sand">
+      <div class="wrap">
+        <p class="eyebrow">{T.glance}</p>
+        <h2>{T.glanceH}</h2>
+        <div class="rg-facts">{c.facts.map(([k, v, a]) => <a href={`#${a}`}><span>{k}</span><b>{v}</b></a>)}</div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap rg-why">
+        <div>
+          <h2>{c.why.h}</h2>
+          <div class="rg-body" set:html={md(c.why.t)} />
+          <ol class="rg-pts">{c.why.list.map(([h, t]) => <li><b>{h}</b><span>{t}</span></li>)}</ol>
+        </div>
+        {sideY && <figure class="rg-fig"><YachtPhoto slug={sideY.slug} i={photos[sideY.slug].length > 1 ? 1 : 0} tone={sideY.tone} alt={yachtAlt(sideY, lang, photos[sideY.slug][photos[sideY.slug].length > 1 ? 1 : 0], 1)} sizes="(max-width: 960px) 100vw, 520px" /></figure>}
+      </div>
+    </section>
+
+    {rts.length > 0 && (
+      <section class="band sand" id="routes">
+        <div class="wrap">
+          <div class="rg-head"><div><p class="eyebrow">{T.rEb}</p><h2>{T.rH}</h2></div><a class="rg-link" href={tr ? '/tr/rotalar/' : '/routes/'}>{T.rAll} →</a></div>
+          <div class="rg-rts">{rts.map((x) => (
+            <a href={routePath(x, lang)} class="rg-rt">
+              <img src={`/route-maps/${x.id}${tr ? '-tr' : ''}.svg`} alt="" loading="lazy" width="600" height="400" />
+              <span class="rg-rtm">{T.nights} · {x.from[i]} → {x.to[i]}</span>
+              <b>{x.name[i]}</b>
+              <span class="rg-rtl">{x.lede[i]}</span>
+            </a>
+          ))}</div>
+        </div>
+      </section>
+    )}
+
+    <section class="band" id="places">
+      <div class="wrap">
+        <p class="eyebrow">{c.places.eb}</p>
+        <h2>{c.places.h}</h2>
+        <p class="rg-sub">{c.places.sub}</p>
+        <div class="rg-pl">{c.places.list.map(([n, t, u], k) => {
+          const inner = <><span class="rg-pn">{String(k + 1).padStart(2, '0')}</span><h3>{n}</h3><p set:html={inl(t)} />{u && <span class="rg-go">→</span>}</>;
+          return u ? <a class="rg-pc" href={u}>{inner}</a> : <div class="rg-pc">{inner}</div>;
+        })}</div>
+      </div>
+    </section>
+
+    <section class="band rg-navy" id="ashore">
+      <div class="wrap">
+        <p class="eyebrow">{T.ashore}</p>
+        <h2>{T.ashoreH}</h2>
+        <div class="rg-3">
+          {[c.sights, c.food, c.night].map((g) => (
+            <div><h3>{g.h}</h3><ul>{g.list.map(([h, t]) => <li><b>{h}</b><span>{t}</span></li>)}</ul></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap rg-wg">
+        <div id="weather">
+          <p class="eyebrow">{T.wEb}</p>
+          <h2>{c.weather.h}</h2>
+          <p class="rg-sub">{c.weather.sub}</p>
+          <table class="rg-tab">
+            <thead><tr><th scope="col">{T.month}</th><th scope="col">{T.air}</th><th scope="col">{T.sea}</th><th scope="col">{T.what}</th></tr></thead>
+            <tbody>{r.temps.map(([a, s], n) => <tr><th scope="row">{T.months[n]}</th><td>{a} °C <small>{Math.round(a * 9 / 5 + 32)} °F</small></td><td>{s} °C <small>{Math.round(s * 9 / 5 + 32)} °F</small></td><td>{c.weather.notes[n]}</td></tr>)}</tbody>
+          </table>
+          <p class="small mute" set:html={inl(c.weather.foot)} />
+        </div>
+        <div id="getting" class="rg-get">
+          <p class="eyebrow">{T.gEb}</p>
+          <h2>{c.getting.h}</h2>
+          <div class="rg-body" set:html={md(c.getting.t)} />
+        </div>
+      </div>
+    </section>
+
+    <section class="band sand">
+      <div class="wrap rg-faq">
+        <div><p class="eyebrow">{T.qEb}</p><h2>{T.qH}</h2></div>
+        <div class="faq">{c.faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={inl(a)} /></details>)}</div>
+      </div>
+    </section>
+
+    <section id="enquire" class="rg-enq">
+      <div class="wrap rg-enq-in">
+        <div>
+          <p class="eyebrow">{T.eEb}</p>
+          <h2>{T.eH}</h2>
+          <p>{T.eT}</p>
+          <p class="rg-tr">{T.trust}</p>
+        </div>
+        <form class="rg-f" data-form="inquiry" novalidate>
+          <div class="rg-2">
+            <label>{T.name}<input type="text" name="name" required autocomplete="name" /></label>
+            <label>{T.email}<input type="email" name="email" required autocomplete="email" /></label>
+          </div>
+          <div class="rg-2">
+            <label>{T.start}<input type="date" name="start" /></label>
+            <label>{T.guests}<input type="number" name="adults" min="1" max="40" value="8" inputmode="numeric" /></label>
+          </div>
+          <label>{T.msg}<textarea name="message" rows="3"></textarea></label>
+          <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>{T.consent} <a href={tr ? '/tr/gizlilik-politikasi/' : '/privacy/'}>{T.privacy}</a></span></label>
+          <input type="hidden" name="destination" value={r.dest} />
+          <input type="hidden" name="lang" value={lang} />
+          <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <button type="submit" class="btn btn-cta">{T.send}</button>
+          <p class="small mute q-msg" role="status" aria-live="polite">{T.free}</p>
+        </form>
+      </div>
+    </section>
+
+    <nav class="band rg-oth" aria-label={T.other}><div class="wrap">
+      <p class="eyebrow">{T.other}</p>
+      <div>{others.map((o) => <a href={tr ? o.tr : o.en}>{o.name[i]}</a>)}</div>
+    </div></nav>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.rg').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[data-rg-list]');
+    if (!list) return;
+    const items = [...list.querySelectorAll<HTMLElement>('.rg-it')];
+    const more = root.querySelector<HTMLButtonElement>('[data-more]');
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const sel = root.querySelector<HTMLSelectElement>('[data-sort]');
+    let f = '', open = false;
+    const price = (e: HTMLElement) => (e.dataset.p ? +e.dataset.p : Infinity);
+    const apply = () => {
+      const s = sel ? +sel.value : 0;
+      const sorted = [...items].sort((a, b) => s === 1 ? price(a) - price(b) : s === 2 ? (price(b) === Infinity ? -1 : price(a) === Infinity ? 1 : price(b) - price(a)) : s === 3 ? +b.dataset.c! - +a.dataset.c! : +a.dataset.o! - +b.dataset.o!);
+      let n = 0;
+      for (const e of sorted) {
+        list.append(e);
+        const match = !f || e.dataset.b === f;
+        e.hidden = !match || (!open && !f && n >= 9);
+        if (match) n++;
+      }
+      if (more) more.hidden = open || !!f;
+    };
+    chips.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f!; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(); }));
+    sel?.addEventListener('change', apply);
+    more?.addEventListener('click', () => { open = true; apply(); });
+    apply();
+  });
+</script>
+
+<style>
+.rg { --h: 'Outfit', var(--sans); --navy: #0B2B3C; --gl: #C9A96E; }
+.rg-hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(100px, 13vw, 180px) clamp(56px, 7vw, 96px); }
+.rg-hero :global(.rg-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rg-ph { background: linear-gradient(120deg, #0B2B3C, #1F8F95); }
+.rg-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,24,34,.35) 0%, rgba(6,24,34,.55) 45%, rgba(6,24,34,.9) 100%); }
+.rg-hin { position: relative; z-index: 1; }
+.rg-crumbs { font-size: 13px; color: #c9d8df; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.rg-crumbs a { color: #c9d8df; text-decoration: none; }
+.rg-eb { margin: 0 0 12px; font: 500 12px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gl); }
+.rg-hero h1 { color: #fff; margin: 0 0 18px; max-width: 18ch; }
+.rg-lede { max-width: 62ch; color: #e3edf1; font-size: 17px; margin: 0 0 26px; }
+.rg-from { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 26px; }
+.rg-from span { color: #c9d8df; font-size: 14px; }
+.rg-from b { font: 300 clamp(36px, 4vw, 52px)/1 var(--h); color: #fff; }
+.rg-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.rg-cta .btn { border-radius: 999px; padding: 15px 30px; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; }
+.rg-ghost { display: inline-flex; align-items: center; padding: 14px 26px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; }
+.rg-ghost:hover { background: #fff; color: var(--navy); }
+.rg-stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; margin: -36px auto 0; position: relative; z-index: 2; background: #fff; box-shadow: 0 24px 50px -30px rgba(11,43,60,.5); }
+.rg-stats li { padding: 20px 24px; display: grid; gap: 2px; border-right: 1px solid var(--line); }
+.rg-stats li:last-child { border-right: 0; }
+.rg-stats b { font: 300 32px/1.1 var(--h); color: var(--navy); }
+.rg-stats span { font-size: 13px; color: var(--mute); }
+.rg-sub { color: var(--mute); max-width: 70ch; margin-top: -6px; }
+.rg-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 22px 0 26px; }
+.rg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-chips button { font: inherit; font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; }
+.rg-chips button span { color: var(--mute); margin-left: 4px; }
+.rg-chips button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.rg-chips button[aria-pressed=true] span { color: var(--gl); }
+.rg-sort { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mute); }
+.rg-sort select { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.rg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rg-it[hidden] { display: none; }
+.rg-grid :global(h3) { font: 500 18px/1.2 'Unbounded', var(--sans); text-transform: uppercase; letter-spacing: .02em; }
+.rg-morep { text-align: center; margin: 30px 0 0; }
+.rg-more { display: inline-block; text-decoration: none; font: inherit; cursor: pointer; padding: 13px 28px; border: 1px solid var(--navy); border-radius: 999px; background: transparent; color: var(--navy); letter-spacing: .06em; }
+.rg-more:hover { background: var(--navy); color: #fff; }
+.rg-none { background: var(--sand); padding: clamp(24px, 4vw, 44px); max-width: 760px; }
+.rg-none .btn { border-radius: 999px; }
+.rg-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+.rg-facts a { display: grid; gap: 6px; align-content: start; background: #fff; padding: 20px; text-decoration: none; color: var(--ink); border-bottom: 2px solid transparent; transition: border-color .2s; }
+.rg-facts a:hover { border-color: var(--gl); }
+.rg-facts span { font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #9a7a3f; }
+.rg-facts b { font-weight: 500; font-size: 15.5px; line-height: 1.4; color: var(--navy); }
+.rg-why { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.rg-body :global(p) { margin: 0 0 14px; }
+.rg-body :global(a) { color: var(--navy); }
+.rg-pts { list-style: none; counter-reset: p; padding: 0; margin: 22px 0 0; display: grid; gap: 16px; }
+.rg-pts li { counter-increment: p; display: grid; grid-template-columns: 44px 1fr; gap: 2px 12px; }
+.rg-pts li::before { content: counter(p, decimal-leading-zero); grid-row: span 2; font: 300 26px/1 var(--h); color: var(--gl); }
+.rg-pts b { color: var(--navy); }
+.rg-pts span { color: var(--mute); font-size: 15px; }
+.rg-fig { margin: 0; position: relative; }
+.rg-fig :global(img), .rg-fig :global(.art) { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; display: block; }
+.rg-fig::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--gl); z-index: -1; }
+.rg-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.rg-link { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gl); }
+.rg-rts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.rg-rt { display: grid; gap: 6px; align-content: start; background: #fff; text-decoration: none; color: var(--ink); padding-bottom: 20px; transition: box-shadow .2s; }
+.rg-rt:hover { box-shadow: 0 18px 40px -26px rgba(11,43,60,.6); }
+.rg-rt img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e9eef0; margin-bottom: 10px; }
+.rg-rt > span, .rg-rt > b { padding-inline: 20px; }
+.rg-rtm { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9a7a3f; }
+.rg-rt b { font: 400 21px/1.25 var(--h); color: var(--navy); }
+.rg-rtl { font-size: 14.5px; color: var(--mute); }
+.rg-pl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
+.rg-pc { position: relative; background: #fff; padding: 26px 24px 30px; color: var(--ink); text-decoration: none; }
+.rg-pn { font: 300 14px var(--h); color: var(--gl); letter-spacing: .1em; }
+.rg-pc h3 { font: 400 22px var(--h); text-transform: uppercase; letter-spacing: .03em; color: var(--navy); margin: 6px 0 8px; }
+.rg-pc p { margin: 0; color: var(--mute); font-size: 15px; }
+.rg-pc :global(a) { color: var(--navy); }
+.rg-go { position: absolute; right: 20px; top: 22px; color: var(--gl); font-size: 20px; }
+a.rg-pc:hover { background: var(--sand); }
+.rg-navy { background: var(--navy); color: #d6e2e8; }
+.rg-navy h2 { color: #fff; }
+.rg-navy .eyebrow { color: var(--gl); }
+.rg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); margin-top: 26px; }
+.rg-3 h3 { color: var(--gl); font: 400 15px var(--sans); letter-spacing: .18em; text-transform: uppercase; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(201,169,110,.4); }
+.rg-3 ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.rg-3 li { display: grid; gap: 3px; }
+.rg-3 b { color: #fff; font-weight: 600; }
+.rg-3 span { font-size: 15px; }
+.rg-wg { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+#weather, #getting, #places, #routes, #ashore, #yachts { scroll-margin-top: 120px; }
+.rg-tab { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: 15px; margin-bottom: 10px; }
+.rg-tab th, .rg-tab td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rg-tab thead th { background: var(--navy); color: #fff; font: 500 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.rg-tab tbody th { color: var(--navy); }
+.rg-tab td:nth-child(2), .rg-tab td:nth-child(3) { white-space: nowrap; }
+.rg-tab td small { display: block; color: var(--mute); font-size: 12px; }
+.rg-tab td:last-child { color: var(--mute); }
+.rg-get { background: var(--sand); padding: clamp(22px, 3vw, 36px); }
+.rg-faq { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 64px); }
+.rg-faq :global(a) { color: var(--navy); }
+.rg-faq details { border-bottom: 1px solid #d9cfbf; padding: 4px 0; }
+.rg-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 600; color: var(--navy); font-size: 16.5px; }
+.rg-faq summary::-webkit-details-marker { display: none; }
+.rg-faq summary::after { content: '+'; color: var(--gl); font-size: 22px; line-height: 1; }
+.rg-faq details[open] summary::after { content: '–'; }
+.rg-faq details p { margin: 0 0 16px; color: var(--mute); }
+.rg-enq { background: var(--navy); color: #d6e2e8; padding-block: clamp(48px, 6vw, 84px); scroll-margin-top: 100px; }
+.rg-enq-in { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.rg-enq h2 { color: #fff; }
+.rg-enq .eyebrow { color: var(--gl); }
+.rg-tr { font-size: 13px; color: var(--gl); }
+.rg-f { background: #fff; color: var(--ink); padding: 26px; display: grid; gap: 12px; border-top: 3px solid var(--gl); }
+.rg-f label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.rg-f input:not([type=checkbox]), .rg-f textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.rg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rg-f .chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; }
+.rg-f .hp { position: absolute; left: -9999px; }
+.rg-f p { margin: 0; }
+.rg-f .btn { border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; }
+.rg-oth { padding-block: 40px; }
+.rg-oth div div { display: flex; flex-wrap: wrap; gap: 10px; }
+.rg-oth a { padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--navy); font: 400 15px var(--h); text-transform: uppercase; letter-spacing: .06em; }
+.rg-oth a:hover { border-color: var(--gl); }
+@media (max-width: 960px) {
+  .rg-stats, .rg-facts { grid-template-columns: 1fr 1fr; }
+  .rg-stats li:nth-child(2) { border-right: 0; }
+  .rg-grid, .rg-rts, .rg-pl { grid-template-columns: 1fr 1fr; }
+  .rg-why, .rg-wg, .rg-faq, .rg-enq-in, .rg-3 { grid-template-columns: 1fr; }
+  .rg-fig::before { display: none; }
+}
+@media (max-width: 600px) {
+  .rg-grid, .rg-rts, .rg-pl, .rg-2 { grid-template-columns: 1fr; }
+  .rg-stats { margin-top: 0; }
+  .rg-tab th, .rg-tab td { padding: 9px 8px; font-size: 13.5px; }
+}
+</style>

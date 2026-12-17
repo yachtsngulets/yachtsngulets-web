@@ -11,11 +11,11 @@ export const menu: Record<'en' | 'tr', Item[]> = {
   en: [
     { label: 'Yachts', href: F, cols: [
       { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts']] },
-      { h: 'Gulet charter guides', links: [['/gulet-charter/', 'Gulet charter'], ['/turkish-gulets/', 'Turkish gulets'], ['/gulet-cruises-turkey/', 'Gulet cruises in Turkey'], ['/gulet-greek-islands/', 'Gulets in the Greek islands']] },
+      { h: 'The gulet experience', links: [['/turkish-gulets/', 'Meet the Turkish gulet'], ['/gulet-charter/', 'Prices and how to book'], ['/gulet-cruises-turkey/', 'Planning your gulet cruise'], ['/gulet-greek-islands/', 'Sailing on to the Greek islands']] },
     ], note: ['Not sure where to start?', 'Tell us your dates and group, and your broker will shortlist the right yachts within 24 hours.', '/request-a-quote/'] },
     { label: 'Destinations', href: '/turkey/', cols: [
-      { h: 'Turkey guides', links: [['/blue-cruise-turkey/', 'Blue cruise Turkey'], ['/blue-cruise-bodrum/', 'Blue cruise from Bodrum'], ['/blue-cruise-marmaris/', 'Blue cruise from Marmaris'], ['/blue-cruise-gocek/', 'Blue cruise from Göcek'], ['/gulet-cruises-turkey/', 'Gulet cruises in Turkey']] },
-      { h: 'Greece & beyond', links: [['/blue-cruise-greece/', 'Blue cruise Greece'], ['/gulet-greek-islands/', 'Gulets in the Greek islands'], ['/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/', 'Greek islands closest to Turkey'], ['/blue-voyage-destinations/', 'Turkey, Greece or Croatia?']] },
+      { h: 'Turkey', links: [['/blue-cruise-bodrum/', 'Bodrum'], ['/blue-cruise-marmaris/', 'Marmaris'], ['/blue-cruise-gocek/', 'Göcek & Fethiye'], ['/turkey/', 'All of Turkey']] },
+      { h: 'Beyond Turkey', links: [['/greece/', 'Greek Islands'], ['/croatia/', 'Croatia'], ['/italy/', 'Italy']] },
     ], cards: [dc('turkey', '/turkey/', 'Turkey', 'Bodrum · Göcek · Fethiye · Marmaris'), dc('greece', '/greece/', 'Greek Islands', 'Dodecanese · Cyclades · Ionian'), dc('croatia', '/croatia/', 'Croatia', 'Split · Hvar · Dubrovnik'), dc('italy', '/italy/', 'Italy', 'Amalfi · Sardinia · Sicily')] },
     { label: 'Itineraries', href: '/routes/', cols: [
       { h: 'Signature routes', links: [['/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/', 'Göcek, Fethiye & Dalyan'], ['/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/', 'Bodrum & the North Dodecanese'], ['/one-week-blue-cruise-from-gocek-to-kekova-and-sunken-city-of-simena/', 'Göcek to Kekova'], ['/routes/split-to-dubrovnik/', 'Split to Dubrovnik'], ['/routes/', 'All 37 itineraries']] },
@@ -30,7 +30,8 @@ export const menu: Record<'en' | 'tr', Item[]> = {
       { h: 'Yatlarımız', links: [[FT, 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar']] },
     ], note: ['Nereden başlayacağınızdan emin değil misiniz?', 'Tarihlerinizi ve grubunuzu yazın, danışmanınız 24 saat içinde size uygun yatları seçsin.', '/tr/teklif-isteyin/'] },
     { label: 'Destinasyonlar', href: '/tr/turkiye-destinasyonu/', cols: [
-      { h: 'Türkiye rehberleri', links: [['/tr/bodrum-baslangicli-mavi-yolculuk-turlari/', 'Bodrum’dan mavi yolculuk'], ['/tr/marmaris-baslangicli-mavi-tur/', 'Marmaris’ten mavi tur'], ['/tr/ege-kiyilarinda-gezilecek-en-populer-koylar/', 'Ege’nin en güzel koyları'], ['/tr/apa-nedir/', 'APA nedir?']] },
+      { h: 'Türkiye', links: [['/tr/bodrum-baslangicli-mavi-yolculuk-turlari/', 'Bodrum'], ['/tr/marmaris-baslangicli-mavi-tur/', 'Marmaris'], ['/tr/gocek-fethiye-mavi-yolculuk/', 'Göcek ve Fethiye'], ['/tr/turkiye-destinasyonu/', 'Tüm Türkiye']] },
+      { h: 'Türkiye dışında', links: [['/tr/yunanistan-destinasyonu/', 'Yunan Adaları'], ['/tr/hirvatistan-destinasyonu/', 'Hırvatistan'], ['/tr/italya-destinasyonu/', 'İtalya']] },
     ], cards: [dc('turkey', '/tr/turkiye-destinasyonu/', 'Türkiye', 'Bodrum · Göcek · Fethiye · Marmaris', true), dc('greece', '/tr/yunanistan-destinasyonu/', 'Yunan Adaları', 'Onikiadalar · Kiklad · İyon', true), dc('croatia', '/tr/hirvatistan-destinasyonu/', 'Hırvatistan', 'Split · Hvar · Dubrovnik', true), dc('italy', '/tr/italya-destinasyonu/', 'İtalya', 'Amalfi · Sardinya · Sicilya', true)] },
     { label: 'Rotalar', href: '/tr/rotalar/', cols: [
       { h: 'İmza rotalarımız', links: [['/tr/rotalar/gocek-round/', 'Göcek, Fethiye ve Dalyan'], ['/tr/rotalar/bodrum-north-dodecanese/', 'Bodrum ve Kuzey Onikiadalar'], ['/tr/rotalar/gocek-to-kekova/', 'Göcek’ten Kekova’ya'], ['/tr/rotalar/split-to-dubrovnik/', 'Split’ten Dubrovnik’e'], ['/tr/rotalar/', 'Tüm rotalar (37)']] },

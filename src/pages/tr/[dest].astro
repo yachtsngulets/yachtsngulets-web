@@ -15,14 +15,18 @@ import YachtCard from '../../components/YachtCard.astro';
 import { pickYachts } from '../../data/pick';
 import RoutePage from '../../components/RoutePage.astro';
 import { routes as allRoutes } from '../../data/routes';
+import RegionPage from '../../components/RegionPage.astro';
+import { regionByPath, regionByKey } from '../../data/regions';
 export function getStaticPaths() {
   return [
     ...destinations.map((d) => ({ params: { dest: destTr[d.slug].path.split('/')[2] }, props: { d, post: undefined } })),
     ...trPosts.map((post) => ({ params: { dest: post.slug }, props: { d: undefined, post } })),
+    { params: { dest: regionByKey.gocek.tr.split('/')[2] }, props: { d: undefined, post: undefined } },
     ...allRoutes.filter((r) => r.tr).map((r) => ({ params: { dest: r.tr!.slice(4, -1) }, props: { d: undefined, post: undefined, r } })),
   ];
 }
 const { d, post, r } = Astro.props as any;
+const reg = regionByPath[`/tr/${Astro.params.dest}/`];
 const x = d ? destTr[d.slug] : undefined;
 const fleet = d ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = d ? itineraries.filter((r) => r.dest === d.slug) : [];
@@ -35,7 +39,7 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
     : x ? [{ '@type': 'ListItem', position: 2, name: x.name, item: url }] : [])] };
 const article = post && { '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt, inLanguage: 'tr', datePublished: post.date, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } };
 ---
-{r ? <RoutePage r={r} lang="tr" /> : post ? (
+{reg ? <RegionPage r={reg} lang="tr" /> : r ? <RoutePage r={r} lang="tr" /> : post ? (
 <Base lang="tr" title={post.title} description={post.excerpt} schema={[crumb, article]}>
   <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt} />
   <article class="band"><div class="wrap post-g">
