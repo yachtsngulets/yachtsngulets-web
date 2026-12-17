@@ -232,7 +232,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
       {routes.slice(0, 3).map((r, i) => (
         <a href={r.href} class="cw-rc">
           <span class="cw-rn">{String(i + 1).padStart(2, '0')}</span>
-          {r.map && <img src={r.map} alt="" width="900" height="620" loading="lazy" decoding="async" />}
+          {r.map && <img src={r.map} alt={tr ? `${r.name} rotasının haritası, ${r.from} – ${r.to}` : `Route map of the ${r.name} itinerary, ${r.from} to ${r.to}`} width="900" height="620" loading="lazy" decoding="async" />}
           <span class="cw-k">{T('7 nights', '7 gece')} · {r.from} – {r.to}</span>
           <b>{r.name}</b>
           <span class="cw-x">{r.lede}</span>
