@@ -12,7 +12,7 @@ const trust = tr
   : [['TÜRSAB licensed', 'Licence No. 11615'], [`Since ${site.since}`, 'Fifteen seasons'], ['Inspected yachts', 'We know every boat'], ['Reply in 24 hours', 'A personal broker']];
 ---
 <section class="ctab">
-  <Photo src={ph.src} alt="" class="ctab-bg" w={2000} h={900} />
+  <Photo src={ph.src} alt={tr ? ph.tr : ph.alt} class="ctab-bg" w={2000} h={900} />
   <div class="wrap ctab-in">
     <span class="eyebrow">{tr ? 'Planlamaya başlayın' : 'Start planning'}</span>
     <h2>{h ?? (tr ? 'Tarihlerinizi ve grubunuzu yazın, gerisini biz halledelim' : 'Tell us your dates and group size. We will handle the rest.')}</h2>
