@@ -52,7 +52,6 @@ const schema = [
 ];
 
 const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
-const shown = pics.slice(0, 7);
 const score = (o: Yacht) => (o.region === y.region ? 0 : 1000) + (o.type === y.type ? 0 : 20) + Math.abs(o.length - y.length);
 const similar = yachts.filter((o) => o.slug !== y.slug).sort((a, b) => score(a) - score(b)).slice(0, 6);
 
@@ -86,13 +85,32 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
   <div class="sp">
     <section class="sp-split">
       <div class="sp-pics" data-gallery>
-        {shown.length > 0 ? shown.map((src, k) => (
-          <a href={src} class:list={['gi', { full: k % 3 === 0 }]} data-i={k}>
-            <Image src={src} width={k % 3 === 0 ? 1400 : 700} height={k % 3 === 0 ? 933 : 525} fit="cover" widths={k % 3 === 0 ? [800, 1400] : [480, 700]} sizes={k % 3 === 0 ? '(max-width: 999px) 88vw, 54vw' : '(max-width: 999px) 70vw, 27vw'} alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k < 2 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
-          </a>
-        )) : <div class="gi full"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager sizes="54vw" /></div>}
-        {pics.slice(7).map((src, k) => <a href={src} class="gi xtra" data-i={k + 7} data-alt={yachtAlt(y, lang, src, k + 7)} aria-hidden="true" tabindex="-1"></a>)}
-        {pics.length > 1 && <button type="button" class="sp-all">{tr ? `${pics.length} fotoğrafın tümü` : `View all ${pics.length} photos`}</button>}
+        <div class="sp-stick">
+          {pics.length > 0 ? (
+            <div class="sp-stage">
+              {pics.map((src, k) => (
+                <a href={src} class:list={['gi', { on: k === 0 }]} data-i={k}>
+                  <Image src={src} width={1400} height={1050} fit="cover" widths={[800, 1400]} sizes="(max-width: 999px) 100vw, 56vw" alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
+                </a>
+              ))}
+              {pics.length > 1 && <>
+                <button type="button" class="sp-nav sp-prev" aria-label={tr ? 'Önceki fotoğraf' : 'Previous photo'}>←</button>
+                <button type="button" class="sp-nav sp-next" aria-label={tr ? 'Sonraki fotoğraf' : 'Next photo'}>→</button>
+                <span class="sp-count"><b>01</b> / {String(pics.length).padStart(2, '0')}</span>
+              </>}
+              <button type="button" class="sp-all">{tr ? 'Tam ekran' : 'Full screen'}</button>
+            </div>
+          ) : <div class="sp-stage"><div class="gi on"><YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} eager sizes="56vw" /></div></div>}
+          {pics.length > 1 && (
+            <div class="sp-thumbs" role="list">
+              {pics.map((src, k) => (
+                <button type="button" role="listitem" class:list={['th', { on: k === 0 }]} data-t={k} aria-label={`${tr ? 'Fotoğraf' : 'Photo'} ${k + 1}`}>
+                  <Image src={src} width={200} height={140} fit="cover" alt="" format="webp" quality={60} loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         <dialog class="lb" aria-label={tr ? 'Fotoğraf' : 'Photo'}>
           <img alt="" />
           <span class="lb-c" aria-live="polite"></span>
@@ -104,19 +122,19 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 
       <div class="sp-txt">
         <nav class="sp-crumbs" aria-label={tr ? 'Sayfa yolu' : 'Breadcrumb'}><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a><span>/</span><a href={fleetUrl}>{tr ? 'Filomuz' : 'The Fleet'}</a><span>/</span>{y.name}</nav>
-        <h1><span class="sp-name">{y.name}</span><span class="sp-sub">{tr ? `Kiralık ${typeLabel.toLowerCase()}` : `${y.type} for charter`}</span></h1>
-        <dl class="sp-line">
-          <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{tr ? `${y.length} m` : `${ft(y.length)}′ (${y.length} m)`}</dd></div>
-          {builtYear && <div><dt>{tr ? 'Yapım' : 'Built'}</dt><dd>{builtYear}{refit && ` / ${refit}`}</dd></div>}
-          {port && <div><dt>{tr ? 'Liman' : 'Home port'}</dt><dd>{port}</dd></div>}
+        <p class="sp-eb">{typeLabel}{port && <> · {port}, {region}</>}{builtYear && <> · {builtYear}</>}</p>
+        <h1><span class="sp-name">{y.name}</span><span class="sp-sub">{tr ? `Özel ${typeLabel.toLowerCase()} kiralama` : `Private ${kind} charter`}</span></h1>
+        <div class="sp-price">
+          <span class="sp-pl">{tr ? 'Başlangıç fiyatı' : 'Charter from'}</span>
+          <span class="sp-pv">{y.price ? <>{eur(y.price.eur)}<small> / {tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per}</small></> : (tr ? 'Fiyat için sorunuz' : 'Price on request')}</span>
+          <a href="#rates">{tr ? 'Sezon fiyatları' : 'Seasonal rates'} →</a>
+        </div>
+        <dl class="sp-tiles4">
+          <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length}<small> m</small></dd><span>{ft(y.length)} ft</span></div>
+          {y.guests && <div><dt>{tr ? 'Misafir' : 'Guests'}</dt><dd>{y.guests}</dd><span>{tr ? 'gece konaklama' : 'overnight'}</span></div>}
+          <div><dt>{tr ? 'Kabin' : 'Cabins'}</dt><dd>{y.cabins}</dd><span>{tr ? 'misafir kabini' : 'guest cabins'}</span></div>
+          {y.crew ? <div><dt>{tr ? 'Mürettebat' : 'Crew'}</dt><dd>{y.crew}</dd><span>{tr ? 'kaptan dahil' : 'captain included'}</span></div> : builtYear && <div><dt>{tr ? 'Yapım' : 'Built'}</dt><dd>{builtYear}</dd><span>{refit ? `${tr ? 'yenileme' : 'refit'} ${refit}` : ''}</span></div>}
         </dl>
-        <dl class="sp-key">
-          {y.guests && <div><dt>{tr ? 'Misafir' : 'Guests'}</dt><dd>{y.guests}</dd></div>}
-          <div><dt>{tr ? 'Kabin' : 'Cabins'}</dt><dd>{y.cabins}</dd></div>
-          {y.crew && <div><dt>{tr ? 'Mürettebat' : 'Crew'}</dt><dd>{y.crew}</dd></div>}
-          <div class="sp-rate"><dt>{tr ? 'Başlangıç fiyatı' : 'Rates from'}</dt><dd>{y.price ? <>{eur(y.price.eur)}<small>/{tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : (y.price.per === 'week' ? 'wk' : 'day')}</small></> : (tr ? 'Sorunuz' : 'On request')}</dd></div>
-        </dl>
-        <a href="#rates" class="sp-more">{tr ? 'Fiyat ayrıntıları' : 'View pricing details'}</a>
         <div class="sp-cta">
           <a href="#enquire" class="btn btn-cta">{tr ? 'Danışmana ulaşın' : 'Contact a broker'}</a>
           <a href={wa} class="sp-wa" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp</a>
@@ -142,36 +160,41 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 
         <section class="sp-sec">
           <h2>{tr ? 'Öne çıkanlar' : 'Highlights'}</h2>
-          <ul class="sp-dash">{highlights.map((h) => <li>{h}</li>)}</ul>
+          <ol class="sp-hl">{highlights.map((h, k) => <li><span>{String(k + 1).padStart(2, '0')}</span>{h}</li>)}</ol>
         </section>
 
         <section class="sp-sec">
           <h2>{tr ? 'Kiralama ayrıntıları' : 'Charter details'}</h2>
-          <div class="sp-acc">
-            {onboard.length > 0 && <details open><summary>{tr ? 'Teknede' : 'On board'}</summary><ul class="sp-ico">{onboard.map((a) => <li>{a}</li>)}</ul><p class="sp-fine">{tr ? 'Tam donanım listesi ve ek ekipman fiyatları için danışmanınıza sorun.' : 'For the full equipment list, or to hire extra gear, just ask your broker.'}</p></details>}
-            <details><summary>{tr ? 'Konaklama' : 'Accommodation'}</summary>
+          <div class="sp-tabs" data-tabs>
+            <div class="sp-tl" role="tablist">
+              {onboard.length > 0 && <button type="button" role="tab" data-tab="ob">{tr ? 'Teknede' : 'On board'}</button>}
+              <button type="button" role="tab" data-tab="ac">{tr ? 'Konaklama' : 'Accommodation'}</button>
+              <button type="button" role="tab" data-tab="sp">{tr ? 'Özellikler' : 'Specifications'}</button>
+            </div>
+            {onboard.length > 0 && <div class="sp-tp" role="tabpanel" data-panel="ob"><ul class="sp-ico">{onboard.map((a) => <li>{a}</li>)}</ul><p class="sp-fine">{tr ? 'Tam donanım listesi ve ek ekipman fiyatları için danışmanınıza sorun.' : 'For the full equipment list, or to hire extra gear, just ask your broker.'}</p></div>}
+            <div class="sp-tp" role="tabpanel" data-panel="ac">
               <dl class="sp-dl">
                 <div><dt>{tr ? 'Kabin' : 'Cabins'}</dt><dd>{y.cabins}</dd></div>
                 {y.guests && <div><dt>{tr ? 'Misafir (gece)' : 'Guests (overnight)'}</dt><dd>{y.guests}</dd></div>}
                 {cabinPlan && <div><dt>{tr ? 'Düzen' : 'Layout'}</dt><dd>{cabinPlan}</dd></div>}
                 {y.crew && <div><dt>{tr ? 'Mürettebat' : 'Crew'}</dt><dd>{y.crew}</dd></div>}
               </dl>
-            </details>
-            <details><summary>{tr ? 'Özellikler' : 'Specifications'}</summary>
+            </div>
+            <div class="sp-tp" role="tabpanel" data-panel="sp">
               <dl class="sp-dl">
                 <div><dt>{tr ? 'Yat tipi' : 'Type'}</dt><dd>{typeLabel}</dd></div>
                 <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length} m ({ft(y.length)} ft)</dd></div>
                 {y.built && <div><dt>{tr ? 'Yapım / yenileme' : 'Built / refit'}</dt><dd>{y.built}</dd></div>}
                 {port && <div><dt>{tr ? 'Bağlama limanı' : 'Home port'}</dt><dd>{port}, {region}</dd></div>}
               </dl>
-            </details>
+            </div>
           </div>
         </section>
 
         {toys.length > 0 && (
           <section class="sp-sec">
             <h2>{tr ? 'Su oyuncakları ve botlar' : 'Toys & tenders'}</h2>
-            <ul class="sp-dash">{toys.map((x) => <li>{x}</li>)}</ul>
+            <ul class="sp-chips">{toys.map((x) => <li>{x}</li>)}</ul>
           </section>
         )}
 
@@ -208,15 +231,18 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
       </div>
     </section>
 
-    <section class="sp-tiles">
-      <div class="wrap sp-tiles-in">
-        <div class="sp-tile"><p class="sp-tk">{tr ? 'Hayalinizdeki tatil' : 'The holiday of a lifetime'}</p><p>{tr ? 'Danışmanlarımız rotanızı, yatınızı ve her ayrıntıyı sizinle birlikte planlar.' : 'Our brokers plan the yacht, the route and every detail with you.'}</p><a href={quote}>{tr ? 'Planlamaya başlayın' : 'Let’s start planning'}</a></div>
-        <div class="sp-tile"><p class="sp-tk">{tr ? 'İlk kez mi kiralıyorsunuz?' : 'New to charter?'}</p><p>{tr ? 'Rezervasyondan ödemeye, bilmeniz gereken her şey tek rehberde.' : 'From booking to payment, everything you need to know in one guide.'}</p><a href={L(lang, '/how-to-book-a-private-blue-cruise-holiday/')}>{tr ? 'Rehberi okuyun' : 'Read the guide'}</a></div>
+    <section class="sp-close">
+      <div class="wrap sp-close-in">
+        <p class="sp-tk">{tr ? `${y.name} ile haftanızı birlikte planlayalım` : `Let’s plan your week aboard ${y.name}`}</p>
+        <div class="sp-close-r">
+          <a href={quote} class="btn btn-cta">{tr ? 'Teklif isteyin' : 'Request a quote'}</a>
+          <a href={L(lang, '/how-to-book-a-private-blue-cruise-holiday/')} class="sp-lnk">{tr ? 'İlk kez mi kiralıyorsunuz? Rehberi okuyun' : 'New to charter? Read the guide'} →</a>
+        </div>
       </div>
     </section>
   </div>
 
-  <a href="#enquire" class="sp-float">{tr ? 'Danışmana ulaşın' : 'Contact a broker'}</a>
+  <a href="#enquire" class="sp-float" aria-label={tr ? 'Danışmana ulaşın' : 'Contact a broker'}><span>BE</span>{tr ? 'Barış’a sorun' : 'Ask Barış'}</a>
   <div class="ybar" aria-label={tr ? 'Hızlı iletişim' : 'Quick contact'}>
     <span class="ybar-p"><Price p={y.price} lang={lang} /></span>
     <a href={wa} class="ybar-wa" rel="noopener" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={waIcon} /></svg></a>
@@ -226,16 +252,33 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
-    const links = [...g.querySelectorAll<HTMLAnchorElement>('a.gi')];
+    const links = [...g.querySelectorAll<HTMLAnchorElement>('.sp-stage a.gi')];
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('.th')];
     const dlg = g.querySelector('dialog') as HTMLDialogElement;
-    if (!dlg || !links.length) return;
+    if (!links.length) return;
+    const count = g.querySelector('.sp-count b');
+    let cur = 0;
+    const go = (n: number) => {
+      cur = (n + links.length) % links.length;
+      links.forEach((a, k) => a.classList.toggle('on', k === cur));
+      thumbs.forEach((t, k) => t.classList.toggle('on', k === cur));
+      thumbs[cur]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      if (count) count.textContent = String(cur + 1).padStart(2, '0');
+    };
+    g.querySelector('.sp-prev')?.addEventListener('click', () => go(cur - 1));
+    g.querySelector('.sp-next')?.addEventListener('click', () => go(cur + 1));
+    thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    let x0 = 0;
+    const stage = g.querySelector('.sp-stage') as HTMLElement;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+    // Lightbox
     const img = dlg.querySelector('img') as HTMLImageElement;
     const cap = dlg.querySelector('.lb-c') as HTMLElement;
     let i = 0;
-    const altOf = (a: HTMLAnchorElement) => a.querySelector('img')?.alt || a.dataset.alt || '';
-    const show = (n: number) => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = altOf(links[i]); cap.textContent = `${i + 1} / ${links.length}`; };
+    const show = (n: number) => { i = (n + links.length) % links.length; img.src = links[i].href; img.alt = links[i].querySelector('img')?.alt ?? ''; cap.textContent = `${i + 1} / ${links.length}`; };
     links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
-    g.querySelector('.sp-all')?.addEventListener('click', () => { show(0); dlg.showModal(); });
+    g.querySelector('.sp-all')?.addEventListener('click', () => { show(cur); dlg.showModal(); });
     dlg.querySelector('.lb-x')!.addEventListener('click', () => dlg.close());
     dlg.querySelector('.lb-p')!.addEventListener('click', () => show(i - 1));
     dlg.querySelector('.lb-n')!.addEventListener('click', () => show(i + 1));
@@ -246,6 +289,12 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
     const b = d.querySelector('.sp-cont') as HTMLButtonElement;
     if (d.scrollHeight <= d.clientHeight + 8) { d.classList.add('open'); return; }
     b.addEventListener('click', () => d.classList.add('open'));
+  });
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((t) => {
+    const btns = [...t.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const set = (id: string) => { btns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id))); t.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== id; }); };
+    btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.tab!)));
+    if (btns[0]) set(btns[0].dataset.tab!);
   });
   const row = document.querySelector<HTMLElement>('.sp-row');
   document.querySelectorAll<HTMLButtonElement>('.sp-arr button').forEach((b) => b.addEventListener('click', () => row?.scrollBy({ left: Number(b.dataset.d) * row.clientWidth * 0.9, behavior: 'smooth' })));
@@ -262,101 +311,113 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 <style>
 .sp { --h: 'Outfit', var(--sans); --n: 'Unbounded', var(--sans); --navy: #0B2B3C; --gl: #C9A96E; }
 .sp :global(section[id]) { scroll-margin-top: 130px; }
-.sp-split { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; }
-.sp-pics { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: relative; }
-.sp-pics .gi { display: block; overflow: hidden; background: #0f3a52; aspect-ratio: 4 / 3; }
-.sp-pics .gi.full { grid-column: span 2; aspect-ratio: 3 / 2; }
-.sp-pics .gi.xtra { display: none; }
-.sp-pics img, .sp-pics :global(.gi img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
-.sp-pics .gi:hover img { transform: scale(1.03); }
-.sp-all { position: absolute; right: 18px; top: 18px; background: rgba(11,43,60,.78); color: #fff; border: 1px solid rgba(201,169,110,.6); padding: 10px 16px; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
-.sp-all:hover { background: var(--navy); }
+.sp-split { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); align-items: start; background: linear-gradient(90deg, var(--navy) 0 56%, var(--sand) 56% 100%); }
+.sp-pics { position: relative; align-self: stretch; }
+.sp-stick { position: sticky; top: 112px; padding: 18px; display: grid; gap: 12px; }
+.sp-stage { position: relative; aspect-ratio: 4 / 3; max-height: calc(100vh - 250px); width: 100%; overflow: hidden; background: #0f3a52; }
+.sp-stage .gi { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; display: block; }
+.sp-stage .gi.on { opacity: 1; z-index: 1; }
+.sp-stage img, .sp-stage :global(.gi img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sp-nav { position: absolute; z-index: 2; bottom: 18px; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.6); background: rgba(11,43,60,.55); color: #fff; font-size: 18px; cursor: pointer; backdrop-filter: blur(4px); }
+.sp-prev { right: 74px; } .sp-next { right: 18px; }
+.sp-nav:hover { background: var(--gl); color: var(--navy); border-color: var(--gl); }
+.sp-count { position: absolute; z-index: 2; left: 20px; bottom: 22px; color: #fff; font: 300 15px var(--h); letter-spacing: .2em; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.sp-count b { font-weight: 500; font-size: 22px; color: var(--gl); }
+.sp-all { position: absolute; z-index: 2; right: 18px; top: 18px; background: rgba(11,43,60,.55); color: #fff; border: 1px solid rgba(255,255,255,.5); padding: 9px 14px; font: 500 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
+.sp-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 96px; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.sp-thumbs::-webkit-scrollbar { display: none; }
+.th { padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 10 / 7; opacity: .5; outline: 1px solid transparent; outline-offset: 2px; transition: opacity .3s; }
+.th :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.th:hover { opacity: .85; }
+.th.on { opacity: 1; outline-color: var(--gl); }
 
-.sp-txt { order: 1; padding: clamp(28px, 3.6vw, 56px) clamp(22px, 4vw, 64px) 56px max(22px, calc((100vw - 1240px) / 2)); }
-.sp-crumbs { font-size: 13px; color: var(--mute); letter-spacing: .04em; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.sp-txt { padding: clamp(28px, 3.4vw, 52px) max(22px, calc((100vw - 1240px) / 2)) 56px clamp(24px, 3.4vw, 56px); }
+.sp-crumbs { font-size: 13px; color: var(--mute); letter-spacing: .04em; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
 .sp-crumbs a { color: var(--mute); text-decoration: none; }
 .sp-crumbs a:hover { color: var(--deep); }
-.sp h1 { margin: 0 0 26px; display: grid; gap: 8px; }
-.sp-name { font: 500 clamp(36px, 4.4vw, 58px)/1.02 var(--n); letter-spacing: .02em; color: var(--navy); text-transform: uppercase; }
-.sp-sub { font: 300 clamp(15px, 1.4vw, 18px)/1.3 var(--h); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.sp-eb { margin: 0 0 12px; font: 500 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #9a7a3f; }
+.sp h1 { margin: 0 0 24px; display: grid; gap: 10px; }
+.sp-name { font: 500 clamp(30px, 3vw, 44px)/1.08 var(--n); letter-spacing: .02em; color: var(--navy); text-transform: uppercase; }
+.sp-sub { font: 300 clamp(15px, 1.3vw, 18px)/1.3 var(--h); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.sp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 18px 0; border-top: 1px solid rgba(11,43,60,.15); border-bottom: 1px solid rgba(11,43,60,.15); }
+.sp-pl { width: 100%; font: 500 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.sp-pv { font: 300 clamp(30px, 3vw, 40px)/1.1 var(--h); color: var(--navy); }
+.sp-pv small { font-size: 15px; color: var(--mute); }
+.sp-price a { margin-left: auto; font-size: 13px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); }
 .sp dl { margin: 0; }
-.sp-line { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.sp-line div { display: flex; gap: 10px; align-items: baseline; }
-.sp-line dt, .sp-key dt { font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
-.sp-line dd { margin: 0; font: 400 17px var(--h); color: var(--navy); letter-spacing: .04em; }
-.sp-key { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 18px 34px; padding: 22px 0 10px; }
-.sp-key dd { margin: 4px 0 0; font: 300 30px/1.1 var(--h); color: var(--navy); }
-.sp-key dd small { font-size: 15px; color: var(--mute); margin-left: 2px; }
-.sp-rate dd { color: var(--navy); }
-.sp-more { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); padding-bottom: 2px; }
-.sp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 14px; }
-.sp-cta .btn { padding: 15px 30px; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; border-radius: 0; }
-.sp-wa { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; font-weight: 500; }
-.sp-wa:hover { background: var(--navy); color: #fff; }
+.sp-tiles4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(11,43,60,.12); border: 1px solid rgba(11,43,60,.12); margin-top: 22px; }
+.sp-tiles4 > div { background: #fff; padding: 14px 12px 12px; display: grid; gap: 2px; text-align: center; }
+.sp-tiles4 dt { font: 500 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.sp-tiles4 dd { margin: 2px 0 0; font: 300 30px/1 var(--h); color: var(--navy); }
+.sp-tiles4 dd small { font-size: 15px; }
+.sp-tiles4 span { font-size: 11px; color: var(--mute); min-height: 1em; }
+.sp-cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 14px; }
+.sp-cta .btn { padding: 15px 28px; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; border-radius: 999px; }
+.sp-wa { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; background: #1fa855; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; font-weight: 500; }
+.sp-wa:hover { background: #178a45; color: #fff; }
 .sp-wa svg, .ybar-wa svg { width: 18px; height: 18px; fill: currentColor; }
-.sp-note { font-size: 13px; color: var(--mute); border-left: 2px solid var(--gl); padding-left: 12px; margin: 0 0 34px; }
+.sp-note { font-size: 13px; color: var(--mute); margin: 0 0 34px; }
 
 .sp-desc { position: relative; max-height: 330px; overflow: hidden; }
-.sp-desc::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(255,255,255,0), var(--bg, #fff) 75%); pointer-events: none; }
+.sp-desc::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(244,239,231,0), var(--sand) 75%); pointer-events: none; }
 .sp-desc.open { max-height: none; }
 .sp-desc.open::after, .sp-desc.open .sp-cont { display: none; }
 .sp-lede { font: 300 clamp(21px, 1.9vw, 26px)/1.4 var(--h); color: var(--navy); margin-top: 0; }
-.sp-cont { position: absolute; left: 0; bottom: 4px; z-index: 1; background: none; border: 0; padding: 0; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--coral, #F2694A); cursor: pointer; }
+.sp-cont { position: absolute; left: 0; bottom: 4px; z-index: 1; background: none; border: 0; padding: 0; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--navy); cursor: pointer; border-bottom: 1px solid var(--gl); }
 
 .sp-sec { margin-top: 52px; }
 .sp-sec h2, .sp-more-sec :global(h2) { margin: 0 0 20px; }
-.sp-dash { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
-.sp-dash li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; }
-.sp-dash li::before { content: ''; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--gl); }
-.sp-acc details { border-bottom: 1px solid var(--line); }
-.sp-acc details:first-child { border-top: 1px solid var(--line); }
-.sp-acc summary { list-style: none; cursor: pointer; padding: 18px 0; font: 400 15px var(--h); letter-spacing: .16em; text-transform: uppercase; color: var(--navy); display: flex; justify-content: space-between; }
-.sp-acc summary::-webkit-details-marker { display: none; }
-.sp-acc summary::after { content: '+'; font: 300 22px/1 var(--h); color: var(--gl); }
-.sp-acc details[open] summary::after { content: '–'; }
+.sp-hl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sp-hl li { background: #fff; padding: 16px 16px 16px 56px; position: relative; font-size: 15px; line-height: 1.5; min-height: 64px; }
+.sp-hl li span { position: absolute; left: 16px; top: 14px; font: 300 22px/1 var(--h); color: var(--gl); }
+.sp-tl { display: flex; gap: 4px; border-bottom: 1px solid rgba(11,43,60,.15); margin-bottom: 18px; overflow-x: auto; }
+.sp-tl button { background: none; border: 0; padding: 12px 16px; font: 400 13px var(--h); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.sp-tl button[aria-selected=true] { color: var(--navy); border-bottom-color: var(--gl); }
 .sp-ico { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
 .sp-ico li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
 .sp-ico li::before { content: ''; width: 8px; height: 8px; border: 1px solid var(--gl); transform: rotate(45deg); flex: none; }
-.sp-fine { font-size: 13px; color: var(--mute); margin: 0 0 18px; }
-.sp-dl { display: grid; gap: 0; margin-bottom: 16px !important; }
-.sp-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+.sp-fine { font-size: 13px; color: var(--mute); margin: 0; }
+.sp-dl { display: grid; background: #fff; padding: 4px 18px; }
+.sp-dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; font-size: 15px; }
+.sp-dl div + div { border-top: 1px solid var(--line); }
 .sp-dl dt { color: var(--mute); }
 .sp-dl dd { margin: 0; color: var(--navy); font-weight: 500; text-align: right; }
+.sp-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-chips li { background: #fff; border: 1px solid rgba(201,169,110,.6); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--navy); }
 .sp-more-sec { display: grid; gap: 52px; margin-top: 52px; }
 .sp-enq > p { color: var(--mute); margin-top: -8px; }
-.ymf { background: var(--sand); padding: 24px; display: grid; gap: 12px; }
+.ymf { background: #fff; padding: 24px; display: grid; gap: 12px; border-top: 3px solid var(--gl); }
 .ymf label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
-.ymf input:not([type=checkbox]) { width: 100%; padding: 12px; border: 1px solid var(--line); background: #fff; font: inherit; }
+.ymf input:not([type=checkbox]) { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; }
 .ymf-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ymf .chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; }
 .ymf .chk input { margin-top: 3px; }
 .ymf .hp { position: absolute; left: -9999px; }
 .ymf p { margin: 0; }
-.ymf .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .1em; }
+.ymf .btn { border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; }
 
-.sp-sim { background: var(--sand); padding-block: clamp(48px, 6vw, 84px); }
+.sp-sim { background: #fff; padding-block: clamp(48px, 6vw, 84px); }
 .sp-sim-h { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
 .sp-sim-h h2 { margin: 0; flex: 1; }
 .sp-sim-h > a { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); }
 .sp-arr { display: flex; gap: 8px; }
-.sp-arr button { width: 44px; height: 44px; border: 1px solid var(--navy); background: transparent; color: var(--navy); cursor: pointer; font-size: 18px; }
+.sp-arr button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--navy); background: transparent; color: var(--navy); cursor: pointer; font-size: 18px; }
 .sp-arr button:hover { background: var(--navy); color: #fff; }
 .sp-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .sp-row::-webkit-scrollbar { display: none; }
 .sp-cell { scroll-snap-align: start; }
 .sp-cell :global(h3) { font: 500 19px/1.2 var(--n); text-transform: uppercase; letter-spacing: .02em; }
-.sp-tiles { background: #fff; padding-block: clamp(40px, 5vw, 72px); }
-.sp-tiles-in { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.sp-tile { background: var(--navy); color: #d6e2e8; padding: clamp(32px, 4vw, 56px); display: grid; gap: 14px; align-content: start; position: relative; }
-.sp-tile::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(201,169,110,.35); pointer-events: none; }
-.sp-tile p { margin: 0; max-width: 42ch; }
-.sp-tk { font: 300 clamp(26px, 2.6vw, 36px)/1.15 var(--h) !important; letter-spacing: .03em; text-transform: uppercase; color: #fff; }
-.sp-tile a { justify-self: start; margin-top: 10px; color: #fff; text-decoration: none; border: 1px solid var(--gl); padding: 13px 24px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; position: relative; }
-.sp-tile a:hover { background: var(--gl); color: var(--navy); }
+.sp-close { background: var(--navy); color: #d6e2e8; padding-block: clamp(40px, 5vw, 64px); border-top: 3px solid var(--gl); }
+.sp-close-in { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+.sp-tk { margin: 0; font: 300 clamp(26px, 2.8vw, 38px)/1.15 var(--h); letter-spacing: .03em; text-transform: uppercase; color: #fff; max-width: 22ch; }
+.sp-close-r { display: grid; gap: 14px; justify-items: start; }
+.sp-close-r .btn { border-radius: 999px; padding: 15px 30px; text-transform: uppercase; letter-spacing: .1em; }
+.sp-lnk { color: var(--gl); text-decoration: none; font-size: 14px; }
+.sp-lnk:hover { text-decoration: underline; }
 
-.sp-float { position: fixed; right: 24px; bottom: 24px; z-index: 50; background: var(--navy); color: #fff; text-decoration: none; padding: 15px 26px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--gl); box-shadow: 0 18px 40px -18px rgba(11,43,60,.8); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.sp-float { position: fixed; right: 24px; bottom: 96px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--navy); text-decoration: none; padding: 6px 18px 6px 6px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 18px 40px -16px rgba(11,43,60,.7); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.sp-float span { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: var(--gl); display: grid; place-items: center; font: 600 14px var(--logo, serif); }
 .sp-float.on { opacity: 1; transform: none; pointer-events: auto; }
-.sp-float:hover { background: var(--gl); color: var(--navy); }
 
 .lb { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; overflow: visible; }
 .lb::backdrop { background: rgba(4,16,24,.94); }
@@ -369,11 +430,11 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 
 .ybar { display: none; }
 @media (max-width: 999px) {
-  .sp-split { grid-template-columns: 1fr; }
-  .sp-pics { order: 0; display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .sp-pics::-webkit-scrollbar { display: none; }
-  .sp-pics .gi, .sp-pics .gi.full { grid-column: auto; aspect-ratio: 4 / 3; scroll-snap-align: start; }
-  .sp-all { top: auto; bottom: 12px; right: 12px; }
+  .sp-split { grid-template-columns: 1fr; background: var(--sand); }
+  .sp-pics { background: var(--navy); }
+  .sp-stick { position: static; padding: 0 0 10px; }
+  .sp-stage { max-height: none; }
+  .sp-thumbs { padding-inline: 12px; grid-auto-columns: 72px; }
   .sp-txt { padding: 26px 22px 48px; }
   .sp-row { grid-auto-columns: 78%; }
 }
@@ -384,13 +445,12 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
   .ybar-wa { width: 46px; height: 46px; border-radius: 50%; background: #1fa855; color: #fff; display: grid; place-items: center; flex: none; }
   .ybar .btn { padding: 12px 16px; }
   :global(.mbar) { display: none !important; }
-  .sp-tiles-in { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .sp-key { grid-template-columns: repeat(3, auto); }
-  .sp-rate { grid-column: 1 / -1; }
-  .sp-dash, .sp-ico, .ymf-2 { grid-template-columns: 1fr; }
-  .sp-cta .btn { flex: 1; text-align: center; }
+  .sp-tiles4 { grid-template-columns: 1fr 1fr; }
+  .sp-hl, .sp-ico, .ymf-2 { grid-template-columns: 1fr; }
+  .sp-cta .btn, .sp-wa { flex: 1; justify-content: center; text-align: center; }
   .sp-sim-h .sp-arr { display: none; }
+  .sp-price a { margin-left: 0; }
 }
 </style>
