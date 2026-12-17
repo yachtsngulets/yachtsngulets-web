@@ -32,6 +32,11 @@ export const ebYachts: Yacht[] = [
     toys: ['4.2 m Zodiac tender (60 HP)', '2 Canoes', 'Wakeboard', 'Water skis', 'Snorkeling gear'],
     amenities: ['Air conditioning throughout', 'Aft-deck dining', 'Foredeck sunbathing', 'Panoramic saloon', 'Satellite TV', 'Internet in Turkish waters'],
     tagline: 'A 24-meter Bodrum gulet with two master cabins and a contemporary finish: just right for two couples and their friends, or a family of eight.', tone: 4 },
+  // Ece Yachting 2027-2028 booking update (owner's request, Dec 2026): daily rates; Rhodes or Kos start/finish only. Not APA.
+  { slug: 'ece-arina', name: 'Ece Arina', type: 'Gulet', length: 24, built: '2013 / 2026', guests: 8, cabins: 4, crew: 4, price: { eur: 1850, per: 'day' }, seasons: [2150, 2450, 2750], port: 'Rhodes', region: 'greece',
+    cabinPlan: '2 master, 1 double and 1 triple cabin',
+    amenities: ['Freshly refitted for 2026', 'Scania 370 HP engine', 'Cruises at 8 knots', 'Greek-flagged, based in Rhodes'],
+    tagline: 'A freshly refitted 24-meter gulet that sails from Rhodes or Kos: four cabins, a crew of four and the Dodecanese at your doorstep.', tone: 1 },
 ];
 export const ebPhotos: Record<string, string[]> = {
   'dragon-fly': ['1-jpg-F0f', '2-jpg-4P5', '3-jpg-2OD', '4-jpg-yYW', '5-jpg-DTp', '6-jpg-Ayh', '7-jpg-coV', '8-jpg-3lq', '9-jpg-PEe', '10-jpg-NNq', '11-jpg-9TT', '12-jpg-44F'].map((s) => `${G}2022/10/21/goldenyachting_tekne-kiralama-dragon-fly-${s}.jpg`),
@@ -40,6 +45,8 @@ export const ebPhotos: Record<string, string[]> = {
   'golden-glory': [1, 2, 3, 4, 5, 8, 12, 18, 24, 30, 40, 50].map((n) => `https://www.goldenyachting.com/img/golden/glory-${String(n).padStart(2, '0')}.jpg`),
   didi: ['(1)-jpg-c8v', '(2)-jpg-748', '(3)-jpg-XUV', '(4)-jpg-W88', '(5)-jpg-988', '(6)-jpg-L0C', '(7)-jpg-fr1', '(8)-jpg-4OP', '(9)-jpg-mN0', '(10)-jpg-C80', '(11)-jpg-xHX', '(12)-jpg-dfd'].map((s) => `${G}2019/12/24/goldenyachting_gulet-didi-${s}.jpg`),
   'mar-mar': ['master-04', '11', '02', '06', '13'].map((s) => `${A}${s}-1440-960.jpg`),
+  // Owner's public Drive folder (partner photos); fetched at Vercel build, skipped by reach.ts if unreachable.
+  'ece-arina': ['1Ugy_A0xmRO4vscQj2Gr0mZAyfSHCONGs', '10p0UkqPLd3x8NolDb4uEG8xhseYe_Db6', '1cJIQ78lCIzuHtsAwnKqfY6xwbPQnOwK2', '1a6uhZfGr9BswsPPzhfdtapUYdqQpAoIT', '1ACKKp0UoyxZmFDg9KOaFwao7JROWuNVi', '1-cPARl1OX6Y58_Q9D1xy9Xs0goBDXMbj', '1LeudLLDZG5MZgC5N3rKBxT9GXLQzUXk4', '1YGhsG_Kvu8YpVoO9U_HXVRWs8BDJBTyA', '10cCJjRePzrMyrYjv68nNC_UGhbCzLqCS', '17D4hvIMkhSMrnZl9KUXqSQxX2nHOVh8V', '1pJWzaDhN40BJkPpNaq9j_T_4NRZ1rW6-', '1Ez7H84ly-3_HuNUz4OIhpP1jsm9ianjq'].map((id) => `https://lh3.googleusercontent.com/d/${id}=w2000`),
 };
 export const ebTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   'dragon-fly': { tagline: 'Bodrum çıkışlı, yalnızca on misafir için otuz dokuz metre: ferah güverteleri ve güçlü motorlarıyla sakin koylara kolayca ulaşan bir gulet.', cabinPlan: '1 master, 2 çift kişilik, 2 twin kabin; hepsi banyolu' },
@@ -48,4 +55,5 @@ export const ebTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   'golden-glory': { tagline: 'Klasik, 24 metrelik bir Bodrum guleti üzerinde altı çift kişilik kabin: on iki kişiye yer, gün batımı için bir flybridge ve herkesi memnun eden bir fiyat.', cabinPlan: '6 çift kişilik kabin; hepsi banyolu ve klimalı' },
   didi: { tagline: 'İki master kabini ve modern dokunuşlarıyla 24 metrelik bir Bodrum gulet’i: iki çift ve arkadaşları ya da sekiz kişilik bir aile için tam ölçüsünde.', cabinPlan: '2 master, 1 çift kişilik, 1 twin kabin; hepsi banyolu, klimalı ve TV’li' },
   'mar-mar': { tagline: 'Üç kabin, Rodos üssü ve sakin bir tempo: ada ada gezmeyi zahmetsiz kılan, altı kişilik samimi bir gulet.' },
+  'ece-arina': { tagline: 'Rodos ya da İstanköy’den (Kos) kalkan, 2026 için baştan yenilenmiş 24 metrelik bir gulet: dört kabin, dört kişilik mürettebat ve kapınızın önünde Onikiadalar.', cabinPlan: '2 master, 1 çift kişilik, 1 üç kişilik kabin' },
 };

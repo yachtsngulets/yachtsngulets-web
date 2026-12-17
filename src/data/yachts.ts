@@ -119,6 +119,8 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   smyrna: { price: { eur: 2000, per: 'day' }, seasons: [2000, 2500, 3200] }, // owner, 2026-12-16
   // Golden Yachting 2027 booking chart (owner says its data is current)
   'golden-life': { length: 21, price: { eur: 1000, per: 'day' }, seasons: [1000, 1300, 1500] },
+  // Ece Yachting 2027 list (owner, 2026-12-17): seasons May/Oct, Jun/Sep, Jul/Aug.
+  'tersane-8': { seasons: [34000, 38000, 42000] }, 'grand-admiral': { seasons: [38000, 42000, 46000] }, elena: { seasons: [1350, 1500, 1650] },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));

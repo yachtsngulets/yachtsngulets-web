@@ -171,3 +171,4 @@ Object.assign(termTr, {
   'Laundry': 'Çamaşır makinesi',
   'Up to 8 guests on day charters': 'Günlük turlarda 8 misafire kadar',
 });
+Object.assign(termTr, { 'Freshly refitted for 2026': '2026 için yenilendi', 'Scania 370 HP engine': 'Scania 370 HP motor', 'Cruises at 8 knots': '8 knot seyir hızı', 'Greek-flagged, based in Rhodes': 'Yunan bayraklı, Rodos’ta konuşlu' });
