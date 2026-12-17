@@ -9,7 +9,8 @@ import { barbarosPhotos } from './fleet-barbaros';
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
 const Y = 'https://yachtsngulets.com/wp-content/uploads/';
 const O = 'https://otiumyachts.com/wp-content/uploads/';
-export const HERO = { src: M + '2025/12/MAIA_01_special-drone_.jpg', alt: 'Luxury yacht Maia at anchor in a turquoise, pine-fringed cove' };
+// Homepage hero (owner's pick, 2026-12-17): Oguz Khan at anchor off a Bodrum island, slide and sea pool out.
+export const HERO = { src: M + '2026/11/oguz-khan-gulet-1.jpg', alt: 'Oguz Khan, a 51-meter sailing yacht, at anchor in turquoise water off a green island, with her water slide and sea pool out', trAlt: '51 metrelik yelkenli yat Oguz Khan, yeşil bir adanın önünde turkuaz suda demirli; su kaydırağı ve deniz havuzu açık' };
 export const photos: Record<string, string[]> = {
   ...extraPhotos,
   ...pruvaPhotos,
