@@ -1,0 +1,87 @@
+---
+// Conversion blocks for journal posts and guides.
+// variant 'top': above-the-fold CTA under the post H1 (quote, WhatsApp, a featured yacht that suits the topic).
+// variant 'mid': inline CTA inside the article body; wording rotates by slug so posts don't repeat each other.
+import { site } from '../data/site';
+import { L, ui, boatUrl, type Lang } from '../i18n';
+import { ft, type Yacht } from '../data/yachts';
+import { portTr } from '../data/tr';
+interface Props { variant: 'top' | 'mid'; slug: string; pick: { label: string; more: string; list: Yacht[] }; lang?: Lang }
+const { variant, slug, pick, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
+const quote = L(lang, '/request-a-quote/');
+const y = pick.list[0];
+const port = y?.port && (tr ? portTr[y.port] ?? y.port : y.port);
+const n = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0);
+const mids = tr ? [
+  ['Tarihleriniz belli mi?', 'Grubunuzu ve tarihlerinizi yazın; size uygun yatların listesini 24 saat içinde gönderelim.', 'Ücretsiz teklif alın'],
+  ['Bu koylarda kendinizi hayal edin', 'Rotayı ve yatı sizin için birlikte planlayalım. Hızlı, net ve bağlayıcı olmayan bir teklif.', 'Planlamaya başlayın'],
+  ['Bu suları bilen biriyle konuşun', 'Ekibimiz önerdiği her yatı yerinde inceledi. Sorularınızı WhatsApp’tan sorun ya da teklif isteyin.', 'Teklif isteyin'],
+] : [
+  ['Have dates in mind?', 'Tell us your group size and preferred week, and we will send a tailored shortlist of yachts within 24 hours.', 'Get my free shortlist'],
+  ['Picture yourself here', 'Let us match you with the right yacht and route for this stretch of coast. Fast, clear and no obligation.', 'Start planning my charter'],
+  ['Talk to someone who has been there', 'Every yacht we suggest has been inspected in person by our team. Ask us anything on WhatsApp, or request a quote.', 'Request a quote'],
+];
+const [mh, mp, mb] = mids[n % mids.length];
+---
+{variant === 'top' ? (
+  <div class="pct">
+    <div class="pct-a">
+      <a class="btn btn-cta" href={quote}>{tr ? 'Ücretsiz teklif alın' : 'Get a free quote'}</a>
+      <a class="btn pct-wa" href={wa} rel="noopener" target="_blank">{tr ? 'WhatsApp’tan sorun' : 'WhatsApp a yacht expert'}</a>
+    </div>
+    <ul class="pct-t">
+      <li>{tr ? '24 saat içinde yanıt' : 'Reply within 24 hours'}</li>
+      <li>{tr ? 'Yerinde incelenmiş yatlar' : 'Yachts inspected in person'}</li>
+      <li>{tr ? 'TÜRSAB belge no. 11615' : 'TÜRSAB licence No. 11615'}</li>
+    </ul>
+    {y && (
+      <a class="pct-y" href={boatUrl(lang, y)}>
+        <span class="pct-yl">{pick.label}</span>
+        <b lang="en">{y.name}</b>
+        <span>{tr ? ui[lang].type[y.type] : y.type}{port && ` · ${port}`} · {y.length} m{!tr && ` (${ft(y.length)} ft)`} · {y.cabins} {ui[lang].cabins}</span>
+        <span class="pct-go">{tr ? 'Yatı inceleyin →' : 'View this yacht →'}</span>
+      </a>
+    )}
+  </div>
+) : (
+  <aside class="pcm" aria-label={tr ? 'Kiralama planlayın' : 'Plan your charter'}>
+    <p class="pcm-h">{mh}</p>
+    <p class="pcm-p">{mp}</p>
+    <div class="pcm-a">
+      <a class="btn btn-cta" href={quote}>{mb}</a>
+      <a class="btn pcm-g" href={pick.more}>{tr ? 'Uygun yatları görün' : 'See yachts for this trip'}</a>
+      <a class="pcm-w" href={wa} rel="noopener" target="_blank">{tr ? 'veya WhatsApp’tan yazın' : 'or message us on WhatsApp'}</a>
+    </div>
+  </aside>
+)}
+<style>
+.pct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 14px 32px; align-items: center; margin-top: 22px; }
+.pct-a { display: flex; flex-wrap: wrap; gap: 10px; align-self: end; }
+.pct-wa { background: #1fa855; color: #fff; }
+.pct-wa:hover { background: #178a45; color: #fff; }
+.pct-t { grid-column: 1; align-self: start; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--mute); }
+.pct-t li { padding-left: 20px; position: relative; }
+.pct-t li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.pct-y { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 4px; padding: 18px 22px; border-radius: var(--r); background: var(--deep); color: #fff; text-decoration: none; border-left: 4px solid var(--gold); box-shadow: 0 20px 40px -26px rgba(6,24,34,.7); }
+.pct-y b { font: 600 26px/1.15 var(--serif); }
+.pct-y span { font-size: 14px; color: #d6e4ea; }
+.pct-yl { font: 600 11px var(--sans) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold) !important; }
+.pct-go { color: #fff !important; font-weight: 600; margin-top: 4px; }
+.pct-y:hover .pct-go { text-decoration: underline; }
+@media (max-width: 820px) {
+  .pct { grid-template-columns: 1fr; }
+  .pct-y { grid-column: 1; grid-row: auto; }
+  .pct-a .btn { flex: 1 1 200px; }
+}
+.pcm { margin: 40px 0; padding: 26px 28px; border-radius: var(--r); background: var(--deep); color: #fff; display: grid; gap: 8px; }
+.pcm p { margin: 0; }
+.pcm-h { font: 600 26px/1.2 var(--serif); color: #fff; }
+.pcm-p { color: #d6e4ea; }
+.pcm-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 10px; }
+.pcm-g { border-color: #fff; color: #fff; background: transparent; }
+.pcm-g:hover { background: rgba(255,255,255,.12); color: #fff; }
+.pcm-w { color: #d6e4ea; font-size: 15px; }
+.pcm-w:hover { color: #fff; }
+</style>
