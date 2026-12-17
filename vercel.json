@@ -49,6 +49,31 @@
   ],
   "redirects": [
     {
+      "source": "/boats/almila/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/boats/almila",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/almila-yat/",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/boats/almila-yat",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/almila/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/boats/s-nur-taylan",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
@@ -119,7 +144,7 @@
       "permanent": true
     },
     {
-      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:slug(acapella|ada-deniz|all-about-u-2|almila|archsea|ariela|arif-kaptan-a|armonica|babylon|balu|bedia-sultan|bella-mare|belleza-del-mar|berrak-su|blu-dream|blue-heaven|boa-kingdom|bodrum-queen|boreas|buket|caferoglu-10|caferoglu-7|calm-down|can-brothers|canaria|caner-4|carpe-diem-v|cataleya|compass|coral|cruise-to-turkey-king-of-the-sea|de-love|dea-del-mare|dear-lila|deep-water|derya-deniz|dolce-mare|eagle-eyes|ece-berrak|elara-1|elena|esma-sultan|esmeralda|feyyaz-bey|floki|fortuna|freedom|gazella|go|golden-joy|golden-life|golden-story|good-life|grand-acar|grand-admiral|grand-sailor|grande-mare|gul-sultan|gulmaria|gumus-1|halil-aga-1|halil-aga-3|halil-aga-5|junior-simay|kaptan-kadir|kaptan-mehmet-bugra|kaptan-yilmaz-3|kasapoglu-5|kaya-guneri-1|kaya-guneri-2|kaya-guneri-4|kaya-guneri-5|la-bella-vita|larin-su|long-island|lotus|love-boat|love-story|luce-del-mare-gulet|lucky-you|lycian-queen-gulet|maia|mare-nostrum|maske-5|maya|mehmet-ayaz|meira|morning-star|motto-gulet|mozaik|mr-ceyhun|namaste|navilux|nevra-queen|north-wind|nurten-a|oggusto|oguz-bey|oguz-khan|omnia|optimist|oriy|parss|prenses-bugce|prenses-esila|prenses-selin|princess-melda|queen-lila|queen-of-makri|queen-of-rtt|queen-of-salmakis|rara-avis|rem|royal-rtt|salamander|sanref-falcon-115|segmen|sema-tuana|silver-moon|simay-f|simay-m|simay-s|simerenya|smyrna|son-de-mar|son-of-wind|sun-world-8|tanway|tersane-8|ugur|ulucinar|vesta-1-sevil|white-soul|wicked-felina|yuksel-deniz)",
+      "source": "/:lang(de|ru|es|it|fr|nl|ar|pt|pl)/boats/:slug(acapella|ada-deniz|all-about-u-2|archsea|ariela|arif-kaptan-a|armonica|babylon|balu|bedia-sultan|bella-mare|belleza-del-mar|berrak-su|blu-dream|blue-heaven|boa-kingdom|bodrum-queen|boreas|buket|caferoglu-10|caferoglu-7|calm-down|can-brothers|canaria|caner-4|carpe-diem-v|cataleya|compass|coral|cruise-to-turkey-king-of-the-sea|de-love|dea-del-mare|dear-lila|deep-water|derya-deniz|dolce-mare|eagle-eyes|ece-berrak|elara-1|elena|esma-sultan|esmeralda|feyyaz-bey|floki|fortuna|freedom|gazella|go|golden-joy|golden-life|golden-story|good-life|grand-acar|grand-admiral|grand-sailor|grande-mare|gul-sultan|gulmaria|gumus-1|halil-aga-1|halil-aga-3|halil-aga-5|junior-simay|kaptan-kadir|kaptan-mehmet-bugra|kaptan-yilmaz-3|kasapoglu-5|kaya-guneri-1|kaya-guneri-2|kaya-guneri-4|kaya-guneri-5|la-bella-vita|larin-su|long-island|lotus|love-boat|love-story|luce-del-mare-gulet|lucky-you|lycian-queen-gulet|maia|mare-nostrum|maske-5|maya|mehmet-ayaz|meira|morning-star|motto-gulet|mozaik|mr-ceyhun|namaste|navilux|nevra-queen|north-wind|nurten-a|oggusto|oguz-bey|oguz-khan|omnia|optimist|oriy|parss|prenses-bugce|prenses-esila|prenses-selin|princess-melda|queen-lila|queen-of-makri|queen-of-rtt|queen-of-salmakis|rara-avis|rem|royal-rtt|salamander|sanref-falcon-115|segmen|sema-tuana|silver-moon|simay-f|simay-m|simay-s|simerenya|smyrna|son-de-mar|son-of-wind|sun-world-8|tanway|tersane-8|ugur|ulucinar|vesta-1-sevil|white-soul|wicked-felina|yuksel-deniz)",
       "destination": "/boats/:slug/",
       "permanent": true
     },
