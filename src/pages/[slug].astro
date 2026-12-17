@@ -16,11 +16,13 @@ import { yachts } from '../data/yachts';
 import RoutePage from '../components/RoutePage.astro';
 import { routes as allRoutes } from '../data/routes';
 import { site } from '../data/site';
+import SalesGuide from '../components/SalesGuide.astro';
+import { salesBySlug } from '../data/sales';
 export function getStaticPaths() {
   return [
     ...destinations.map((d) => ({ params: { slug: d.slug }, props: { kind: 'dest', d } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
-    ...guides.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
+    ...guides.map((p) => ({ params: { slug: p.slug }, props: salesBySlug[p.slug] ? { kind: 'sales', p: salesBySlug[p.slug] } : { kind: 'post', p } })),
     // itineraries that keep their legacy root URL
     ...allRoutes.filter((r) => r.en).map((r) => ({ params: { slug: r.en!.slice(1, -1) }, props: { kind: 'route', r } })),
   ];
@@ -30,11 +32,13 @@ const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'B
   { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name, item: `${site.url}${Astro.url.pathname}` }] });
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
+const gul = (y: any) => y.region === 'turkey' && ['Gulet', 'Luxury Gulet', 'Motor Sailer'].includes(y.type);
+const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (p.pool !== 'greek' || y.port === 'Bodrum' || y.port === 'Marmaris')) : [];
 const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any);
 const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
 if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
 ---
-{kind === 'route' ? <RoutePage r={r} /> : kind === 'dest' ? (
+{kind === 'route' ? <RoutePage r={r} /> : kind === 'sales' ? <SalesGuide p={p} pool={salesPool} /> : kind === 'dest' ? (
   <Base overlay title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
     <PageHead h={d.h1 ?? d.title} lede={d.lede} img={destPhotos[d.slug]} />
     <section class="band">
