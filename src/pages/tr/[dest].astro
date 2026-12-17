@@ -9,6 +9,7 @@ import { yachts } from '../../data/yachts';
 import { site } from '../../data/site';
 import { trPosts } from '../../data/articles-tr';
 import BrokerCard from '../../components/BrokerCard.astro';
+import PostCta from '../../components/PostCta.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PostAside from '../../components/PostAside.astro';
 import YachtCard from '../../components/YachtCard.astro';
@@ -41,10 +42,11 @@ const article = post && { '@context': 'https://schema.org', '@type': 'Article', 
 ---
 {reg ? <RegionPage r={reg} lang="tr" /> : r ? <RoutePage r={r} lang="tr" /> : post ? (
 <Base lang="tr" title={post.title} description={post.excerpt} schema={[crumb, article]}>
-  <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt} />
+  <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt}><PostCta variant="top" slug={post.slug} pick={pick} lang="tr" /></PageHead>
   <article class="band"><div class="wrap post-g">
     <div class="prose">
-      {post.body.map(([h, t], i) => <>{i === 2 && <BrokerCard lang="tr" />}<h2>{h}</h2>{t.split('\n\n').map((para) => <p set:html={para} />)}</>)}
+      {post.body.map(([h, t], i) => <>{i === 2 && <BrokerCard lang="tr" />}{i >= 4 && i === Math.max(4, Math.round(post.body.length * 0.65)) && <PostCta variant="mid" slug={post.slug} pick={pick} lang="tr" />}<h2>{h}</h2>{t.split('\n\n').map((para) => <p set:html={para} />)}</>)}
+        {post.body.length < 5 && <PostCta variant="mid" slug={post.slug} pick={pick} lang="tr" />}
     </div>
     <aside class="post-a"><PostAside lang="tr" /></aside>
   </div></article>

@@ -7,6 +7,7 @@ import BrokerCard from '../components/BrokerCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import LongTail from '../components/LongTail.astro';
 import PostAside from '../components/PostAside.astro';
+import PostCta from '../components/PostCta.astro';
 import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
@@ -79,10 +80,12 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
   <Base title={p.title} description={p.excerpt} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }]}>
     <PageHead h={p.h1 ?? p.title} lede={p.excerpt} crumbs={p.guide ? [] : [['Journal', '/blog/']]}>
       {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>}
+      <PostCta variant="top" slug={p.slug} pick={pick} />
     </PageHead>
     <article class="band"><div class="wrap post-g">
       <div class="prose">
-        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && <BrokerCard />}<h2>{h}</h2>{x.split('\n\n').map((para) => <p set:html={md(para)} />)}</>)}
+        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && <PostCta variant="mid" slug={p.slug} pick={pick} />}<h2>{h}</h2>{x.split('\n\n').map((para) => <p set:html={md(para)} />)}</>)}
+        {p.body.length < 5 && <PostCta variant="mid" slug={p.slug} pick={pick} />}
         {p.body.length < 3 && <BrokerCard />}
       </div>
       <aside class="post-a"><PostAside /></aside>
