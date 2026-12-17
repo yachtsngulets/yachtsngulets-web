@@ -31,7 +31,8 @@ const bands = ([[2, 4, '2 to 4 cabins', 'Couples, families, small groups'], [5, 
     const w = list.map(weekly).filter((x): x is number => !!x).sort((x, y) => x - y);
     return { id: `c${a}`, label, sub, list: [...list].sort((x, y) => wk(x) - wk(y)), count: list.length, from: w[0], typical: w[Math.floor(w.length / 2)] };
   }).filter((b) => b.count > 0);
-const picks = [...pool].filter((y) => weekly(y)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a)).filter((y) => photos[y.slug]?.length).slice(0, 6);
+const lead = p.leadDaily ? pool.filter((y) => y.price?.per === 'day' && y.price.eur === p.leadDaily && photos[y.slug]?.length).sort((a, b) => b.length - a.length).slice(0, 6) : [];
+const picks = lead.length ? lead : [...pool].filter((y) => weekly(y)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a)).filter((y) => photos[y.slug]?.length).slice(0, 6);
 // Gulet pages open on a classic wooden gulet (never a motor sailer).
 const isGulet = (y: Yacht) => y.type === 'Luxury Gulet' || y.type === 'Gulet';
 const hero = (p.heroSlug && pool.find((y) => y.slug === p.heroSlug)) || [...pool].filter((y) => isGulet(y) && weekly(y) && photos[y.slug]?.length).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a))[0] ?? picks[0] ?? pool[0];
@@ -71,6 +72,17 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
       <li><b>100%</b><span>inspected in person by our team</span></li>
     </ul>
 
+    {lead.length > 0 && (
+    <section class="band sand sg-lead">
+      <div class="wrap">
+        <p class="eyebrow">Hand-picked</p>
+        <h2>{p.picksH}</h2>
+        <p class="sg-sub">{p.picksSub}</p>
+        <div class="sg-grid">{picks.map((y) => <YachtCard y={y} />)}</div>
+        <p class="sg-all"><a href="/boat-category/gulets/">See every gulet and motor sailer →</a></p>
+      </div>
+    </section>
+    )}
     <section class="band" id="by-size">
       <div class="wrap">
         <p class="eyebrow">Find your yacht</p>
@@ -95,6 +107,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
       </div>
     </section>
 
+    {lead.length === 0 && (
     <section class="band sand">
       <div class="wrap">
         <p class="eyebrow">Hand-picked</p>
@@ -104,6 +117,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
         <p class="sg-all"><a href="/boat-category/gulets/">See every gulet and motor sailer →</a></p>
       </div>
     </section>
+    )}
 
     <section class="band">
       <div class="wrap sg-price">

@@ -7,7 +7,7 @@ export type Sec = { id: string; eb: string; h: string; t: string };
 export type SalesPage = {
   slug: string; title: string; desc: string; eb: string; h1: string; lede: string;
   pool: 'turkey' | 'greek';
-  heroSlug?: string; picksH: string; picksSub: string;
+  heroSlug?: string; leadDaily?: number; picksH: string; picksSub: string;
   secs: Sec[]; faq: [string, string][]; ports: [string, string, string][];
 };
 
@@ -20,15 +20,15 @@ const portsTurkey: [string, string, string][] = [
 
 export const salesPages: SalesPage[] = [
   {
-    slug: 'turkish-gulets', heroSlug: 'bella-mare',
+    slug: 'turkish-gulets', heroSlug: 'bella-mare', leadDaily: 2500, // owner 2026-12-17: the six gulets from €2,500/day go first
     title: 'Turkish Gulets for Charter: Private Wooden Gulets with Crew',
     desc: 'Charter a Turkish gulet with captain, chef and crew from Bodrum, Marmaris, Göcek or Fethiye. Compare gulets by cabin count, see weekly prices and get a shortlist within 24 hours.',
     eb: 'Turkish gulet charter · 2027 season',
     h1: 'Turkish gulets',
     lede: 'Handbuilt wooden yachts with a captain, a chef and a crew who know every cove by name. Tell us your dates and your group, and we will come back within 24 hours with the gulets that genuinely suit you.',
     pool: 'turkey',
-    picksH: 'Gulets we would book for our own families',
-    picksSub: 'A short list from across the price range, each one inspected in person by our team.',
+    picksH: 'Six favorite gulets from €2,500 a day',
+    picksSub: 'Roomy, well-crewed gulets out of Bodrum and Marmaris, each one inspected in person by our team. Rates are for the whole yacht.',
     secs: [
       { id: 'what', eb: 'The boat', h: 'What makes a Turkish gulet special', t: 'A gulet is broad in the beam, high at the bow and generous at the stern. That shape was never meant for racing; it was meant for living on. The aft deck becomes a shaded dining room for the whole group, the foredeck a sun terrace laid with cushions, and the hull sits so steadily at anchor that most guests sleep better than they do at home.\n\nBelow deck you will find private cabins, nearly always with their own shower and toilet. On the larger yachts there are full-beam master suites with windows at water level.' },
       { id: 'built', eb: 'Heritage', h: 'Built by hand in Bodrum and Bozburun', t: 'Gulets descend from the sponge-diving and trading boats of the southern Aegean. The two great boatbuilding towns, **Bodrum** and **Bozburun**, still lay hulls of iroko, mahogany and teak over heavy frames, often working from experience rather than drawings. If your route passes Bozburun you may well see a new hull on the slipway.\n\nIt was aboard boats like these that the writer known as the Fisherman of Halicarnassus started the custom of drifting from bay to bay for days at a time, the tradition Turks call the **Mavi Yolculuk**, or [blue voyage](/blue-voyage-turkey/).' },
