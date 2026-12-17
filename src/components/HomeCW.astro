@@ -295,15 +295,16 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .cw-h { font: 300 clamp(26px, 3vw, 38px)/1.18 var(--h); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 18px; color: inherit; }
 
 /* Hero */
-.cw-hero { position: relative; height: min(100svh, 960px); min-height: 560px; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; background: var(--navy); }
+.cw-hero { position: relative; height: min(100svh, 960px); min-height: 560px; display: grid; align-items: start; justify-items: start; text-align: left; color: #fff; overflow: hidden; background: var(--navy); }
 .hero-m { position: absolute; inset: 0; }
-.hero-m :global(.hero-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 62%; aspect-ratio: auto; }
+.hero-m :global(.hero-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; aspect-ratio: auto; }
 .hero-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
 .hero-m :global(video.on) { opacity: 1; }
-.cw-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,24,34,.45), rgba(6,24,34,.25) 40%, rgba(6,24,34,.5)); }
-.cw-hero-c { position: relative; z-index: 2; padding: 120px 20px 60px; }
-.cw-hero h1 { font: 300 clamp(36px, 5.4vw, 70px)/1.12 var(--h); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 22px; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.3); }
-.cw-hero p { font: 300 clamp(16px, 1.6vw, 19px)/1.6 var(--b); letter-spacing: .03em; color: #e9f1f4; margin: 0 0 38px; }
+.cw-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,24,34,.5), rgba(6,24,34,0) 22%), linear-gradient(90deg, rgba(6,24,34,.42), rgba(6,24,34,.12) 38%, rgba(6,24,34,0) 55%); }
+.cw-hero-c { position: relative; z-index: 2; padding: clamp(170px, 22vh, 230px) 0 60px clamp(22px, 6vw, 96px); max-width: 520px; }
+.cw-hero h1 { font: 300 clamp(26px, 3vw, 44px)/1.15 var(--h); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 16px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.cw-hero p { font: 300 clamp(14px, 1.2vw, 16.5px)/1.6 var(--b); letter-spacing: .03em; color: #e9f1f4; margin: 0 0 26px; text-shadow: 0 1px 14px rgba(0,0,0,.35); }
+.cw-hero .cw-btn-o { padding: 15px 30px; }
 
 /* Buttons & links */
 .cw-btn { display: inline-block; background: var(--navy); color: #fff !important; font: 600 12.5px/1 var(--b); letter-spacing: .16em; text-transform: uppercase; padding: 17px 26px; border: 1px solid var(--navy); text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
