@@ -123,3 +123,34 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach(
     if (await send(f, '/api/inquiry', msg, '')) location.href = TR ? '/tr/tesekkurler/' : '/thank-you/';
   });
 });
+
+// Mega menu with hover intent: opens after a short pause, stays put while the
+// pointer travels into the panel, and swaps panels instantly (no re-fade)
+// when moving between top items, so the menu does not flicker.
+(() => {
+  const nav = document.querySelector<HTMLElement>('.mnav');
+  if (!nav) return;
+  nav.classList.add('mjs');
+  const items = [...nav.querySelectorAll<HTMLElement>(':scope > .mi')];
+  let cur: HTMLElement | null = null;
+  let tOpen = 0, tClose = 0;
+  const show = (li: HTMLElement) => {
+    clearTimeout(tClose); clearTimeout(tOpen);
+    if (cur === li) return;
+    if (cur) { nav.classList.add('sw'); cur.classList.remove('open'); }
+    li.classList.add('open'); cur = li;
+    requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('sw')));
+  };
+  const hide = () => { clearTimeout(tOpen); cur?.classList.remove('open'); cur = null; };
+  for (const li of items) {
+    li.addEventListener('mouseenter', () => {
+      clearTimeout(tClose); clearTimeout(tOpen);
+      tOpen = window.setTimeout(() => show(li), cur ? 110 : 160);
+    });
+    li.addEventListener('mouseleave', () => { clearTimeout(tOpen); tClose = window.setTimeout(hide, 320); });
+    li.addEventListener('focusin', () => show(li));
+  }
+  nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget as Node)) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const t = cur.querySelector<HTMLElement>('.mt'); hide(); t?.blur(); } });
+  window.addEventListener('pageshow', hide);
+})();

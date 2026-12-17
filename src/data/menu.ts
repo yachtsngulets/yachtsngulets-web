@@ -21,10 +21,6 @@ export const menu: Record<'en' | 'tr', Item[]> = {
       { h: 'Signature routes', links: [['/7-night-gulet-cruise-itinerary-gocek-fethiye-dalyan-gocek/', 'Göcek, Fethiye & Dalyan'], ['/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/', 'Bodrum & the North Dodecanese'], ['/one-week-blue-cruise-from-gocek-to-kekova-and-sunken-city-of-simena/', 'Göcek to Kekova'], ['/routes/split-to-dubrovnik/', 'Split to Dubrovnik'], ['/routes/', 'All 37 itineraries']] },
       { h: 'More 7-night ideas', links: [['/7-nights-8-days-bodrum-gulf-of-hisaronu-itinerary/', 'Bodrum & the Gulf of Hisarönü'], ['/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/', 'Marmaris & the Gulf of Hisarönü'], ['/7-nights-8-days-bodrum-south-dodecanese-islands-itinerary/', 'Bodrum & the South Dodecanese'], ['/7-days-blue-lagoon-lycian-way-gulet-cruises/', 'The Blue Lagoon & Lycian Way']] },
     ] },
-    { label: 'Plan Your Trip', href: '/how-to-book-a-private-blue-cruise-holiday/', cols: [
-      { h: 'Before you book', links: [['/how-to-book-a-private-blue-cruise-holiday/', 'How booking works'], ['/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', 'What a charter costs in Turkey'], ['/how-much-does-it-cost-to-charter-a-yacht-in-greece-2025-guide/', 'What a charter costs in Greece'], ['/basics-about-gulet-charters/', 'Gulet charter basics'], ['/frequently-asked-questions/', 'FAQ, APA & payments']] },
-      { h: 'Good to know', links: [['/best-time-to-charter-a-yacht-in-turkey/', 'Best time to sail Turkey'], ['/meltemi-winds/', 'The meltemi winds'], ['/top-6-international-airports-in-turkey-gates-to-vacation/', 'Airports & transfers'], ['/gulet-or-motor-yacht/', 'Gulet or motor yacht?'], ['/blog/', 'The Journal']] },
-    ], note: ['Plan with a broker', 'Fifteen seasons on these coasts. Ask us anything, from cabins to children to kosher menus.', '/request-a-quote/'] },
     { label: 'About', href: '/about-us/', cols: [
       { h: 'Mirya Yachting', links: [['/about-us/', 'Our story'], ['/testimonials/', 'Guest reviews'], ['/travel-and-yacht-agency-cooperation-with-mirya-yachting/', 'For travel agencies'], ['/contact-us/', 'Contact us']] },
     ] },
@@ -40,9 +36,6 @@ export const menu: Record<'en' | 'tr', Item[]> = {
       { h: 'İmza rotalarımız', links: [['/tr/rotalar/gocek-round/', 'Göcek, Fethiye ve Dalyan'], ['/tr/rotalar/bodrum-north-dodecanese/', 'Bodrum ve Kuzey Onikiadalar'], ['/tr/rotalar/gocek-to-kekova/', 'Göcek’ten Kekova’ya'], ['/tr/rotalar/split-to-dubrovnik/', 'Split’ten Dubrovnik’e'], ['/tr/rotalar/', 'Tüm rotalar (37)']] },
       { h: '7 gecelik fikirler', links: [['/tr/7-gece-8-gun-bodrum-gokova-korfezi-bodrum-rotasi/', 'Bodrum – Gökova – Bodrum'], ['/tr/7-gece-8-gun-bodrum-guney-dodecanese-adalari/', 'Bodrum ve Güney Onikiadalar']] },
     ] },
-    { label: 'Planlama', href: '/tr/sikca-sorulan-sorular/', cols: [
-      { h: 'Rezervasyondan önce', links: [['/tr/sikca-sorulan-sorular/', 'Sıkça sorulan sorular'], ['/tr/apa-nedir/', 'APA nedir?'], ['/tr/teklif-isteyin/', 'Teklif isteyin'], ['/tr/blog-tr/', 'Blog ve rehberler']] },
-    ], note: ['Bir danışmanla planlayın', 'Bu kıyılarda on beş sezon. Kabinlerden çocuklara, menüden rotaya her şeyi sorabilirsiniz.', '/tr/teklif-isteyin/'] },
     { label: 'Kurumsal', href: '/tr/hakkimizda/', cols: [
       { h: 'Mirya Yachting', links: [['/tr/hakkimizda/', 'Hakkımızda'], ['/tr/yorumlar/', 'Misafir yorumları'], ['/tr/ortak-calisma/', 'Acenteler için'], ['/tr/bize-ulasin/', 'Bize ulaşın']] },
     ] },

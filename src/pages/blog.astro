@@ -2,9 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { posts, guides } from '../data/content';
+const plan = [['/how-to-book-a-private-blue-cruise-holiday/', 'How booking works'], ['/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', 'What a charter costs in Turkey'], ['/how-much-does-it-cost-to-charter-a-yacht-in-greece-2025-guide/', 'What a charter costs in Greece'], ['/basics-about-gulet-charters/', 'Gulet charter basics'], ['/frequently-asked-questions/', 'FAQ, APA & payments'], ['/best-time-to-charter-a-yacht-in-turkey/', 'Best time to sail Turkey'], ['/meltemi-winds/', 'The meltemi winds'], ['/top-6-international-airports-in-turkey-gates-to-vacation/', 'Airports & transfers'], ['/gulet-or-motor-yacht/', 'Gulet or motor yacht?']];
 ---
 <Base title="The Journal: Yacht Charter Guides & Insider Tips" description="Insider guides to luxury yacht charters in Turkey, Greece and Croatia: when to go, which yacht to choose, and how to plan the perfect week at sea.">
   <PageHead h="The journal" lede="Insider guides from brokers who spend every summer on these waters." />
+  <section class="band plan"><div class="wrap">
+    <h2>Plan your trip</h2>
+    <ul class="pl">{plan.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul>
+  </div></section>
   <section class="band"><div class="wrap grid g2">
     {posts.map((p) => <a class="pc" href={`/${p.slug}/`}><h2>{p.title}</h2><p>{p.excerpt}</p><span>Read the article</span></a>)}
   </div></section>
@@ -13,4 +18,4 @@ import { posts, guides } from '../data/content';
     <ul class="gl">{guides.map((g) => <li><a href={`/${g.slug}/`}>{g.h1 ?? g.title}</a></li>)}</ul>
   </div></section>
 </Base>
-<style>.gl { columns: 2 280px; padding: 0; list-style: none; } .gl li { padding: 6px 0; break-inside: avoid; } .pc { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; } .pc h2 { font-size: 30px; margin: 0; } .pc p { color: var(--mute); margin: 0; } .pc span { color: var(--sea-d); font-weight: 600; margin-top: auto; padding-top: 8px; } .pc:hover { background: var(--sand2); color: var(--ink); }</style>
+<style>.plan { padding-bottom: 0; } .pl { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; } .pl a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line, #d9d2c5); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; } .pl a:hover { background: var(--sand); } .gl { columns: 2 280px; padding: 0; list-style: none; } .gl li { padding: 6px 0; break-inside: avoid; } .pc { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: var(--r); background: var(--sand); color: var(--ink); text-decoration: none; } .pc h2 { font-size: 30px; margin: 0; } .pc p { color: var(--mute); margin: 0; } .pc span { color: var(--sea-d); font-weight: 600; margin-top: auto; padding-top: 8px; } .pc:hover { background: var(--sand2); color: var(--ink); }</style>

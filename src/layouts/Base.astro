@@ -163,7 +163,12 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
         <a href={L(lang, '/frequently-asked-questions/')}>{lang === 'tr' ? 'Sıkça sorulan sorular' : 'FAQ'}</a>
         <a href={lang === 'tr' ? '/tr/apa-nedir/' : '/frequently-asked-questions/'}>{lang === 'tr' ? 'APA nedir?' : 'What is APA?'}</a>
         {lang === 'en' && <a href="/how-much-does-it-cost-to-charter-a-yacht-in-turkey/">Charter costs in Turkey</a>}
+        {lang === 'en' && <a href="/how-much-does-it-cost-to-charter-a-yacht-in-greece-2025-guide/">Charter costs in Greece</a>}
+        {lang === 'en' && <a href="/basics-about-gulet-charters/">Gulet charter basics</a>}
+        {lang === 'en' && <a href="/best-time-to-charter-a-yacht-in-turkey/">Best time to sail Turkey</a>}
         {lang === 'en' && <a href="/meltemi-winds/">Meltemi winds guide</a>}
+        {lang === 'en' && <a href="/top-6-international-airports-in-turkey-gates-to-vacation/">Airports &amp; transfers</a>}
+        {lang === 'en' && <a href="/gulet-or-motor-yacht/">Gulet or motor yacht?</a>}
         <a href={L(lang, '/testimonials/')}>{lang === 'tr' ? 'Misafir yorumları' : 'Guest reviews'}</a>
         <a href={L(lang, '/blog/')}>{t.journal}</a>
         <a href={L(lang, '/about-us/')}>{lang === 'tr' ? 'Hakkımızda' : 'About us'}</a>
@@ -232,10 +237,12 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 .mnav { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
 .mt { display: inline-flex; align-items: center; gap: 7px; color: #eef5f7; text-decoration: none; font: 500 15.5px var(--sans); padding: 12px 14px; border-radius: 8px; white-space: nowrap; }
 .mt svg { width: 10px; height: 8px; opacity: .7; transition: transform .2s; }
-.mi:hover .mt, .mi:focus-within .mt, .mt[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
-.mi:hover .mt svg, .mi:focus-within .mt svg { transform: rotate(180deg); }
-.mp { position: absolute; left: 0; right: 0; top: 100%; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -20px rgba(6,24,34,.45); border-top: 3px solid var(--gold); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility 0s .18s; }
-.mi:hover .mp, .mi:focus-within .mp { opacity: 1; visibility: visible; transform: none; transition-delay: .06s, .06s, 0s; }
+.mi:hover .mt, .mi.open .mt, .mt[aria-current] { color: #fff; background: rgba(255,255,255,.1); }
+.mi.open .mt svg { transform: rotate(180deg); }
+.mp { position: absolute; left: 0; right: 0; top: 100%; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -20px rgba(6,24,34,.45); border-top: 3px solid var(--gold); opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s .22s; }
+.mi.open .mp, .mnav:not(.mjs) .mi:hover .mp, .mnav:not(.mjs) .mi:focus-within .mp { opacity: 1; visibility: visible; transition: opacity .22s ease, visibility 0s; }
+.mnav.sw .mp, .mnav.sw .mt svg { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .mp { transition: none; } }
 .mp-in { display: flex; gap: 40px; padding-block: 32px 36px; }
 .mc { display: grid; align-content: start; gap: 2px; min-width: 190px; }
 .mh { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sea-d); margin: 0 0 8px; }
