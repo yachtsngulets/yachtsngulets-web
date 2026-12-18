@@ -127,3 +127,10 @@ export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sa
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;
+// /boat-category/luxury-yachts/ (owner's list, 2026-12-18): Oriy first, then longest first.
+const luxuryFirst = 'oriy';
+export const luxurySlugs = ['oriy', 'meira', 'oguz-khan', 'boa-kingdom', 'all-about-u-2', 'cruise-to-turkey-king-of-the-sea', 'de-love', 'esma-sultan', 'queen-of-makri', 'good-life', 'canaria', 'dolce-mare', 'omnia', 'son-de-mar', 'love-story', 'rara-avis', 'navilux', 'maia', 'acapella', 'north-wind', 'son-of-wind', 'long-island'];
+export const luxuryYachts = yachts.filter((y) => luxurySlugs.includes(y.slug))
+  .sort((a, b) => (a.slug === luxuryFirst ? -1 : b.slug === luxuryFirst ? 1 : b.length - a.length));
+// The gulet category leaves out the yachts listed as luxury yachts.
+export const inGuletCategory = (y: Yacht) => ['Luxury Gulet', 'Gulet', 'Motor Sailer'].includes(y.type) && !luxurySlugs.includes(y.slug);

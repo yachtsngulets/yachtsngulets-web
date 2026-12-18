@@ -25,7 +25,7 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
     {tr
       ? <p class="hero-l">Turkuaz Kıyı’da, Yunan Adalarında ve <a href="/tr/hirvatistan-destinasyonu/">Hırvatistan’ın Dalmaçya kıyısında</a> özenle seçilmiş, tam mürettebatlı yatlar. Nasıl tatil yapmayı sevdiğinizi anlatın; 24 saat içinde size özel yat seçenekleriniz e-postanızda olsun.</p>
       : <p class="hero-l">Hand-picked, fully crewed yachts on Turkey’s Turquoise Coast, in the Greek Islands and along <a href="/croatia/">Croatia’s Dalmatian coast</a>. Tell us how you like to travel, and your broker will have a tailor-made shortlist in your inbox within 24 hours.</p>}
-    <form class="srch" action={tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/'} method="get" role="search" aria-label={tr ? 'Yat bulun' : 'Find a yacht'}>
+    <form class="srch" action={tr ? '/tr/butun-tekneler/' : '/all-boats/'} method="get" role="search" aria-label={tr ? 'Yat bulun' : 'Find a yacht'}>
       <label><span>{tr ? 'Nereye' : 'Where'}</span>
         <select name="dest"><option value="">{t.fAny}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select>
       </label>

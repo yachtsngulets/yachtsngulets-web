@@ -62,7 +62,7 @@ const curated = (() => {
   for (let k = 0; out.length < r.limit && groups.some((g) => g[k]); k++) for (const g of groups) if (g[k] && out.length < r.limit) out.push(g[k]);
   return out;
 })();
-const fleetUrl = tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/';
+const fleetUrl = tr ? '/tr/butun-tekneler/' : '/all-boats/';
 const showcase = [...pool].filter((y) => weekly(y) && photos[y.slug]?.length).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || wk(b) - wk(a));
 const heroY = showcase[0];
 const heroImg = r.img ? { src: destPhotos[r.img].src, alt: tr ? destPhotos[r.img].tr : destPhotos[r.img].alt } : heroY && photos[heroY.slug]?.[0] ? { src: photos[heroY.slug][0], alt: yachtAlt(heroY, lang, photos[heroY.slug][0], 0) } : undefined;
