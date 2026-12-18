@@ -2,8 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// DRAFT=true keeps the whole site out of search engines (noindex + robots Disallow).
-// Flip to false only on launch day, after final approval.
+// Site is live: indexable by default. PUBLIC_DRAFT=true brings back noindex + draft badge.
 export default defineConfig({
   site: 'https://yachtsngulets.com',
   trailingSlash: 'always',
