@@ -220,7 +220,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
           </figure>
         ))}
       </div>
-      <div class="cw-dots" role="tablist" aria-label={T('Guest reviews', 'Misafir yorumları')}>{homeReviews.map((_, i) => <button type="button" aria-label={`${i + 1}`} class:list={[{ on: i === 0 }]}></button>)}</div>
+      <div class="cw-dots" role="group" aria-label={T('Guest reviews', 'Misafir yorumları')}>{homeReviews.map((_, i) => <button type="button" aria-label={`${i + 1}`} class:list={[{ on: i === 0 }]}></button>)}</div>
       <p class="c"><a href={tr ? '/tr/yorumlar/' : '/testimonials/'} class="cw-ul">{T('Read all reviews', 'Tüm yorumları okuyun')}</a></p>
     </div>
   </section>
