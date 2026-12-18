@@ -10,13 +10,18 @@ const { who, lang } = Astro.props;
 const tr = lang === 'tr';
 const p = site.phones[who];
 const wa = `https://wa.me/${p.tel.replace('+', '')}`;
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: p.label, jobTitle: tr ? 'Yat kiralama danışmanı' : 'Yacht charter broker', telephone: p.tel, worksFor: { '@id': `${site.url}/#org` } };
+const role = tr ? ['Kurucu, kıdemli yat kiralama danışmanı', 'Genel müdür'][who] : ['Founder & senior charter broker', 'Managing director'][who];
+const bio = tr
+  ? [`Barış Erdemir, şirketi 2011 yılında Marmaris’te YNG Yachting adıyla kurdu; şirket 2016’da ${site.name} adını aldı. Turizmdeki toplam tecrübesi 35 yıla dayanıyor. Bugün kıdemli yat kiralama danışmanı olarak misafirlerimize yat ve rota seçiminde bizzat yardımcı oluyor.`, `Burcu Avcı Erdemir, 2022 yılından bu yana ${site.name}’in işletme faaliyetlerini yönetiyor.`][who]
+  : [`Barış Erdemir founded the company in Marmaris in 2011 as YNG Yachting; it was renamed ${site.name} in 2016. His career in tourism spans 35 years. Today he works as a senior charter broker, helping guests choose their yacht and route in person.`, `Burcu Avcı Erdemir has led ${site.name} as managing director since 2022.`][who];
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: p.label, jobTitle: role, telephone: p.tel, worksFor: { '@id': `${site.url}/#org` } };
 ---
 <Base lang={lang} title={tr ? `${p.label}: Yat Kiralama Danışmanı` : `${p.label}: Yacht Charter Broker in Marmaris`} description={tr ? `${p.label}, Marmaris merkezli ${site.name} ekibinde yat kiralama danışmanı. Türkiye, Yunanistan ve Hırvatistan’da mürettebatlı özel yat kiralama.` : `${p.label} is a yacht charter broker with ${site.name} in Marmaris, arranging private crewed charters in Turkey, Greece and Croatia since ${site.since}.`} schema={[person]}>
-  <PageHead lang={lang} h={p.label} lede={tr ? `Yat kiralama danışmanı, ${site.name}, Marmaris` : `Yacht charter broker, ${site.name}, Marmaris`} crumbs={[[tr ? 'Hakkımızda' : 'About us', tr ? '/tr/hakkimizda/' : '/about-us/']]} />
+  <PageHead lang={lang} h={p.label} lede={`${role}, ${site.name}, Marmaris`} crumbs={[[tr ? 'Hakkımızda' : 'About us', tr ? '/tr/hakkimizda/' : '/about-us/']]} />
   <section class="band"><div class="wrap tmp">
     <div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>
     <div class="prose">
+      <p>{bio}</p>
       <p>{tr ? `${site.name}, ${site.since} yılından beri Marmaris’teki ofisinden özel yat kiralamaları düzenleyen bir aile şirketidir. Her misafir, yatları, mürettebatı ve koyları birebir tanıyan bir danışmanla çalışır; ilk e-postadan veda yemeğine kadar.` : `${site.name} is a family business that has arranged private yacht charters from its office in Marmaris since ${site.since}. Every guest works with a broker who knows the yachts, the crews and the coves first-hand, from the first email to the farewell dinner.`}</p>
       <p>{tr ? 'Yat seçimi, rota ya da tarihler hakkında doğrudan yazın:' : 'Reach out directly about yachts, routes or dates:'}</p>
       <p><a class="btn btn-cta" href={`tel:${p.tel}`}>{p.display}</a> <a class="btn btn-ghost-d" href={wa} rel="noopener" target="_blank">WhatsApp</a></p>

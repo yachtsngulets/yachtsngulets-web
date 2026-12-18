@@ -21,7 +21,8 @@ const clip = (s: string, n = 158) => { const t = s.replace(/\s+/g, ' ').trim(); 
 const metaDesc = clip(description);
 const org = {
   '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': `${site.url}/#org`,
-  name: site.name, url: site.url, foundingDate: String(site.since),
+  name: site.name, alternateName: 'YNG Yachting', url: site.url, foundingDate: String(site.since),
+  founder: { '@type': 'Person', name: site.phones[0].label },
   telephone: site.phones[0].tel, email: site.email, hasMap: site.mapsUrl,
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.postal, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
   sameAs: Object.values(site.social), areaServed: ['US', 'CA', 'BR', 'MX', 'AR', 'AU', 'GB', 'EU'],
