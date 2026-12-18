@@ -67,7 +67,7 @@ const meta = howto ? (tr
       <div><QuoteForm lang={lang} /></div>
       <div class="qs">
         <div class="qs-c">
-          <div class="qs-b"><span aria-hidden="true">BE</span><p><b>Barış Erdemir</b><br />{tr ? 'Kıdemli yat kiralama danışmanı' : 'Senior charter broker'}</p></div>
+          <div class="qs-b"><img src={site.phones[0].photo} alt="" width="56" height="56" loading="lazy" decoding="async" /><p><b>Barış Erdemir</b><br />{tr ? 'Kıdemli yat kiralama danışmanı' : 'Senior charter broker'}</p></div>
           <p class="small">{tr ? 'Formu doldurmak yerine konuşmayı mı tercih edersiniz?' : 'Rather talk than type?'}</p>
           <a class="btn btn-wa" href={wa} rel="noopener" target="_blank">{tr ? 'WhatsApp’tan yazın' : 'Chat on WhatsApp'}</a>
           <ul class="qs-l">
@@ -105,7 +105,7 @@ const meta = howto ? (tr
 .qs-c { background: var(--sand); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; }
 .qs-c p { margin: 0; }
 .qs-b { display: flex; gap: 14px; align-items: center; }
-.qs-b span { width: 56px; height: 56px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 22px var(--serif); flex: none; }
+.qs-b img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
 .qs-b p { color: var(--mute); font-size: 15px; }
 .qs-b b { color: var(--ink); font: 600 22px var(--serif); }
 .btn-wa { background: #1fa855; color: #fff; }
