@@ -85,12 +85,13 @@ export const reviews: Review[] = [
   { quote: 'Thank you for great organization of our vacation.', who: 'Vladimir', from: 'Serbia', trip: 'Turkey' },
 ];
 
-import { guides, legacyPosts } from './articles';
+import { guides as rawGuides, legacyPosts } from './articles';
+import { interlink } from './interlink';
 import { batch2 } from './articles2';
 import { batch3 } from './articles3';
 import { batch4 } from './articles4';
 import { batch5 } from './articles5';
-export { guides };
+export const guides = rawGuides.map(interlink);
 const newPosts = [
   {
     slug: 'best-time-to-charter-a-yacht-in-turkey', title: 'The Best Time to Charter a Yacht in Turkey', date: '2026-12-01',
@@ -129,4 +130,4 @@ const newPosts = [
     ],
   },
 ];
-export const posts = [...newPosts, ...legacyPosts, ...batch2, ...batch3, ...batch4, ...batch5].sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
+export const posts = ([...newPosts, ...legacyPosts, ...batch2, ...batch3, ...batch4, ...batch5] as any[]).map(interlink).sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
