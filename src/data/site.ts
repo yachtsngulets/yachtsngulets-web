@@ -10,7 +10,9 @@ export const site = {
     { label: 'Burcu Avcı Erdemir', display: '+90 544 878 4852', tel: '+905448784852' },
   ],
   whatsapp: '905370538416',
-  address: { street: 'Tepe Mah. Kordon Cad. No: 6/4', city: 'Marmaris', region: 'Muğla', country: 'TR' },
+  email: 'miryayachting@gmail.com',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mirya+Yachting%2C+Kordon+Cd.+6%2F4%2C+48700+Marmaris',
+  address: { street: 'Tepe Mah. Kordon Cad. No: 6/4', postal: '48700', city: 'Marmaris', region: 'Muğla', country: 'TR' },
   social: {
     instagram: 'https://www.instagram.com/miryayachtingturkey/',
     facebook: 'https://www.facebook.com/yachtsandgulets',

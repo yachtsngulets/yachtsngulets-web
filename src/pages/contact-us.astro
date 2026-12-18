@@ -1,14 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import OfficeMap from '../components/OfficeMap.astro';
 import { site } from '../data/site';
 ---
 <Base title="Contact Us: Talk to a Yacht Charter Broker" description={`Call, WhatsApp or write to our charter brokers in Marmaris, Turkey. We reply within 24 hours, in your time zone.`}>
   <PageHead h="Talk to a broker" lede="However you prefer to get in touch, a real person who knows the yachts will answer, usually within a few hours." />
   <section class="band"><div class="wrap grid g3">
-    <div class="ct"><h2>Call</h2>{site.phones.map((p) => <p><a href={`tel:${p.tel}`}>{p.display}</a><br /><span class="small mute">{p.label}</span></p>)}</div>
+    <div class="ct"><h2>Call or email</h2>{site.phones.map((p) => <p><a href={`tel:${p.tel}`}>{p.display}</a><br /><span class="small mute">{p.label}</span></p>)}<h3 class="ct-h">Email</h3><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
     <div class="ct"><h2>WhatsApp</h2><p>Message us any time and we will pick it up during office hours: <span data-hours>9 am to 9 pm Turkey time</span>.</p><a class="btn btn-ghost" href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">Open WhatsApp</a></div>
-    <div class="ct"><h2>Visit</h2><p>{site.address.street}<br />{site.address.city}, {site.address.region}, Türkiye</p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></div>
+    <div class="ct"><h2>Visit</h2><p>{site.address.street}<br />{site.address.postal} {site.address.city}, {site.address.region}, Türkiye</p><a class="btn btn-cta" href="/request-a-quote/">Plan my charter</a></div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <p class="map-l">Our office is on the Kordon, the seafront promenade in Marmaris, a short walk from Netsel Marina. Drop by for a coffee when you are in town. <a href={site.mapsUrl} rel="noopener" target="_blank">Open in Google Maps</a></p>
+    <OfficeMap />
   </div></section>
 </Base>
-<style>.ct { background: var(--sand); border-radius: var(--r); padding: 28px; } .ct h2 { font-size: 32px; } .ct .btn-ghost { color: var(--deep); }</style>
+<style>.ct { background: var(--sand); border-radius: var(--r); padding: 28px; } .ct h2 { font-size: 32px; } .ct .btn-ghost { color: var(--deep); } .ct-h { font: 600 14px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 18px 0 4px; color: var(--deep); } .map-l { max-width: 720px; margin: 0 0 18px; }</style>
