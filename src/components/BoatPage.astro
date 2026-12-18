@@ -3,6 +3,7 @@
 // Left: sticky photo showcase with thumbnails and lightbox. Right: title, price, spec tiles, CTAs, story, numbered
 // highlights, tabs, toys, routes, then BoatMore (specs, rates, included/extra, FAQ) and the inquiry form.
 // Below: similar yachts carousel and a closing band. Typography follows the homepage (Outfit, Unbounded, Montserrat).
+import ExploreLinks from './ExploreLinks.astro';
 import '@fontsource/unbounded/500.css';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -247,6 +248,8 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
         <div class="sp-row">{similar.map((s) => <div class="sp-cell"><YachtCard y={s} lang={lang} /></div>)}</div>
       </div>
     </section>
+
+    {!tr && <ExploreLinks kind="boat" y={y} self={`/boats/${y.slug}/`} />}
 
     <section class="sp-close">
       <div class="wrap sp-close-in">

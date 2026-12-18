@@ -1,0 +1,76 @@
+---
+// "Plan further" internal links in natural-query / long-tail wording (user, 2026-12-18), English pages only.
+// Homepage-keyword anchors only ever point to "/". VIP (luxury list) yachts are linked first. Clean URLs only.
+import { luxuryYachts, type Yacht } from '../data/yachts';
+type Kind = 'boat' | 'region' | 'category';
+interface Props { kind: Kind; y?: Yacht; region?: string; cat?: string; self: string }
+const { kind, y, region, cat, self } = Astro.props;
+
+const HOME = [
+  'where to hire a private crewed yacht in Turkey',
+  'how to plan a private yacht holiday in Turkey',
+  'what a luxury yacht charter in Turkey includes',
+  'renting a yacht with a captain and crew in Turkey',
+  'booking a private boat holiday in Turkey',
+  'planning a week or a fortnight on a private yacht in Turkey',
+];
+const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const portGuide: Record<string, [string, string]> = {
+  Bodrum: ['/blue-cruise-bodrum/', 'what a week on a yacht from Bodrum looks like'],
+  Marmaris: ['/blue-cruise-marmaris/', 'sailing from Marmaris to the quiet Bozburun peninsula'],
+  'Göcek': ['/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye'],
+  Fethiye: ['/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye'],
+};
+const regionPort: Record<string, string> = { bodrum: 'Bodrum', marmaris: 'Marmaris', gocek: 'Göcek' };
+const kindOf = (o: Yacht) => (o.type === 'Motor Yacht' ? 'motor yacht' : o.type === 'Motor Sailer' ? 'motor sailer' : o.type === 'Trawler' ? 'trawler yacht' : 'luxury gulet');
+const vipAnchor = (o: Yacht) => `${o.name}, a ${o.length}-meter ${kindOf(o)}${o.guests ? ` for up to ${o.guests} guests` : ''}${o.port ? ` in ${o.port}` : ''}`;
+
+const links: [string, string][] = [];
+const add = (url: string, text: string) => { if (url !== self && !links.some(([u]) => u === url)) links.push([url, text]); };
+
+add('/', HOME[hash(self) % HOME.length]);
+
+// VIP yachts first: same port, then same region, then the rest of the luxury list.
+const port = y?.port ?? (region ? regionPort[region] : undefined);
+const reg = y?.region ?? (region && ['greece', 'croatia'].includes(region) ? region : 'turkey');
+const vipT = luxuryYachts.filter((o) => o.slug !== y?.slug)
+  .map((o) => [o, (port && (o.port === port || (port === 'Göcek' && o.port === 'Fethiye')) ? 0 : o.region === reg ? 1 : 2)] as const)
+  .sort((a, b) => a[1] - b[1]);
+// Rotate within each tier so the same few yachts are not linked from every page.
+const rot = <T,>(arr: T[], k: number) => (arr.length ? [...arr.slice(k % arr.length), ...arr.slice(0, k % arr.length)] : arr);
+const vip = [0, 1, 2].flatMap((t) => rot(vipT.filter(([, x]) => x === t).map(([o]) => o), hash(self)));
+for (const o of vip.slice(0, kind === 'boat' ? 2 : 3)) add(`/boats/${o.slug}/`, vipAnchor(o));
+
+if (kind === 'boat' && y) {
+  if (y.port && portGuide[y.port]) add(...portGuide[y.port]);
+  if (y.type === 'Motor Yacht') add('/boat-category/motor-yachts/', 'more crewed motor yachts you can rent in Turkey');
+  else add('/boat-category/gulets/', 'other gulets you can hire with a full crew');
+  add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', `how much a week on a yacht like ${y.name} really costs`);
+} else if (kind === 'region') {
+  if (region === 'bodrum' || region === 'greece') add('/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/', 'which Greek islands you can sail to from Turkey');
+  add('/routes/', 'day-by-day seven-night yacht itineraries');
+  add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', 'how much it costs to charter a yacht in Turkey for a week');
+  add('/best-time-to-charter-a-yacht-in-turkey/', 'the best month to hire a yacht in Turkey');
+} else {
+  add('/blue-cruise-bodrum/', 'what a week on a yacht from Bodrum looks like');
+  add('/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye');
+  if (cat !== 'luxury-yachts') add('/boat-category/luxury-yachts/', 'the VIP yachts our brokers recommend first');
+  add('/gulet-or-motor-yacht/', 'a gulet or a motor yacht: which suits your group');
+}
+const shown = links.slice(0, 7);
+---
+<nav class="band xl" aria-label="Plan further">
+  <div class="wrap">
+    <p class="eyebrow">Plan further</p>
+    <h2 class="xl-h">Questions guests ask next</h2>
+    <ul class="xl-l">{shown.map(([u, t]) => <li><a href={u}>{t[0].toUpperCase() + t.slice(1)}</a></li>)}</ul>
+  </div>
+</nav>
+<style>
+.xl { padding-block: clamp(36px, 5vw, 64px); }
+.xl-h { margin: 0 0 18px; }
+.xl-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 28px; }
+.xl-l li { border-top: 1px solid rgba(11, 43, 60, .12); padding-top: 10px; }
+.xl-l a { text-decoration: none; }
+.xl-l a:hover { text-decoration: underline; }
+</style>
