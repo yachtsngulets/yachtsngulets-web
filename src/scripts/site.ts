@@ -154,3 +154,19 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach(
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const t = cur.querySelector<HTMLElement>('.mt'); hide(); t?.blur(); } });
   window.addEventListener('pageshow', hide);
 })();
+
+// Cookie notice: shown once, after the page has settled; the choice is remembered in localStorage.
+(() => {
+  const box = document.getElementById('ck');
+  const ok = document.getElementById('ck-ok');
+  if (!box || !ok) return;
+  const KEY = 'mirya-cookie-ok';
+  try { if (localStorage.getItem(KEY)) return; } catch { /* storage blocked: still show */ }
+  const show = () => { box.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('in'))); };
+  window.setTimeout(show, 1200);
+  ok.addEventListener('click', () => {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch { /* ignore */ }
+    box.classList.remove('in');
+    window.setTimeout(() => { box.hidden = true; }, 450);
+  });
+})();
