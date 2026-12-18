@@ -134,3 +134,5 @@ export const luxuryYachts = yachts.filter((y) => luxurySlugs.includes(y.slug))
   .sort((a, b) => (a.slug === luxuryFirst ? -1 : b.slug === luxuryFirst ? 1 : b.length - a.length));
 // The gulet category leaves out the yachts listed as luxury yachts.
 export const inGuletCategory = (y: Yacht) => ['Luxury Gulet', 'Gulet', 'Motor Sailer'].includes(y.type) && !luxurySlugs.includes(y.slug);
+// Owner (2026-12-18): Maia and Acapella stay on the luxury page only, not on the motor yacht category.
+export const notMotorPage = ['maia', 'acapella'];
