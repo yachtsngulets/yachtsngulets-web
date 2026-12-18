@@ -7,8 +7,9 @@ import Badge from '../components/Badge.astro';
 import Member from '../components/Member.astro';
 import { ui, altPath, L, type Lang } from '../i18n';
 import { yachts } from '../data/yachts';
-interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang; canonical?: string }
-const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath } = Astro.props;
+import outfit300 from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
+interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang; canonical?: string; heroFont?: boolean }
+const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath, heroFont = false } = Astro.props;
 const t = ui[lang];
 const items = menu[lang];
 const alt = altPath(Astro.url.pathname, yachts);
@@ -33,6 +34,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 <!doctype html>
 <html lang={lang === 'tr' ? 'tr-TR' : 'en-US'}>
 <head>
+  {heroFont && <link rel="preload" href={outfit300} as="font" type="font/woff2" crossorigin />}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
@@ -283,6 +285,15 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
 @media (max-width: 1080px) { .tb-trust span:nth-child(3) { display: none; } }
 @media (max-width: 900px) { .tb-trust span:nth-child(n+2), .tb-note { display: none; } }
 @media (max-width: 560px) { .hdr-cta { display: none; } .topbar { display: none; } }
+@media (max-width: 440px) {
+  .hdr-in { gap: 8px; }
+  .hdr-r { gap: 6px; }
+  .lg-n { font-size: 23px; }
+  .lg-t { font-size: 8.5px; letter-spacing: .16em; }
+  .lng { padding: 0 8px; font-size: 13px; }
+  .cur select { padding: 10px 8px; font-size: 14px; }
+  .mm > summary { width: 40px; }
+}
 .ftr { background: var(--sand); color: var(--ink); border-top: 1px solid #e3d9c8; }
 .ftr-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 80px; padding-block: clamp(56px, 7vw, 96px) clamp(40px, 5vw, 64px); border-bottom: 1px solid #dfd3bf; align-items: end; }
 .ftr-big { font: 300 clamp(30px, 3.6vw, 48px)/1.15 var(--serif); text-transform: uppercase; letter-spacing: .02em; color: var(--deep); margin: 0 0 28px; max-width: 18ch; }
