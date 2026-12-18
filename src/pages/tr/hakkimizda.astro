@@ -25,7 +25,7 @@ import { site } from '../../data/site';
     </div>
     <div class="team">
       {site.phones.map((p, i) => (
-        <div class="tm"><div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div><div><b><a href={["/tr/team/baris-erdemir-2/", "/tr/team/burcu-avci-erdemir-2/"][i]}>{p.label}</a></b><span>{['Kurucu, kıdemli yat kiralama danışmanı', 'Genel müdür'][i]}</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
+        <div class="tm"><img class="av" src={p.photo} alt={`${site.name} ${['kurucusu', 'genel müdürü'][i]} ${p.label}`} width="72" height="72" loading="lazy" decoding="async" /><div><b><a href={["/tr/team/baris-erdemir-2/", "/tr/team/burcu-avci-erdemir-2/"][i]}>{p.label}</a></b><span>{['Kurucu, kıdemli yat kiralama danışmanı', 'Genel müdür'][i]}</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
       ))}
     </div>
   </div></section>
@@ -39,7 +39,7 @@ import { site } from '../../data/site';
 .tl span { display: block; }
 .team { display: grid; gap: 16px; align-content: start; }
 .tm { display: flex; gap: 18px; align-items: center; background: var(--sand); border-radius: var(--r); padding: 20px; }
-.av { width: 72px; height: 72px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-content: center; font: 600 26px var(--serif); flex: none; }
+.av { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--sand); flex: none; }
 .tm b { display: block; font: 600 24px/1.2 var(--serif); }
 .tm b a { color: inherit; text-decoration: none; }
 .tm span { display: block; color: var(--mute); font-size: 15px; }

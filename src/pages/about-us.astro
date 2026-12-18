@@ -25,9 +25,8 @@ import { site } from '../data/site';
     </div>
     <div class="team">
       {site.phones.map((p, i) => (
-        <div class="tm"><div class="av" aria-hidden="true">{p.label.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div><div><b><a href={["/team/baris-erdemir/", "/team/burcu-avci-erdemir/"][i]}>{p.label}</a></b><span>{['Founder & senior charter broker', 'Managing director'][i]}</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
+        <div class="tm"><img class="av" src={p.photo} alt={`${p.label}, ${['founder', 'managing director'][i]} of ${site.name}`} width="72" height="72" loading="lazy" decoding="async" /><div><b><a href={["/team/baris-erdemir/", "/team/burcu-avci-erdemir/"][i]}>{p.label}</a></b><span>{['Founder & senior charter broker', 'Managing director'][i]}</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
       ))}
-      <p class="small mute">Broker photos and short bios to be added.</p>
     </div>
   </div></section>
   <CtaBand img="turkey" />
@@ -40,7 +39,7 @@ import { site } from '../data/site';
 .tl span { display: block; }
 .team { display: grid; gap: 16px; align-content: start; }
 .tm { display: flex; gap: 18px; align-items: center; background: var(--sand); border-radius: var(--r); padding: 20px; }
-.av { width: 72px; height: 72px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-content: center; font: 600 26px var(--serif); flex: none; }
+.av { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--sand); flex: none; }
 .tm b { display: block; font: 600 24px/1.2 var(--serif); }
 .tm b a { color: inherit; text-decoration: none; }
 .tm span { display: block; color: var(--mute); font-size: 15px; }

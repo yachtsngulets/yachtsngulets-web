@@ -8,8 +8,8 @@ export const site = {
   url: 'https://yachtsngulets.com',
   since: 2011,
   phones: [
-    { label: 'Barış Erdemir', display: '+90 537 053 8416', tel: '+905370538416' },
-    { label: 'Burcu Avcı Erdemir', display: '+90 544 878 4852', tel: '+905448784852' },
+    { label: 'Barış Erdemir', display: '+90 537 053 8416', tel: '+905370538416', photo: '/team/baris-erdemir.jpg' },
+    { label: 'Burcu Avcı Erdemir', display: '+90 544 878 4852', tel: '+905448784852', photo: '/team/burcu-avci-erdemir.jpg' },
   ],
   whatsapp: '905370538416',
   email: 'miryayachting@gmail.com',

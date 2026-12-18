@@ -7,7 +7,7 @@ const tr = lang === 'tr';
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa)}`;
 ---
 <aside class:list={['bk', { 'bk-c': compact }]} aria-label={tr ? 'Danışmanınız' : 'Your broker'}>
-  <div class="bk-m" aria-hidden="true">BE</div>
+  <img class="bk-m" src={site.phones[0].photo} alt={tr ? 'Yat kiralama danışmanı Barış Erdemir' : 'Barış Erdemir, charter broker'} width="68" height="68" loading="lazy" decoding="async" />
   <div class="bk-t">
     <p class="bk-e">{tr ? 'Danışmanınız' : 'Your charter broker'}</p>
     <p class="bk-n">Barış Erdemir</p>
@@ -21,7 +21,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(ui[lang].wa
 </aside>
 <style>
 .bk { display: flex; gap: 22px; align-items: flex-start; background: linear-gradient(135deg, #fbf8f2, var(--sand)); border: 1px solid #e8dcc6; border-left: 4px solid var(--gold); border-radius: var(--r); padding: 26px 28px; margin: 36px 0; }
-.bk-m { flex: none; width: 68px; height: 68px; border-radius: 50%; background: var(--deep); color: var(--gold); display: grid; place-items: center; font: 600 26px var(--serif); letter-spacing: .04em; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold); }
+.bk-m { flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; background: var(--sand); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold); }
 .bk-t p { margin: 0; }
 .bk-e { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sea-d); }
 .bk-n { font: 600 28px/1.2 var(--serif); }
