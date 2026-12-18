@@ -1,4 +1,5 @@
-export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'true') !== 'false';
+// Live since launch: set PUBLIC_DRAFT=true only to put the site back into draft (noindex + draft badge).
+export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'false') === 'true';
 
 export const site = {
   name: 'Mirya Yachting',

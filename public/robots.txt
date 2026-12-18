@@ -1,6 +1,4 @@
-# DRAFT: blocks all crawlers. Replace on launch day with:
-# User-agent: *
-# Allow: /
-# Sitemap: https://yachtsngulets.com/sitemap-index.xml
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://yachtsngulets.com/sitemap-index.xml
