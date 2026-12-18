@@ -2,7 +2,6 @@
 // The old site's full fleet list (/all-boats/ and /tr/butun-tekneler/), kept at its URL.
 // The full fleet; /boat-category/luxury-yachts/ shows only the hand-picked luxury list.
 import Base from '../layouts/Base.astro';
-import PageHead from './PageHead.astro';
 import Fleet from './Fleet.astro';
 import CtaBand from './CtaBand.astro';
 import { yachts } from '../data/yachts';
@@ -10,11 +9,38 @@ import type { Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = lang === 'tr';
+const self = tr ? '/tr/butun-tekneler/' : '/all-boats/';
+const cats: [string, string][] = tr
+  ? [['/tr/boat-category/luks-yatlar/', 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler ve motor sailer’lar'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar ve trawler’lar'], [self, 'Tüm yatlar']]
+  : [['/boat-category/luxury-yachts/', 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets & motor sailers'], ['/boat-category/motor-yachts/', 'Motor yachts & trawlers'], [self, 'All yachts']];
 ---
 <Base lang={lang}
   title={tr ? 'Tüm Yatlar ve Guletler: Mürettebatlı Kiralık Filomuz' : 'All Yachts & Gulets for Charter: Our Full Crewed Fleet'}
   description={tr ? 'Türkiye, Yunanistan ve Hırvatistan’da mürettebatlı kiralık gulet, motor sailer ve motor yatlarımızın tamamı. Her yat ekibimizce yerinde incelendi.' : 'Every crewed gulet, motor sailer and motor yacht we charter in Turkey, Greece and Croatia, each one inspected in person by our team.'}>
-  <PageHead lang={lang} h={tr ? 'Tüm yatlar ve guletler' : 'All yachts & gulets'} lede={tr ? 'Her yat ekibimizce yerinde incelendi. Destinasyona, limana, kişi sayısına ya da tipe göre filtreleyin.' : 'Every yacht inspected in person by our team. Filter by destination, port, group size or style.'} />
-  <section class="band"><div class="wrap"><Fleet list={yachts} lang={lang} /></div></section>
+  <section class="band sand pg-h">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={tr ? 'Sayfa yolu' : 'Breadcrumb'}><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a> / {tr ? 'Tüm yatlar ve guletler' : 'All yachts & gulets'}</nav>
+      <div class="pg-hr">
+        <div><h1>{tr ? 'Tüm yatlar ve guletler' : 'All yachts & gulets'}</h1><p class="lede">{tr ? 'Her yat ekibimizce yerinde incelendi. Destinasyona, limana, kişi sayısına ya da tipe göre filtreleyin.' : 'Every yacht inspected in person by our team. Filter by destination, port, group size or style.'}</p></div>
+        <p class="cats">
+        {cats.map(([href, label]) => <a href={href} aria-current={href === self ? 'page' : undefined}>{label}</a>)}
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="fl-b"><div class="wrap"><Fleet list={yachts} lang={lang} /></div></section>
   <CtaBand img="turkey" lang={lang} />
 </Base>
+<style>
+.pg-h { padding-block: 22px 20px; border-bottom: 1px solid var(--line); }
+.pg-hr { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; margin-top: 8px; }
+.pg-h .crumbs { font-size: 13px; }
+.pg-h h1 { font-size: clamp(30px, 3.2vw, 40px); margin: 0; line-height: 1.1; }
+.pg-h h1 small { font: 500 15px var(--sans, inherit); color: var(--mute); margin-left: 10px; letter-spacing: 0; }
+.pg-h .lede { font-size: 16px; margin: 6px 0 0; max-width: 62ch; color: var(--mute); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.cats a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; }
+.cats a[aria-current] { background: var(--deep); color: #fff; border-color: var(--deep); }
+@media (max-width: 600px) { .pg-h .lede { display: none; } .cats a { padding: 7px 12px; font-size: 13px; } }
+.fl-b { padding-block: 22px clamp(48px, 6vw, 80px); }
+</style>
