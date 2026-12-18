@@ -6,6 +6,7 @@ import '@fontsource/unbounded/500.css';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import YachtCard from './YachtCard.astro';
+import ExploreLinks from './ExploreLinks.astro';
 import YachtPhoto from './YachtPhoto.astro';
 import { yachts, weekly, type Yacht } from '../data/yachts';
 import { photos, destPhotos, REMOTE } from '../data/photos';
@@ -243,6 +244,8 @@ const schema = [
         </form>
       </div>
     </section>
+
+    {!tr && <ExploreLinks kind="region" region={r.key} self={r.en} />}
 
     <nav class="band rg-oth" aria-label={T.other}><div class="wrap">
       <p class="eyebrow">{T.other}</p>
