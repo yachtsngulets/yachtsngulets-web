@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const d = req.body || {};
   if (d.company_website) return res.status(200).json({ ok: true }); // honeypot
-  if (!isEmail(d.email) || !d.name || d.consent !== 'yes') return res.status(400).json({ ok: false, error: 'invalid' });
+  if (!isEmail(d.email) || !d.name || !String(d.phone || '').replace(/\D/g, '').match(/^\d{7,}$/) || d.consent !== 'yes') return res.status(400).json({ ok: false, error: 'invalid' });
   const m = market(d.tz);
   try {
     await brevo('/contacts', {
