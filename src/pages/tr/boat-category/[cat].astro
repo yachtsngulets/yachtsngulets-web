@@ -2,7 +2,7 @@
 import CtaBand from '../../../components/CtaBand.astro';
 import Base from '../../../layouts/Base.astro';
 import Fleet from '../../../components/Fleet.astro';
-import { yachts, luxuryYachts, inGuletCategory } from '../../../data/yachts';
+import { yachts, luxuryYachts, inGuletCategory, notMotorPage } from '../../../data/yachts';
 import { site } from '../../../data/site';
 import { boatUrl } from '../../../i18n';
 export function getStaticPaths() {
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 const { h, t, d, lede, types } = Astro.props;
 const cat = Astro.params.cat;
-const list = cat === 'luks-yatlar' ? luxuryYachts : cat === 'guletler' ? yachts.filter(inGuletCategory) : yachts.filter((y) => types.includes(y.type));
+const list = cat === 'luks-yatlar' ? luxuryYachts : cat === 'guletler' ? yachts.filter(inGuletCategory) : yachts.filter((y) => types.includes(y.type) && !(cat === 'motor-yatlar' && notMotorPage.includes(y.slug)));
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' },
