@@ -5,12 +5,14 @@ export type Card = { href: string; label: string; sub: string; img: { src: strin
 export type Item = { label: string; href: string; cols: Col[]; cards?: Card[]; note?: [string, string, string] };
 const F = '/boat-category/luxury-yachts/';
 const FT = '/tr/boat-category/luks-yatlar/';
+const ALL = '/all-boats/';
+const ALLT = '/tr/butun-tekneler/';
 const dc = (slug: string, href: string, label: string, sub: string, tr = false): Card => ({ href, label, sub, img: { src: destPhotos[slug].src, alt: tr ? destPhotos[slug].tr : destPhotos[slug].alt } });
 
 export const menu: Record<'en' | 'tr', Item[]> = {
   en: [
-    { label: 'Yachts', href: F, cols: [
-      { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts']] },
+    { label: 'Yachts', href: ALL, cols: [
+      { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts'], [ALL, 'All yachts']] },
       { h: 'The gulet experience', links: [['/turkish-gulets/', 'Meet the Turkish gulet'], ['/gulet-charter/', 'Prices and how to book'], ['/gulet-cruises-turkey/', 'Planning your gulet cruise'], ['/gulet-greek-islands/', 'Sailing on to the Greek islands']] },
     ], note: ['Not sure where to start?', 'Tell us your dates and group, and your broker will shortlist the right yachts within 24 hours.', '/request-a-quote/'] },
     { label: 'Destinations', href: '/turkey/', cols: [
@@ -26,8 +28,8 @@ export const menu: Record<'en' | 'tr', Item[]> = {
     ] },
   ],
   tr: [
-    { label: 'Yatlar', href: FT, cols: [
-      { h: 'Yatlarımız', links: [[FT, 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar']] },
+    { label: 'Yatlar', href: ALLT, cols: [
+      { h: 'Yatlarımız', links: [[FT, 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar'], [ALLT, 'Tüm yatlar']] },
     ], note: ['Nereden başlayacağınızdan emin değil misiniz?', 'Tarihlerinizi ve grubunuzu yazın, danışmanınız 24 saat içinde size uygun yatları seçsin.', '/tr/teklif-isteyin/'] },
     { label: 'Destinasyonlar', href: '/tr/turkiye-destinasyonu/', cols: [
       { h: 'Türkiye', links: [['/tr/bodrum-baslangicli-mavi-yolculuk-turlari/', 'Bodrum'], ['/tr/marmaris-baslangicli-mavi-tur/', 'Marmaris'], ['/tr/gocek-fethiye-mavi-yolculuk/', 'Göcek ve Fethiye'], ['/tr/turkiye-destinasyonu/', 'Tüm Türkiye']] },

@@ -1,6 +1,6 @@
 ---
 // The old site's full fleet list (/all-boats/ and /tr/butun-tekneler/), kept at its URL.
-// Same list as the main fleet page, so it points search engines there with a canonical link.
+// The full fleet; /boat-category/luxury-yachts/ shows only the hand-picked luxury list.
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import Fleet from './Fleet.astro';
@@ -11,7 +11,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = lang === 'tr';
 ---
-<Base lang={lang} canonical={tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/'}
+<Base lang={lang}
   title={tr ? 'Tüm Yatlar ve Guletler: Mürettebatlı Kiralık Filomuz' : 'All Yachts & Gulets for Charter: Our Full Crewed Fleet'}
   description={tr ? 'Türkiye, Yunanistan ve Hırvatistan’da mürettebatlı kiralık gulet, motor sailer ve motor yatlarımızın tamamı. Her yat ekibimizce yerinde incelendi.' : 'Every crewed gulet, motor sailer and motor yacht we charter in Turkey, Greece and Croatia, each one inspected in person by our team.'}>
   <PageHead lang={lang} h={tr ? 'Tüm yatlar ve guletler' : 'All yachts & gulets'} lede={tr ? 'Her yat ekibimizce yerinde incelendi. Destinasyona, limana, kişi sayısına ya da tipe göre filtreleyin.' : 'Every yacht inspected in person by our team. Filter by destination, port, group size or style.'} />

@@ -3,17 +3,18 @@ import CtaBand from '../../components/CtaBand.astro';
 import LongTail from '../../components/LongTail.astro';
 import Base from '../../layouts/Base.astro';
 import Fleet from '../../components/Fleet.astro';
-import { yachts } from '../../data/yachts';
+import { yachts, luxuryYachts, inGuletCategory } from '../../data/yachts';
 import { site } from '../../data/site';
 export function getStaticPaths() {
   return [
-    { params: { cat: 'luxury-yachts' }, props: { h: 'Our Fleet', t: 'Our Fleet: Hand-Picked Crewed Yachts for Charter', d: 'Browse our hand-picked collection of crewed gulets, motor sailers and motor yachts in Turkey, Greece and Croatia, with honest advice on every yacht.', lede: 'Every yacht personally inspected by our team. Filter by destination, port, group size or style.', types: [] } },
+    { params: { cat: 'luxury-yachts' }, props: { h: 'Luxury Yachts', t: 'Luxury Yacht Charter: Our Finest Crewed Yachts in Turkey, Greece & Croatia', d: 'Our finest crewed yachts for charter, from 50-meter motor yachts to flagship motor sailers and gulets, each inspected in person by our team. Tailored shortlist within 24 hours.', lede: 'The very best of our fleet: superyacht space and service, each yacht inspected in person by our team.', types: [] as string[] } },
     { params: { cat: 'gulets' }, props: { h: 'Gulets & Motor Sailers', t: 'Gulet Charter in Turkey: Crewed Gulets & Motor Sailers', d: 'Fully crewed gulets and motor sailers from 20 to 55 meters. Spacious decks, en-suite cabins and fresh meals cooked on board. Get a tailored shortlist within 24 hours.', lede: 'Handsome, unhurried and made for this coast: from intimate four-cabin gulets to 55-meter showpieces.', types: ['Luxury Gulet', 'Gulet', 'Motor Sailer'] } },
     { params: { cat: 'motor-yachts' }, props: { h: 'Motor Yachts & Trawlers', t: 'Motor Yacht Charter in Turkey: Crewed Motor Yachts & Trawlers', d: 'Crewed motor yachts and trawler yachts from 20 to 53 meters in Bodrum, Marmaris, Fethiye and Split. See more islands in less time. Shortlist within 24 hours.', lede: 'For guests who want to cover more ground: a three-hour passage becomes a one-hour hop.', types: ['Motor Yacht', 'Trawler'] } },
   ];
 }
 const { h, t, d, lede, types } = Astro.props;
-const list = types.length ? yachts.filter((y) => types.includes(y.type)) : yachts;
+const cat = Astro.params.cat;
+const list = cat === 'luxury-yachts' ? luxuryYachts : cat === 'gulets' ? yachts.filter(inGuletCategory) : yachts.filter((y) => types.includes(y.type));
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
@@ -28,9 +29,10 @@ const schema = [
       <div class="pg-hr">
         <div><h1>{h}</h1><p class="lede">{lede}</p></div>
         <p class="cats">
-        <a href="/boat-category/luxury-yachts/" aria-current={Astro.params.cat === 'luxury-yachts' ? 'page' : undefined}>All yachts</a>
+        <a href="/boat-category/luxury-yachts/" aria-current={Astro.params.cat === 'luxury-yachts' ? 'page' : undefined}>Luxury yachts</a>
         <a href="/boat-category/gulets/" aria-current={Astro.params.cat === 'gulets' ? 'page' : undefined}>Gulets & motor sailers</a>
         <a href="/boat-category/motor-yachts/" aria-current={Astro.params.cat === 'motor-yachts' ? 'page' : undefined}>Motor yachts & trawlers</a>
+        <a href="/all-boats/">All yachts</a>
         </p>
       </div>
     </div>

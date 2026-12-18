@@ -27,7 +27,7 @@ export const site = {
 export const fx = { EUR: 1, USD: 1.17, AUD: 1.78, GBP: 0.87 } as const;
 
 export const nav = [
-  { href: '/boat-category/luxury-yachts/', label: 'The Fleet' },
+  { href: '/all-boats/', label: 'The Fleet' },
   { href: '/turkey/', label: 'Turkey' },
   { href: '/greece/', label: 'Greece' },
   { href: '/croatia/', label: 'Croatia' },

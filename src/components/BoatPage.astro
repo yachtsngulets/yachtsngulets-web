@@ -42,7 +42,7 @@ const desc = tr
   ? `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${kind}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `${eur(y.price.eur)}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`
   : `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From ${eur(y.price.eur)} per ${y.price.per}.` : 'Price on request.'}`;
 const self = `${site.url}${boatUrl(lang, y)}`;
-const fleetUrl = L(lang, '/boat-category/luxury-yachts/');
+const fleetUrl = L(lang, '/all-boats/');
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Product', name: tr ? `${y.name} ${typeLabel} kiralama` : `${y.name} ${y.type} charter`, description: tagline, category: typeLabel, brand: { '@type': 'Brand', name: site.name },
     ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: self,

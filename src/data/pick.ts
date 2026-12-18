@@ -16,7 +16,7 @@ const rules: [Topic, RegExp][] = [
 export function pickYachts(slug: string, title: string, lang: 'en' | 'tr') {
   const topic: Topic = rules.find(([, r]) => r.test(slug))?.[0] ?? rules.find(([, r]) => r.test(title))?.[0] ?? 'turkey';
   const tr = lang === 'tr';
-  const F = tr ? '/tr/boat-category/luks-yatlar/' : '/boat-category/luxury-yachts/';
+  const F = tr ? '/tr/butun-tekneler/' : '/all-boats/';
   const pool = yachts.filter(has);
   let list: Yacht[]; let more = F; let label = tr ? 'Filomuzdan' : 'From our fleet'; let img = 'turkey';
   if (topic === 'croatia') { list = pool.filter((y) => y.region === 'croatia'); more = tr ? '/tr/hirvatistan-destinasyonu/' : '/croatia/'; img = 'croatia'; label = tr ? 'Hırvatistan’daki yatlarımız' : 'Our yachts in Croatia'; }

@@ -110,7 +110,7 @@ export const ui = {
 };
 
 export const trNav = [
-  { label: 'Filomuz', href: '/tr/boat-category/luks-yatlar/' },
+  { label: 'Filomuz', href: '/tr/butun-tekneler/' },
   { label: 'Türkiye', href: '/tr/turkiye-destinasyonu/' },
   { label: 'Yunanistan', href: '/tr/yunanistan-destinasyonu/' },
   { label: 'Hırvatistan', href: '/tr/hirvatistan-destinasyonu/' },
