@@ -10,8 +10,8 @@ const en = {
   l1: 'Who is coming along?', adults: 'Adults', kids: 'Children', style: 'Yacht style', styles: ['Luxury gulet', 'Motor sailer', 'Motor yacht', 'Open to suggestions'],
   budget: 'Weekly budget for the whole yacht (EUR)', budgets: ['Under €15,000', '€15,000 to €30,000', '€30,000 to €60,000', '€60,000 to €120,000', '€120,000+', 'Prefer to discuss'],
   msg: 'Occasion or special requests (optional)', msgPh: 'An anniversary, a milestone birthday, dietary needs, a chef’s table…',
-  l2: 'How can we reach you?', name: 'Full name', email: 'Email', phone: 'WhatsApp or phone (with country code)', country: 'Country of residence', chan: 'Best way to reach you',
-  chans: ['Email', 'WhatsApp', 'Phone call', 'Video call'], consent: ['I agree to be contacted about this request and accept the ', 'privacy policy', '.'],
+  l2: 'How can we reach you?', name: 'Full name', email: 'Email', phone: 'WhatsApp or phone', country: 'Country of residence', chan: 'Best way to reach you',
+  chans: ['Email', 'WhatsApp', 'Phone call', 'Video call'], consentH: 'Privacy consent', consent: ['By submitting this form, I agree to the processing of my personal data for the purpose of receiving information about yacht charter services. I confirm that I have read and accept the ', 'Privacy Policy', ' and understand that my data will be handled in accordance with GDPR regulations. I acknowledge that submitting this form does not constitute a booking contract and all charters are subject to availability.'], agree: 'I agree',
   nl: 'Send me the occasional insider email (priority weeks, new yachts).', back: 'Back', next: 'Continue', send: 'Send my request',
   sideH: 'What happens next', side: ['Your broker reads your request personally. No bots, no call centers.', 'Within 24 hours you receive three to five yachts that fit, with honest pros and cons.', 'We hold your favorite while you decide, then send the charter agreement.'],
   talk: (p: string) => `Prefer to talk? Call ${p} or message us on `, hours: 'Office hours:', hoursT: '9 am to 9 pm Turkey time',
@@ -23,8 +23,8 @@ const tr: typeof en = {
   l1: 'Kimler katılıyor?', adults: 'Yetişkin', kids: 'Çocuk', style: 'Yat tipi', styles: ['Lüks gulet', 'Motor sailer', 'Motor yat', 'Önerilere açığım'],
   budget: 'Yatın tamamı için haftalık bütçe (EUR)', budgets: ['€15.000’nin altı', '€15.000 – €30.000', '€30.000 – €60.000', '€60.000 – €120.000', '€120.000+', 'Görüşerek belirleyelim'],
   msg: 'Özel gün veya istekler (isteğe bağlı)', msgPh: 'Yıldönümü, özel bir doğum günü, beslenme tercihleri…',
-  l2: 'Size nasıl ulaşalım?', name: 'Ad soyad', email: 'E-posta', phone: 'WhatsApp veya telefon (ülke koduyla)', country: 'Yaşadığınız ülke', chan: 'Tercih ettiğiniz iletişim yolu',
-  chans: ['E-posta', 'WhatsApp', 'Telefon', 'Görüntülü görüşme'], consent: ['Bu talep hakkında benimle iletişime geçilmesini kabul ediyor, ', 'gizlilik politikasını', ' onaylıyorum.'],
+  l2: 'Size nasıl ulaşalım?', name: 'Ad soyad', email: 'E-posta', phone: 'WhatsApp veya telefon', country: 'Yaşadığınız ülke', chan: 'Tercih ettiğiniz iletişim yolu',
+  chans: ['E-posta', 'WhatsApp', 'Telefon', 'Görüntülü görüşme'], consentH: 'Gizlilik onayı', consent: ['Bu formu göndererek, yat kiralama hizmetleri hakkında bilgi almam amacıyla kişisel verilerimin işlenmesini kabul ediyorum. ', 'Gizlilik Politikası', '’nı okuduğumu ve kabul ettiğimi, verilerimin KVKK ve GDPR düzenlemelerine uygun şekilde işleneceğini anladığımı onaylıyorum. Bu formun gönderilmesinin bir rezervasyon sözleşmesi oluşturmadığını ve tüm kiralamaların müsaitliğe bağlı olduğunu kabul ediyorum.'], agree: 'Kabul ediyorum',
   nl: 'Ara sıra özel e-postalar gönderin (öncelikli haftalar, yeni yatlar).', back: 'Geri', next: 'Devam', send: 'Talebimi gönder',
   sideH: 'Sonra ne olacak?', side: ['Talebinizi yat danışmanınız bizzat okur. Bot yok, çağrı merkezi yok.', '24 saat içinde size uygun üç ila beş yatı artı ve eksileriyle birlikte alırsınız.', 'Karar verirken favorinizi sizin için tutar, ardından kiralama sözleşmesini göndeririz.'],
   talk: (p: string) => `Konuşmayı mı tercih edersiniz? ${p} numarasını arayın ya da `, hours: 'Çalışma saatleri:', hoursT: 'Türkiye saatiyle 09:00–21:00',
@@ -60,16 +60,21 @@ const t = lang === 'tr' ? tr : en;
   <fieldset data-step="2">
     <legend>{t.l2}</legend>
     <div class="row">
-      <label>{t.name}<input type="text" name="name" required autocomplete="name" /></label>
-      <label>{t.email}<input type="email" name="email" required autocomplete="email" /></label>
+      <label><span>{t.name} <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" required autocomplete="name" /></label>
+      <label><span>{t.email} <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" required autocomplete="email" /></label>
     </div>
     <div class="row">
-      <label>{t.phone}<input type="tel" name="phone" autocomplete="tel" /></label>
+      <label><span>{t.phone} <span class="req" aria-hidden="true">*</span></span><input type="tel" name="phone_local" id="q-phone" required pattern="[0-9+ \(\)\-]{5,}" autocomplete="tel-national" inputmode="tel" data-lang={lang} /></label>
       <label>{t.country}<input type="text" name="country" autocomplete="country-name" /></label>
     </div>
+    <input type="hidden" name="phone" />
     <label>{t.chan}<select name="channel">{t.chans.map((o) => <option>{o}</option>)}</select></label>
-    <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>{t.consent[0]}<a href={L(lang, '/privacy/')}>{t.consent[1]}</a>{t.consent[2]}</span></label>
     <label class="chk"><input type="checkbox" name="newsletter" value="yes" /> {t.nl}</label>
+    <div class="q-consent" role="group" aria-labelledby="q-consent-h">
+      <p class="q-consent-h" id="q-consent-h">{t.consentH} <span class="req" aria-hidden="true">*</span></p>
+      <p class="q-consent-t" id="q-consent-t">{t.consent[0]}<a href={L(lang, '/privacy/')}>{t.consent[1]}</a>{t.consent[2]}</p>
+      <label class="chk"><input type="checkbox" name="consent" value="yes" required aria-describedby="q-consent-t" /> <span>{t.agree} <span class="req" aria-hidden="true">*</span></span></label>
+    </div>
     <input type="hidden" name="lang" value={lang} />
     <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
   </fieldset>
@@ -107,6 +112,36 @@ const t = lang === 'tr' ? tr : en;
   back.addEventListener('click', () => { i--; show(); });
   show();
 </script>
+<script>
+  // Country code picker with flags. The visible field holds the local number;
+  // the hidden "phone" field gets "+<code> <number>" for the inquiry API.
+  import intlTelInput from 'intl-tel-input';
+  import 'intl-tel-input/styles';
+  import trUi from 'intl-tel-input/locale/tr';
+  const tel = document.getElementById('q-phone') as HTMLInputElement | null;
+  const out = document.querySelector<HTMLInputElement>('form.q input[name="phone"]');
+  if (tel && out) {
+    const tr = tel.dataset.lang === 'tr';
+    const nav = (navigator.language || '').split('-')[1]?.toLowerCase();
+    const iti = intlTelInput(tel, {
+      separateDialCode: true,
+      initialCountry: (nav && /^[a-z]{2}$/.test(nav) ? nav : tr ? 'tr' : 'us') as never,
+      countryOrder: (tr ? ['tr', 'us', 'gb', 'de'] : ['us', 'ca', 'gb', 'au', 'br', 'mx', 'ar']) as never,
+      countryNameLocale: tr ? 'tr' : 'en',
+      uiTranslations: tr ? trUi : {},
+    } as never);
+    const sync = () => {
+      const n = tel.value.trim();
+      let code = '';
+      try { code = iti.getSelectedCountry()?.dialCode || ''; } catch { /* keep the raw number */ }
+      out.value = n ? (code && !n.startsWith('+') ? `+${code} ${n}` : n) : '';
+    };
+    tel.addEventListener('input', sync);
+    tel.addEventListener('countrychange', sync);
+    tel.addEventListener('change', sync);
+    sync();
+  }
+</script>
 <style>
 :global(.q-lay) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 @media (max-width: 900px) { :global(.q-lay) { grid-template-columns: 1fr; } }
@@ -122,6 +157,13 @@ legend { font: 600 30px/1.1 var(--serif); margin-bottom: 8px; }
 .q input:not([type=checkbox]), .q select, .q textarea { font: 16px var(--sans); padding: 12px 14px; border: 1px solid #c9d3d8; border-radius: 10px; background: #fff; color: var(--ink); min-height: 48px; width: 100%; }
 .q label.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
 .q label.chk input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--sea); }
+.q-consent { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; background: #faf8f4; }
+.q-consent p { margin: 0; }
+.q-consent-h { font-size: 15px; font-weight: 600; }
+.q-consent-t { font-size: 13px; line-height: 1.55; color: var(--mute); }
+.q .req { color: var(--coral); }
+.q :global(.iti) { width: 100%; }
+.q :global(.iti__country-container) { padding: 1px; }
 .q-nav { display: flex; gap: 10px; justify-content: flex-end; }
 .q-nav .btn-ghost { color: var(--deep); }
 .q-msg { margin: 0; }
