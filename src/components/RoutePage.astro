@@ -30,7 +30,7 @@ const portQ = r.region === 'croatia' ? 'Split' : ports.join(',');
 const more = routes.filter((x) => x.port === r.port && x.id !== r.id);
 const moreAlt = more.length ? more : routes.filter((x) => x.region === r.region && x.id !== r.id).slice(0, 4);
 const trust = tr
-  ? [['TÜRSAB belgeli', 'Belge no. 11615'], ['2011’den beri', '15 sezonluk deneyim'], ['Yerinde incelenmiş yatlar', 'Her yatı ekibimiz bizzat kontrol etti'], ['24 saatte yanıt', 'Kişisel danışmanınızdan']]
+  ? [['TÜRSAB belgeli', 'Belge no. 11615'], ['2011’den beri', `${new Date().getFullYear() - 2011}+ yıllık deneyim`], ['Yerinde incelenmiş yatlar', 'Her yatı ekibimiz bizzat kontrol etti'], ['24 saatte yanıt', 'Kişisel danışmanınızdan']]
   : [['TÜRSAB licensed', 'Licence No. 11615'], ['Since 2011', `${new Date().getFullYear() - 2011}+ years on these coasts`], ['Inspected yachts', 'Every yacht personally checked'], ['Reply in 24 hours', 'From your personal broker']];
 const icons = [
   '<path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',

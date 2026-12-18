@@ -2,7 +2,9 @@ export const DRAFT = (import.meta.env.PUBLIC_DRAFT ?? 'true') !== 'false';
 
 export const site = {
   name: 'Mirya Yachting',
-  legalName: 'Mirya Yachting',
+  legalName: 'Mirya Yatçılık Bilişim Tur. İth. İhr. San. ve Tic. Ltd. Şti.',
+  agency: 'Mavi Gök Turizm Seyahat Acentesi',
+  tursab: '11615',
   url: 'https://yachtsngulets.com',
   since: 2011,
   phones: [

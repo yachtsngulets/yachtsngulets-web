@@ -8,8 +8,8 @@ const { lang = 'en', h, p, img = 'turkey' } = Astro.props;
 const tr = lang === 'tr';
 const ph = destPhotos[img] ?? destPhotos.turkey;
 const trust = tr
-  ? [['TÜRSAB belgeli', 'Belge no. 11615'], [`${site.since}’den beri`, 'On beş sezon'], ['Yerinde incelenmiş yatlar', 'Her yatı tanıyoruz'], ['24 saatte yanıt', 'Kişisel danışman']]
-  : [['TÜRSAB licensed', 'Licence No. 11615'], [`Since ${site.since}`, 'Fifteen seasons'], ['Inspected yachts', 'We know every boat'], ['Reply in 24 hours', 'A personal broker']];
+  ? [['TÜRSAB belgeli', 'Belge no. 11615'], [`${site.since}’den beri`, `${new Date().getFullYear() - site.since}+ yıllık deneyim`], ['Yerinde incelenmiş yatlar', 'Her yatı tanıyoruz'], ['24 saatte yanıt', 'Kişisel danışman']]
+  : [['TÜRSAB licensed', 'Licence No. 11615'], [`Since ${site.since}`, `${new Date().getFullYear() - site.since}+ years`], ['Inspected yachts', 'We know every boat'], ['Reply in 24 hours', 'A personal broker']];
 ---
 <section class="ctab">
   <Photo src={ph.src} alt={tr ? ph.tr : ph.alt} class="ctab-bg" w={2000} h={900} />
