@@ -18,7 +18,7 @@ import RoutePage from '../components/RoutePage.astro';
 import { routes as allRoutes } from '../data/routes';
 import { site } from '../data/site';
 import SalesGuide from '../components/SalesGuide.astro';
-import { salesBySlug } from '../data/sales';
+import { salesBySlug, salesPages } from '../data/sales';
 import RegionPage from '../components/RegionPage.astro';
 import { regionByPath } from '../data/regions';
 export function getStaticPaths() {
@@ -26,6 +26,8 @@ export function getStaticPaths() {
     ...destinations.map((d) => ({ params: { slug: d.slug }, props: { kind: 'dest', d } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
     ...guides.map((p) => ({ params: { slug: p.slug }, props: salesBySlug[p.slug] ? { kind: 'sales', p: salesBySlug[p.slug] } : { kind: 'post', p } })),
+    // standalone sales pages that are not legacy guides
+    ...salesPages.filter((s) => !guides.some((g: any) => g.slug === s.slug)).map((p) => ({ params: { slug: p.slug }, props: { kind: 'sales', p } })),
     // itineraries that keep their legacy root URL
     ...allRoutes.filter((r) => r.en).map((r) => ({ params: { slug: r.en!.slice(1, -1) }, props: { kind: 'route', r } })),
   ];
