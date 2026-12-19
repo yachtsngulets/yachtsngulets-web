@@ -13,7 +13,7 @@ export const menu: Record<'en' | 'tr', Item[]> = {
   en: [
     { label: 'Yachts', href: ALL, cols: [
       { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts'], [ALL, 'All yachts']] },
-      { h: 'The gulet experience', links: [['/turkish-gulets/', 'Meet the Turkish gulet'], ['/gulet-charter/', 'Prices and how to book'], ['/gulet-cruises-turkey/', 'Planning your gulet cruise'], ['/gulet-greek-islands/', 'Sailing on to the Greek islands']] },
+      { h: 'The gulet experience', links: [['/turkish-gulets/', 'Meet the Turkish gulet'], ['/gulet-charter/', 'Prices and how to book'], ['/gulet-cruises-turkey/', 'Planning your gulet cruise'], ['/gulet-greek-islands/', 'Sailing on to the Greek islands'], ['/birthday-yacht-charter-turkey/', 'Birthday yacht charters']] },
     ], note: ['Not sure where to start?', 'Tell us your dates and group, and your broker will shortlist the right yachts within 24 hours.', '/request-a-quote/'] },
     { label: 'Destinations', href: '/turkey/', cols: [
       { h: 'Turkey', links: [['/blue-cruise-bodrum/', 'Bodrum'], ['/blue-cruise-marmaris/', 'Marmaris'], ['/blue-cruise-gocek/', 'Göcek & Fethiye'], ['/turkey/', 'All of Turkey']] },

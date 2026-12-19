@@ -64,6 +64,8 @@ const sets: Record<Topic, [string, string][]> = {
     ['How many people can you fit on a gulet?', `Our gulets sleep from 4 to ${Math.max(...yachts.filter((y) => y.type !== 'Motor Yacht' && y.type !== 'Trawler').map((y) => y.guests ?? 0))} guests, in two to twelve cabins. For bigger groups we can pair two yachts that cruise together.`],
     ['Can I rent a gulet for a weekend or just four days?', 'Short charters of three or four nights are often possible in May, June, September and October. In July and August most gulets prefer full weeks.'],
     ['Can I hire a gulet for a 30th birthday in August?', 'Yes, and August is a wonderful month for it: warm sea, lively harbors and long evenings on deck. It is also peak season, so book early. Tell us about the birthday and the crew can arrange a cake, decorations, music and a dinner ashore for the whole group.'],
+    ['Do you have gulets with 14 or more cabins?', 'Yes, a few. Our largest gulets have 14, 16 and 18 cabins, based in Bodrum and Fethiye, and eight-cabin gulets are ideal for eight couples or sixteen guests. We confirm the overnight guest limit with every offer.'],
+    ['What is a gap charter?', 'A gap charter fills a few free nights between two bookings on a yacht, usually three to five. The dates and start port are fixed by the calendar, but it can be a smart way to secure a popular gulet in high summer. Tell us if you are flexible and we will look for gaps.'],
     ['How much does it cost to hire a gulet for a week?', `Crewed gulets start from around ${from(gulet)} a week for the whole boat in low season. Our luxury gulets start from about €28,000 a week.`],
   ],
   motor: [
@@ -82,6 +84,7 @@ const sets: Record<Topic, [string, string][]> = {
     ['How long should a yacht holiday in Turkey be?', 'Seven nights is the classic length and covers one cruising area comfortably. A fortnight lets you combine two areas, such as Göcek and the Lycian coast, or Bodrum and the Greek islands.'],
     ['Can we change the itinerary once we are on board?', 'Yes. Routes are suggestions, not timetables. Your captain adjusts each day to the weather and your mood.'],
     ['Can I rent a yacht for a one-way trip?', 'Often, yes. One-way routes such as Fethiye to Kaş or Bodrum to Marmaris are popular. A small delivery fee may apply.'],
+    ['Can we do a short one-way cruise, say Göcek or Fethiye to Kaş or Kalkan?', 'Yes. Three- or four-night one-way trips along the Lycian coast are lovely, especially in May, June, September and October. A small delivery fee may apply to bring the yacht home, and it is included in your quote.'],
   ],
 };
 const qa = sets[topic];

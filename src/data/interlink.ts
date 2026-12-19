@@ -33,7 +33,7 @@ const TOPICS: [RegExp, L[]][] = [
   [/short|few-days|weekend|gap-charter/i, [['booking a short three- to five-night gulet charter', '/short-gulet-charter-turkey-3-4-5-nights-gap-charters-one-way/']]],
   [/couple|honeymoon|romantic|cabin/i, [['choosing a gulet for four or eight couples', '/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/']]],
   [/corporate|company|incentive|summit|offsite|retreat/i, [['planning a seven-night corporate group cruise from Bodrum', '/corporate-group-cruise-7-nights-turkish-aegean-from-bodrum/']]],
-  [/birthday|celebrat|milestone|anniversar|large-groups/i, [['hiring a gulet for a 30th or 40th birthday with friends', '/birthday-gulet-hire-turkey-celebration-charter-with-friends/']]],
+  [/birthday|celebrat|milestone|anniversar|large-groups/i, [['celebrating a 30th, 40th or 50th birthday on a private yacht', '/birthday-yacht-charter-turkey/'], ['hiring a gulet for a 30th or 40th birthday with friends', '/birthday-gulet-hire-turkey-celebration-charter-with-friends/']]],
   [/family|kids|children|group|wedding|proposal|celebrat|honeymoon/i, [['which yachts suit families and larger groups', '/boat-category/luxury-yachts/']]],
   [/book|plan|tips|first|guide|expect/i, [['how booking a private blue cruise works', '/how-to-book-a-private-blue-cruise-holiday/']]],
 ];
