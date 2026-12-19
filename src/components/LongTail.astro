@@ -33,6 +33,8 @@ const sets: Record<Topic, [string, string][]> = {
     ['How far ahead should we book a boat holiday in Turkey?', 'For July and August, six to nine months ahead gives you the widest choice of yachts. For May, June, September and October, two to four months is usually enough, and last-minute weeks do come up.'],
     ['When is the best time for a yacht vacation in Turkey or Greece?', months],
     ['Can we hire a boat for a fortnight and see Turkey and the Greek islands?', 'Absolutely. Two weeks is enough to combine the Turkish coast with the Dodecanese, for example Bodrum, Kos, Symi and Rhodes. One-way routes are possible too.'],
+    ['Can we hire a private gulet for 16 adults?', `Yes. Eight-cabin luxury gulets sleep sixteen guests in en-suite double and twin cabins, and our largest yachts take up to ${big}. Groups of sixteen are among our most frequent requests, from friends' birthday trips to family reunions.`],
+    ['Do you quote for corporate groups and company summits?', 'Yes. Send us a group quote request with your dates, headcount and program, for example a seven-night Turkish Aegean cruise from Bodrum for a company summit, and we will propose one yacht or a flotilla, with a route and clear inclusions, usually within 24 hours.'],
   ],
   turkey: [
     ['How much is it to hire a gulet in Bodrum, Marmaris or Fethiye?', `Day rates for a crewed gulet start from ${dayFrom(gulet) || 'around €1,000'} for the whole boat, so roughly ${from(gulet)} a week in May or October. Peak summer weeks cost more; your broker will quote the exact rate for your dates.`],
@@ -60,7 +62,8 @@ const sets: Record<Topic, [string, string][]> = {
   gulets: [
     ['What is the difference between a gulet and a yacht?', 'A gulet is a traditional wooden Turkish yacht, wide and stable, with big shaded decks and en-suite cabins. It cruises gently under engine and sometimes sail, which suits swimming, eating and relaxing more than racing between islands.'],
     ['How many people can you fit on a gulet?', `Our gulets sleep from 4 to ${Math.max(...yachts.filter((y) => y.type !== 'Motor Yacht' && y.type !== 'Trawler').map((y) => y.guests ?? 0))} guests, in two to twelve cabins. For bigger groups we can pair two yachts that cruise together.`],
-    ['Can I rent a gulet for a weekend?', 'Short charters of three or four nights are often possible in May, June, September and October. In July and August most gulets prefer full weeks.'],
+    ['Can I rent a gulet for a weekend or just four days?', 'Short charters of three or four nights are often possible in May, June, September and October. In July and August most gulets prefer full weeks.'],
+    ['Can I hire a gulet for a 30th birthday in August?', 'Yes, and August is a wonderful month for it: warm sea, lively harbors and long evenings on deck. It is also peak season, so book early. Tell us about the birthday and the crew can arrange a cake, decorations, music and a dinner ashore for the whole group.'],
     ['How much does it cost to hire a gulet for a week?', `Crewed gulets start from around ${from(gulet)} a week for the whole boat in low season. Our luxury gulets start from about €28,000 a week.`],
   ],
   motor: [
@@ -72,6 +75,7 @@ const sets: Record<Topic, [string, string][]> = {
     ['How do I choose the right yacht to hire?', 'Start with the number of guests and cabins you need, then the pace you like: gulets for space and a slow rhythm, motor yachts for range. Or simply tell us about your group and your broker will shortlist three to five yachts that fit.'],
     ['Can I rent a yacht with a captain and a chef?', 'Every yacht on this site comes with a captain and crew, and nearly all of them include a chef who cooks on board.'],
     ['Do we need a licence or any sailing experience?', noLicence],
+    ['Which yachts suit a large group or a company offsite?', 'For twelve guests or fewer, a flagship motor sailer gives superyacht space and service. Eight- to twelve-cabin luxury gulets take sixteen to twenty-four guests on one deck, and for bigger groups two or three yachts can sail together as a flotilla.'],
     ['How far in advance should we book a yacht vacation?', 'For July and August, six to nine months ahead gives you the best choice. For May, June, September and October, two to four months is usually enough.'],
   ],
   routes: [
