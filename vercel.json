@@ -59,6 +59,8 @@
     }
   ],
   "redirects": [
+    { "source": "/birthday-yacht-charter-turkey/", "destination": "/birthday-yacht-celebrations/", "permanent": true },
+    { "source": "/short-gulet-charter-turkey-3-4-5-nights-gap-charters-one-way/", "destination": "/short-gulet-charters-3-4-5-nights-gap-charters-one-way/", "permanent": true },
     {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap-index.xml",
