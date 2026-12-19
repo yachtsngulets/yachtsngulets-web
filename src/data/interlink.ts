@@ -30,6 +30,8 @@ const TOPICS: [RegExp, L[]][] = [
   [/motor|superyacht|speed/i, [['renting a luxury motor yacht on the Turkish coast', '/boat-category/motor-yachts/']]],
   [/route|itinerar|nights|week|days/i, [['a day-by-day seven-night yacht itinerary', '/routes/']]],
   [/season|weather|wind|meltemi|month|september|october|when/i, [['the best month to hire a yacht in Turkey', '/best-time-to-charter-a-yacht-in-turkey/']]],
+  [/corporate|company|incentive|summit|offsite|retreat/i, [['planning a seven-night corporate group cruise from Bodrum', '/corporate-group-cruise-7-nights-turkish-aegean-from-bodrum/']]],
+  [/birthday|celebrat|milestone|anniversar|large-groups/i, [['hiring a gulet for a 30th or 40th birthday with friends', '/birthday-gulet-hire-turkey-celebration-charter-with-friends/']]],
   [/family|kids|children|group|wedding|proposal|celebrat|honeymoon/i, [['which yachts suit families and larger groups', '/boat-category/luxury-yachts/']]],
   [/book|plan|tips|first|guide|expect/i, [['how booking a private blue cruise works', '/how-to-book-a-private-blue-cruise-holiday/']]],
 ];
