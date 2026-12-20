@@ -12,6 +12,7 @@ import YachtArt from './YachtArt.astro';
 import YachtPhoto from './YachtPhoto.astro';
 import Photo from './Photo.astro';
 import Price from './Price.astro';
+import HomeGuide from './HomeGuide.astro';
 import { HERO, REMOTE, photos, destPhotos } from '../data/photos';
 import { yachts, ft, type Yacht } from '../data/yachts';
 import { destinations, itineraries, reviews, posts } from '../data/content';
@@ -87,7 +88,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
       {v.mp4 && <video muted loop playsinline preload="none" data-src={v.mp4} data-mobile={v.mobileMp4 || v.mp4} aria-hidden="true"></video>}
     </div>
     <div class="cw-hero-c">
-      <h1>{tr ? <>Türkiye’de lüks<br />yat kiralama</> : <>Luxury yacht charter<br />in Turkey</>}</h1>
+      <h1>{tr ? <>Türkiye’de lüks<br />yat kiralama</> : <>Private &amp; luxury<br />yacht charter in Turkey</>}</h1>
       <p>{T('From the Turquoise Coast to the Greek Islands and Croatia,', 'Turkuaz Kıyı’dan Yunan Adalarına ve Hırvatistan’a,')}<br />{T('your private yacht, personally chosen', 'size özel, özenle seçilmiş yatınız')}</p>
       <a href={fleet} class="cw-btn cw-btn-o">{T('Discover yachts', 'Yatları keşfedin')}</a>
     </div>
@@ -110,7 +111,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
   </section>
 
   <section class="cw-feat cw-w">
-    <h2 class="cw-h c">{T('Featured yachts · Quick search', 'Öne çıkan yatlar · Hızlı arama')}</h2>
+    <h2 class="cw-h c">{T('Featured charter yachts in Turkey', 'Öne çıkan yatlar · Hızlı arama')}</h2>
     <form class="cw-q" action={fleet} method="get" role="search" aria-label={T('Find a yacht', 'Yat bulun')}>
       <label><span class="sr">{t.fDest}</span><select name="dest"><option value="">{T('All destinations', 'Tüm destinasyonlar')}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select></label>
       <label><span class="sr">{T('Home port', 'Kalkış limanı')}</span><select name="port"><option value="">{T('All ports', 'Tüm limanlar')}</option>{ports.map((p) => <option value={p}>{p.replace(',', ' & ')}</option>)}</select></label>
@@ -131,6 +132,8 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     </div>
     <p class="c"><a href={fleet} class="cw-btn">{T('See the full fleet', 'Tüm filoyu görün')}</a></p>
   </section>
+
+  {!tr && <HomeGuide />}
 
   <section class="cw-side cw-w">
     <div class="cw-side-t">
