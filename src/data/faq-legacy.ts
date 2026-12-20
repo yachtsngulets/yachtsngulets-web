@@ -318,10 +318,10 @@ export const legacyFaqs: LegacyFaq[] = [
   {
     cat: 'itinerary-destinations-ports',
     en: { slug: 'what-is-this-12-person-limitation-for-greece-from-turkey', q: 'What is the 12-guest limit for Greece?', a: [
-      'Many Turkish-flagged gulets licensed for more than 12 guests may carry no more than 12 passengers when cruising in Greek waters.',
+      'A Turkish-flagged commercial yacht sailing from Turkey may visit the Greek islands only after passing both Turkish and Greek survey inspections; without those approvals she cannot go. To visit the Greek islands with more than 12 guests, the yacht must also meet Lloyd\u2019s Register class standards and carry valid Lloyd\u2019s class documents, and these yachts go through survey inspections every year.',
       'If your group is larger and you want to include the Greek islands, tell us early: we will suggest a yacht that is cleared for your numbers, or two yachts sailing together.'] },
     tr: { slug: 'turkiyeden-yunanistana-gelen-12-kisilik-sinirlama-nedir', q: 'Yunanistan için 12 kişi sınırı nedir?', a: [
-      'Türk bayraklı ve 12’den fazla misafir ruhsatlı pek çok gulet, Yunan sularında en fazla 12 yolcu taşıyabilir.',
+      'Türkiye’den hareket eden Türk bayraklı ticari bir tekne, Yunan adalarına gidebilmek için Türk ve Yunan survey kontrollerinden onay almak zorundadır; bu onaylar olmadan adalara çıkamaz. 12’den fazla yolcu ile Yunan adalarına gidebilmek için teknenin Lloyd’s class standartlarına uygun olması ve Lloyd’s evrakının bulunması gerekir. Bu tekneler her yıl düzenli olarak survey kontrolünden geçer.',
       'Grubunuz daha kalabalıksa ve Yunan adalarını görmek istiyorsanız erken haber verin; sayınıza uygun izinli bir yat ya da birlikte seyreden iki yat önerelim.'] },
   },
   {
