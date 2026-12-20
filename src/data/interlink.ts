@@ -56,6 +56,31 @@ const INLINE: [RegExp, string][] = [
   [/\bCroatia\b/, '/croatia/'],
 ];
 
+
+// Contextual homepage links in the highest-traffic posts (2026-12-20 page-1 push for the tracked homepage
+// keywords). One sentence appended to the first section, each with a different keyword variant as anchor.
+// These anchors may only ever point to "/".
+const HOME_INLINE: Record<string, string> = {
+  'the-closest-greek-islands-to-turkey-your-gateway-to-paradise': 'Many of our guests see both coasts in one trip: a [private yacht charter in Turkey](/) can cross to Kos, Rhodes or Symi once the paperwork for Greek waters is in place.',
+  'how-much-does-it-cost-to-charter-a-yacht-in-greece-2025-guide': 'If you are comparing destinations, a [yacht charter in Turkey](/) often works out lower for a comparable crewed boat, partly because fuel and harbor fees are included on most Turkish gulets.',
+  'top-6-international-airports-in-turkey-gates-to-vacation': 'For [yacht holidays in Turkey](/), the airports that matter most are Milas-Bodrum and Dalaman, both within an hour of the main charter marinas.',
+  'top-4-most-popular-ports-in-turkey': 'Bodrum, Göcek and Marmaris are also where most [Turkey charter boats](/) are based, so they double as the natural starting points for a week on the water.',
+  'what-is-the-mean-budget-friendly-gulet-sailing': 'If you would rather step up from a budget cabin to a whole boat of your own, start with [yacht rental in Turkey](/) with a captain and crew included.',
+  'dead-sea-turkey': 'Ölüdeniz is easiest to enjoy from the water, and it is a favorite stop on [boat holidays in Turkey](/) that start from Göcek or Fethiye.',
+  'how-long-is-a-yacht-charter-season': 'On the Turkish coast, the season for a [luxury yacht charter](/) runs from late April to late October, with the calmest, warmest water from June to September.',
+  'the-most-preferred-fish-species-in-turkey': 'On a [yacht holiday in Turkey](/), you can often buy the day\'s catch straight from a local fishing boat and have it grilled on board.',
+  'blue-voyage-turkey': 'Today the same coves are sailed on [luxury yacht charters in Turkey](/), from classic wooden gulets to modern motor yachts.',
+  'meltemi-winds': 'For a [boat charter in Turkey](/), the meltemi matters most north of Bodrum; the bays around Göcek and Fethiye stay calmer through the summer.',
+  'best-things-to-do-on-a-yacht-in-turkey': 'Everything on this list can be arranged on a [private yacht in Turkey](/), where the crew plans each day around your group.',
+  'closest-airport-to-bodrum-turkey': 'Most guests on a [yacht rental in Turkey](/) from Bodrum land at Milas-Bodrum and are on board within the hour.',
+  'turkey-in-asia-or-europe': 'Whichever continent you count it in, the Aegean and Mediterranean coasts are where [Turkey yacht charters](/) happen, from Bodrum in the west to Kas in the south.',
+  'basics-about-gulet-charters': 'A gulet is only one of the choices for a [private yacht charter](/); motor sailers and motor yachts suit guests who want more speed or more space.',
+  'blue-voyage-destinations': 'Each of these destinations is within a week\'s cruising of the main bases for a [luxury yacht in Turkey](/): Bodrum, Göcek and Marmaris.',
+  'how-far-is-fethiye-to-the-blue-lagoon': 'The quietest way to see the lagoon is early in the morning from your own boat, which is why it features on so many [yacht charter Turkey](/) itineraries from Fethiye.',
+  'the-most-visited-greek-island-in-the-2024-summer-season': 'Several of these islands are an easy day from the Turkish coast, so a [yacht holiday in Turkey](/) can include a Greek island or two.',
+  'fethiye-to-butterfly-valley-an-informational-guide': 'Butterfly Valley can only be reached by sea or a steep path, so it is one of the classic stops on a [Turkey yacht](/) week from Fethiye or Göcek.',
+};
+
 const LEADS = [
   (a: string[]) => `Still planning? Read up on ${a[0]}, ${a[1]} and ${a[2]}.`,
   (a: string[]) => `If you are weighing up your options, see ${a[0]}, then ${a[1]}, or have a look at ${a[2]}.`,
@@ -84,6 +109,8 @@ export function interlink(a: Article): Article {
   const all = a.body.map(([, x]) => x).join('\n');
   const linked = new Set([...all.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]));
   const body = a.body.map(([h, x]) => [h, x] as [string, string]);
+  const homeLine = HOME_INLINE[a.slug];
+  if (homeLine && !linked.has('/') && body.length) { body[0][1] = `${body[0][1]}\n\n${homeLine}`; linked.add('/'); }
 
   // 1) First-mention inline links.
   let added = 0;
