@@ -88,8 +88,8 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
       {v.mp4 && <video muted loop playsinline preload="none" data-src={v.mp4} data-mobile={v.mobileMp4 || v.mp4} aria-hidden="true"></video>}
     </div>
     <div class="cw-hero-c">
-      <h1>{tr ? <>Türkiye’de lüks<br />yat kiralama</> : <>Private &amp; luxury<br />yacht charter in Turkey</>}</h1>
-      <p>{T('From the Turquoise Coast to the Greek Islands and Croatia,', 'Turkuaz Kıyı’dan Yunan Adalarına ve Hırvatistan’a,')}<br />{T('your private yacht, personally chosen', 'size özel, özenle seçilmiş yatınız')}</p>
+      <h1>{tr ? <>Türkiye’de lüks<br />yat kiralama</> : <>Private &amp; luxury<br />yacht charter<br />in Turkey</>}</h1>
+      <p>{T('From the Turquoise Coast to the Greek Islands and Croatia,', 'Turkuaz Kıyı’dan Yunan Adalarına ve Hırvatistan’a,')} {T('your private yacht, personally chosen', 'size özel, özenle seçilmiş yatınız')}</p>
       <a href={fleet} class="cw-btn cw-btn-o">{T('Discover yachts', 'Yatları keşfedin')}</a>
     </div>
   </section>
@@ -305,7 +305,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
 .hero-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
 .hero-m :global(video.on) { opacity: 1; }
 .cw-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,24,34,.5), rgba(6,24,34,0) 22%), linear-gradient(90deg, rgba(6,24,34,.42), rgba(6,24,34,.12) 38%, rgba(6,24,34,0) 55%); }
-.cw-hero-c { position: relative; z-index: 2; padding: clamp(170px, 22vh, 230px) 0 60px clamp(22px, 6vw, 96px); max-width: 520px; }
+.cw-hero-c { position: relative; z-index: 2; padding: clamp(170px, 22vh, 230px) 0 60px clamp(22px, 6vw, 96px); max-width: 600px; }
 .cw-hero h1 { font: 300 clamp(26px, 3vw, 44px)/1.15 var(--h); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 16px; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
 .cw-hero p { font: 300 clamp(14px, 1.2vw, 16.5px)/1.6 var(--b); letter-spacing: .03em; color: #e9f1f4; margin: 0 0 26px; text-shadow: 0 1px 14px rgba(0,0,0,.35); }
 .cw-hero .cw-btn-o { padding: 15px 30px; }
