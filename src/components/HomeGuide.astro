@@ -28,7 +28,7 @@ const rows = [
 ].filter(Boolean) as NonNullable<ReturnType<typeof row>>[];
 const total = tk.length;
 ---
-<section class="hg cw-w" aria-labelledby="hg-h">
+<section class="hg" aria-labelledby="hg-h">
   <span class="hg-eb">Yacht charter Turkey · at a glance</span>
   <h2 id="hg-h" class="hg-h">How a private yacht charter in Turkey works</h2>
   <div class="hg-g">
@@ -66,7 +66,7 @@ const total = tk.length;
 </section>
 
 <style>
-.hg { padding: clamp(48px, 7vw, 88px) 0 clamp(24px, 4vw, 40px); }
+.hg { width: min(1180px, 100% - 40px); margin-inline: auto; padding: clamp(48px, 7vw, 88px) 0 clamp(24px, 4vw, 40px); }
 .hg-eb { display: block; font: 600 11.5px/1 var(--b); letter-spacing: .22em; text-transform: uppercase; color: #1F8F95; margin-bottom: 14px; }
 .hg-h { font: 300 clamp(26px, 3vw, 38px)/1.18 var(--h); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 28px; }
 .hg-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
