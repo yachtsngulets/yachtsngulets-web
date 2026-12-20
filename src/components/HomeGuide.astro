@@ -1,0 +1,87 @@
+---
+// Homepage "at a glance" guide (EN): one H2 + H3s for the homepage keyword variants
+// (private / luxury / rental / boat charter / yacht holidays in Turkey) and a live price table
+// that answers "How much does it cost to charter a yacht in Turkey?". Prices come from the fleet data.
+import { yachts, weekly, type Yacht } from '../data/yachts';
+import { termsOf, customTerms } from '../data/terms';
+
+const tk = yachts.filter((y) => y.region === 'turkey' && y.price);
+const fmt = (n: number) => '€' + Math.round(n).toLocaleString('en-US');
+const round = (n: number) => Math.round(n / 500) * 500;
+const row = (label: string, href: string, pick: (y: Yacht) => boolean) => {
+  const ys = tk.filter(pick).filter((y) => !customTerms[y.slug]);
+  const apa = ys.filter((y) => termsOf(y) === 'apa').length;
+  const note = apa === 0 ? 'Gulet terms: fuel and harbor fees included'
+    : apa * 2 < ys.length ? 'Gulet terms on most (fuel and harbor fees included); a few use APA'
+    : apa < ys.length ? 'APA on most: running costs paid from an advance, settled at the end'
+    : 'APA: running costs paid from an advance, settled at the end';
+  const w = tk.filter(pick).map((y) => weekly(y)!).filter(Boolean).sort((a, b) => a - b);
+  if (!w.length) return null;
+  const mid = w[Math.floor(w.length / 2)];
+  return { label, href, n: w.length, from: round(w[0]), mid: round(mid), note };
+};
+const rows = [
+  row('Gulet', '/boat-category/gulets/', (y) => y.type === 'Gulet'),
+  row('Luxury gulet', '/boat-category/gulets/', (y) => y.type === 'Luxury Gulet'),
+  row('Motor sailer', '/boat-category/luxury-yachts/', (y) => y.type === 'Motor Sailer'),
+  row('Motor yacht', '/boat-category/motor-yachts/', (y) => y.type === 'Motor Yacht'),
+].filter(Boolean) as NonNullable<ReturnType<typeof row>>[];
+const total = tk.length;
+---
+<section class="hg cw-w" aria-labelledby="hg-h">
+  <span class="hg-eb">Yacht charter Turkey · at a glance</span>
+  <h2 id="hg-h" class="hg-h">How a private yacht charter in Turkey works</h2>
+  <div class="hg-g">
+    <div>
+      <h3>Private yacht charter in Turkey</h3>
+      <p>The whole yacht is yours: no shared cabins, no strangers at breakfast. A licensed captain and crew come with every boat, and the route bends to your group. Swim at dawn in an empty cove, linger over lunch in Bodrum, or cross to a Greek island when the paperwork allows. Most charters run Saturday to Saturday from <a href="/blue-cruise-bodrum/">Bodrum</a>, <a href="/blue-cruise-gocek/">Göcek</a> or <a href="/blue-cruise-marmaris/">Marmaris</a>, and shorter trips are possible outside July and August.</p>
+    </div>
+    <div>
+      <h3>Luxury yacht charter: gulets, motor sailers and motor yachts</h3>
+      <p>Turkey's signature boat is the wooden gulet, built for long, slow days at anchor with wide sun decks and generous cabins. For more space, choose a motor sailer of 40 to 55 meters; for speed between bays, a <a href="/boat-category/motor-yachts/">motor yacht</a>. Every luxury yacht we offer has been inspected in person by our team, so we can tell you which cabin is quietest and which crew goes the extra mile.</p>
+    </div>
+    <div>
+      <h3>Yacht rental or boat charter in Turkey?</h3>
+      <p>Same thing, different words. Americans tend to say yacht rental, Brits and Australians boat hire, and the trade says charter. In every case you rent the boat with its crew for a set number of nights; no boat licence is needed. Prefer to skipper yourself? That is a bareboat charter, a different product we are happy to explain.</p>
+    </div>
+    <div>
+      <h3>Yacht holidays in Turkey: when to go</h3>
+      <p>The season runs from late April to late October. June and September bring warm water and quieter anchorages; July and August are the liveliest and book up first. Many families pair a week afloat with a few days in Istanbul or Cappadocia, which we can arrange too. See <a href="/best-time-to-charter-a-yacht-in-turkey/">the best month to charter a yacht in Turkey</a>.</p>
+    </div>
+  </div>
+
+  <h3 class="hg-t">How much does it cost to charter a yacht in Turkey?</h3>
+  <p class="hg-lede">Weekly rates across the {total} Turkey charter yachts on our books, for the whole boat with captain and crew. Food, drinks and VAT are quoted on top according to each yacht's terms.</p>
+  <div class="hg-tw">
+    <table class="hg-tb">
+      <thead><tr><th scope="col">Yacht type</th><th scope="col">From, per week</th><th scope="col">Typical week</th><th scope="col">What is included</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr><th scope="row"><a href={r.href}>{r.label}</a> <small>({r.n})</small></th><td>{fmt(r.from)}</td><td>{fmt(r.mid)}</td><td>{r.note}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="hg-ft">Rates vary with the month: May and October are the lowest, July and August the highest. Read the full <a href="/how-much-does-it-cost-to-charter-a-yacht-in-turkey/">cost guide for a yacht charter in Turkey</a>, or <a href="/request-a-quote/">ask us for a quote</a> for your dates.</p>
+</section>
+
+<style>
+.hg { padding: clamp(48px, 7vw, 88px) 0 clamp(24px, 4vw, 40px); }
+.hg-eb { display: block; font: 600 11.5px/1 var(--b); letter-spacing: .22em; text-transform: uppercase; color: #1F8F95; margin-bottom: 14px; }
+.hg-h { font: 300 clamp(26px, 3vw, 38px)/1.18 var(--h); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 28px; }
+.hg-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 48px; }
+.hg-g h3, .hg-t { font: 400 19px/1.3 var(--h); margin: 0 0 10px; color: var(--ink); }
+.hg-g p, .hg-lede, .hg-ft { margin: 0; color: var(--mute); line-height: 1.7; font-size: 15px; }
+.hg-g a, .hg-ft a, .hg-tb a { color: inherit; text-decoration: underline; text-decoration-color: #C9A96E; text-underline-offset: 3px; }
+.hg-t { margin-top: 44px; font-size: 22px; }
+.hg-lede { margin-bottom: 16px; max-width: 760px; }
+.hg-tw { overflow-x: auto; border: 1px solid var(--sand2); background: #fff; }
+.hg-tb { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+.hg-tb th, .hg-tb td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--sand2); vertical-align: top; }
+.hg-tb thead th { background: var(--sand); font: 600 11.5px/1.2 var(--b); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.hg-tb tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.hg-tb small { color: var(--mute); font-weight: 400; }
+.hg-tb tr:last-child th, .hg-tb tr:last-child td { border-bottom: 0; }
+.hg-ft { margin-top: 14px; font-size: 14px; }
+@media (max-width: 760px) { .hg-g { grid-template-columns: 1fr; } }
+</style>
