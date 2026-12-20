@@ -71,7 +71,7 @@ const Y: Yacht[] = [
   { slug: 'dolce-mare', name: 'Dolce Mare', type: 'Luxury Gulet', length: 36, built: '2011', guests: 12, cabins: 6, crew: 6, price: { eur: 4000, per: 'day' }, port: 'Bodrum', region: 'turkey', cabinPlan: '2 master, 2 double, 2 twin',
     toys: ['Jet ski', 'Wakeboard', 'Water skis', 'Paddleboard', 'Canoe', 'Tender'], amenities: ['Jacuzzi', 'Outdoor cinema setup', 'Wi-Fi'],
     tagline: 'Movie nights under the stars and a jacuzzi on deck. Sweet, as the name promises.', tone: 1 },
-  { slug: 'kaptan-mehmet-bugra', name: 'Kaptan Mehmet Buğra', type: 'Luxury Gulet', length: 34, built: null, guests: 18, cabins: 8, crew: 7, price: { eur: 25200, per: 'week' }, port: 'Marmaris', region: 'turkey', cabinPlan: '2 master, 4 double, 2 triple',
+  { slug: 'kaptan-mehmet-bugra', name: 'Kaptan Mehmet Bugra', type: 'Luxury Gulet', length: 34, built: null, guests: 18, cabins: 8, crew: 7, price: { eur: 25200, per: 'week' }, port: 'Marmaris', region: 'turkey', cabinPlan: '2 master, 4 double, 2 triple',
     amenities: ['Air conditioning', 'Daily housekeeping'],
     tagline: 'Room for eighteen and a crew our past guests still write home about.', tone: 2 },
   { slug: 'omnia', name: 'Omnia', type: 'Motor Sailer', length: 46, built: '2017', guests: 12, cabins: 6, crew: 10, price: { eur: 15575, per: 'day' }, port: 'Split', region: 'croatia', featured: true,
