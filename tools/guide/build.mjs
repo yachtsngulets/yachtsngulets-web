@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
-const photos = ['2026/11/boa-kingdom-motorsailer-2-scaled.jpg', '2025/12/turkey-destination.jpg', '2025/12/photo-50-esma-.jpg', '2025/12/OMNIA_34.jpg'];
+const photos = ['2026/11/boa-kingdom-motorsailer-2-scaled.jpg', '2025/12/turkey-destination.jpg', '2025/12/photo-50-esma-.jpg', '2025/12/photo-51-esma.jpg'];
 await mkdir(path.join(dir, 'img'), { recursive: true });
 for (const p of photos) {
   const out = path.join(dir, 'img', path.basename(p));
