@@ -1,0 +1,35 @@
+---
+// Landing page for the lead magnet (owner approved 2026-12-21). Slug avoids homepage target keywords.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import GuideOffer from '../components/GuideOffer.astro';
+import YachtFinder from '../components/YachtFinder.astro';
+const chapters = [
+  ['Why the Turkish Riviera', 'What sets this coast apart, and why a private yacht is the best way to see it.'],
+  ['When to go, month by month', 'Sea temperatures, crowds and the mood of each month from May to October.'],
+  ['The four cruising grounds', 'Bodrum, Marmaris, Göcek and Fethiye compared, with the nearest airport for each.'],
+  ['Choosing the right yacht', 'Gulet, motor sailer, motor yacht or trawler, plus the cabin math brochures skip.'],
+  ['Understanding the price', 'Gulet terms and APA explained, seasonal rates, crew gratuity and six questions to ask any broker.'],
+  ['A signature week, day by day', 'Seven nights among the Twelve Islands of Göcek, with a route map.'],
+  ['Life on board', 'The table, celebrations, water toys and pairing your week with Istanbul or Cappadocia.'],
+  ['Getting there and what to pack', 'Flights from the Americas and Australia, transfers, money and a practical packing list.'],
+  ['From first message to first swim', 'How booking works, step by step.'],
+];
+---
+<Base title="The Turkish Riviera Charter Guide: Free 10-Page PDF | Mirya Yachting" description="Plan a private yacht week on Turkey’s turquoise coast like an insider: when to go, where to sail, how to choose a yacht and what the rate covers. Free PDF guide.">
+  <PageHead h="The Turkish Riviera Charter Guide" lede="Everything we wish every guest knew before their first week on a private yacht in Turkey, in ten beautifully illustrated pages. Complimentary, and yours in a minute." />
+  <GuideOffer id="guide-form" />
+  <section class="band"><div class="wrap gd">
+    <h2>What’s inside</h2>
+    <ol class="gd-l">{chapters.map(([h, p], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><b>{h}</b><p>{p}</p></div></li>)}</ol>
+  </div></section>
+  <YachtFinder />
+</Base>
+<style>
+.gd h2 { margin-bottom: 24px; }
+.gd-l { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 40px; }
+.gd-l li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+.gd-l span { font: 300 24px/1 var(--serif); color: var(--gold-d); }
+.gd-l b { color: var(--deep); font-weight: 600; }
+.gd-l p { margin: 4px 0 0; color: var(--mute); font-size: 15px; }
+</style>

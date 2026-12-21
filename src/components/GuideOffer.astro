@@ -1,0 +1,53 @@
+---
+// Lead magnet (owner approved 2026-12-21): "The Turkish Riviera Charter Guide" PDF in exchange for an email,
+// which joins the Brevo Newsletter list. Posts to /api/guide; the download link is shown at once and emailed.
+// English only: the guide is written for our North and South American, Australian and UK guests.
+interface Props { variant?: 'band' | 'inline'; id?: string; h?: 'h2' | 'h3' }
+const { variant = 'band', id = 'charter-guide', h = 'h2' } = Astro.props;
+const H = h;
+const cover = '/guides/turkish-riviera-charter-guide-cover.webp';
+---
+<section class:list={['go', `go-${variant}`]} id={id} aria-labelledby={`${id}-h`}>
+  <div class:list={[{ wrap: variant === 'band' }, 'go-in']}>
+    <div class="go-cv"><img src={cover} width="620" height="802" alt="Cover of The Turkish Riviera Charter Guide by Mirya Yachting, showing a sailing yacht lit at dusk" loading="lazy" decoding="async" /></div>
+    <div class="go-t">
+      <span class="go-eb">Complimentary guide · 10 pages</span>
+      <H id={`${id}-h`} class="go-h">The Turkish Riviera Charter Guide</H>
+      <p class="go-p">When to go, where to sail, how to choose the right yacht and what the rate really covers, from the team that has sailed this coast since 2011.</p>
+      <form class="go-f" data-form="guide" novalidate>
+        <div class="go-row">
+          <label><span class="sr">First name (optional)</span><input type="text" name="name" autocomplete="given-name" placeholder="First name" /></label>
+          <label><span class="sr">Email</span><input type="email" name="email" required autocomplete="email" placeholder="Your email" /></label>
+          <button type="submit" class="btn btn-cta">Send me the guide</button>
+        </div>
+        <label class="go-chk"><input type="checkbox" name="consent" value="yes" required /> <span>Email me the guide and the occasional insider letter (priority weeks, new yachts). Unsubscribe anytime. <a href="/privacy/">Privacy</a></span></label>
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+        <p class="small go-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+.go-band { background: var(--sand); padding-block: clamp(56px, 7vw, 96px); }
+.go-inline { background: var(--sand); border-radius: var(--r); padding: clamp(20px, 3vw, 30px); margin: 40px 0 8px; }
+.go-in { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.go-inline .go-in { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
+@media (max-width: 760px) { .go-in, .go-inline .go-in { grid-template-columns: 1fr; } .go-cv { max-width: 200px; } }
+.go-cv img { width: 100%; height: auto; display: block; box-shadow: 0 30px 50px -28px rgba(11,43,60,.7); transform: rotate(-2deg); }
+.go-eb { font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-d); }
+.go-h { font: 300 clamp(26px, 3vw, 40px)/1.15 var(--serif); text-transform: uppercase; letter-spacing: .02em; margin: 10px 0 12px; color: var(--deep); }
+.go-inline .go-h { font-size: clamp(22px, 2.4vw, 28px); margin-top: 6px; }
+.go-p { font-size: 16px; line-height: 1.7; color: var(--mute); margin: 0 0 18px; }
+.go-f { display: grid; gap: 12px; }
+.go-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) auto; gap: 10px; }
+@media (max-width: 760px) { .go-row { grid-template-columns: 1fr; } }
+.go-f input:not([type=checkbox]) { font: 16px var(--sans); padding: 11px 14px; border: 1px solid #c9d3d8; border-radius: 10px; background: #fff; color: var(--ink); min-height: 48px; width: 100%; }
+.go-chk { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
+.go-chk input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--sea); }
+.go-chk a { color: var(--sea-d); }
+.go-msg { margin: 0; color: var(--deep); }
+.go-msg :global(a) { color: var(--sea-d); font-weight: 600; }
+.go-f.done .go-row, .go-f.done .go-chk { display: none; }
+.hp { position: absolute; left: -9999px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

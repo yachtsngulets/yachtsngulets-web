@@ -13,6 +13,8 @@ import YachtPhoto from './YachtPhoto.astro';
 import Photo from './Photo.astro';
 import Price from './Price.astro';
 import HomeGuide from './HomeGuide.astro';
+import YachtFinder from './YachtFinder.astro';
+import GuideOffer from './GuideOffer.astro';
 import { HERO, REMOTE, photos, destPhotos } from '../data/photos';
 import { yachts, ft, type Yacht } from '../data/yachts';
 import { destinations, itineraries, reviews, posts } from '../data/content';
@@ -134,6 +136,8 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     <p class="c"><a href={fleet} class="cw-btn">{T('See the full fleet', 'Tüm filoyu görün')}</a></p>
   </section>
 
+  <YachtFinder lang={lang} />
+
   {!tr && <HomeGuide />}
 
   <section class="cw-side cw-w">
@@ -246,6 +250,8 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
       ))}
     </div>
   </section>
+
+  {!tr && <GuideOffer />}
 
   {journal.length > 0 && (
     <section class="cw-jr">

@@ -1,0 +1,88 @@
+---
+// "Let us pick three yachts for you": a short alternative to the full quote form (owner approved 2026-12-21).
+// Three trip questions + name/email; posts to /api/inquiry as form "yacht finder" (Brevo Inquiries list + broker email).
+import { L, type Lang } from '../i18n';
+interface Props { lang?: Lang; id?: string; tone?: 'deep' | 'sand' }
+const { lang = 'en', id = 'yacht-finder', tone = 'deep' } = Astro.props;
+const tr = lang === 'tr';
+
+// Sailing months from now on: April to November over the next two seasons, plus a flexible option.
+const now = new Date();
+const months: string[] = [];
+for (let k = 0; k < 24 && months.length < 9; k++) {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + k, 1));
+  const m = d.getUTCMonth();
+  if (m >= 4 && m <= 9) months.push(d.toLocaleDateString(tr ? 'tr-TR' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }));
+}
+const t = tr ? {
+  eb: 'Kişisel yat seçimi', h: 'Size uygun üç yatı biz seçelim',
+  p: 'Üç soruyu yanıtlayın; danışmanınız filomuzdan size en uygun üç yatı, her biri için dürüst notlarla birlikte 24 saat içinde göndersin.',
+  pts: ['Tamamen ücretsiz, hiçbir yükümlülük yok', 'Her yatı ekibimiz yerinde inceledi', 'Bir kişi okur, bir kişi yanıtlar'],
+  when: 'Ne zaman?', whenAny: 'Henüz belli değil', guests: 'Kaç kişi?', gOpts: ['2–4 kişi', '5–8 kişi', '9–12 kişi', '13–16 kişi', '17 kişi ve üzeri'],
+  budget: 'Haftalık bütçe (yatın tamamı)', bOpts: ['€15.000’nin altı', '€15.000–30.000', '€30.000–60.000', '€60.000–120.000', '€120.000+', 'Birlikte karar verelim'],
+  name: 'Adınız', email: 'E-posta', phone: 'WhatsApp (isteğe bağlı)', consent: 'Bu talep hakkında benimle iletişime geçilmesini kabul ediyorum.', privacy: 'Gizlilik', send: 'Üç yatımı seçin',
+  note: 'Ücretsizdir ve bağlayıcı değildir.',
+} : {
+  eb: 'A personal shortlist', h: 'Let us pick three yachts for you',
+  p: 'Answer three quick questions and your broker will hand-select the three yachts in our fleet that suit you best, with candid notes on each, within 24 hours.',
+  pts: ['Complimentary, with no strings attached', 'Every yacht inspected in person by our team', 'One broker reads it, one broker replies'],
+  when: 'When would you like to sail?', whenAny: 'Not sure yet', guests: 'How many guests?', gOpts: ['2 to 4 guests', '5 to 8 guests', '9 to 12 guests', '13 to 16 guests', '17 guests or more'],
+  budget: 'Weekly budget, whole yacht', bOpts: ['Under €15,000', '€15,000–30,000', '€30,000–60,000', '€60,000–120,000', '€120,000+', 'Help me decide'],
+  name: 'Your name', email: 'Email', phone: 'WhatsApp (optional)', consent: 'I agree to be contacted about this request.', privacy: 'Privacy', send: 'Pick my three yachts',
+  note: 'Complimentary and no obligation.',
+};
+---
+<section class:list={['yf', `yf-${tone}`]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap yf-in">
+    <div class="yf-t">
+      <span class="yf-eb">{t.eb}</span>
+      <h2 id={`${id}-h`}>{t.h}</h2>
+      <p>{t.p}</p>
+      <ul>{t.pts.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <form class="yf-f" data-form="inquiry" data-kind="yacht finder" novalidate>
+      <div class="yf-3">
+        <label>{t.when}<select name="when">{months.map((m) => <option>{m}</option>)}<option>{t.whenAny}</option></select></label>
+        <label>{t.guests}<select name="guests">{t.gOpts.map((o, i) => <option selected={i === 1}>{o}</option>)}</select></label>
+        <label>{t.budget}<select name="budget">{t.bOpts.map((o, i) => <option selected={i === 2}>{o}</option>)}</select></label>
+      </div>
+      <div class="yf-3">
+        <label>{t.name}<input type="text" name="name" required autocomplete="name" /></label>
+        <label>{t.email}<input type="email" name="email" required autocomplete="email" /></label>
+        <label>{t.phone}<input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+ ()\-]{7,}" /></label>
+      </div>
+      <label class="yf-chk"><input type="checkbox" name="consent" value="yes" required /> <span>{t.consent} <a href={L(lang, '/privacy/')}>{t.privacy}</a></span></label>
+      <input type="hidden" name="lang" value={lang} />
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+      <div class="yf-go">
+        <button type="submit" class="btn btn-cta">{t.send}</button>
+        <p class="small q-msg" role="status" aria-live="polite">{t.note}</p>
+      </div>
+    </form>
+  </div>
+</section>
+<style>
+.yf { padding-block: clamp(56px, 7vw, 96px); }
+.yf-deep { background: var(--deep); color: #e3eef2; }
+.yf-sand { background: var(--sand); color: var(--ink); }
+.yf-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+@media (max-width: 900px) { .yf-in { grid-template-columns: 1fr; } }
+.yf-eb { font: 600 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.yf h2 { font: 300 clamp(28px, 3.2vw, 42px)/1.15 var(--serif); text-transform: uppercase; letter-spacing: .02em; margin: 12px 0 16px; color: inherit; }
+.yf-deep h2 { color: #fff; }
+.yf-t p { font-size: 16px; line-height: 1.75; margin: 0 0 18px; }
+.yf-t ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; }
+.yf-t li { padding-left: 26px; position: relative; }
+.yf-t li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.yf-f { background: #fff; color: var(--ink); border-radius: var(--r); padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; border-top: 4px solid var(--gold); box-shadow: 0 30px 60px -40px rgba(0,0,0,.6); }
+.yf-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px; }
+@media (max-width: 640px) { .yf-3 { grid-template-columns: 1fr; } }
+.yf-f label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.yf-f select, .yf-f input:not([type=checkbox]) { font: 16px var(--sans); padding: 11px 12px; border: 1px solid #c9d3d8; border-radius: 10px; background: #fff; color: var(--ink); min-height: 48px; width: 100%; }
+.yf-f .yf-chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--mute); }
+.yf-chk input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--sea); }
+.yf-chk a { color: var(--sea-d); }
+.yf-go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.yf-go p { margin: 0; color: var(--mute); }
+.hp { position: absolute; left: -9999px; }
+</style>

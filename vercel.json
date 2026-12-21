@@ -56,6 +56,12 @@
           "value": "public, max-age=2592000"
         }
       ]
+    },
+    {
+      "source": "/guides/(.*)\\.pdf",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
     }
   ],
   "redirects": [
