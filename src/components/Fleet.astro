@@ -21,7 +21,7 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
     <label>{t.fStyle}
       <select name="type"><option value="">{t.fAll}</option>{types.map((x) => <option value={x}>{t.type[x]}</option>)}</select>
     </label>
-    <p class="small mute" role="status" id="flt-n">{t.yachts(list.length)}</p>
+    <p class="small mute" role="status" id="flt-n" data-total={list.length}>{t.yachts(list.length)} <button type="reset" id="flt-x" hidden>{lang === 'tr' ? 'Filtreleri temizle' : 'Clear filters'}</button></p>
   </form>
 )}
 <div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} lang={lang} />)}</div>
@@ -41,18 +41,34 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
         const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t) && (!p.length || p.includes(c.dataset.port || ''));
         c.hidden = !ok; if (ok) n++;
       });
-      document.getElementById('flt-n')!.textContent = f.dataset.lang === 'tr' ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`;
+      const out = document.getElementById('flt-n')!;
+      const tot = Number(out.dataset.total);
+      const tr = f.dataset.lang === 'tr';
+      const x = document.getElementById('flt-x')!;
+      out.firstChild!.textContent = (n < tot ? (tr ? `${tot} yattan ${n} tanesi` : `${n} of ${tot} yachts`) : (tr ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`)) + ' ';
+      x.hidden = n === tot;
       document.getElementById('flt-none')!.hidden = n > 0;
+      const u = new URL(location.href);
+      for (const k of ['dest', 'port', 'guests', 'type']) { const v = (f.elements.namedItem(k) as HTMLSelectElement).value; v ? u.searchParams.set(k, v) : u.searchParams.delete(k); }
+      history.replaceState(null, '', u);
     };
-    f.addEventListener('change', run); run();
+    const flash = () => { const g = document.getElementById('fleet')!; g.classList.remove('flt-go'); void g.offsetWidth; g.classList.add('flt-go'); };
+    f.addEventListener('change', () => { run(); flash(); });
+    f.addEventListener('reset', () => setTimeout(() => { run(); flash(); }));
+    run();
   }
 </script>
 <style>
 .flt { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 28px; }
 .flt label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
-.flt select { font: 16px var(--sans); min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); min-width: 170px; }
+.flt select { -webkit-appearance: none; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230B2B3C' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 38px !important; cursor: pointer; }
+.flt select { font: 16px var(--sans); min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background-color: #fff; color: var(--ink); min-width: 170px; }
 .flt p { margin: 0 0 12px auto; }
 @media (max-width: 600px) { .flt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; } .flt select { min-width: 0; width: 100%; min-height: 42px; font-size: 15px; } .flt label { font-size: 13px; } .flt p { grid-column: 1 / -1; margin: 0; } }
 :global(.yc[hidden]) { display: none !important; }
 .none { margin-top: 20px; }
+#flt-x { margin-left: 8px; padding: 0; border: 0; background: none; font: inherit; color: var(--sea); text-decoration: underline; cursor: pointer; }
+:global(#fleet.flt-go .yc:not([hidden])) { animation: fltIn .35s ease-out; }
+@keyframes fltIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { :global(#fleet.flt-go .yc) { animation: none !important; } }
 </style>
