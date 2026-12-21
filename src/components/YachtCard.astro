@@ -12,7 +12,7 @@ const t = ui[lang];
 const href = boatUrl(lang, y);
 const port = y.port && (lang === 'tr' ? portTr[y.port] ?? y.port : y.port);
 ---
-<article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-dest={y.region} data-port={y.port ?? ''}>
+<article class="yc" data-type={y.type} data-guests={y.guests ?? 99} data-cabins={y.cabins} data-dest={y.region} data-port={y.port ?? ''}>
   <a href={href} class="yc-img" aria-hidden="true" tabindex="-1">
     <YachtPhoto slug={y.slug} tone={y.tone} motor={y.type === 'Motor Yacht'} alt={yachtAlt(y, lang, photos[y.slug]?.[0])} />
   </a>

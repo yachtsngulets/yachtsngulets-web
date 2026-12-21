@@ -16,7 +16,7 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
       <select name="port"><option value="">{lang === 'tr' ? 'Tüm limanlar' : 'Any port'}</option>{[['Bodrum', 'Bodrum'], ['Marmaris', 'Marmaris'], ['Fethiye,Göcek', lang === 'tr' ? 'Fethiye ve Göcek' : 'Fethiye & Göcek'], ['Split', 'Split']].map(([v, l]) => <option value={v}>{l}</option>)}</select>
     </label>
     <label>{t.fGuests}
-      <select name="guests"><option value="">{t.fAnyG}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="14">14+</option><option value="16">16+</option></select>
+      <select name="guests"><option value="">{t.fAnyG}</option>{[2, 4, 6, 8, 10, 12, 14, 16, 20].map((n) => <option value={n}>{n}+</option>)}</select>
     </label>
     <label>{t.fStyle}
       <select name="type"><option value="">{t.fAll}</option>{types.map((x) => <option value={x}>{t.type[x]}</option>)}</select>
@@ -29,6 +29,9 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
 <script>
   const f = document.getElementById('flt') as HTMLFormElement | null;
   if (f) {
+    const grid = document.getElementById('fleet')!;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.yc'));
+    cards.forEach((c, i) => { c.dataset.i = String(i); });
     const q = new URLSearchParams(location.search);
     for (const k of ['dest', 'port', 'guests', 'type']) { const el = f.elements.namedItem(k) as HTMLSelectElement; if (q.get(k) && el) el.value = q.get(k)!; }
     const run = () => {
@@ -37,7 +40,11 @@ const types = ['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'
       const t = (f.elements.namedItem('type') as HTMLSelectElement).value;
       const p = (f.elements.namedItem('port') as HTMLSelectElement).value.split(',').filter(Boolean);
       let n = 0;
-      document.querySelectorAll<HTMLElement>('#fleet .yc').forEach((c) => {
+      // Best fit first: 2 guests share a cabin, so the ideal is ceil(g/2) cabins; smallest suitable boats lead.
+      const want = Math.ceil(g / 2);
+      const fit = (c: HTMLElement) => { const k = parseInt(c.dataset.cabins || '', 10) || 0; return k >= want ? k - want : 100 + want - k; };
+      cards.slice().sort((a, b) => (g ? fit(a) - fit(b) : 0) || Number(a.dataset.i) - Number(b.dataset.i)).forEach((c) => grid.appendChild(c));
+      cards.forEach((c) => {
         const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t) && (!p.length || p.includes(c.dataset.port || ''));
         c.hidden = !ok; if (ok) n++;
       });
