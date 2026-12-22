@@ -5,6 +5,7 @@ import { ft } from '../data/yachts';
 import { photos, REMOTE } from '../data/photos';
 import { yachtAlt } from '../data/alt';
 import { termsOf, customTerms } from '../data/terms';
+import { boatExtra } from '../data/boat-extra';
 import { tt, portTr, regionTr, loc } from '../data/tr';
 import { ui, L, type Lang } from '../i18n';
 import BrokerCard from './BrokerCard.astro';
@@ -67,7 +68,7 @@ const specs = (tr
   : [['Yacht type', type], ['Length', `${y.length} m (${ft(y.length)} ft)`], ['Built / refit', y.built?.replace(' / ', ', refit ')], ['Cabins', String(y.cabins)], ['Guests', y.guests && String(y.guests)], ['Crew', y.crew && String(y.crew)], ['Cabin layout', plan], ['Home port', port && `${port}, ${region}`], ['Cruising area', y.region === 'turkey' ? 'Turkish coast and the Greek islands' : y.region === 'croatia' ? 'Dalmatian coast and islands' : 'Greek islands']]
 ).filter(([, v]) => v) as [string, string][];
 
-const faq: [string, string][] = tr ? [
+const faq: [string, string][] = boatExtra[y.slug]?.[lang].faq ?? (tr ? [
   [`${y.name} kaç misafir alır?`, `${y.name}${y.guests ? `, ${y.cabins} kabinde ${y.guests} misafire kadar` : `, ${y.cabins} kabiniyle`} konaklama sunar${plan ? ` (${plan})` : ''}. Gündüz kullanımı için daha fazla misafir mümkün olabilir; danışmanınıza sorun.`],
   [`${y.name} kiralamanın maliyeti nedir?`, ct ? ct.cost : `${y.price ? `Fiyatlar ${eur(y.price.eur)}’den başlar (${per === 'hafta' ? 'haftalık' : 'günlük'}, yatın tamamı için, kişi başı değil). ` : 'Fiyat tarihlerinize göre verilir. '}${apa ? 'Bunun üzerine yiyecek, içecek, yakıt ve liman ücretleri için APA eklenir.' : terms === 'croatia' ? 'Yakıt, yiyecek, içecek ve marina ücretleri dahil tüm masraflar ayrıca ve her biri kendi ücretiyle faturalanır.' : 'Yiyecek, içecek ve KDV ayrıca fiyatlandırılır.'} Kesin rakam teklifinizde yazar.`],
   [`${y.name} nereden kalkar?`, port ? `${y.name}, ${loc(port)} konuşludur. Tek yön rotalar ve farklı limanlardan biniş, ek bir transfer ücretiyle çoğu zaman mümkündür.` : 'Kalkış limanı tarihlerinize göre belirlenir.'],
@@ -81,7 +82,7 @@ const faq: [string, string][] = tr ? [
   ['Can we book a single cabin?', `No. ${y.name} is chartered privately as a whole yacht, so your group has her entirely to itself.`],
   [`Can we hire ${y.name} for a fortnight?`, `Yes. A two-week holiday on board is a lovely way to ${y.region === 'turkey' ? 'combine two cruising areas, or the Turkish coast with the Greek islands' : y.region === 'croatia' ? 'cover both the central and southern Dalmatian islands' : 'island-hop at an unhurried pace'}. Longer charters often come with a better weekly rate.`],
   [`Can I rent ${y.name} for just a few days?`, `${per === 'day' ? `Often, yes. ${y.name} is priced by the day, so shorter charters of three to six nights are usually possible, especially outside July and August.` : `${y.name} is usually rented by the week in peak summer, but shorter charters are often possible in spring and autumn.`} Ask your broker to check your dates.`],
-];
+]);
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <section>

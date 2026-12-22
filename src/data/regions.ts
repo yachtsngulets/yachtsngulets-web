@@ -226,6 +226,7 @@ const marmaris: Region = {
       faq: [
         ['How much is a private gulet hire from Marmaris for a week?', 'The live prices on this page show today’s range for the whole yacht with crew. Food, drinks and VAT are usually extra; your offer lists exactly what is included.'],
         ['Can we rent a yacht in Marmaris for just a few days?', 'Outside July and August, many yachts take shorter charters of three to five nights. Ask your broker and we will tell you which are free.'],
+        ['Do you have a 4-cabin gulet in Marmaris?', 'Yes. [Mio Vento is a 4-cabin gulet based in Marmaris](/boats/mio-vento/), 26 meters long and refitted in 2025, for up to eight guests with a crew of five. Rates start from €2,000 a day for the whole boat.'],
         ['Can we visit Rhodes or Symi from Marmaris?', 'Yes. We arrange the clearance for entering Greece. Greek port fees and cruising tax are added to the price.'],
         ['Is Marmaris good for a family holiday on a yacht?', 'It is one of the best. The water is calm, passages are short and the village stops are relaxed and welcoming to children.'],
         ['Do we need a boat licence to hire a yacht in Marmaris?', 'No. Every yacht comes with a professional captain and crew.'],
@@ -289,6 +290,7 @@ const marmaris: Region = {
       faq: [
         ['Marmaris’ten bir haftalık özel gulet kiralama ne kadar?', 'Bu sayfadaki güncel fiyatlar, mürettebatlı yatın tamamı için bugünkü aralığı gösteriyor. Yiyecek, içecek ve KDV genellikle ayrıdır; teklifiniz neyin dahil olduğunu listeler.'],
         ['Marmaris’te birkaç günlüğüne yat kiralayabilir miyiz?', 'Temmuz ve ağustos dışında birçok yat üç ila beş gecelik kiralamaları kabul ediyor. Danışmanınıza sorun, hangilerinin boş olduğunu söyleyelim.'],
+        ['Marmaris’te 4 kabinli gulet var mı?', 'Evet. [Marmaris çıkışlı 4 kabinli gulet Mio Vento](/tr/boats/mio-vento-gulet/) 26 metre boyunda, 2025’te yenilendi ve beş kişilik mürettebatıyla sekiz misafire kadar ağırlıyor. Teknenin tamamı günlük €2.000’den başlıyor.'],
         ['Marmaris’ten Rodos veya Sömbeki’ye gidebilir miyiz?', 'Evet. Yunanistan’a giriş işlemlerini biz ayarlarız. Yunan liman ücretleri ve seyir vergisi fiyata eklenir.'],
         ['Marmaris aileyle yat tatili için uygun mu?', 'En iyilerinden biri. Deniz sakin, seyirler kısa, köy durakları rahat ve çocuklara karşı çok sıcak.'],
       ],

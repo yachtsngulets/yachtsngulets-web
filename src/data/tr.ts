@@ -5,6 +5,7 @@ import { pruvaTr } from './fleet-pruva';
 import { ebTr } from './fleet-eblue';
 import { hrTr } from './fleet-hr';
 import { sandaTr } from './fleet-sanda';
+import { mioTr } from './fleet-miovento';
 import { barbarosTr } from './fleet-barbaros';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
@@ -12,6 +13,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   ...ebTr,
   ...hrTr,
   ...sandaTr,
+  ...mioTr,
   ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
@@ -172,3 +174,4 @@ Object.assign(termTr, {
   'Up to 8 guests on day charters': 'Günlük turlarda 8 misafire kadar',
 });
 Object.assign(termTr, { 'Freshly refitted for 2026': '2026 için yenilendi', 'Scania 370 HP engine': 'Scania 370 HP motor', 'Cruises at 8 knots': '8 knot seyir hızı', 'Greek-flagged, based in Rhodes': 'Yunan bayraklı, Rodos’ta konuşlu' });
+Object.assign(termTr, { 'Zodiac tender': 'Zodiac bot', 'Refitted in 2025': '2025’te yenilendi', 'Shaded aft deck with bar and dining table': 'Bar ve yemek masalı gölgeli kıç güverte', 'Foredeck sun mattresses': 'Baş güvertede güneşlenme minderleri', 'TV with Netflix': 'Netflix’li TV', 'Hi-fi sound system': 'Hi-fi ses sistemi', 'Baby cot on request': 'İstek üzerine bebek yatağı', '350 HP engine': '350 HP motor' });
