@@ -2,6 +2,7 @@
 // photo's file name when it says what it shows; otherwise we stay honest and describe the yacht only.
 import type { Yacht } from './yachts';
 import { portTr, regionTr } from './tr';
+import { boatExtra } from './boat-extra';
 
 const kindEn: Record<string, string> = { 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' };
 const kindTr: Record<string, string> = { 'Motor Yacht': 'motoryat', 'Motor Sailer': 'motorsailer', 'Luxury Gulet': 'lüks gulet', Gulet: 'gulet', Trawler: 'trawler yat' };
@@ -37,6 +38,8 @@ export function sceneOf(src = '') {
 
 /** Short, natural alt text (no keyword stuffing). Hero/card: no k. Gallery: k = photo index. */
 export function yachtAlt(y: Yacht, lang: 'en' | 'tr', src?: string, k?: number) {
+  const own = src && k != null && Object.entries(boatExtra[y.slug]?.alts ?? {}).find(([f]) => src.split('/').pop()!.startsWith(f));
+  if (own) return own[1][lang === 'tr' ? 1 : 0];
   const s = sceneOf(src);
   if (lang === 'tr') {
     const where = y.port ? portTr[y.port] ?? y.port : regionTr[y.region];

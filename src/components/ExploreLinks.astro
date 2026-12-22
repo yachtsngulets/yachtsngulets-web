@@ -42,6 +42,9 @@ const vip = [0, 1, 2].flatMap((t) => rot(vipT.filter(([, x]) => x === t).map(([o
 for (const o of vip.slice(0, kind === 'boat' ? 2 : 3)) add(`/boats/${o.slug}/`, vipAnchor(o));
 
 if (kind === 'boat' && y) {
+  // Other Marmaris yachts and four-cabin gulets point to Mio Vento (owner, 2026-12-22: rank for "4 cabin gulet Marmaris").
+  if (y.port === 'Marmaris') add('/boats/mio-vento/', 'Mio Vento, a 4-cabin gulet in Marmaris for up to 8 guests');
+  else if (y.cabins === 4 && y.region === 'turkey') add('/boats/mio-vento/', 'a 4-cabin gulet charter from Marmaris, for families and small groups');
   if (y.port && portGuide[y.port]) add(...portGuide[y.port]);
   if (y.type === 'Motor Yacht') add('/boat-category/motor-yachts/', 'more crewed motor yachts you can rent in Turkey');
   else add('/boat-category/gulets/', 'other gulets you can hire with a full crew');

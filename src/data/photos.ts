@@ -4,6 +4,7 @@ import { ebPhotos } from './fleet-eblue';
 import { hrPhotos } from './fleet-hr';
 import { sandaPhotos } from './fleet-sanda';
 import { barbarosPhotos } from './fleet-barbaros';
+import { mioPhotos } from './fleet-miovento';
 // Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
 // Yachts missing here use the illustrated placeholder until photos are supplied.
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
@@ -18,6 +19,7 @@ export const photos: Record<string, string[]> = {
   ...hrPhotos,
   ...sandaPhotos,
   ...barbarosPhotos,
+  ...mioPhotos,
   maia: ['2025/12/MAIA_01_special-drone_.jpg', '2025/12/MAIA_02_exterior_.jpg', '2025/12/MAIA_41_lifestyle_.jpg'].map((p) => M + p),
   omnia: ['2025/12/OMNIA_34.jpg', '2025/12/OMNIA_01.jpg', '2025/12/OMNIA_32.jpg'].map((p) => M + p),
   acapella: ['2025/12/01_Acapella_air.jpg', '2025/12/02_Acapella_air.jpg', '2025/12/38_Acapella_ext.jpg'].map((p) => M + p),

@@ -28,6 +28,20 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: '10 yaş altı çocuklar yemekte yarı fiyat öder, 0-2 yaş ücretsizdir. Kiralamalar Split’ten cumartesi-cumartesi yapılır; ek twin kabin haftalık €1.500’dür.',
     },
   },
+  'mio-vento': {
+    en: {
+      inc: ['The whole yacht and her crew of five', 'Fuel for up to 4 hours of cruising a day', 'Generator use, water and ice', 'Port fees and marina charges', 'Clean linens and towels', 'Water sports equipment on board'],
+      exc: ['Food: full board at €105 per guest a day, or bring your own provisions', 'Drinks from the bar, paid as you go', 'VAT', 'Fuel beyond the daily allowance', 'Special marina requests', 'Crew gratuity, at your discretion'],
+      cost: 'Daily rates for the whole yacht run from €2,000 in May and October to €2,500 in June and September and €3,000 in July and August. Food, drinks and VAT are extra.',
+      note: 'The minimum charter is three days.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 5 kişilik mürettebat', 'Günde 4 saate kadar seyir yakıtı', 'Jeneratör kullanımı, su ve buz', 'Liman ve marina ücretleri', 'Temiz nevresim ve havlular', 'Teknedeki su sporları ekipmanı'],
+      exc: ['Yemek: tam pansiyon kişi başı günlük €105 veya kendi alışverişiniz', 'Bardan içecekler, tükettikçe ödenir', 'KDV', 'Günlük limiti aşan yakıt', 'Özel marina talepleri', 'Mürettebat bahşişi (isteğe bağlı)'],
+      cost: 'Teknenin tamamı için günlük fiyat Mayıs ve Ekim’de €2.000, Haziran ve Eylül’de €2.500, Temmuz ve Ağustos’ta €3.000’dir. Yiyecek, içecek ve KDV ayrıdır.',
+      note: 'En kısa kiralama süresi üç gündür.',
+    },
+  },
   'ece-arina': {
     en: {
       inc: ['The whole yacht and her crew of four (captain, cook, hostess and deckhand)', 'Water and electricity on board'],
