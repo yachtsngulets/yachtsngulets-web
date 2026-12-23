@@ -1,6 +1,7 @@
-// Ubi Bene (Marmaris) added at the owner's request (2026-12-23). Specs, day rates, board prices and inclusions from
+// Ubi Bene (Marmaris) added at the owner's request (2026-12-23). Specs and day rates from
 // mukayachting.com/yat/ubi-bene (owner, 2026-12-23: Muka's data is right and the rates hold for 2027). Terms from
-// contactyachts.com, also confirmed by the owner: 15% APA, 3 to 4 hours of cruising fuel a day included, port fees extra. Page copy lives in boat-extra.ts, terms in terms.ts customTerms.
+// contactyachts.com, also confirmed by the owner: 15% APA on top, fuel paid from it. No meal prices on
+// the page (owner). Page copy lives in boat-extra.ts, terms in terms.ts customTerms.
 import type { Yacht } from './yachts';
 export const ubiYachts: Yacht[] = [
   { slug: 'ubi-bene', name: 'Ubi Bene', type: 'Luxury Gulet', length: 44, built: '2009 / 2025', guests: 12, cabins: 5, crew: 7, price: { eur: 6000, per: 'day' }, seasons: [6000, 6500, 7000], port: 'Marmaris', region: 'turkey',
