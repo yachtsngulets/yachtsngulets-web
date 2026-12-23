@@ -103,7 +103,7 @@ const highlights = (tr ? [
   `${y.cabins} kabinde ${y.guests ? `${y.guests} misafire kadar` : 'grubunuza özel'} konaklama${cabinPlan ? ` (${cabinPlan})` : ''}`,
   y.crew && `${y.crew} kişilik profesyonel mürettebat, kaptanı dahil`,
   toys.length > 0 && `Su oyuncakları: ${toys.slice(0, 4).join(', ')}`,
-  port && `${loc(port)} çıkışlı; ${y.region === 'croatia' ? 'Dalmaçya adaları' : y.region === 'turkey' ? 'Türkiye kıyıları ve Yunan adaları' : 'Yunan adaları'} için ideal`,
+  port && `${port} çıkışlı; ${y.region === 'croatia' ? 'Dalmaçya adaları' : y.region === 'turkey' ? 'Türkiye kıyıları ve Yunan adaları' : 'Yunan adaları'} için ideal`,
   'Ekibimiz tarafından yerinde incelendi',
 ] : [
   builtYear && `${builtYear === '2025' || builtYear === '2026' ? 'Delivered in' : 'Built in'} ${builtYear}${refit ? `, refitted ${refit}` : ''}: ${y.length} m (${ft(y.length)} ft) of ${kind}`,
