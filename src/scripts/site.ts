@@ -106,7 +106,7 @@ function showSendError(el: HTMLElement) {
 }
 async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | null, ok: string) {
   const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form).entries()), ...sourceInfo() };
-  data.form = form.closest('.ymf') ? 'yacht page quick form' : form.dataset.form === 'newsletter' ? 'newsletter' : 'quote form';
+  data.form = form.dataset.kind ? form.dataset.kind : form.closest('.ymf') ? 'yacht page quick form' : form.dataset.form === 'newsletter' ? 'newsletter' : form.dataset.form === 'guide' ? 'guide' : 'quote form';
   data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -123,6 +123,21 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="newsletter"]').forEa
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.nl-msg');
     if (await send(f, '/api/subscribe/', msg, '')) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
+  });
+});
+document.querySelectorAll<HTMLFormElement>('form[data-form="guide"]').forEach((f) => {
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const msg = f.querySelector<HTMLElement>('.go-msg');
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) btn.disabled = true;
+    const ok = await send(f, '/api/guide/', msg, '');
+    if (btn) btn.disabled = false;
+    if (ok && msg) {
+      f.classList.add('done');
+      msg.innerHTML = 'Thank you. The guide is on its way to your inbox. <a href="/guides/turkish-riviera-charter-guide.pdf" target="_blank" rel="noopener">Open it now</a>';
+    }
   });
 });
 document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach((f) => {

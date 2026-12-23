@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Fleet from './Fleet.astro';
 import CtaBand from './CtaBand.astro';
+import YachtFinder from './YachtFinder.astro';
 import { yachts } from '../data/yachts';
 import type { Lang } from '../i18n';
 interface Props { lang: Lang }
@@ -29,6 +30,7 @@ const cats: [string, string][] = tr
     </div>
   </section>
   <section class="fl-b"><div class="wrap"><Fleet list={yachts} lang={lang} /></div></section>
+  <YachtFinder lang={lang} tone="sand" />
   <CtaBand img="turkey" lang={lang} />
 </Base>
 <style>

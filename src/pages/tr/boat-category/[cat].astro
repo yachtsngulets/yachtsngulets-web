@@ -1,5 +1,6 @@
 ---
 import CtaBand from '../../../components/CtaBand.astro';
+import YachtFinder from '../../../components/YachtFinder.astro';
 import Base from '../../../layouts/Base.astro';
 import Fleet from '../../../components/Fleet.astro';
 import { yachts, luxuryYachts, inGuletCategory, notMotorPage } from '../../../data/yachts';
@@ -38,6 +39,7 @@ const schema = [
     </div>
   </section>
   <section class="fl-b"><div class="wrap"><Fleet list={list} lang="tr" /></div></section>
+  <YachtFinder lang="tr" tone="sand" />
   <CtaBand lang="tr" img="turkey" />
 </Base>
 <style>

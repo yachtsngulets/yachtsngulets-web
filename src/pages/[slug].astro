@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import LongTail from '../components/LongTail.astro';
 import PostAside from '../components/PostAside.astro';
 import PostCta from '../components/PostCta.astro';
+import GuideOffer from '../components/GuideOffer.astro';
 import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
@@ -89,6 +90,7 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
         {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && <PostCta variant="mid" slug={p.slug} pick={pick} />}<h2>{h}</h2>{x.split('\n\n').map((para) => <p set:html={md(para)} />)}</>)}
         {p.body.length < 5 && <PostCta variant="mid" slug={p.slug} pick={pick} />}
         {p.body.length < 3 && <BrokerCard />}
+        <GuideOffer variant="inline" h="h3" />
       </div>
       <aside class="post-a"><PostAside /></aside>
     </div></article>

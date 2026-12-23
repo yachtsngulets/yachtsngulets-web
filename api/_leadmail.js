@@ -2,7 +2,7 @@
 import { esc } from './_brevo.js';
 
 const C = { navy: '#0B2B3C', lagoon: '#1F8F95', gold: '#C9A96E', sand: '#F4EFE7', line: '#E3E8EA', muted: '#51656F', mint: '#EAF5F4', wa: '#1FA855' };
-const FORMS = { 'yacht page quick form': 'Yacht page inquiry', 'quote form': 'Quote request', newsletter: 'Newsletter' };
+const FORMS = { 'yacht finder': 'Pick three yachts for me', 'yacht page quick form': 'Yacht page inquiry', 'quote form': 'Quote request', newsletter: 'Newsletter' };
 
 export function leadRef(now = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
@@ -25,6 +25,8 @@ export function leadEmail(d, { ref, site, market, ip, ua, now = new Date() }) {
     ['Email', d.email && link('mailto:' + d.email, d.email)],
     ['Yacht / route', d.yacht && esc(d.yacht)],
     ['Destination', d.destination && esc(d.destination)],
+    ['When', d.when && esc(d.when)],
+    ['Guests', d.guests && esc(d.guests)],
     ['Start date', d.start && esc(d.start)],
     ['Dates flexible?', d.flexible && esc(d.flexible)],
     ['Nights', d.nights && esc(d.nights)],
