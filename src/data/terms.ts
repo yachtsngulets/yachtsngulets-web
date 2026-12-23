@@ -45,13 +45,13 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   'ubi-bene': {
     en: {
       inc: ['The whole yacht and her crew of seven', 'Fuel for round trips from Marmaris to the Gulf of Hisarönü or the Göcek islands', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
-      exc: ['APA of 15 percent of the charter fee, for food and drinks, special provisions, port and mooring fees outside Marmaris, extra fuel and other running costs', 'Greek islands route: €2,000 fuel supplement', 'Extra fuel if you change the route during the trip', 'VAT', 'Airport transfers', 'Crew gratuity, customarily 10 to 15 percent'],
+      exc: ['APA of 15 percent of the charter fee, for food and drinks, special provisions, port and mooring fees outside Marmaris, extra fuel and other running costs', 'Greek islands route: €2,000 fuel supplement', 'Extra fuel if you leave the route agreed at booking', 'VAT', 'Airport transfers', 'Crew gratuity, customarily 10 to 15 percent'],
       cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. A 15% APA for food, drinks, port fees outside Marmaris and extra fuel is added on top, plus VAT.',
       note: 'The captain manages the APA and gives you an itemized account at the end. Any balance is refunded; spending beyond the APA is charged separately. April charters start from €5,000 a day.',
     },
     tr: {
       inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Marmaris çıkış ve dönüşlü Hisarönü veya Göcek adaları rotasında yakıt', 'Türk karasuları için transit log', 'Nevresim, banyo ve plaj havluları, günlük temizlik', 'Türk karasularında Wi-Fi', 'Yat sigortası'],
-      exc: ['Kiralama bedelinin %15’i kadar APA: yiyecek ve içecekler, özel kumanya talepleri, Marmaris dışındaki liman ve bağlama ücretleri, ekstra yakıt ve diğer giderler', 'Yunan adaları rotasında €2.000 yakıt ücreti', 'Tur içinde rota değişirse ekstra yakıt farkı', 'KDV', 'Havalimanı transferleri', 'Mürettebat bahşişi (genellikle %10–15)'],
+      exc: ['Kiralama bedelinin %15’i kadar APA: yiyecek ve içecekler, özel kumanya talepleri, Marmaris dışındaki liman ve bağlama ücretleri, ekstra yakıt ve diğer giderler', 'Yunan adaları rotasında €2.000 yakıt ücreti', 'Rezervasyonda belirlenen rotanın dışına çıkılırsa yakıt farkı', 'KDV', 'Havalimanı transferleri', 'Mürettebat bahşişi (genellikle %10–15)'],
       cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Üzerine yiyecek, içecek, Marmaris dışındaki liman ücretleri ve ekstra yakıt için %15 APA ile KDV eklenir.',
       note: 'APA’yı kaptan yönetir ve tur sonunda ayrıntılı harcama dökümü verir. Kalan tutar iade edilir, APA’yı aşan harcamalar ayrıca tahsil edilir. Nisan ayında fiyat günlük €5.000’den başlar.',
     },
