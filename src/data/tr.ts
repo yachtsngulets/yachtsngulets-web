@@ -7,6 +7,7 @@ import { hrTr } from './fleet-hr';
 import { sandaTr } from './fleet-sanda';
 import { mioTr } from './fleet-miovento';
 import { remziTr } from './fleet-remzi';
+import { ubiTr } from './fleet-ubibene';
 import { barbarosTr } from './fleet-barbaros';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
@@ -16,6 +17,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   ...sandaTr,
   ...mioTr,
   ...remziTr,
+  ...ubiTr,
   ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı 51 metrelik bir başyapıt; en iyisinden azına razı olmayanlar için.' },
@@ -78,6 +80,7 @@ export const termTr: Record<string, string> = {
 Object.assign(termTr, { 'Air conditioning throughout': 'Tamamında klima', 'Refitted in 2021': '2021’de yenilendi', 'Refitted in 2017': '2017’de yenilendi', 'Refitted in 2023': '2023’te yenilendi', 'Twin 500 HP engines': '2 x 500 HP motor', 'Up to 12 knots': '12 knota kadar hız', 'Tender (130 HP)': 'Bot (130 HP)', 'Tender (70 HP)': 'Bot (70 HP)', 'Tender (60 HP)': 'Bot (60 HP)', '2 Paddleboards': '2 SUP', '2 Ringos': '2 ringo', '2 Canoes': '2 kano', 'Big Mable': 'Big Mable', 'Snorkeling gear': 'Şnorkel ekipmanı' });
 Object.assign(termTr, {"5.5 m Zodiac tender (115 HP)": "5,5 m Zodiac bot (115 HP)", "Snorkeling & diving gear": "Şnorkel ve dalış ekipmanı", "Fishing gear": "Balık tutma takımı", "Jet ski on request": "İstek üzerine jet ski", "Aft-deck dining": "Kıç güvertede yemek alanı", "Foredeck sunbathing": "Baş güvertede güneşlenme alanı", "Twin 450 HP engines": "2 x 450 HP motor", "Ketch rig": "Ketch arma", "Twin 400 HP Baudouin engines": "2 x 400 HP Baudouin motor", "Cruises at 10 knots": "10 knot seyir hızı", "Water ski": "Su kayağı", "Windsurf board": "Rüzgâr sörfü", "TV in every cabin": "Her kabinde TV", "Aft bar and dining area": "Kıç güvertede bar ve yemek alanı", "Ice maker and coffee machine": "Buz ve kahve makinesi", "Twin 360 HP engines": "2 x 360 HP motor", "4.3 m tender (40 HP)": "4,3 m bot (40 HP)", "Banana and jet ski on request": "İstek üzerine banana ve jet ski", "Air conditioning in every cabin and the saloon": "Tüm kabinlerde ve salonda klima", "Wi-Fi on board": "Teknede Wi-Fi", "16 sun mattresses": "16 güneşlenme minderi", "Dining for up to 16": "16 kişilik yemek masası", "Cruises at 9 knots": "9 knot seyir hızı", "4.2 m Zodiac tender (60 HP)": "4,2 m Zodiac bot (60 HP)", "Panoramic saloon": "Panoramik salon", "Internet in Turkish waters": "Türk karasularında internet"});
 Object.assign(termTr, {"Tender (50 HP)": "Bot (50 HP)", "Air conditioning 6 hours a day": "Günde 6 saat klima", "Flybridge": "Flybridge", "Teak decks": "Tik güverte", "Saloon with bar, TV and music system": "Bar, TV ve müzik sistemli salon", "Watermaker and solar panels": "Su yapıcı ve güneş panelleri", "Underwater lights": "Sualtı aydınlatması", "Wi-Fi in Turkish waters": "Türk karasularında Wi-Fi"});
+Object.assign(termTr, { '2 Kayaks': '2 kano', 'Two masts with a full set of working sails': 'İki direk ve tam yelken takımı', 'Shaded aft deck with two dining tables': 'İki yemek masalı gölgeli kıç güverte', 'Saloon with bar and dining table': 'Bar ve yemek masalı salon', 'Wine cooler': 'Şarap soğutucu', 'Coffee machine and ice maker': 'Kahve ve buz makinesi', 'Safe': 'Kasa', 'Internet access': 'İnternet erişimi', 'Cruises at 10 knots, up to 13': '10 knot seyir, en fazla 13 knot' });
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos', Kos: 'İstanköy', Athens: 'Atina' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };

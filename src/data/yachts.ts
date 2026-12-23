@@ -5,6 +5,7 @@ import { sandaYachts } from './fleet-sanda';
 import { barbarosYachts } from './fleet-barbaros';
 import { mioYachts } from './fleet-miovento';
 import { remziYachts } from './fleet-remzi';
+import { ubiYachts } from './fleet-ubibene';
 import { extraYachts } from './fleet-extra';
 // Fleet chosen by the owner (Dec 2026). Specs gathered from the operators' listings.
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
@@ -125,7 +126,7 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   'tersane-8': { seasons: [34000, 38000, 42000] }, 'grand-admiral': { seasons: [38000, 42000, 46000] }, elena: { seasons: [1350, 1500, 1650] },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
-export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
+export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;

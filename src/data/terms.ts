@@ -42,6 +42,20 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'En kısa kiralama süresi üç gündür.',
     },
   },
+  'ubi-bene': {
+    en: {
+      inc: ['The whole yacht and her crew of seven', 'Fuel for normal cruising in Turkish waters', 'Turkish port fees, mooring and departure formalities', 'Transit log and ship agency costs', 'Fresh water, bed linen and bath towels', 'Yacht insurance'],
+      exc: ['Food: full board at €130 per guest a day, or €150 with soft drinks; or bring your own provisions', 'Drinks from the yacht’s bar, or your own', 'Jet ski and motorized water sports', 'VAT', 'Fuel, port taxes and customs costs outside Turkish waters', 'Airport transfers', 'Crew gratuity, at your discretion'],
+      cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. Food, drinks, jet ski use and VAT are extra.',
+      note: 'There is no APA on Ubi Bene. April charters start from €5,000 a day.',
+    },
+    tr: {
+      inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Türk karasularında normal seyir yakıtı', 'Türkiye’deki liman, palamar ve çıkış işlemleri', 'Seyir belgesi ve gemi acentesi giderleri', 'Kullanma suyu, nevresim ve banyo havluları', 'Yat sigortası'],
+      exc: ['Yemek: tam pansiyon kişi başı günlük €130, alkolsüz içeceklerle €150; veya kendi kumanyanız', 'İçecekler: yat barından veya kendiniz getirin', 'Jet ski ve motorlu su sporları', 'KDV', 'Türk karasuları dışında yakıt, liman vergisi ve gümrük masrafları', 'Havalimanı transferleri', 'Mürettebat bahşişi (isteğe bağlı)'],
+      cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Yiyecek, içecek, jet ski kullanımı ve KDV ayrıdır.',
+      note: 'Ubi Bene’de APA yoktur. Nisan ayında fiyat günlük €5.000’den başlar.',
+    },
+  },
   'ece-arina': {
     en: {
       inc: ['The whole yacht and her crew of four (captain, cook, hostess and deckhand)', 'Water and electricity on board'],

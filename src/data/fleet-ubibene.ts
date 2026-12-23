@@ -1,0 +1,16 @@
+// Ubi Bene (Marmaris) added at the owner's request (2026-12-23). Specs, day rates, board prices and inclusions from
+// mukayachting.com/yat/ubi-bene, cross-checked with contactyachts.com (same rates per week). Not APA: fuel and port fees
+// are included. Page copy lives in boat-extra.ts, terms in terms.ts customTerms.
+import type { Yacht } from './yachts';
+export const ubiYachts: Yacht[] = [
+  { slug: 'ubi-bene', name: 'Ubi Bene', type: 'Luxury Gulet', length: 44, built: '2009 / 2025', guests: 12, cabins: 5, crew: 7, price: { eur: 6000, per: 'day' }, seasons: [6000, 6500, 7000], port: 'Marmaris', region: 'turkey',
+    cabinPlan: '1 master, 2 VIP double and 2 triple cabins, all en-suite',
+    toys: ['Jet ski', 'Seabob', 'Water skis', 'Ringo', '2 Kayaks', 'Paddleboard', 'Snorkeling & fishing gear', 'Tender'],
+    amenities: ['24-hour air conditioning', 'Refitted in 2025', 'Two masts with a full set of working sails', 'Shaded aft deck with two dining tables', 'Foredeck sun mattresses', 'Saloon with bar and dining table', 'Wine cooler', 'Coffee machine and ice maker', 'Hi-fi sound system', 'Safe', 'Internet access', 'Cruises at 10 knots, up to 13'],
+    tagline: 'Forty-four meters, two tall masts and only five cabins: a black-hulled sailing gulet from Marmaris with seven crew for twelve guests.', tone: 1 },
+];
+// Photos wait for the owner's go-ahead on the source; until then the page shows the illustrated placeholder.
+export const ubiPhotos: Record<string, string[]> = {};
+export const ubiTr: Record<string, { tagline: string; cabinPlan?: string }> = {
+  'ubi-bene': { tagline: 'Kırk dört metre, iki uzun direk ve yalnızca beş kabin: Marmaris çıkışlı, siyah gövdeli bir yelkenli gulet. On iki misafire yedi kişilik mürettebat.', cabinPlan: '1 master, 2 VIP çift kişilik, 2 üç kişilik kabin; hepsi banyolu' },
+};

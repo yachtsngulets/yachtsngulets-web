@@ -75,6 +75,61 @@ export const boatExtra: Record<string, BoatExtra> = {
       'mio-vento-gulet-twin-cabin': ['Cabin with two beds on the gulet Mio Vento', 'Mio Vento guletinde iki yataklı kabin'],
     },
   },
+  'ubi-bene': {
+    en: {
+      title: 'Ubi Bene Yacht Charter: 44 m, 5-Cabin Gulet in Marmaris',
+      desc: 'Charter Ubi Bene, a 44 m luxury sailing gulet in Marmaris: 5 en-suite cabins, 12 guests, 7 crew. Refitted in 2025, from €6,000 a day with fuel included.',
+      sub: '5-cabin luxury gulet charter in Marmaris',
+      story: [
+        'Most gulets carry sails. Ubi Bene uses them. With both masts dressed in white canvas above a long black hull, she looks and behaves like a proper sailing yacht, and her captain is glad to switch off the engines when the breeze is right.',
+        'She is 44 meters (144 feet) long and 8.8 meters wide, yet has only five guest cabins. On a boat this size many owners would fit six or seven. Here the extra space went into larger cabins, a bright white saloon with a bar, and decks where twelve people can spread out without bumping elbows.',
+        'Seven crew look after your group. The day tends to settle around the shaded aft deck, with its two dining tables and twin wheels, and drifts forward to the foredeck cushions when the sun starts to drop. Built in 2009 and refitted in 2025, she takes her name from an old Latin saying: where life is good, there is home.',
+      ],
+      secs: [
+        ['Five cabins, and who sleeps where', 'Ubi Bene has one master, two VIP doubles and two triples. Every cabin has its own bathroom, and the air conditioning runs around the clock.\n\n- **Three generations:** grandparents in the master, parents in the VIP cabins, up to six children or cousins in the triples.\n- **Two families:** each set of parents takes a large double, the children share the triples, and there is a cabin to spare for a nanny or a grandparent.\n- **Five couples:** three have a double, and two couples stay in the triple cabins. Tell us early and we will confirm how those beds can be set up.\n\nTraveling with friends rather than family? Our [cabin guide for couples](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) shows what to ask before you book.'],
+        ['What it costs to charter Ubi Bene', 'The rate is for the whole yacht and her crew: €42,000 for seven days in May or October, €45,500 in June or September and €49,000 in July or August. With twelve on board, that works out at roughly €3,500 to €4,100 each.\n\nThere is no APA. Fuel for cruising in Turkish waters and Turkish port fees are included, which takes much of the guesswork out of the budget. Full board is €130 per person a day, or €150 with soft drinks; you can also stock the galley yourselves. VAT and jet ski use are extra. To see how that compares, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
+        ['Where to sail from Marmaris', 'A yacht that sails this well deserves a route with some open water. From Marmaris you can follow the Bozburun peninsula into the [Gulf of Hisarönü](/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/), where mornings are calm and the afternoon breeze is made for canvas. One-way weeks to [Bodrum](/routes/marmaris-to-bodrum/) or [Fethiye](/routes/marmaris-to-fethiye/) cover more ground.\n\nThe Greek islands are close too: [Rhodes and Symi](/7-nights-8-days-marmaris-south-dodecanese-islands-itinerary/) fit neatly into seven nights. For bays, weather and airport transfers, see our [guide to a blue cruise from Marmaris](/blue-cruise-marmaris/).'],
+        ['Other 5-cabin luxury gulets to compare', 'If Ubi Bene is taken for your dates, these five-cabin yachts are the closest matches:\n\n- [Long Island](/boats/long-island/), 39 meters, Marmaris\n- [White Soul](/boats/white-soul/), 38 meters, Marmaris\n- [North Wind](/boats/north-wind/), 47 meters, built in 2023, Marmaris\n- [Babylon](/boats/babylon/), 41 meters, Bodrum'],
+      ],
+      faq: [
+        ['How many guests can Ubi Bene take?', 'Up to twelve guests in five en-suite cabins: one master, two VIP doubles and two triples.'],
+        ['How much does it cost to charter Ubi Bene?', 'The whole yacht costs €6,000 a day in May and October, €6,500 in June and September and €7,000 in July and August. Fuel in Turkish waters and Turkish port fees are included; food, drinks, jet ski use and VAT are extra.'],
+        ['Is Ubi Bene a gulet or a sailing yacht?', 'A bit of both. She was built in Turkey with the wide decks and comfort of a gulet, but she carries a full set of working sails on two masts. Some brokers list her as a motor sailer or a sailing yacht.'],
+        ['Does she actually sail?', 'Yes, whenever the wind allows. Under engine she cruises at about 10 knots, with a top speed of 13.'],
+        ['Where does Ubi Bene start from?', 'Marmaris is her home port. Dalaman is the nearest airport, about 90 minutes away by car. Ask us if you would like to start in Göcek, Fethiye or Bodrum, as a delivery fee may apply.'],
+        ['Can we sail to the Greek islands on Ubi Bene?', 'Symi and Rhodes are close to Marmaris. A Turkish-flagged yacht needs both Turkish and Greek survey approvals to go, so tell us early and we will confirm it for your dates before you book. Fuel, port fees and customs costs outside Turkish waters are extra.'],
+        ['Can I rent Ubi Bene for just a few days?', 'Often, yes. She is priced by the day, and charters of three or four days are easiest to place outside July and August.'],
+        ['Is a 5-cabin gulet the right size for two or three families?', 'For ten to twelve people it usually is. The two triple cabins are handy for children, and with a 44-meter yacht there is always a quiet corner for the adults.'],
+        ['Do we need a boat licence to hire her?', 'No. She always sails with her own captain and crew.'],
+      ],
+    },
+    tr: {
+      title: 'Ubi Bene Gulet: Marmaris 5 Kabinli Lüks Yat Kiralama',
+      desc: 'Marmaris çıkışlı 44 metrelik lüks yelkenli gulet Ubi Bene: 5 banyolu kabin, 12 misafir, 7 mürettebat. 2025’te yenilendi, yakıt dahil günlük €6.000’den başlar.',
+      sub: 'Marmaris’te 5 kabinli lüks gulet kiralama',
+      story: [
+        'Guletlerin çoğunda yelken vardır; Ubi Bene onları gerçekten kullanır. Uzun siyah gövdesinin üzerinde iki direği birden beyaz yelkenle donandığında tam bir yelkenli yat gibi görünür ve öyle davranır. Rüzgâr uygunsa kaptan motorları susturur.',
+        '44 metre boyunda, 8,8 metre genişliğinde ama yalnızca beş misafir kabini var. Bu boyda bir tekneye çoğu zaman altı yedi kabin sığdırılır. Burada kazanılan yer daha geniş kabinlere, barlı ve aydınlık bir salona ve on iki kişinin rahatça yayılabildiği güvertelere ayrılmış.',
+        'Grubunuzla yedi kişilik bir mürettebat ilgilenir. Gün genellikle iki yemek masası ve çift dümeni olan gölgeli kıç güvertede geçer, güneş alçalınca baş taraftaki minderlere taşınır. 2009’da yapılan ve 2025’te yenilenen yat, adını eski bir Latince sözden alır: nerede iyiysen, yuvan orasıdır.',
+      ],
+      secs: [
+        ['Beş kabin, kim nerede kalır?', 'Ubi Bene’de bir master, iki VIP çift kişilik ve iki üç kişilik kabin var. Her kabinin kendi banyosu bulunur, klima 24 saat çalışır.\n\n- **Üç kuşak bir arada:** büyükanne ve büyükbaba master kabinde, ebeveynler VIP kabinlerde, altı çocuğa kadar üç kişilik kabinlerde.\n- **İki aile:** ebeveynler geniş çift kişilik kabinlerde, çocuklar üç kişilik kabinlerde; bir kabin de bakıcıya veya büyükanneye kalır.\n- **Beş çift:** üç çift çift kişilik kabinlerde, iki çift üç kişilik kabinlerde kalır. Baştan yazın, bu kabinlerdeki yatak düzenini teyit edelim.'],
+        ['Ubi Bene kiralama fiyatı', 'Fiyat, mürettebatıyla birlikte yatın tamamı içindir: yedi gün Mayıs ve Ekim’de €42.000, Haziran ve Eylül’de €45.500, Temmuz ve Ağustos’ta €49.000. On iki kişiye bölündüğünde kişi başı yaklaşık €3.500 ile €4.100 arasındadır.\n\nAPA yoktur. Türk karasularındaki seyir yakıtı ve liman ücretleri dahildir; bütçenizi baştan bilirsiniz. Tam pansiyon kişi başı günlük €130, alkolsüz içeceklerle €150’dir. Dilerseniz kumanyayı kendiniz yükletebilirsiniz. KDV ve jet ski kullanımı ayrıdır.'],
+        ['Marmaris’ten nereye gidilir?', 'Böyle iyi yelken yapan bir yata biraz açık deniz yakışır. Marmaris’ten Bozburun yarımadasını izleyip [Hisarönü Körfezi’ne](/tr/rotalar/marmaris-hisaronu/) girebilirsiniz; sabahlar sakin, öğleden sonra rüzgârı yelkenliktir. Tek yön haftalarda [Bodrum](/tr/rotalar/marmaris-to-bodrum/) veya [Fethiye](/tr/rotalar/marmaris-to-fethiye/) daha uzun bir rota sunar.\n\nYunan adaları da yakın: [Rodos ve Sömbeki](/tr/rotalar/marmaris-south-dodecanese/) yedi geceye rahat sığar. Koylar, hava ve ulaşım için [Marmaris başlangıçlı mavi tur rehberimize](/tr/marmaris-baslangicli-mavi-tur/) bakın.'],
+        ['Diğer 5 kabinli lüks guletler', 'Ubi Bene tarihlerinizde doluysa en yakın seçenekler şunlar:\n\n- [Long Island](/tr/boats/long-island-yat/), 39 metre, Marmaris\n- [White Soul](/tr/boats/white-soul-gulet/), 38 metre, Marmaris\n- [North Wind](/tr/boats/north-wind-yat/), 47 metre, 2023 yapımı, Marmaris\n- [Babylon](/tr/boats/babylon-gulet/), 41 metre, Bodrum'],
+      ],
+      faq: [
+        ['Ubi Bene kaç misafir alır?', 'Hepsi banyolu beş kabinde on iki misafire kadar: bir master, iki VIP çift kişilik ve iki üç kişilik kabin.'],
+        ['Ubi Bene kiralama fiyatı ne kadar?', 'Yatın tamamı Mayıs ve Ekim’de günlük €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Türk karasularındaki yakıt ve liman ücretleri dahildir; yiyecek, içecek, jet ski kullanımı ve KDV ayrıdır.'],
+        ['Ubi Bene gulet mi, yelkenli yat mı?', 'İkisinden de biraz. Türkiye’de, bir guletin geniş güverteleri ve konforuyla yapıldı; iki direğinde ise gerçekten kullanılan tam bir yelken takımı var. Motorsailer veya yelkenli yat olarak da anılır.'],
+        ['Gerçekten yelken yapıyor mu?', 'Evet, rüzgâr elverdikçe. Motorla yaklaşık 10 knot seyreder, en yüksek hızı 13 knottur.'],
+        ['Ubi Bene nereden kalkar?', 'Ana limanı Marmaris’tir. En yakın havalimanı Dalaman, araçla yaklaşık 90 dakika sürer. Göcek, Fethiye veya Bodrum’dan başlamak isterseniz sorun; tekne transfer ücreti çıkabilir.'],
+        ['Yunan adalarına gidebilir miyiz?', 'Sömbeki ve Rodos Marmaris’e yakındır. Türk bayraklı bir teknenin gidebilmesi için hem Türk hem Yunan sörvey onayı gerekir. Baştan söyleyin, rezervasyondan önce tarihleriniz için teyit edelim. Türk karasuları dışındaki yakıt, liman ve gümrük masrafları ayrıdır.'],
+        ['Birkaç günlüğüne kiralayabilir miyiz?', 'Çoğu zaman evet. Günlük fiyatlandırılır; üç dört günlük kiralamalar Temmuz ve Ağustos dışında daha kolay ayarlanır.'],
+        ['Tek kabin kiralayabilir miyiz?', 'Hayır. Ubi Bene bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
+      ],
+    },
+  },
   'remzi-yilmaz': {
     en: {
       title: 'Remzi Yılmaz: 6-Cabin Gulet Charter in Marmaris, Turkey',
