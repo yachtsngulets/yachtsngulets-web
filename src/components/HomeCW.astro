@@ -40,7 +40,12 @@ const pool = yachts.filter(hasPh);
 const tkPool = pool.filter((y) => y.region === 'turkey');
 const featured = [...tkPool.filter((y) => y.featured), ...tkPool.filter((y) => !y.featured && y.type !== 'Gulet').sort((a, b) => weekly(b) - weekly(a))]
   .slice(0, 9).sort((a, b) => weekly(b) - weekly(a));
-const newest = pool.filter((y) => !featured.includes(y) && year(y) >= 2015).sort((a, b) => year(b) - year(a) || weekly(b) - weekly(a)).slice(0, 9);
+// "New to our fleet": the owner's picks open the carousel in this order (2026-12-22), then the newest builds follow.
+const newFirst = ['remzi-yilmaz', 'mio-vento', 'ece-arina'];
+const newest = [
+  ...newFirst.flatMap((slug) => yachts.find((y) => y.slug === slug) ?? []),
+  ...pool.filter((y) => !featured.includes(y) && !newFirst.includes(y.slug) && year(y) >= 2015).sort((a, b) => year(b) - year(a) || weekly(b) - weekly(a)),
+].slice(0, 9);
 const meta = (y: Yacht) => [
   `${y.length} m${tr ? '' : ` (${ft(y.length)} ft)`}`,
   t.type[y.type],

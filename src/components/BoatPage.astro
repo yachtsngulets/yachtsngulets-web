@@ -20,10 +20,12 @@ import { site } from '../data/site';
 import { yachtAlt } from '../data/alt';
 import { onlyReachable } from '../data/reach';
 import { termsOf, customTerms } from '../data/terms';
+import { boatExtra, extraMd } from '../data/boat-extra';
 import { ui, L, boatUrl, type Lang } from '../i18n';
 interface Props { y: Yacht; lang?: Lang }
 const { y, lang = 'en' } = Astro.props;
 const tr = lang === 'tr';
+const own = boatExtra[y.slug]?.[lang]; // yacht-specific copy, where written
 const t = ui[lang];
 const trx = yachtTr[y.slug] ?? { tagline: y.tagline };
 const tagline = tr ? trx.tagline : y.tagline;
@@ -37,10 +39,10 @@ const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 const terms = termsOf(y);
 
 // SEO (same as the standard yacht page, so the trial changes nothing for search)
-const title = tr ? `${y.name}: ${y.length} m ${typeLabel} Kiralama${port ? `, ${port}` : ''}` : `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`;
-const desc = tr
+const title = own?.title ?? (tr ? `${y.name}: ${y.length} m ${typeLabel} Kiralama${port ? `, ${port}` : ''}` : `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`);
+const desc = own?.desc ?? (tr
   ? `${y.name}: ${port ? `${loc(port)} konuşlu ` : ''}${y.length} metrelik ${kind}, ${y.cabins} kabin${y.guests ? `, ${y.guests} misafire kadar` : ''}${y.crew ? `, ${y.crew} kişilik mürettebat` : ''}. ${y.price ? `${eur(y.price.eur)}’den başlayan ${t.per[y.price.per]} fiyat.` : 'Fiyat için sorunuz.'}`
-  : `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From ${eur(y.price.eur)} per ${y.price.per}.` : 'Price on request.'}`;
+  : `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From ${eur(y.price.eur)} per ${y.price.per}.` : 'Price on request.'}`);
 const self = `${site.url}${boatUrl(lang, y)}`;
 const fleetUrl = L(lang, '/all-boats/');
 const schema = [
@@ -156,7 +158,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
       <div class="sp-txt">
         <nav class="sp-crumbs" aria-label={tr ? 'Sayfa yolu' : 'Breadcrumb'}><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a><span>/</span><a href={fleetUrl}>{tr ? 'Filomuz' : 'The Fleet'}</a><span>/</span>{y.name}</nav>
         <p class="sp-eb">{typeLabel}{port && <> · {port}, {region}</>}{builtYear && <> · {builtYear}</>}</p>
-        <h1><span class="sp-name" lang="en">{y.name}</span><span class="sp-sub">{tr ? `Özel ${typeLabel.toLowerCase()} kiralama` : `Private ${kind} charter`}</span></h1>
+        <h1><span class="sp-name" lang="en">{y.name}</span><span class="sp-sub">{own?.sub ?? (tr ? `Özel ${typeLabel.toLowerCase()} kiralama` : `Private ${kind} charter`)}</span></h1>
         <div class="sp-price">
           <span class="sp-pl">{tr ? 'Başlangıç fiyatı' : 'Charter from'}</span>
           <span class="sp-pv">{y.price ? <>{eur(y.price.eur)}<small> / {tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per}</small></> : (tr ? 'Fiyat için sorunuz' : 'Price on request')}</span>
@@ -180,7 +182,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 
         <div class="sp-desc" data-more>
           <p class="sp-lede">{tagline}</p>
-          {tr ? <>
+          {own ? own.story.map((p) => <p>{p}</p>) : tr ? <>
             <p>{y.name}, {port ? `${loc(port)} konuşlu ` : ''}{y.length} metrelik bir {kind}. Yalnızca sizin grubunuza özel, kendi kaptanı ve {y.crew ? `${y.crew} kişilik ` : ''}mürettebatıyla kiralanır; {y.guests ? `${y.guests} misafire kadar` : 'grubunuzu'} {y.cabins} kabinde ağırlar.</p>
             <p>Günler, siz nasıl isterseniz öyle akar: sabah erkenden sakin bir koyda yüzüş, öğlen bir adada uzun bir sofra, akşam demirde gün batımı. Rota havaya ve keyfinize göre şekillenir; danışmanınız kabin seçeneklerini, örnek rotaları ve fiyata neyin dahil olduğunu tek tek anlatır.</p>
             <p>Bu yatı ekibimiz yerinde inceledi. Size anlattıklarımız broşürden değil, güverteden edindiğimiz izlenimlerdir.</p>
@@ -231,6 +233,13 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
             <ul class="sp-chips">{toys.map((x) => <li>{x}</li>)}</ul>
           </section>
         )}
+
+        {own?.secs.map(([h, body]) => (
+          <section class="sp-sec sp-own">
+            <h2>{h}</h2>
+            <div set:html={extraMd(body)} />
+          </section>
+        ))}
 
         {routes.length > 0 && (
           <section class="sp-sec">
@@ -352,6 +361,9 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 </script>
 
 <style>
+.sp-own :global(p) { margin: 0 0 12px; }
+.sp-own :global(ul) { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 8px; }
+.sp-own :global(a) { color: var(--navy); }
 .sp { --h: 'Outfit', var(--sans); --n: 'Unbounded', var(--sans); --navy: #0B2B3C; --gl: #C9A96E; }
 .sp :global(section[id]) { scroll-margin-top: 130px; }
 .sp-split { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); align-items: start; background: linear-gradient(90deg, var(--navy) 0 56%, var(--sand) 56% 100%); }

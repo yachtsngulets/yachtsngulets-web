@@ -134,7 +134,9 @@ const t = lang === 'tr' ? tr : en;
       const n = tel.value.trim();
       let code = '';
       try { code = iti.getSelectedCountry()?.dialCode || ''; } catch { /* keep the raw number */ }
-      out.value = n ? (code && !n.startsWith('+') ? `+${code} ${n}` : n) : '';
+      // "0532..." is how people type it at home; after a country code the 0 goes (Italy keeps it).
+      const local = code === '39' ? n : n.replace(/^0+/, '');
+      out.value = n ? (code && !n.startsWith('+') ? `+${code} ${local}` : n) : '';
     };
     tel.addEventListener('input', sync);
     tel.addEventListener('countrychange', sync);

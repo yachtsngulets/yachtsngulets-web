@@ -14,11 +14,14 @@ export default async function handler(req, res) {
   const name = String(d.name || '').trim().slice(0, 80);
   const first = esc(name.split(' ')[0] || '');
   try {
-    await brevo('/contacts', {
-      email: d.email, updateEnabled: true,
-      attributes: { ...(name ? { FIRSTNAME: name.split(' ')[0], LASTNAME: name.split(' ').slice(1).join(' ') } : {}), MARKET: market(d.tz), TIMEZONE: d.tz },
-      listIds: ids(process.env.BREVO_LIST_NEWSLETTER),
-    });
+    // Saving the contact must never stop the guest from getting the guide.
+    try {
+      await brevo('/contacts', {
+        email: d.email, updateEnabled: true,
+        attributes: { ...(name ? { FIRSTNAME: name.split(' ')[0], LASTNAME: name.split(' ').slice(1).join(' ') } : {}), MARKET: market(d.tz), TIMEZONE: d.tz },
+        listIds: ids(process.env.BREVO_LIST_NEWSLETTER),
+      });
+    } catch (e) { console.error('guide: contact failed', e); }
     const C = { navy: '#0B2B3C', gold: '#C9A96E', coral: '#F2694A', ink: '#1d2b33', mute: '#51656F' };
     const btn = (href, label, bg) => `<a href="${href}" style="display:inline-block;background:${bg};color:#fff;font-weight:700;font-size:14px;letter-spacing:1px;padding:13px 22px;text-decoration:none;text-transform:uppercase">${label}</a>`;
     await brevo('/smtp/email', {

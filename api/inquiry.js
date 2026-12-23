@@ -1,21 +1,36 @@
 import { brevo, market, esc, isEmail, ids } from './_brevo.js';
 import { leadRef, leadEmail } from './_leadmail.js';
 
-// POST /api/inquiry  -> Brevo contact (inquiry list) + broker notification + guest confirmation.
+async function optional(step, run) {
+  try { await run(); } catch (e) { console.error(`inquiry: ${step} failed`, e); }
+}
+
+// Brevo rejects the whole contact when the phone number is invalid or already belongs to another contact,
+// so a rejected contact is saved again without the number (the number is in the broker email anyway).
+async function saveContact(d, m) {
+  const name = String(d.name).split(' ');
+  const contact = (extra) => ({
+    email: d.email, updateEnabled: true,
+    attributes: { FIRSTNAME: name[0], LASTNAME: name.slice(1).join(' '), MARKET: m, TIMEZONE: d.tz, STAGE: 'Inquiry', INTEREST: d.style || (d.form === 'yacht finder' ? 'Three-yacht shortlist' : undefined), DESTINATION: d.destination, ...extra },
+    listIds: ids(process.env.BREVO_LIST_INQUIRY),
+  });
+  if (!d.phone) return brevo('/contacts', contact());
+  try { return await brevo('/contacts', contact({ SMS: d.phone })); } catch { return brevo('/contacts', contact()); }
+}
+
+// POST /api/inquiry  -> broker notification + Brevo contact (inquiry list) + guest confirmation.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const d = req.body || {};
   if (d.company_website) return res.status(200).json({ ok: true }); // honeypot
-  const finder = d.form === 'yacht finder'; // short form: phone optional
-  const phoneOk = /^\d{7,}$/.test(String(d.phone || '').replace(/\D/g, ''));
-  if (!isEmail(d.email) || !d.name || !(phoneOk || (finder && !d.phone)) || d.consent !== 'yes') return res.status(400).json({ ok: false, error: 'invalid' });
+  // The full quote form always sends a "phone" key and requires it; the short forms on yacht, region and guide pages have no phone field.
+  // The yacht finder has an optional WhatsApp field: blank is fine, a number must look like one.
+  const finder = d.form === 'yacht finder';
+  const phoneOk = !('phone' in d) || (finder && !String(d.phone || '').trim()) || String(d.phone || '').replace(/\D/g, '').length >= 7;
+  if (!isEmail(d.email) || !d.name || !phoneOk || d.consent !== 'yes') return res.status(400).json({ ok: false, error: 'invalid' });
   const m = market(d.tz);
   try {
-    await brevo('/contacts', {
-      email: d.email, updateEnabled: true,
-      attributes: { FIRSTNAME: String(d.name).split(' ')[0], LASTNAME: String(d.name).split(' ').slice(1).join(' '), SMS: (finder ? (/^\+\d/.test(String(d.phone || '')) ? d.phone : undefined) : d.phone) || undefined, MARKET: m, TIMEZONE: d.tz, STAGE: 'Inquiry', INTEREST: d.style || (finder ? 'Three-yacht shortlist' : undefined), DESTINATION: d.destination },
-      listIds: ids(process.env.BREVO_LIST_INQUIRY),
-    });
+    // 1. The broker email comes first: it is the lead itself, so nothing else may stop it.
     const ref = leadRef();
     const site = process.env.SITE_URL || 'https://yachtsngulets.com';
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
@@ -26,9 +41,11 @@ export default async function handler(req, res) {
       subject: `New request ${ref} from ${d.page_title ? String(d.page_title).split(' | ')[0] : d.page_id || 'the website'} · ${d.name} (${m}${d.lang === 'tr' ? ', TR' : ''})`,
       htmlContent: leadEmail(d, { ref, site, market: m, ip, ua }),
     });
+    // 2. Everything below is secondary. A failure is logged, and the guest still sees a successful request.
+    await optional('contact', () => saveContact(d, m));
     const first = esc(String(d.name).split(' ')[0]);
     const tr = d.lang === 'tr';
-    await brevo('/smtp/email', {
+    await optional('guest confirmation', () => brevo('/smtp/email', {
       sender, to: [{ email: d.email, name: d.name }],
       subject: finder
         ? (tr ? 'Üç yatınızı seçmeye başladık' : 'Your three hand-picked yachts are on their way')
@@ -40,9 +57,9 @@ export default async function handler(req, res) {
         : tr
         ? `<p>Merhaba ${first},</p><p>Bize ulaştığınız için teşekkür ederiz. Talebiniz danışmanınızda; size özel yat önerilerini 24 saat içinde, çoğu zaman daha önce göndereceğiz.</p><p>Aklınıza bir şey gelirse bu e-postayı yanıtlamanız yeterli.</p><p>Sevgiyle,<br>Mirya Yachting ekibi</p>`
         : `<p>Dear ${first},</p><p>Thank you for reaching out. Your request is already with your broker, and you can expect a tailored shortlist of yachts within 24 hours, usually sooner.</p><p>If anything comes to mind in the meantime, simply reply to this email.</p><p>Warm regards,<br>The Mirya Yachting team</p>`,
-    });
+    }));
     if (d.newsletter === 'yes' && process.env.BREVO_DOI_TEMPLATE_ID) {
-      await brevo('/contacts/doubleOptinConfirmation', { email: d.email, includeListIds: ids(process.env.BREVO_LIST_NEWSLETTER), templateId: Number(process.env.BREVO_DOI_TEMPLATE_ID), redirectionUrl: `${process.env.SITE_URL || 'https://yachtsngulets.com'}${d.lang === 'tr' ? '/tr/tesekkurler/' : '/thank-you/'}` });
+      await optional('newsletter opt-in', () => brevo('/contacts/doubleOptinConfirmation', { email: d.email, includeListIds: ids(process.env.BREVO_LIST_NEWSLETTER), templateId: Number(process.env.BREVO_DOI_TEMPLATE_ID), redirectionUrl: `${process.env.SITE_URL || 'https://yachtsngulets.com'}${d.lang === 'tr' ? '/tr/tesekkurler/' : '/thank-you/'}` }));
     }
     return res.status(200).json({ ok: true });
   } catch (e) {
