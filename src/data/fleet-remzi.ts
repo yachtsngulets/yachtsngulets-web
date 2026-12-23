@@ -1,5 +1,5 @@
 // Remzi Yılmaz (Marmaris) added at the owner's request (2026-12-22). Specs, weekly rates and photos from the owner's
-// own site, ebluecruise.com/all-boats/remzi-yilmaz. Not APA: standard gulet terms. Page copy lives in boat-extra.ts.
+// own site, ebluecruise.com/all-boats/remzi-yilmaz. 30% APA (owner's 2027 fleet sheet, 2026-12-23), see terms.ts customTerms. Page copy lives in boat-extra.ts.
 import type { Yacht } from './yachts';
 export const remziYachts: Yacht[] = [
   { slug: 'remzi-yilmaz', name: 'Remzi Yılmaz', type: 'Gulet', length: 27, built: '2012 / 2025', guests: 12, cabins: 6, crew: 4, price: { eur: 14000, per: 'week' }, seasons: [14000, 17500, 21000], port: 'Marmaris', region: 'turkey',

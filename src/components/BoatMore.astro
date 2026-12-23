@@ -45,7 +45,12 @@ const exc = ct?.exc ?? ({
 const per = y.price && (tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per);
 const sz = y.seasons;
 const rv = (k: 0 | 1 | 2) => (sz ? (tr ? `${eur(sz[k])} / ${per}` : `${eur(sz[k])} / ${per}`) : k === 0 ? (y.price ? (tr ? `${eur(y.price.eur)}’den başlayan / ${per}` : `From ${eur(y.price.eur)} / ${per}`) : (tr ? 'Sorunuz' : 'On request')) : (tr ? 'Tarihlerinize göre fiyatlandırılır' : 'Quoted for your dates'));
-const rates: [string, string, string][] = tr
+const wr = y.weekRates;
+const wk = (n: number) => `${eur(n)} / ${tr ? 'hafta' : 'week'}`;
+const rates: [string, string, string][] = wr ? (tr
+  ? [['Düşük sezon', 'Mayıs, Ekim', wk(wr[0])], ['Orta sezon', 'Haziran, Eylül', wk(wr[1])], ['Yüksek sezon', 'Temmuz', wk(wr[2])], ['Yüksek sezon', 'Ağustos', wk(wr[3])]]
+  : [['Low season', 'May, October', wk(wr[0])], ['Mid season', 'June, September', wk(wr[1])], ['High season', 'July', wk(wr[2])], ['High season', 'August', wk(wr[3])]])
+  : tr
   ? [['Düşük sezon', 'Mayıs, Ekim', rv(0)], ['Orta sezon', 'Haziran, Eylül', rv(1)], ['Yüksek sezon', 'Temmuz, Ağustos', rv(2)]]
   : [['Low season', 'May, October', rv(0)], ['Mid season', 'June, September', rv(1)], ['High season', 'July, August', rv(2)]];
 

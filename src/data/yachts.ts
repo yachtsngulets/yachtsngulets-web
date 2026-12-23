@@ -17,6 +17,7 @@ export type Yacht = {
   port: string | null; region: 'turkey' | 'greece' | 'croatia';
   cabinPlan?: string; toys?: string[]; amenities?: string[];
   seasons?: [number, number, number]; // owner-confirmed rates: low (May, Oct), mid (Jun, Sep), high (Jul, Aug), same unit as price.per
+  weekRates?: [number, number, number, number]; // weekly rates when July and August differ: May/Oct, Jun/Sep, Jul, Aug (shown instead of seasons)
   tagline: string; featured?: boolean; tone: number;
 };
 const Y: Yacht[] = [
@@ -124,6 +125,9 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   'golden-life': { length: 21, price: { eur: 1000, per: 'day' }, seasons: [1000, 1300, 1500] },
   // Ece Yachting 2027 list (owner, 2026-12-17): seasons May/Oct, Jun/Sep, Jul/Aug.
   'tersane-8': { seasons: [34000, 38000, 42000] }, 'grand-admiral': { seasons: [38000, 42000, 46000] }, elena: { seasons: [1350, 1500, 1650] },
+  // Mirya fleet sheet 2027 (owner, 2026-12-23). Prenses Esila and Bugce keep their day price; the table shows the sheet's weekly rates.
+  'kaptan-mehmet-bugra': { seasons: [25200, 35000, 49000] },
+  'prenses-esila': { weekRates: [17500, 21000, 28000, 30100] }, 'prenses-bugce': { weekRates: [17500, 21000, 28000, 30100] },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));

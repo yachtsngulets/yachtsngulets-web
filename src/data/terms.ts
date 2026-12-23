@@ -7,12 +7,47 @@ export const apaSlugs = new Set([
   'carpe-diem-v', 'dragon-fly', 'good-life', 'virtuoso', 'aegean-schatz', 'mar-mar', 'coral', 'oguz-khan', 'meira',
   'all-about-u-2', 'queen-of-makri', 'boa-kingdom', 'canaria', 'calm-down', 'archsea', 'deep-water', 'tanway', 'ariela',
   'sanref-falcon-115', 'go', 'rem', 'tersane-8', 'puravida', 'ubi-bene',
+  'remzi-yilmaz', 'mio-vento', // 30% APA, owner's 2027 fleet sheet (2026-12-23)
 ]);
 export type Terms = 'apa' | 'croatia' | 'gulet';
 export const termsOf = (y: Pick<Yacht, 'slug' | 'region'>): Terms => (y.region === 'croatia' ? 'croatia' : apaSlugs.has(y.slug) ? 'apa' : 'gulet');
 
 // Yacht-specific terms from the owner's price lists, where they differ from the regional default.
 type T = { inc: string[]; exc: string[]; cost: string; note: string };
+// Owner's 2027 fleet sheet (2026-12-23). House rules: "VAT" without a rate, no meal prices.
+// Kaptan Mehmet Bugra, Prenses Esila and Prenses Bugce share one list; Remzi Yılmaz and Mio Vento share the 30% APA list.
+const sheetGulet = (cost: { en: string; tr: string }): { en: T; tr: T } => ({
+  en: {
+    inc: ['The whole yacht and her equipment, with captain and crew', 'Fuel for cruising', 'Turkish harbor fees, except the port of Göcek', 'Turkish transit log', 'Air conditioning', 'Bed linen, bath and beach towels, laundered for you, and yacht cleaning', 'Wi-Fi in Turkey'],
+    exc: ['All meals and food provisions', 'Drinks, or bring your own: there is no corkage fee', 'VAT', 'Private marina expenses in Turkey, and the port of Göcek', 'Fuel for water sports', 'Jet ski use: €250 a day plus fuel', 'Shore excursions, scuba diving and special tours', 'Greek islands: Turkish exit and entry costs, landing fees and taxes at each island, port electricity and water', 'Airport transfers', 'Cancellation and personal travel insurance', 'Crew gratuity'],
+    cost: cost.en, note: 'Your written offer lists every item before you book.',
+  },
+  tr: {
+    inc: ['Yatın tamamı ve ekipmanı, kaptan ve mürettebatıyla', 'Seyir yakıtı', 'Türkiye’deki liman ücretleri (Göcek limanı hariç)', 'Türk transit logu', 'Klima', 'Nevresim, banyo ve plaj havluları, bunların yıkanması ve tekne temizliği', 'Türkiye’de Wi-Fi'],
+    exc: ['Tüm yemekler ve kumanya', 'İçecekler; kendi içeceğinizi getirebilirsiniz, ek ücret alınmaz', 'KDV', 'Türkiye’deki özel marina ücretleri ve Göcek limanı', 'Su sporları yakıtı', 'Jet ski kullanımı: günlük €250 ve yakıt', 'Kara turları, tüplü dalış ve özel turlar', 'Yunan adaları: Türkiye çıkış ve giriş masrafları, her adadaki ayakbastı ücretleri ve vergiler, limanlarda elektrik ve su', 'Havalimanı transferleri', 'İptal ve kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+    cost: cost.tr, note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
+  },
+});
+const prenses = sheetGulet({
+  en: 'A week costs €17,500 in May and October, €21,000 in June and September, €28,000 in July and €30,100 in August, for the whole yacht. Cruising fuel and Turkish harbor fees (except Göcek) are included; food, drinks and VAT are extra.',
+  tr: 'Yatın tamamı için haftalık fiyat Mayıs ve Ekim’de €17.500, Haziran ve Eylül’de €21.000, Temmuz’da €28.000, Ağustos’ta €30.100’dür. Seyir yakıtı ve Türkiye’deki liman ücretleri (Göcek hariç) dahildir; yiyecek, içecek ve KDV ayrıdır.',
+});
+const sheetApa = (o: { en: [crew: string, ac: string, cost: string, note: string]; tr: [crew: string, ac: string, cost: string, note: string] }): { en: T; tr: T } => ({
+  en: {
+    inc: [`The whole yacht and her equipment, with a crew of ${o.en[0]}`, 'Fuel for cruising on the planned route', o.en[1], 'Bed linen, bath and beach towels, laundered for you, and yacht cleaning', 'Wi-Fi in Turkey'],
+    exc: ['APA of 30 percent of the charter fee, for food and drinks, special requests, port, mooring and private marina fees, extra fuel if you leave the planned route, and other running costs', 'VAT', 'Fuel for water sports', 'Shore excursions, scuba diving and special tours', 'Greek islands: Turkish exit and entry costs, landing fees and taxes at each island, port electricity and water', 'Airport transfers', 'Cancellation and personal travel insurance', 'Crew gratuity'],
+    cost: o.en[2], note: o.en[3],
+  },
+  tr: {
+    inc: [`Teknenin tamamı ve ekipmanı, ${o.tr[0]} kişilik mürettebatıyla`, 'Planlanan rotada seyir yakıtı', o.tr[1], 'Nevresim, banyo ve plaj havluları, bunların yıkanması ve tekne temizliği', 'Türkiye’de Wi-Fi'],
+    exc: ['Kiralama bedelinin %30’u kadar APA: yiyecek ve içecekler, özel talepler, liman, bağlama ve özel marina ücretleri, planlanan rotanın dışına çıkılırsa yakıt farkı ve diğer işletme giderleri', 'KDV', 'Su sporları yakıtı', 'Kara turları, tüplü dalış ve özel turlar', 'Yunan adaları: Türkiye çıkış ve giriş masrafları, her adadaki ayakbastı ücretleri ve vergiler, limanlarda elektrik ve su', 'Havalimanı transferleri', 'İptal ve kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+    cost: o.tr[2], note: o.tr[3],
+  },
+});
+const MIO = ['The whole boat costs €2,000 a day in May and October, €2,500 in June and September and €3,000 in July and August, or €14,000 to €21,000 a week. A 30% APA for food, drinks, port fees and other running costs is added on top, plus VAT.',
+  'Teknenin tamamı Mayıs ve Ekim’de günlük €2.000, Haziran ve Eylül’de €2.500, Temmuz ve Ağustos’ta €3.000’dir; haftalık €14.000 ile €21.000 arasıdır. Üzerine yiyecek, içecek, liman ücretleri ve diğer giderler için %30 APA ile KDV eklenir.'];
+const REMZI = ['The whole boat costs €14,000 a week in May and October, €17,500 in June and September and €21,000 in July and August. A 30% APA for food, drinks, port fees and other running costs is added on top, plus VAT.',
+  'Teknenin tamamı haftalık Mayıs ve Ekim’de €14.000, Haziran ve Eylül’de €17.500, Temmuz ve Ağustos’ta €21.000’dir. Üzerine yiyecek, içecek, liman ücretleri ve diğer giderler için %30 APA ile KDV eklenir.'];
 export const customTerms: Record<string, { en: T; tr: T }> = {
   tango: {
     en: {
@@ -28,20 +63,20 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: '10 yaş altı çocuklar yemekte yarı fiyat öder, 0-2 yaş ücretsizdir. Kiralamalar Split’ten cumartesi-cumartesi yapılır; ek twin kabin haftalık €1.500’dür.',
     },
   },
-  'mio-vento': {
-    en: {
-      inc: ['The whole yacht and her crew of five', 'Fuel for up to 4 hours of cruising a day', 'Generator use, water and ice', 'Port fees and marina charges', 'Clean linens and towels', 'Water sports equipment on board'],
-      exc: ['Food: full board on request, or bring your own provisions', 'Drinks from the bar, paid as you go', 'VAT', 'Fuel beyond the daily allowance', 'Special marina requests', 'Crew gratuity, at your discretion'],
-      cost: 'Daily rates for the whole yacht run from €2,000 in May and October to €2,500 in June and September and €3,000 in July and August. Food, drinks and VAT are extra.',
-      note: 'The minimum charter is three days.',
-    },
-    tr: {
-      inc: ['Teknenin tamamı ve 5 kişilik mürettebat', 'Günde 4 saate kadar seyir yakıtı', 'Jeneratör kullanımı, su ve buz', 'Liman ve marina ücretleri', 'Temiz nevresim ve havlular', 'Teknedeki su sporları ekipmanı'],
-      exc: ['Yemek: isteğe bağlı tam pansiyon veya kendi alışverişiniz', 'Bardan içecekler, tükettikçe ödenir', 'KDV', 'Günlük limiti aşan yakıt', 'Özel marina talepleri', 'Mürettebat bahşişi (isteğe bağlı)'],
-      cost: 'Teknenin tamamı için günlük fiyat Mayıs ve Ekim’de €2.000, Haziran ve Eylül’de €2.500, Temmuz ve Ağustos’ta €3.000’dir. Yiyecek, içecek ve KDV ayrıdır.',
-      note: 'En kısa kiralama süresi üç gündür.',
-    },
-  },
+  'mio-vento': sheetApa({
+    en: ['five', 'Air conditioning', MIO[0], 'The minimum charter is three days.'],
+    tr: ['5', 'Klima', MIO[1], 'En kısa kiralama süresi üç gündür.'],
+  }),
+  'remzi-yilmaz': sheetApa({
+    en: ['four', 'Air conditioning, six to eight hours a day', REMZI[0], 'Your written offer lists every item before you book.'],
+    tr: ['4', 'Günde altı ila sekiz saat klima', REMZI[1], 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.'],
+  }),
+  'prenses-esila': prenses,
+  'prenses-bugce': prenses,
+  'kaptan-mehmet-bugra': sheetGulet({
+    en: 'A week costs €25,200 in May and October, €35,000 in June and September and €49,000 in July and August, for the whole yacht. Cruising fuel and Turkish harbor fees (except Göcek) are included; food, drinks and VAT are extra.',
+    tr: 'Yatın tamamı için haftalık fiyat Mayıs ve Ekim’de €25.200, Haziran ve Eylül’de €35.000, Temmuz ve Ağustos’ta €49.000’dir. Seyir yakıtı ve Türkiye’deki liman ücretleri (Göcek hariç) dahildir; yiyecek, içecek ve KDV ayrıdır.',
+  }),
   'ubi-bene': {
     en: {
       inc: ['The whole yacht and her crew of seven', 'Fuel for round trips from Marmaris to the Gulf of Hisarönü or the Göcek islands', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
