@@ -1,5 +1,5 @@
 // Mio Vento (Marmaris) added at the owner's request (2026-12-22). Specs, day rates, inclusions and photos from the
-// yacht's own site, mioventogulet.com. Not APA. Page copy lives in boat-extra.ts, terms in terms.ts customTerms.
+// yacht's own site, mioventogulet.com. 30% APA (owner's 2027 fleet sheet, 2026-12-23). Page copy lives in boat-extra.ts, terms in terms.ts customTerms.
 import type { Yacht } from './yachts';
 const V = 'https://mioventogulet.com/';
 export const mioYachts: Yacht[] = [
