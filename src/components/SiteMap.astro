@@ -15,7 +15,7 @@ type Link = [string, string, string?];
 const az = (a: Link, b: Link) => a[0].localeCompare(b[0], tr ? 'tr' : 'en');
 
 const typeOrder: [string, string, string][] = [
-  ['Luxury Gulet', 'Luxury gulets', 'Lüks guletler'], ['Gulet', 'Gulets', 'Guletler'], ['Motor Sailer', 'Motor sailers', 'Motorsailerlar'],
+  ['Luxury Gulet', 'Luxury gulets', 'Lüks guletler'], ['Gulet', 'Gulets', 'Guletler'], ['Sailing Yacht', 'Luxury sailing yachts', 'Lüks yelkenli yatlar'], ['Motor Sailer', 'Motor sailers', 'Motorsailerlar'],
   ['Motor Yacht', 'Motor yachts', 'Motoryatlar'], ['Trawler', 'Trawler yachts', 'Trawler yatlar'],
 ];
 const fleet = typeOrder.map(([t, en, trn]) => [tr ? trn : en, yachts.filter((y) => y.type === t).map((y) => [y.name, boatUrl(lang, y), `${y.length} m`] as Link).sort(az)] as [string, Link[]]).filter(([, l]) => l.length);

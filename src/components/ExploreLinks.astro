@@ -22,7 +22,7 @@ const portGuide: Record<string, [string, string]> = {
   Fethiye: ['/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye'],
 };
 const regionPort: Record<string, string> = { bodrum: 'Bodrum', marmaris: 'Marmaris', gocek: 'Göcek' };
-const kindOf = (o: Yacht) => (o.type === 'Motor Yacht' ? 'motor yacht' : o.type === 'Motor Sailer' ? 'motor sailer' : o.type === 'Trawler' ? 'trawler yacht' : 'luxury gulet');
+const kindOf = (o: Yacht) => (o.type === 'Sailing Yacht' ? 'luxury sailing yacht' : o.type === 'Motor Yacht' ? 'motor yacht' : o.type === 'Motor Sailer' ? 'motor sailer' : o.type === 'Trawler' ? 'trawler yacht' : 'luxury gulet');
 const vipAnchor = (o: Yacht) => `${o.name}, a ${o.length}-meter ${kindOf(o)}${o.guests ? ` for up to ${o.guests} guests` : ''}${o.port ? ` in ${o.port}` : ''}`;
 
 const links: [string, string][] = [];
@@ -45,10 +45,11 @@ if (kind === 'boat' && y) {
   // Other Marmaris yachts and four-cabin gulets point to Mio Vento (owner, 2026-12-22: rank for "4 cabin gulet Marmaris").
   if (y.port === 'Marmaris') add('/boats/mio-vento/', 'Mio Vento, a 4-cabin gulet in Marmaris for up to 8 guests');
   else if (y.cabins === 4 && y.region === 'turkey') add('/boats/mio-vento/', 'a 4-cabin gulet charter from Marmaris, for families and small groups');
-  // Five-cabin yachts and the larger Marmaris yachts point to Ubi Bene (added 2026-12-23: rank for "5 cabin gulet Marmaris").
-  if (y.region === 'turkey' && (y.cabins === 5 || (y.port === 'Marmaris' && y.length >= 30))) add('/boats/ubi-bene/', y.port === 'Marmaris' ? 'Ubi Bene, a 5-cabin sailing gulet in Marmaris for up to 12 guests' : 'a 5-cabin luxury gulet charter from Marmaris, for two or three families');
+  // Five-cabin yachts and the larger Marmaris yachts point to Ubi Bene (a luxury sailing yacht, not a gulet: owner, 2026-12-23).
+  if (y.region === 'turkey' && (y.cabins === 5 || (y.port === 'Marmaris' && y.length >= 30))) add('/boats/ubi-bene/', y.port === 'Marmaris' ? 'Ubi Bene, a luxury sailing yacht in Marmaris for up to 12 guests' : 'a 44-meter luxury sailing yacht with 5 cabins, based in Marmaris');
   if (y.port && portGuide[y.port]) add(...portGuide[y.port]);
   if (y.type === 'Motor Yacht') add('/boat-category/motor-yachts/', 'more crewed motor yachts you can rent in Turkey');
+  else if (y.type === 'Sailing Yacht') add('/boat-category/luxury-yachts/', 'the rest of our luxury yacht collection');
   else add('/boat-category/gulets/', 'other gulets you can hire with a full crew');
   add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', `how much a week on a yacht like ${y.name} really costs`);
 } else if (kind === 'region') {

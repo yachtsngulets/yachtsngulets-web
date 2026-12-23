@@ -11,7 +11,7 @@ import { extraYachts } from './fleet-extra';
 // null = not stated at source: confirm with the owner/fleet sheet before launch.
 // Copy (taglines) is original to this site: do not paste text from other sites (duplicate content).
 export type Yacht = {
-  slug: string; name: string; type: 'Luxury Gulet' | 'Gulet' | 'Motor Sailer' | 'Motor Yacht' | 'Trawler';
+  slug: string; name: string; type: 'Luxury Gulet' | 'Gulet' | 'Sailing Yacht' | 'Motor Sailer' | 'Motor Yacht' | 'Trawler';
   length: number; built: string | null; guests: number | null; cabins: number | string; crew: number | null;
   price: { eur: number; per: 'week' | 'day' } | null;
   port: string | null; region: 'turkey' | 'greece' | 'croatia';
@@ -130,9 +130,9 @@ export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sa
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;
-// /boat-category/luxury-yachts/ (owner's list, 2026-12-18): Oriy first, then longest first.
+// /boat-category/luxury-yachts/ (owner's list, 2026-12-18; Ubi Bene added by the owner 2026-12-23): Oriy first, then longest first.
 const luxuryFirst = 'oriy';
-export const luxurySlugs = ['oriy', 'meira', 'oguz-khan', 'boa-kingdom', 'all-about-u-2', 'cruise-to-turkey-king-of-the-sea', 'de-love', 'esma-sultan', 'queen-of-makri', 'good-life', 'canaria', 'dolce-mare', 'omnia', 'son-de-mar', 'love-story', 'rara-avis', 'navilux', 'maia', 'acapella', 'north-wind', 'son-of-wind', 'long-island'];
+export const luxurySlugs = ['oriy', 'meira', 'oguz-khan', 'boa-kingdom', 'all-about-u-2', 'cruise-to-turkey-king-of-the-sea', 'de-love', 'esma-sultan', 'queen-of-makri', 'good-life', 'canaria', 'dolce-mare', 'omnia', 'son-de-mar', 'love-story', 'rara-avis', 'navilux', 'maia', 'acapella', 'north-wind', 'son-of-wind', 'long-island', 'ubi-bene'];
 export const luxuryYachts = yachts.filter((y) => luxurySlugs.includes(y.slug))
   .sort((a, b) => (a.slug === luxuryFirst ? -1 : b.slug === luxuryFirst ? 1 : b.length - a.length));
 // The gulet category leaves out the yachts listed as luxury yachts.
