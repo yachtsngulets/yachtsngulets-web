@@ -34,7 +34,7 @@ const regionEn = ({ turkey: 'Turkey', greece: 'Greece', croatia: 'Croatia' } as 
 const region = tr ? regionTr[y.region] : regionEn;
 const port = y.port && (tr ? portTr[y.port] ?? y.port : y.port);
 const typeLabel = t.type[y.type];
-const kind = tr ? typeLabel.toLowerCase() : ({ 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
+const kind = tr ? typeLabel.toLowerCase() : ({ 'Sailing Yacht': 'luxury sailing yacht', 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
 const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 const terms = termsOf(y);
 

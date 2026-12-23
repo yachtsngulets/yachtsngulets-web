@@ -4,8 +4,8 @@ import type { Yacht } from './yachts';
 import { portTr, regionTr } from './tr';
 import { boatExtra } from './boat-extra';
 
-const kindEn: Record<string, string> = { 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' };
-const kindTr: Record<string, string> = { 'Motor Yacht': 'motoryat', 'Motor Sailer': 'motorsailer', 'Luxury Gulet': 'lüks gulet', Gulet: 'gulet', Trawler: 'trawler yat' };
+const kindEn: Record<string, string> = { 'Sailing Yacht': 'luxury sailing yacht', 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' };
+const kindTr: Record<string, string> = { 'Sailing Yacht': 'lüks yelkenli yat', 'Motor Yacht': 'motoryat', 'Motor Sailer': 'motorsailer', 'Luxury Gulet': 'lüks gulet', Gulet: 'gulet', Trawler: 'trawler yat' };
 const regEn: Record<string, string> = { turkey: 'Turkey', greece: 'Greece', croatia: 'Croatia' };
 
 // [file-name pattern, English scene, Turkish scene] — first match wins, so specific before generic.

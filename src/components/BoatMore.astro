@@ -14,7 +14,7 @@ const { y, lang = 'en', cabinPlan } = Astro.props;
 const tr = lang === 'tr';
 const t = ui[lang];
 const type = t.type[y.type];
-const kind = tr ? type.toLowerCase() : ({ 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
+const kind = tr ? type.toLowerCase() : ({ 'Sailing Yacht': 'luxury sailing yacht', 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
 const port = y.port && (tr ? portTr[y.port] ?? y.port : y.port);
 const region = tr ? regionTr[y.region] : ({ turkey: 'Turkey', greece: 'Greece', croatia: 'Croatia' } as Record<string, string>)[y.region];
 const plan = cabinPlan ?? y.cabinPlan;

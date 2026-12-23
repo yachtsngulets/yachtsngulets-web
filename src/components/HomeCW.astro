@@ -123,7 +123,7 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
     <form class="cw-q" action={fleet} method="get" role="search" aria-label={T('Find a yacht', 'Yat bulun')}>
       <label><span class="sr">{t.fDest}</span><select name="dest"><option value="">{T('All destinations', 'Tüm destinasyonlar')}</option><option value="turkey">{t.turkey}</option><option value="greece">{t.greece}</option><option value="croatia">{t.croatia}</option></select></label>
       <label><span class="sr">{T('Home port', 'Kalkış limanı')}</span><select name="port"><option value="">{T('All ports', 'Tüm limanlar')}</option>{ports.map((p) => <option value={p}>{p.replace(',', ' & ')}</option>)}</select></label>
-      <label><span class="sr">{t.fStyle}</span><select name="type"><option value="">{T('All types', 'Tüm tipler')}</option>{['Luxury Gulet', 'Gulet', 'Motor Sailer', 'Motor Yacht', 'Trawler'].map((x) => <option value={x}>{t.type[x]}</option>)}</select></label>
+      <label><span class="sr">{t.fStyle}</span><select name="type"><option value="">{T('All types', 'Tüm tipler')}</option>{['Luxury Gulet', 'Gulet', 'Sailing Yacht', 'Motor Sailer', 'Motor Yacht', 'Trawler'].map((x) => <option value={x}>{t.type[x]}</option>)}</select></label>
       <label><span class="sr">{t.fGuests}</span><select name="guests"><option value="">{T('Guests', 'Misafir')}</option><option value="6">6+</option><option value="10">10+</option><option value="12">12+</option><option value="16">16+</option></select></label>
       <button class="cw-btn" type="submit">{T('Search', 'Ara')}</button>
     </form>

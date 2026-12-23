@@ -50,6 +50,7 @@ const trBoatLegacy: Record<string, string> = {
   'all-about-u-2': 'all-about-u2-yat', ariela: 'ariela-2', 'dolce-mare': 'dolce-mare-yat', 'esma-sultan': 'esma-sultan-yat',
   gulmaria: 'gulmaria-yat', 'long-island': 'long-island-yat', 'love-boat': 'love-boat-gulet', 'nevra-queen': 'nevra-queen-gulet',
   'north-wind': 'north-wind-yat', 'prenses-esila': 'prenses-esila-gulet-2', 'queen-of-makri': 'queen-of-makri-yat',
+  'ubi-bene': 'ubi-bene-gulet', // a sailing yacht, but published at this URL
 };
 export const trBoatSlug = (y: Pick<Yacht, 'slug' | 'type'>) => trBoatLegacy[y.slug] ??
   (/-(gulet|yat)$/.test(y.slug) ? y.slug : `${y.slug}-${y.type === 'Luxury Gulet' || y.type === 'Gulet' ? 'gulet' : 'yat'}`);
@@ -86,7 +87,7 @@ export const ui = {
     privacy: 'Privacy', terms: 'Terms', draft: 'Draft preview', wa: 'Hello, I would like to plan a private yacht charter.',
     from: 'From', per: { week: 'week', day: 'day' }, onReq: 'Price on request',
     m: 'm', cabins: 'cabins', guests: 'guests', crew: 'crew',
-    type: { 'Luxury Gulet': 'Luxury Gulet', Gulet: 'Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yacht', Trawler: 'Trawler Yacht' } as Record<string, string>,
+    type: { 'Luxury Gulet': 'Luxury Gulet', Gulet: 'Gulet', 'Sailing Yacht': 'Luxury Sailing Yacht', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yacht', Trawler: 'Trawler Yacht' } as Record<string, string>,
     fDest: 'Destination', fAny: 'Anywhere', fGuests: 'Guests', fAnyG: 'Any', fStyle: 'Style', fAll: 'All yachts', filter: 'Filter yachts',
     yachts: (n: number) => `${n} ${n === 1 ? 'yacht' : 'yachts'}`,
     none: 'No yachts match those filters yet. Tell us what you have in mind and we will find the right fit:',
@@ -102,7 +103,7 @@ export const ui = {
     privacy: 'Gizlilik', terms: 'Koşullar', draft: 'Taslak önizleme', wa: 'Merhaba, özel bir yat kiralamak istiyorum.',
     from: '', per: { week: 'haftalık', day: 'günlük' }, onReq: 'Fiyat için sorunuz',
     m: 'm', cabins: 'kabin', guests: 'misafir', crew: 'mürettebat',
-    type: { 'Luxury Gulet': 'Lüks Gulet', Gulet: 'Gulet', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yat', Trawler: 'Trawler Yat' } as Record<string, string>,
+    type: { 'Luxury Gulet': 'Lüks Gulet', Gulet: 'Gulet', 'Sailing Yacht': 'Lüks Yelkenli Yat', 'Motor Sailer': 'Motor Sailer', 'Motor Yacht': 'Motor Yat', Trawler: 'Trawler Yat' } as Record<string, string>,
     fDest: 'Destinasyon', fAny: 'Tümü', fGuests: 'Misafir', fAnyG: 'Fark etmez', fStyle: 'Tip', fAll: 'Tüm yatlar', filter: 'Yatları filtreleyin',
     yachts: (n: number) => `${n} yat`,
     none: 'Bu filtrelere uyan yat şu an yok. Aklınızdakini anlatın, size en uygununu bulalım:',
