@@ -31,13 +31,13 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   'mio-vento': {
     en: {
       inc: ['The whole yacht and her crew of five', 'Fuel for up to 4 hours of cruising a day', 'Generator use, water and ice', 'Port fees and marina charges', 'Clean linens and towels', 'Water sports equipment on board'],
-      exc: ['Food: full board at €105 per guest a day, or bring your own provisions', 'Drinks from the bar, paid as you go', 'VAT', 'Fuel beyond the daily allowance', 'Special marina requests', 'Crew gratuity, at your discretion'],
+      exc: ['Food: full board on request, or bring your own provisions', 'Drinks from the bar, paid as you go', 'VAT', 'Fuel beyond the daily allowance', 'Special marina requests', 'Crew gratuity, at your discretion'],
       cost: 'Daily rates for the whole yacht run from €2,000 in May and October to €2,500 in June and September and €3,000 in July and August. Food, drinks and VAT are extra.',
       note: 'The minimum charter is three days.',
     },
     tr: {
       inc: ['Teknenin tamamı ve 5 kişilik mürettebat', 'Günde 4 saate kadar seyir yakıtı', 'Jeneratör kullanımı, su ve buz', 'Liman ve marina ücretleri', 'Temiz nevresim ve havlular', 'Teknedeki su sporları ekipmanı'],
-      exc: ['Yemek: tam pansiyon kişi başı günlük €105 veya kendi alışverişiniz', 'Bardan içecekler, tükettikçe ödenir', 'KDV', 'Günlük limiti aşan yakıt', 'Özel marina talepleri', 'Mürettebat bahşişi (isteğe bağlı)'],
+      exc: ['Yemek: isteğe bağlı tam pansiyon veya kendi alışverişiniz', 'Bardan içecekler, tükettikçe ödenir', 'KDV', 'Günlük limiti aşan yakıt', 'Özel marina talepleri', 'Mürettebat bahşişi (isteğe bağlı)'],
       cost: 'Teknenin tamamı için günlük fiyat Mayıs ve Ekim’de €2.000, Haziran ve Eylül’de €2.500, Temmuz ve Ağustos’ta €3.000’dir. Yiyecek, içecek ve KDV ayrıdır.',
       note: 'En kısa kiralama süresi üç gündür.',
     },
@@ -59,13 +59,13 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   'ece-arina': {
     en: {
       inc: ['The whole yacht and her crew of four (captain, cook, hostess and deckhand)', 'Water and electricity on board'],
-      exc: ['Meals: full board at €95 per adult a day, €65 for children 6 to 12, under-6s free', 'Drinks, including alcohol, at cost', 'Fuel for the main engine and the tender', 'Port and marina fees, transit log and transfers', 'Laundry and cooking gas', 'VAT', 'Crew gratuity (about 10%)', 'Turkish waters on request, with an entry fee'],
+      exc: ['Meals: full board on request', 'Drinks, including alcohol, at cost', 'Fuel for the main engine and the tender', 'Port and marina fees, transit log and transfers', 'Laundry and cooking gas', 'VAT', 'Crew gratuity (about 10%)', 'Turkish waters on request, with an entry fee'],
       cost: 'Daily rates for the whole yacht run from €1,850 in April and November to €2,150 in May and October, €2,450 in June and September and €2,750 in July and August. Meals, fuel, port fees and VAT are added on top.',
       note: 'Charters start and end in Rhodes or Kos, with flexible lengths. Boarding is at 5 pm and farewells at 9 am; the yacht does not cruise at night. A Turkish coast week is possible but must begin and end in Greece.',
     },
     tr: {
       inc: ['Yatın tamamı ve 4 kişilik mürettebat (kaptan, aşçı, hostes, gemici)', 'Teknede su ve elektrik'],
-      exc: ['Yemekler: tam pansiyon yetişkin başı günlük €95, 6-12 yaş €65, 6 yaş altı ücretsiz', 'İçecekler (alkol dahil) maliyet fiyatından', 'Ana motor ve bot yakıtı', 'Liman ve marina ücretleri, transit log ve transferler', 'Çamaşır ve mutfak tüpü', 'KDV', 'Mürettebat bahşişi (yaklaşık %10)', 'Türk karasuları istek üzerine, giriş ücretiyle'],
+      exc: ['Yemekler: isteğe bağlı tam pansiyon', 'İçecekler (alkol dahil) maliyet fiyatından', 'Ana motor ve bot yakıtı', 'Liman ve marina ücretleri, transit log ve transferler', 'Çamaşır ve mutfak tüpü', 'KDV', 'Mürettebat bahşişi (yaklaşık %10)', 'Türk karasuları istek üzerine, giriş ücretiyle'],
       cost: 'Yatın tamamı için günlük fiyat Nisan ve Kasım’da €1.850, Mayıs ve Ekim’de €2.150, Haziran ve Eylül’de €2.450, Temmuz ve Ağustos’ta €2.750’dir. Yemek, yakıt, liman ücretleri ve KDV ayrıca eklenir.',
       note: 'Kiralamalar Rodos veya İstanköy’de (Kos) başlar ve biter; süre esnektir. Biniş 17:00, iniş 09:00; gece seyri yapılmaz. Türkiye kıyıları da mümkündür ancak tur Yunanistan’da başlayıp bitmelidir.',
     },
