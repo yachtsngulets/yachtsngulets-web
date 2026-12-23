@@ -1,4 +1,4 @@
-import { fx } from '../data/site';
+import { fx, site } from '../data/site';
 
 type Cur = keyof typeof fx;
 const TR = document.documentElement.lang.startsWith('tr');
@@ -57,7 +57,7 @@ if (v) {
   }
 }
 
-// Forms: post to Vercel functions (Brevo). In the static preview the API is absent, so we say so.
+// Forms: post to Vercel functions (Brevo). If sending fails, the visitor gets WhatsApp and email instead.
 // Lead source: remember the visit's landing page, external referrer, previous page and ad/UTM tags,
 // so every form submission shows where the request came from. Stored only in this browser.
 const SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'] as const;
@@ -94,6 +94,16 @@ function sourceInfo(): Record<string, string> {
   } catch { /* ignore */ }
   return o;
 }
+function showSendError(el: HTMLElement) {
+  const link = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+  el.replaceChildren(
+    TR ? 'Üzgünüz, gönderilemedi. Lütfen tekrar deneyin ya da bize ' : 'Sorry, that did not go through. Please try again, or reach us on ',
+    link(`https://wa.me/${site.whatsapp}`, 'WhatsApp'),
+    TR ? ' veya ' : ' or at ',
+    link(`mailto:${site.email}`, site.email),
+    TR ? ' üzerinden ulaşın.' : '.',
+  );
+}
 async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | null, ok: string) {
   const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form).entries()), ...sourceInfo() };
   data.form = form.closest('.ymf') ? 'yacht page quick form' : form.dataset.form === 'newsletter' ? 'newsletter' : 'quote form';
@@ -103,7 +113,7 @@ async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | nul
     if (!r.ok) throw new Error(String(r.status));
     return true;
   } catch {
-    if (msgEl) msgEl.textContent = TR ? 'Taslak önizleme: form henüz bağlı değil, hiçbir şey gönderilmedi.' : 'Draft preview: the form is not connected yet, so nothing was sent.';
+    if (msgEl) showSendError(msgEl);
     return false;
   }
 }
@@ -112,7 +122,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="newsletter"]').forEa
     e.preventDefault();
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.nl-msg');
-    if (await send(f, '/api/subscribe', msg, '')) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
+    if (await send(f, '/api/subscribe/', msg, '')) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
   });
 });
 document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach((f) => {
@@ -120,7 +130,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach(
     e.preventDefault();
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.q-msg');
-    if (await send(f, '/api/inquiry', msg, '')) location.href = TR ? '/tr/tesekkurler/' : '/thank-you/';
+    if (await send(f, '/api/inquiry/', msg, '')) location.href = TR ? '/tr/tesekkurler/' : '/thank-you/';
   });
 });
 
