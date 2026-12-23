@@ -44,16 +44,16 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   },
   'ubi-bene': {
     en: {
-      inc: ['The whole yacht and her crew of seven', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
-      exc: ['APA of 15 percent of the charter fee, for fuel, port and marina fees, alcoholic drinks and transfers; whatever is not spent is refunded', 'Food and soft drinks, priced separately from the APA', 'VAT', 'Port taxes and customs costs outside Turkish waters', 'Crew gratuity, customarily 10 to 15 percent'],
-      cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. A 15% APA, food and VAT are added on top.',
-      note: 'The APA is accounted for at the end of your trip, and any balance is refunded. April charters start from €5,000 a day.',
+      inc: ['The whole yacht and her crew of seven', 'Fuel for normal cruising in Turkish waters', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
+      exc: ['APA of 15 percent of the charter fee, for food and drinks, special provisions, port and mooring fees outside Marmaris, extra fuel and other running costs', 'VAT', 'Airport transfers', 'Crew gratuity, customarily 10 to 15 percent'],
+      cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. A 15% APA for food, drinks, port fees outside Marmaris and extra fuel is added on top, plus VAT.',
+      note: 'The captain manages the APA and gives you an itemized account at the end. Any balance is refunded; spending beyond the APA is charged separately. April charters start from €5,000 a day.',
     },
     tr: {
-      inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Türk karasuları için transit log', 'Nevresim, banyo ve plaj havluları, günlük temizlik', 'Türk karasularında Wi-Fi', 'Yat sigortası'],
-      exc: ['Kiralama bedelinin %15’i kadar APA: yakıt, liman ve marina ücretleri, alkollü içecekler ve transferler; harcanmayan kısım iade edilir', 'Yemek ve alkolsüz içecekler (APA’dan ayrı fiyatlandırılır)', 'KDV', 'Türk karasuları dışında liman vergisi ve gümrük masrafları', 'Mürettebat bahşişi (genellikle %10–15)'],
-      cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Üzerine %15 APA, yemek ve KDV eklenir.',
-      note: 'APA harcamaları tur sonunda hesaplanır, kalan tutar iade edilir. Nisan ayında fiyat günlük €5.000’den başlar.',
+      inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Türk karasularında normal seyir yakıtı', 'Türk karasuları için transit log', 'Nevresim, banyo ve plaj havluları, günlük temizlik', 'Türk karasularında Wi-Fi', 'Yat sigortası'],
+      exc: ['Kiralama bedelinin %15’i kadar APA: yiyecek ve içecekler, özel kumanya talepleri, Marmaris dışındaki liman ve bağlama ücretleri, ekstra yakıt ve diğer giderler', 'KDV', 'Havalimanı transferleri', 'Mürettebat bahşişi (genellikle %10–15)'],
+      cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Üzerine yiyecek, içecek, Marmaris dışındaki liman ücretleri ve ekstra yakıt için %15 APA ile KDV eklenir.',
+      note: 'APA’yı kaptan yönetir ve tur sonunda ayrıntılı harcama dökümü verir. Kalan tutar iade edilir, APA’yı aşan harcamalar ayrıca tahsil edilir. Nisan ayında fiyat günlük €5.000’den başlar.',
     },
   },
   'ece-arina': {
