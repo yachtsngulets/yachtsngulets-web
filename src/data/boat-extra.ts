@@ -129,6 +129,20 @@ export const boatExtra: Record<string, BoatExtra> = {
         ['Tek kabin kiralayabilir miyiz?', 'Hayır. Ubi Bene bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
       ],
     },
+    alts: {
+      'ubi-bene-deck-teak-flooring': ['Ubi Bene, a black-hulled two-masted gulet, under full sail', 'Siyah gövdeli, çift direkli Ubi Bene guleti tüm yelkenleri açık seyirde'],
+      'ubi-bene-sailing-yacht-black-hull-profile': ['Shaded aft deck of the gulet Ubi Bene with a table set for lunch', 'Ubi Bene guletinin öğle yemeği için hazırlanmış gölgeli kıç güvertesi'],
+      'ubi-bene-deck-relaxation-area': ['Master cabin on the luxury gulet Ubi Bene', 'Ubi Bene lüks guletinde master kabin'],
+      'ubi-bene-twin-cabin-single-beds': ['Foredeck cushions on Ubi Bene at sunset', 'Ubi Bene’nin baş güverte minderleri gün batımında'],
+      'ubi-bene-corridor-cabin-access': ['Bright white saloon with a bar on the gulet Ubi Bene', 'Ubi Bene guletinin barlı, beyaz ve aydınlık salonu'],
+      'ubi-bene-yacht-bow-deck-sunbathing': ['Ubi Bene sailing in a good breeze off the Turkish coast', 'Ubi Bene güzel bir rüzgârda yelkenle seyrederken'],
+      'ubi-bene-vip-cabin-double-bed': ['Cabin with two beds on the 5-cabin gulet Ubi Bene', '5 kabinli Ubi Bene guletinde iki yataklı kabin'],
+      'ubi-bene-gulet-aft-deck-lounge': ['Aft deck of Ubi Bene lit up at night, seen between her twin wheels', 'Ubi Bene’nin gece ışıklandırılmış kıç güvertesi, çift dümenin arasından'],
+      'ubi-bene-salon-interior-luxury': ['Double cabin with three portholes on the gulet Ubi Bene', 'Ubi Bene guletinde üç lombozlu çift kişilik kabin'],
+      'ubi-bene-stateroom-luxury-accommodation': ['Dining table and sofa in the saloon of Ubi Bene', 'Ubi Bene’nin salonunda yemek masası ve koltuk'],
+      'ubi-bene-gulet-aerial-drone-view-mediterranean': ['Gulet Ubi Bene seen from directly above', 'Ubi Bene guletinin tam tepeden görünümü'],
+      'ubi-bene-salon-seating-area': ['En-suite bathroom with a bathtub on Ubi Bene', 'Ubi Bene’de küvetli kabin banyosu'],
+    },
   },
   'remzi-yilmaz': {
     en: {

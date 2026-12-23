@@ -9,8 +9,24 @@ export const ubiYachts: Yacht[] = [
     amenities: ['24-hour air conditioning', 'Refitted in 2025', 'Two masts with a full set of working sails', 'Shaded aft deck with two dining tables', 'Foredeck sun mattresses', 'Saloon with bar and dining table', 'Wine cooler', 'Coffee machine and ice maker', 'Hi-fi sound system', 'Safe', 'Internet access', 'Cruises at 10 knots, up to 13'],
     tagline: 'Forty-four meters, two tall masts and only five cabins: a black-hulled sailing gulet from Marmaris with seven crew for twelve guests.', tone: 1 },
 ];
-// Photos wait for the owner's go-ahead on the source; until then the page shows the illustrated placeholder.
-export const ubiPhotos: Record<string, string[]> = {};
+// Photos from Muka Yachting's site (owner's go-ahead, 2026-12-23). File names there often do not match the picture, so every
+// photo has its own alt text in boat-extra.ts.
+export const ubiPhotos: Record<string, string[]> = {
+  'ubi-bene': [
+    'deck-teak-flooring',
+    'sailing-yacht-black-hull-profile',
+    'deck-relaxation-area',
+    'twin-cabin-single-beds',
+    'corridor-cabin-access',
+    'yacht-bow-deck-sunbathing',
+    'vip-cabin-double-bed',
+    'gulet-aft-deck-lounge',
+    'salon-interior-luxury',
+    'stateroom-luxury-accommodation',
+    'gulet-aerial-drone-view-mediterranean',
+    'salon-seating-area',
+  ].map((n) => `https://www.mukayachting.com/images/ubi-bene-web/ubi-bene-${n}.jpg`),
+};
 export const ubiTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   'ubi-bene': { tagline: 'Kırk dört metre, iki uzun direk ve yalnızca beş kabin: Marmaris çıkışlı, siyah gövdeli bir yelkenli gulet. On iki misafire yedi kişilik mürettebat.', cabinPlan: '1 master, 2 VIP çift kişilik, 2 üç kişilik kabin; hepsi banyolu' },
 };
