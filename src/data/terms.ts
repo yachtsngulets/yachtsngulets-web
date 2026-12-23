@@ -6,7 +6,7 @@ import type { Yacht } from './yachts';
 export const apaSlugs = new Set([
   'carpe-diem-v', 'dragon-fly', 'good-life', 'virtuoso', 'aegean-schatz', 'mar-mar', 'coral', 'oguz-khan', 'meira',
   'all-about-u-2', 'queen-of-makri', 'boa-kingdom', 'canaria', 'calm-down', 'archsea', 'deep-water', 'tanway', 'ariela',
-  'sanref-falcon-115', 'go', 'rem', 'tersane-8', 'puravida',
+  'sanref-falcon-115', 'go', 'rem', 'tersane-8', 'puravida', 'ubi-bene',
 ]);
 export type Terms = 'apa' | 'croatia' | 'gulet';
 export const termsOf = (y: Pick<Yacht, 'slug' | 'region'>): Terms => (y.region === 'croatia' ? 'croatia' : apaSlugs.has(y.slug) ? 'apa' : 'gulet');
@@ -44,16 +44,16 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   },
   'ubi-bene': {
     en: {
-      inc: ['The whole yacht and her crew of seven', 'Fuel for normal cruising in Turkish waters', 'Turkish port fees, mooring and departure formalities', 'Transit log and ship agency costs', 'Fresh water, bed linen and bath towels', 'Yacht insurance'],
-      exc: ['Food: full board at €130 per guest a day, or €150 with soft drinks; or bring your own provisions', 'Drinks from the yacht’s bar, or your own', 'Jet ski and motorized water sports', 'VAT', 'Fuel, port taxes and customs costs outside Turkish waters', 'Airport transfers', 'Crew gratuity, at your discretion'],
-      cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. Food, drinks, jet ski use and VAT are extra.',
-      note: 'There is no APA on Ubi Bene. April charters start from €5,000 a day.',
+      inc: ['The whole yacht and her crew of seven', 'Fuel for about 3 to 4 hours of cruising a day in Turkish waters', 'Generator and air conditioning around the clock in Turkish waters', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
+      exc: ['APA of 15 percent of the charter fee, for port and marina fees, alcoholic drinks, transfers and fuel for motorized water sports; whatever is not spent is refunded', 'Food, paid on top of the APA: full board at €130 per guest a day, or €150 with soft drinks', 'VAT', 'Cruising fuel beyond the daily allowance', 'Fuel, port taxes and customs costs outside Turkish waters', 'Crew gratuity, customarily 10 to 15 percent'],
+      cost: 'Daily rates for the whole yacht run from €6,000 in May and October to €6,500 in June and September and €7,000 in July and August. A 15% APA, food and VAT are added on top.',
+      note: 'The APA is accounted for at the end of your trip, and any balance is refunded. April charters start from €5,000 a day.',
     },
     tr: {
-      inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Türk karasularında normal seyir yakıtı', 'Türkiye’deki liman, palamar ve çıkış işlemleri', 'Seyir belgesi ve gemi acentesi giderleri', 'Kullanma suyu, nevresim ve banyo havluları', 'Yat sigortası'],
-      exc: ['Yemek: tam pansiyon kişi başı günlük €130, alkolsüz içeceklerle €150; veya kendi kumanyanız', 'İçecekler: yat barından veya kendiniz getirin', 'Jet ski ve motorlu su sporları', 'KDV', 'Türk karasuları dışında yakıt, liman vergisi ve gümrük masrafları', 'Havalimanı transferleri', 'Mürettebat bahşişi (isteğe bağlı)'],
-      cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Yiyecek, içecek, jet ski kullanımı ve KDV ayrıdır.',
-      note: 'Ubi Bene’de APA yoktur. Nisan ayında fiyat günlük €5.000’den başlar.',
+      inc: ['Yatın tamamı ve 7 kişilik mürettebat', 'Türk karasularında günde yaklaşık 3-4 saatlik seyir yakıtı', 'Türk karasularında 24 saat jeneratör ve klima', 'Türk karasuları için transit log', 'Nevresim, banyo ve plaj havluları, günlük temizlik', 'Türk karasularında Wi-Fi', 'Yat sigortası'],
+      exc: ['Kiralama bedelinin %15’i kadar APA: liman ve marina ücretleri, alkollü içecekler, transferler ve motorlu su sporları yakıtı; harcanmayan kısım iade edilir', 'Yemek (APA’ya ek olarak): tam pansiyon kişi başı günlük €130, alkolsüz içeceklerle €150', 'KDV', 'Günlük limiti aşan seyir yakıtı', 'Türk karasuları dışında yakıt, liman vergisi ve gümrük masrafları', 'Mürettebat bahşişi (genellikle %10–15)'],
+      cost: 'Yatın tamamı için günlük fiyat Mayıs ve Ekim’de €6.000, Haziran ve Eylül’de €6.500, Temmuz ve Ağustos’ta €7.000’dir. Üzerine %15 APA, yemek ve KDV eklenir.',
+      note: 'APA harcamaları tur sonunda hesaplanır, kalan tutar iade edilir. Nisan ayında fiyat günlük €5.000’den başlar.',
     },
   },
   'ece-arina': {
