@@ -40,10 +40,10 @@ const pool = yachts.filter(hasPh);
 const tkPool = pool.filter((y) => y.region === 'turkey');
 const featured = [...tkPool.filter((y) => y.featured), ...tkPool.filter((y) => !y.featured && y.type !== 'Gulet').sort((a, b) => weekly(b) - weekly(a))]
   .slice(0, 9).sort((a, b) => weekly(b) - weekly(a));
-// "New to our fleet": Ece Arina opens the carousel, then the newest builds follow. Remzi Yılmaz and Mio Vento are
-// kept out at the owner's request (2026-12-23).
-const newFirst = ['ece-arina'];
-const notInNew = ['remzi-yilmaz', 'mio-vento'];
+// "New to our fleet": the owner's picks open the carousel in this order, then the newest builds follow. The yachts in
+// notInNew are kept out at the owner's request (2026-12-23).
+const newFirst = ['ece-arina', 'prenses-esila', 'queen-of-makri'];
+const notInNew = ['remzi-yilmaz', 'mio-vento', 'can-brothers', 'maia'];
 const newest = [
   ...newFirst.flatMap((slug) => yachts.find((y) => y.slug === slug) ?? []),
   ...pool.filter((y) => !featured.includes(y) && ![...newFirst, ...notInNew].includes(y.slug) && year(y) >= 2015).sort((a, b) => year(b) - year(a) || weekly(b) - weekly(a)),
