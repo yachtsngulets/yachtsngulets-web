@@ -78,7 +78,7 @@ export const boatExtra: Record<string, BoatExtra> = {
   'ubi-bene': {
     en: {
       title: 'Ubi Bene Yacht Charter: 44 m, 5-Cabin Gulet in Marmaris',
-      desc: 'Charter Ubi Bene, a 44 m luxury sailing gulet in Marmaris: 5 en-suite cabins, 12 guests, 7 crew. Refitted in 2025, from €6,000 a day. Photos, rates and cabins.',
+      desc: 'Charter Ubi Bene, a 44 m luxury sailing gulet in Marmaris: 5 en-suite cabins, 12 guests, 7 crew. Refitted in 2025, from €6,000 a day.',
       sub: '5-cabin luxury gulet charter in Marmaris',
       story: [
         'Most gulets carry sails. Ubi Bene uses them. With both masts dressed in white canvas above a long black hull, she looks and behaves like a proper sailing yacht, and her captain is glad to switch off the engines when the breeze is right.',
