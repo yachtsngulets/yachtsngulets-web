@@ -92,6 +92,7 @@ import { batch2 } from './articles2';
 import { batch3 } from './articles3';
 import { batch4 } from './articles4';
 import { batch5 } from './articles5';
+import { batch6 } from './articles6';
 export const guides = rawGuides.map(interlink);
 const newPosts = [
   ...travelBatch,
@@ -132,4 +133,4 @@ const newPosts = [
     ],
   },
 ];
-export const posts = ([...newPosts, ...legacyPosts, ...batch2, ...batch3, ...batch4, ...batch5] as any[]).map(interlink).sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
+export const posts = ([...newPosts, ...legacyPosts, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6] as any[]).map(interlink).sort((a: any, b: any) => (a.date < b.date ? 1 : -1));

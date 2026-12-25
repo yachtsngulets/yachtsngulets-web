@@ -20,7 +20,7 @@ const HOME: string[] = [
 
 // Topical long-tail links, chosen when the article's slug or title matches.
 const TOPICS: [RegExp, L[]][] = [
-  [/cost|price|budget|apa|expens/i, [['how much it costs to charter a yacht in Turkey for a week', '/how-much-does-it-cost-to-charter-a-yacht-in-turkey/']]],
+  [/cost|price|budget|apa|expens/i, [['how much it costs to charter a yacht in Turkey for a week', '/how-much-does-it-cost-to-charter-a-yacht-in-turkey/'], ['what the 10% rule for yachts means, and whether to own or charter', '/the-10-percent-rule-for-yachts-owning-vs-chartering/']]],
   [/greek|greece|island|dodecanese|cyclades|kos|rhodes|symi|mykonos/i, [['which Greek islands you can sail to from Turkey', '/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/'], ['chartering a crewed yacht in the Greek islands', '/greece/']]],
   [/bodrum|didyma|knidos|datca|datça/i, [['what a week on a yacht from Bodrum looks like', '/blue-cruise-bodrum/']]],
   [/gocek|göcek|fethiye|lycia|lagoon|butterfly|kekova|dalyan|oludeniz/i, [['the calmest bays for a first yacht holiday, around Göcek and Fethiye', '/blue-cruise-gocek/']]],
