@@ -13,7 +13,7 @@ export type Terms = 'apa' | 'croatia' | 'gulet';
 export const termsOf = (y: Pick<Yacht, 'slug' | 'region'>): Terms => (y.region === 'croatia' ? 'croatia' : apaSlugs.has(y.slug) ? 'apa' : 'gulet');
 
 // Yacht-specific terms from the owner's price lists, where they differ from the regional default.
-type T = { inc: string[]; exc: string[]; cost: string; note: string };
+type T = { inc: string[]; exc: string[]; cost: string; note: string; greek?: string }; // greek: surcharge note for Greek islands trips, shown under the rate table and in the FAQ
 // Owner's 2027 fleet sheet (2026-12-23). House rules: "VAT" without a rate, no meal prices.
 // Kaptan Mehmet Bugra, Prenses Esila and Prenses Bugce share one list; Remzi Yılmaz and Mio Vento share the 30% APA list.
 const sheetGulet = (cost: { en: string; tr: string }): { en: T; tr: T } => ({
@@ -72,7 +72,11 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
     tr: ['4', 'Günde altı ila sekiz saat klima', REMZI[1], 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.'],
   }),
   'prenses-esila': prenses,
-  'prenses-bugce': prenses,
+  // Greek islands supplement: owner, 2026-12-25 (Prenses Bugce only).
+  'prenses-bugce': {
+    en: { ...prenses.en, greek: 'For Greek islands cruises in May, June, September and October, a mandatory supplement of €3,000 is added to the charter rate. It applies only to Greek islands cruises.' },
+    tr: { ...prenses.tr, greek: 'Mayıs, Haziran, Eylül ve Ekim aylarındaki Yunan adaları turlarında kira fiyatının üzerine €3.000 fark ücreti ödenmesi zorunludur. Bu ücret yalnızca Yunan adaları turlarında geçerlidir.' },
+  },
   'kaptan-mehmet-bugra': sheetGulet({
     en: 'A week costs €25,200 in May and October, €35,000 in June and September and €49,000 in July and August, for the whole yacht. Cruising fuel and Turkish harbor fees (except Göcek) are included; food, drinks and VAT are extra.',
     tr: 'Yatın tamamı için haftalık fiyat Mayıs ve Ekim’de €25.200, Haziran ve Eylül’de €35.000, Temmuz ve Ağustos’ta €49.000’dir. Seyir yakıtı ve Türkiye’deki liman ücretleri (Göcek hariç) dahildir; yiyecek, içecek ve KDV ayrıdır.',

@@ -37,6 +37,7 @@ const typeLabel = t.type[y.type];
 const kind = tr ? typeLabel.toLowerCase() : ({ 'Sailing Yacht': 'luxury sailing yacht', 'Motor Yacht': 'motor yacht', 'Motor Sailer': 'motor sailer', 'Luxury Gulet': 'luxury gulet', Gulet: 'gulet', Trawler: 'trawler yacht' } as Record<string, string>)[y.type];
 const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 const terms = termsOf(y);
+const greek = customTerms[y.slug]?.[tr ? 'tr' : 'en'].greek;
 
 // SEO (same as the standard yacht page, so the trial changes nothing for search)
 const title = own?.title ?? (tr ? `${y.name}: ${y.length} m ${typeLabel} Kiralama${port ? `, ${port}` : ''}` : `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`);
@@ -164,6 +165,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
           <span class="sp-pv">{y.price ? <>{eur(y.price.eur)}<small> / {tr ? (y.price.per === 'week' ? 'hafta' : 'gün') : y.price.per}</small></> : (tr ? 'Fiyat için sorunuz' : 'Price on request')}</span>
           <a href="#rates">{tr ? 'Sezon fiyatları' : 'Seasonal rates'} →</a>
         </div>
+        {greek && <p class="sp-greek"><b>{tr ? 'Yunan adaları turları' : 'Greek islands cruises'}</b>{greek}</p>}
         <dl class="sp-tiles4">
           <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length}<small> m</small></dd><span>{ft(y.length)} ft</span></div>
           {y.guests && <div><dt>{tr ? 'Misafir' : 'Guests'}</dt><dd>{y.guests}</dd><span>{tr ? 'gece konaklama' : 'overnight'}</span></div>}
@@ -398,6 +400,8 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
 .sp-pl { width: 100%; font: 500 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
 .sp-pv { font: 300 clamp(30px, 3vw, 40px)/1.1 var(--h); color: var(--navy); }
 .sp-pv small { font-size: 15px; color: var(--mute); }
+.sp-greek { margin: 16px 0; padding: 14px 18px; background: #fff; border: 1px solid var(--gl); border-left-width: 4px; font-size: 15px; line-height: 1.55; color: var(--navy); }
+.sp-greek b { display: block; margin-bottom: 4px; }
 .sp-price a { margin-left: auto; font-size: 13px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gl); }
 .sp dl { margin: 0; }
 .sp-tiles4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(11,43,60,.12); border: 1px solid rgba(11,43,60,.12); margin-top: 22px; }
