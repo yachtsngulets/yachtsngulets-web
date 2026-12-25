@@ -17,6 +17,7 @@ export function getStaticPaths() {
 const { h, t, d, lede, types } = Astro.props;
 const cat = Astro.params.cat;
 const list = cat === 'luxury-yachts' ? luxuryYachts : cat === 'gulets' ? yachts.filter(inGuletCategory) : yachts.filter((y) => types.includes(y.type) && !(cat === 'motor-yachts' && notMotorPage.includes(y.slug)));
+const extra = cat === 'gulets' ? yachts.filter((y) => ['Luxury Gulet', 'Gulet', 'Motor Sailer'].includes(y.type) && !list.includes(y)) : [];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
@@ -39,7 +40,7 @@ const schema = [
       </div>
     </div>
   </section>
-  <section class="fl-b"><div class="wrap"><Fleet list={list} /></div></section>
+  <section class="fl-b"><div class="wrap"><Fleet list={list} extra={extra} /></div></section>
   <ExploreLinks kind="category" cat={Astro.params.cat} self={`/boat-category/${Astro.params.cat}/`} />
   <LongTail topic={({ 'luxury-yachts': 'fleet', gulets: 'gulets', 'motor-yachts': 'motor' } as const)[Astro.params.cat as 'gulets']} />
   <YachtFinder tone="sand" />
