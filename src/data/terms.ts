@@ -74,8 +74,8 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   'prenses-esila': prenses,
   // Greek islands supplement: owner, 2026-12-25 (Prenses Bugce only).
   'prenses-bugce': {
-    en: { ...prenses.en, greek: 'For Greek islands cruises in May, June, September and October, a mandatory supplement of €3,000 is added to the charter rate. It applies only to Greek islands cruises.' },
-    tr: { ...prenses.tr, greek: 'Mayıs, Haziran, Eylül ve Ekim aylarındaki Yunan adaları turlarında kira fiyatının üzerine €3.000 fark ücreti ödenmesi zorunludur. Bu ücret yalnızca Yunan adaları turlarında geçerlidir.' },
+    en: { ...prenses.en, greek: 'For Greek islands cruises in May, June, September and October, a mandatory supplement of €3,000 per week is added to the charter rate. It applies only to Greek islands cruises.' },
+    tr: { ...prenses.tr, greek: 'Mayıs, Haziran, Eylül ve Ekim aylarındaki Yunan adaları turlarında kira fiyatının üzerine hafta başına €3.000 fark ücreti ödenmesi zorunludur. Bu ücret yalnızca Yunan adaları turlarında geçerlidir.' },
   },
   'kaptan-mehmet-bugra': sheetGulet({
     en: 'A week costs €25,200 in May and October, €35,000 in June and September and €49,000 in July and August, for the whole yacht. Cruising fuel and Turkish harbor fees (except Göcek) are included; food, drinks and VAT are extra.',
