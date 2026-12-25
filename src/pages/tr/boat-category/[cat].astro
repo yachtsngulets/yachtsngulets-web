@@ -16,6 +16,7 @@ export function getStaticPaths() {
 const { h, t, d, lede, types } = Astro.props;
 const cat = Astro.params.cat;
 const list = cat === 'luks-yatlar' ? luxuryYachts : cat === 'guletler' ? yachts.filter(inGuletCategory) : yachts.filter((y) => types.includes(y.type) && !(cat === 'motor-yatlar' && notMotorPage.includes(y.slug)));
+const extra = cat === 'guletler' ? yachts.filter((y) => ['Luxury Gulet', 'Gulet', 'Motor Sailer'].includes(y.type) && !list.includes(y)) : [];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: site.url + '/tr/' },
@@ -38,7 +39,7 @@ const schema = [
       </div>
     </div>
   </section>
-  <section class="fl-b"><div class="wrap"><Fleet list={list} lang="tr" /></div></section>
+  <section class="fl-b"><div class="wrap"><Fleet list={list} extra={extra} lang="tr" /></div></section>
   <YachtFinder lang="tr" tone="sand" />
   <CtaBand lang="tr" img="turkey" />
 </Base>

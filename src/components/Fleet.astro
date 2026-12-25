@@ -2,8 +2,9 @@
 import YachtCard from './YachtCard.astro';
 import type { Yacht } from '../data/yachts';
 import { ui, L, type Lang } from '../i18n';
-interface Props { list: Yacht[]; filters?: boolean; lang?: Lang }
-const { list, filters = true, lang = 'en' } = Astro.props;
+// extra: yachts left out of this page's default list but shown once a filter is active, so a search covers every matching yacht.
+interface Props { list: Yacht[]; extra?: Yacht[]; filters?: boolean; lang?: Lang }
+const { list, extra = [], filters = true, lang = 'en' } = Astro.props;
 const t = ui[lang];
 const types = ['Luxury Gulet', 'Gulet', 'Sailing Yacht', 'Motor Sailer', 'Motor Yacht', 'Trawler'];
 ---
@@ -21,10 +22,10 @@ const types = ['Luxury Gulet', 'Gulet', 'Sailing Yacht', 'Motor Sailer', 'Motor 
     <label>{t.fStyle}
       <select name="type"><option value="">{t.fAll}</option>{types.map((x) => <option value={x}>{t.type[x]}</option>)}</select>
     </label>
-    <p class="small mute" role="status" id="flt-n" data-total={list.length}>{t.yachts(list.length)} <button type="reset" id="flt-x" hidden>{lang === 'tr' ? 'Filtreleri temizle' : 'Clear filters'}</button></p>
+    <p class="small mute" role="status" id="flt-n">{t.yachts(list.length)} <button type="reset" id="flt-x" hidden>{lang === 'tr' ? 'Filtreleri temizle' : 'Clear filters'}</button></p>
   </form>
 )}
-<div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} lang={lang} />)}</div>
+<div class="grid g3" id="fleet">{list.map((y) => <YachtCard y={y} lang={lang} />)}{filters && extra.map((y) => <YachtCard y={y} lang={lang} extra />)}</div>
 <p class="small mute none" id="flt-none" hidden>{t.none} <a href={L(lang, '/request-a-quote/')}>{t.cta}</a>.</p>
 <script>
   const f = document.getElementById('flt') as HTMLFormElement | null;
@@ -40,20 +41,22 @@ const types = ['Luxury Gulet', 'Gulet', 'Sailing Yacht', 'Motor Sailer', 'Motor 
       const t = (f.elements.namedItem('type') as HTMLSelectElement).value;
       const p = (f.elements.namedItem('port') as HTMLSelectElement).value.split(',').filter(Boolean);
       let n = 0;
-      // Best fit first: 2 guests share a cabin, so the ideal is ceil(g/2) cabins; smallest suitable boats lead.
+      // Best fit first: 2 guests share a cabin, so the ideal is ceil(g/2) cabins. Boats nearest that cabin count lead
+      // (one cabin fewer, if the boat still takes the group, ranks just after the exact match).
       const want = Math.ceil(g / 2);
-      const fit = (c: HTMLElement) => { const k = parseInt(c.dataset.cabins || '', 10) || 0; return k >= want ? k - want : 100 + want - k; };
+      const fit = (c: HTMLElement) => { const k = parseInt(c.dataset.cabins || '', 10) || 0; return k ? (k >= want ? 2 * (k - want) : 2 * (want - k) + 1) : 999; };
       cards.slice().sort((a, b) => (g ? fit(a) - fit(b) : 0) || Number(a.dataset.i) - Number(b.dataset.i)).forEach((c) => grid.appendChild(c));
       cards.forEach((c) => {
-        const ok = (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t) && (!p.length || p.includes(c.dataset.port || ''));
+        const ok = (!c.hasAttribute('data-extra') || !!(d || g || t || p.length)) && (!d || c.dataset.dest === d) && (!g || Number(c.dataset.guests) >= g) && (!t || c.dataset.type === t || (t === 'Gulet' && c.dataset.type === 'Luxury Gulet')) && (!p.length || p.includes(c.dataset.port || ''));
         c.hidden = !ok; if (ok) n++;
       });
       const out = document.getElementById('flt-n')!;
-      const tot = Number(out.dataset.total);
+      // with a filter on, compare against every yacht searched (default list + extras)
+      const all = cards.length;
       const tr = f.dataset.lang === 'tr';
       const x = document.getElementById('flt-x')!;
-      out.firstChild!.textContent = (n < tot ? (tr ? `${tot} yattan ${n} tanesi` : `${n} of ${tot} yachts`) : (tr ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`)) + ' ';
-      x.hidden = n === tot;
+      out.firstChild!.textContent = (d || g || t || p.length ? (tr ? `${all} yattan ${n} tanesi` : `${n} of ${all} yachts`) : (tr ? `${n} yat` : `${n} ${n === 1 ? 'yacht' : 'yachts'}`)) + ' ';
+      x.hidden = !(d || g || t || p.length);
       document.getElementById('flt-none')!.hidden = n > 0;
       const u = new URL(location.href);
       for (const k of ['dest', 'port', 'guests', 'type']) { const v = (f.elements.namedItem(k) as HTMLSelectElement).value; v ? u.searchParams.set(k, v) : u.searchParams.delete(k); }
