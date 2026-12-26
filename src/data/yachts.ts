@@ -128,6 +128,11 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   // Mirya fleet sheet 2027 (owner, 2026-12-23). Prenses Esila and Bugce keep their day price; the table shows the sheet's weekly rates.
   'kaptan-mehmet-bugra': { seasons: [25200, 35000, 49000] },
   'prenses-esila': { weekRates: [17500, 21000, 28000, 30100] }, 'prenses-bugce': { weekRates: [17500, 21000, 28000, 30100] },
+  // Belleza Del Mar: operator's technical sheet + 2027 price chart, guletpoint.com/chart (owner, 2026-12-26).
+  'belleza-del-mar': { length: 24, built: '2026', price: { eur: 14000, per: 'week' }, seasons: [14000, 17500, 21000],
+    toys: ['Canoe', 'Paddleboard', 'Inflatable water toys', 'Snorkeling & fishing gear', 'Board and card games', 'Water skis, wakeboard and ringo at extra cost'],
+    amenities: ['Air conditioning up to 8 hours a day', 'Shaded aft deck with a dining table for the whole group', 'Bow seating area', 'Wi-Fi', 'Bluetooth music system', 'Satellite smart TV', 'Watermaker', 'Solar panels', 'Coffee machines and ice maker', 'Hair dryer', 'Laundry and iron', '450 HP engine'],
+    tagline: 'A varnished wooden gulet from Marmaris with six cabins, two of them masters, and one long table on the aft deck where all twelve of you fit.' },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));

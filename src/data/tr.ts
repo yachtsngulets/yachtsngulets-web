@@ -17,6 +17,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   ...sandaTr,
   ...mioTr,
   ...remziTr,
+  'belleza-del-mar': { tagline: 'Marmaris çıkışlı, vernikli ahşap bir gulet: ikisi master altı kabin ve on iki kişinin birlikte oturabildiği uzun bir kıç güverte masası.', cabinPlan: '2 master, 3 çift kişilik, 1 twin kabin' },
   ...ubiTr,
   ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
@@ -181,3 +182,4 @@ Object.assign(termTr, {
 Object.assign(termTr, { 'Freshly refitted for 2026': '2026 için yenilendi', 'Scania 370 HP engine': 'Scania 370 HP motor', 'Cruises at 8 knots': '8 knot seyir hızı', 'Greek-flagged, based in Rhodes': 'Yunan bayraklı, Rodos’ta konuşlu' });
 Object.assign(termTr, { 'Zodiac tender': 'Zodiac bot', 'Refitted in 2025': '2025’te yenilendi', 'Shaded aft deck with bar and dining table': 'Bar ve yemek masalı gölgeli kıç güverte', 'Foredeck sun mattresses': 'Baş güvertede güneşlenme minderleri', 'TV with Netflix': 'Netflix’li TV', 'Hi-fi sound system': 'Hi-fi ses sistemi', 'Baby cot on request': 'İstek üzerine bebek yatağı', '350 HP engine': '350 HP motor' });
 Object.assign(termTr, { 'Air conditioning in every cabin (6 to 8 hours a day)': 'Tüm kabinlerde klima (günde 6-8 saat)', 'Bow seating area': 'Baş güvertede oturma köşesi', 'Sun mattresses under a folding awning': 'Katlanır tente altında güneşlenme minderleri', 'Coffee bar in the saloon': 'Salonda kahve barı', 'Solar panels': 'Güneş panelleri' });
+Object.assign(termTr, { 'Inflatable water toys': 'Şişme su oyuncakları', 'Board and card games': 'Kutu ve kart oyunları', 'Water skis, wakeboard and ringo at extra cost': 'Ek ücretle su kayağı, wakeboard ve ringo', 'Air conditioning up to 8 hours a day': 'Günde 8 saate kadar klima', 'Shaded aft deck with a dining table for the whole group': 'Tüm grubun sığdığı yemek masalı gölgeli kıç güverte', 'Bluetooth music system': 'Bluetooth müzik sistemi', 'Satellite smart TV': 'Uydu yayınlı akıllı TV', 'Coffee machines and ice maker': 'Kahve makineleri ve buz makinesi', 'Hair dryer': 'Saç kurutma makinesi', 'Laundry and iron': 'Çamaşır makinesi ve ütü', '450 HP engine': '450 HP motor' });

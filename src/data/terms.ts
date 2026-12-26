@@ -71,6 +71,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
     en: ['four', 'Air conditioning, six to eight hours a day', REMZI[0], 'Your written offer lists every item before you book.'],
     tr: ['4', 'Günde altı ila sekiz saat klima', REMZI[1], 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.'],
   }),
+  // Operator's 2027 terms sheet (Gulet Point), linked from the price chart the owner sent (2026-12-26). The meal plan is required; no meal prices.
+  'belleza-del-mar': {
+    en: {
+      inc: ['The whole yacht and her crew of four', 'Fuel for a regular week of about 100 to 110 nautical miles in Turkish waters', 'Transit log for Turkish waters', 'Harbor fees at the start and end ports and one more port on the Turkish coast, private marinas excepted', 'Air conditioning up to 8 hours a day', 'Bed linen, bath and sunbathing towels, changed mid-week', 'Still water, tea and coffee', 'Wi-Fi', 'Canoe, paddleboard, snorkeling and fishing gear', 'Yacht insurance'],
+      exc: ['Meals: a meal plan is required and billed separately', 'Soft drinks (included in some meal plans) and alcohol; you may bring your own at no charge', 'VAT', 'Water skis, wakeboard and ringo, with their fuel', 'Private marina, buoy and mooring fees, national park charges', 'Greek islands: port fees, taxes, extra fuel, transit log and agency services', 'Transfers and excursions', 'Travel and cancellation insurance', 'Crew gratuity, customarily 10 to 15 percent'],
+      cost: 'A week costs €14,000 in May and October, €17,500 in June and September and €21,000 in July and August, for the whole yacht. Fuel for a regular week in Turkish waters is included. A meal plan is required and billed separately, and VAT is added.',
+      note: 'Charters usually run Saturday to Saturday. Boarding is from 5 pm, and you leave by 10 am after breakfast on the last day.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 4 kişilik mürettebatı', 'Türk karasularında yaklaşık 100-110 deniz millik normal bir haftanın yakıtı', 'Türk karasuları için transit log', 'Başlangıç ve bitiş limanları ile Türkiye kıyısında bir limanın daha ücreti (özel marinalar hariç)', 'Günde 8 saate kadar klima', 'Nevresim, banyo ve güneşlenme havluları; hafta ortasında değişir', 'Su, çay ve kahve', 'Wi-Fi', 'Kano, SUP, şnorkel ve balık tutma ekipmanı', 'Yat sigortası'],
+      exc: ['Yemekler: yemek paketi zorunludur ve ayrıca faturalanır', 'Meşrubat (bazı yemek paketlerine dahildir) ve alkollü içecekler; kendi içeceğinizi ücretsiz getirebilirsiniz', 'KDV', 'Su kayağı, wakeboard ve ringo ile bunların yakıtı', 'Özel marina, şamandıra ve bağlama ücretleri, milli park ücretleri', 'Yunan adaları: liman ücretleri, vergiler, ek yakıt, transit log ve acente hizmetleri', 'Transferler ve turlar', 'Seyahat ve iptal sigortası', 'Mürettebat bahşişi (genellikle %10–15)'],
+      cost: 'Teknenin tamamı haftalık Mayıs ve Ekim’de €14.000, Haziran ve Eylül’de €17.500, Temmuz ve Ağustos’ta €21.000’dir. Türk karasularında normal bir haftanın yakıtı dahildir. Yemek paketi zorunludur ve ayrıca faturalanır; KDV eklenir.',
+      note: 'Kiralamalar genellikle cumartesiden cumartesiye yapılır. Biniş 17:00’den itibaren, iniş son gün kahvaltıdan sonra en geç 10:00’dadır.',
+    },
+  },
   'prenses-esila': prenses,
   // Greek islands supplement: owner, 2026-12-25 (Prenses Bugce only).
   'prenses-bugce': {
