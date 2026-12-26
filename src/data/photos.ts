@@ -24,10 +24,8 @@ export const photos: Record<string, string[]> = {
   ...mioPhotos,
   ...remziPhotos,
   ...ubiPhotos,
-  // Best first. The aft-deck and cabin photos come from the operator's Drive album (owner, 2026-12-26): the copies on
-  // miryaguletcharter.com have gray bars above and below.
-  'belleza-del-mar': [11, 2, '1y1vB3QNpRPjczavz3BsfXQ_lFhBNjuGP', 1, '1TA2V_niCOt2U3n2e_BDkwyQQipWFbjZY', '1Sqx5ZFGT7P7mlDjdn0WyNzRvpJ2FDT8f', '1KMGOE1Unkqdgm5MPMg1hPDpyi7ES3wrO', '1bi7qK9CTzDfQU-aTwgQ6WkUpgdXVN1Hw', 9, 10, 3]
-    .map((i) => (typeof i === 'number' ? `${M}2026/11/belleza-del-mar-gulet-${i}.jpg` : `https://lh3.googleusercontent.com/d/${i}=w2000`)),
+  // Best first: aerial at anchor, stern, aft-deck table, mooring, then cabins and bathrooms.
+  'belleza-del-mar': [11, 2, 4, 1, 5, 6, 7, 8, 9, 10, 3].map((i) => `${M}2026/11/belleza-del-mar-gulet-${i}.jpg`),
   maia: ['2025/12/MAIA_01_special-drone_.jpg', '2025/12/MAIA_02_exterior_.jpg', '2025/12/MAIA_41_lifestyle_.jpg'].map((p) => M + p),
   omnia: ['2025/12/OMNIA_34.jpg', '2025/12/OMNIA_01.jpg', '2025/12/OMNIA_32.jpg'].map((p) => M + p),
   acapella: ['2025/12/01_Acapella_air.jpg', '2025/12/02_Acapella_air.jpg', '2025/12/38_Acapella_ext.jpg'].map((p) => M + p),
