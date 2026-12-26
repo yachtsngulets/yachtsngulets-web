@@ -86,6 +86,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Kiralamalar genellikle cumartesiden cumartesiye yapılır. Biniş 17:00’den itibaren, iniş son gün kahvaltıdan sonra en geç 10:00’dadır.',
     },
   },
+  // Golden Yachting's page for Maske 5 (owner, 2026-12-26). No meal prices.
+  'maske-5': {
+    en: {
+      inc: ['The whole yacht and her crew of four', 'Fuel for cruising', 'Harbor fees and check-out formalities at the port of departure', 'Transit log and ship’s agency costs for Turkish waters', 'Mooring fees in Turkey', 'Air conditioning with no daily limit', 'Bed linen and bath towels', 'Use of the equipment on board', 'Fresh water', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Tender fuel for water sports', 'Greek islands: exit and entry costs, transit log, and all port taxes and mooring fees abroad', 'Airport transfers', 'Entrance fees and optional shore excursions', 'Personal travel insurance', 'Crew gratuity'],
+      cost: 'The whole yacht costs €1,950 a day in May and October, €2,650 in June and September and €2,900 in July and August, or €13,650 to €20,300 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'In high season charters run Saturday to Saturday. In May and October you can choose your own length.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 4 kişilik mürettebatı', 'Seyir yakıtı', 'Başlangıç limanı masrafları ve çıkış işlemleri', 'Türk karasuları için transit log ve acente masrafları', 'Türkiye’de palamar ücretleri', 'Saat sınırı olmadan klima', 'Nevresim ve banyo havluları', 'Teknedeki ekipmanın kullanımı', 'Kullanma suyu', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Su sporları için bot yakıtı', 'Yunan adaları: çıkış ve giriş masrafları, transit log, yurt dışındaki tüm liman vergileri ve palamar ücretleri', 'Havalimanı transferleri', 'Ören yeri girişleri ve isteğe bağlı kara turları', 'Kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.950, Haziran ve Eylül’de €2.650, Temmuz ve Ağustos’ta €2.900’dür; haftalık €13.650 ile €20.300 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yüksek sezonda kiralamalar cumartesiden cumartesiye yapılır. Mayıs ve Ekim’de süreyi siz belirlersiniz.',
+    },
+  },
   'prenses-esila': prenses,
   // Greek islands supplement: owner, 2026-12-25 (Prenses Bugce only).
   'prenses-bugce': {

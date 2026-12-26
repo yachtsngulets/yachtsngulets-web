@@ -133,6 +133,11 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
     toys: ['Canoe', 'Paddleboard', 'Inflatable water toys', 'Snorkeling & fishing gear', 'Board and card games', 'Water skis, wakeboard and ringo at extra cost'],
     amenities: ['Air conditioning up to 8 hours a day', 'Shaded aft deck with a dining table for the whole group', 'Bow seating area', 'Wi-Fi', 'Bluetooth music system', 'Satellite smart TV', 'Watermaker', 'Solar panels', 'Coffee machines and ice maker', 'Hair dryer', 'Laundry and iron', '450 HP engine'],
     tagline: 'A varnished wooden gulet from Marmaris with six cabins, two of them masters, and one long table on the aft deck where all twelve of you fit.' },
+  // Maske 5: specs, day rates and port from goldenyachting.com/tr/tekneler/gulet-maske-8 (owner, 2026-12-26). Build year and crew from miryaguletcharter.com.
+  'maske-5': { price: { eur: 1950, per: 'day' }, seasons: [1950, 2650, 2900], port: 'Fethiye', cabinPlan: '1 master, 4 double and 1 bunk cabin, all en-suite',
+    toys: ['Tender (75 HP)', 'Water skis', 'Ringo', 'Canoe', 'Paddleboard', 'Snorkeling & fishing gear', 'Board and card games'],
+    amenities: ['Air conditioning with no daily limit', 'TV in every cabin', 'Flybridge with loungers and sofas', 'Teak decks', 'Shaded aft deck with a dining table for the whole group', 'Foredeck sun mattresses', 'Swim platform', 'Internet in Turkish waters', 'Wine cooler', 'Coffee machine and ice maker', 'Hair dryer', 'Twin 280 HP Iveco engines'],
+    tagline: 'A crisp white 2021 gulet from Fethiye with a big flybridge, six en-suite cabins and air conditioning you can leave on all night.' },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
