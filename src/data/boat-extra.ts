@@ -218,7 +218,7 @@ export const boatExtra: Record<string, BoatExtra> = {
   'maske-5': {
     en: {
       title: 'Maske 5: 6-Cabin Gulet for 12 from Fethiye',
-      desc: 'Charter Maske 5, a 26 m gulet in Fethiye built in 2021: 6 en-suite cabins for 12 guests, a flybridge and a crew of 4. 2027 rates from €14,000 a week. See photos.',
+      desc: 'Charter Maske 5, a 26 m gulet in Fethiye built in 2021: 6 en-suite cabins for 12 guests, a flybridge and a crew of 4. 2027 rates from €2,000 a day. See photos.',
       sub: '6-cabin gulet with a flybridge for 12 guests, Fethiye',
       story: [
         'If you picture a gulet as all dark varnish and brass, Maske 5 will surprise you. She was built in 2021 with a white hull, one tall mast and a saloon with windows on three sides, so inside she feels closer to a beach house than an old wooden boat.',
@@ -227,13 +227,13 @@ export const boatExtra: Record<string, BoatExtra> = {
       ],
       secs: [
         ['Six cabins, including one the kids will fight over', 'There is one master cabin, four doubles and a cabin with bunk beds. All six have their own bathroom with a shower, a TV and air conditioning, and there is no daily limit on the air conditioning.\n\n- **Two families:** parents and grandparents take the master and the doubles, two of the children get the bunks.\n- **Five couples:** a double bed for every couple, with the bunk cabin free for two more guests or for luggage.\n- **Six couples:** one couple would be in bunks, so a gulet with six double beds is a better fit. Our [cabin guide for couples traveling together](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) shows what to look for.'],
-        ['What a week on Maske 5 costs in 2027', 'The rate is for the whole yacht and her crew: €14,000 a week in May and October, €22,750 in June and September and €24,500 in July and August. Split twelve ways, that is roughly €1,170 to €2,040 each.\n\nCruising fuel is included. Food, drinks and VAT are extra: give the crew a shopping list, stock the boat yourself, or ask us for a menu plan. To compare, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
+        ['What a week on Maske 5 costs in 2027', 'The rate is for the whole yacht and her crew: €2,000 a day in May and October, €2,750 in June and September and €3,500 in July and August. For seven days that is €14,000, €19,250 or €24,500. Split twelve ways, a week works out at roughly €1,170 to €2,040 each.\n\nCruising fuel is included. Food, drinks and VAT are extra: give the crew a shopping list, stock the boat yourself, or ask us for a menu plan. To compare, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
         ['Days on deck and in the water', 'There are three places to stretch out: sun mattresses on the foredeck, loungers on the flybridge and the sofa on the aft deck. A 75 HP tender pulls the water skis and the ringo, and you also have a canoe, a paddleboard and snorkeling and fishing gear. For the evenings there are backgammon, cards and okey, the Turkish tile game your crew will happily teach you.'],
         ['Where to sail from Fethiye', 'Fethiye sits on one of the calmest stretches of the coast. For short passages and a new bay every few hours, take the [week around the Göcek islands](/7-nights-8-days-fethiye-to-gocek-islands-itinerary/). To see more of the Lycian coast, sail east to [Kaş and the sunken city of Kekova](/routes/fethiye-kas-kekova/).\n\nFor bays, weather and airport transfers, see our [guide to a blue cruise from Göcek and Fethiye](/blue-cruise-gocek/).'],
       ],
       faq: [
         ['How many guests can Maske 5 take?', 'Up to twelve guests in six en-suite cabins: one master, four doubles and one cabin with bunk beds.'],
-        ['How much does it cost to charter Maske 5?', 'In 2027 the whole yacht costs €14,000 a week in May and October, €22,750 in June and September and €24,500 in July and August. Cruising fuel is included; food, drinks and VAT are extra.'],
+        ['How much does it cost to charter Maske 5?', 'In 2027 the whole yacht costs €2,000 a day in May and October, €2,750 in June and September and €3,500 in July and August, or €14,000 to €24,500 a week. Cruising fuel is included; food, drinks and VAT are extra.'],
         ['Where does Maske 5 start from?', 'Fethiye is her home port. Dalaman is the nearest airport, about 50 minutes away by car. Göcek is close by, so ask us if you would rather board there.'],
         ['Can the air conditioning stay on all night?', 'Yes. There is no daily limit on the air conditioning on Maske 5, which is not the case on every gulet.'],
         ['Can we sail to the Greek islands?', 'A Turkish-flagged yacht needs both Turkish and Greek survey approvals to land on the Greek islands. Tell us early and we will confirm it for your dates before you book. Exit and entry costs, the transit log and Greek port fees are paid on top.'],
@@ -244,7 +244,7 @@ export const boatExtra: Record<string, BoatExtra> = {
     },
     tr: {
       title: 'Maske 5: Fethiye’den 6 Kabinli, 12 Kişilik Gulet',
-      desc: 'Fethiye çıkışlı, 2021 yapımı 26 metrelik Maske 5 guleti: banyolu 6 kabin, 12 misafir, flybridge ve 4 kişilik mürettebat. 2027 fiyatları haftalık €14.000’den başlar.',
+      desc: 'Fethiye çıkışlı, 2021 yapımı 26 metrelik Maske 5 guleti: banyolu 6 kabin, 12 misafir, flybridge ve 4 kişilik mürettebat. 2027 fiyatları günlük €2.000’den başlar.',
       sub: 'Fethiye’de 12 kişilik, 6 kabinli, flybridge’li gulet',
       story: [
         'Gulet deyince aklınıza koyu vernik ve pirinç geliyorsa Maske 5 sizi şaşırtacak. 2021 yapımı bu teknenin beyaz bir gövdesi, tek yüksek direği ve üç yanı pencereli bir salonu var; içi eski bir ahşap tekneden çok ferah bir yazlığı andırıyor.',
@@ -253,13 +253,13 @@ export const boatExtra: Record<string, BoatExtra> = {
       ],
       secs: [
         ['Altı kabin; biri tam çocuklara göre', 'Teknede bir master, dört çift kişilik ve bir ranzalı kabin var. Altısının da duşlu banyosu, televizyonu ve kliması bulunuyor; klimada günlük saat sınırı yok.\n\n- **İki aile:** ebeveynler ve büyükler master ile çift kişilik kabinlerde, çocuklardan ikisi ranzada.\n- **Beş çift:** her çifte çift kişilik yatak; ranzalı kabin iki misafire daha veya bavullara kalır.\n- **Altı çift:** çiftlerden biri ranzada kalır. Bu durumda altı kabini de çift kişilik bir gulet daha uygun olur; yazın, önerelim.'],
-        ['Maske 5 ile 2027’de bir hafta ne kadar?', 'Fiyat, mürettebatıyla birlikte teknenin tamamı içindir: haftalık Mayıs ve Ekim’de €14.000, Haziran ve Eylül’de €22.750, Temmuz ve Ağustos’ta €24.500. On iki kişiye bölündüğünde kişi başı yaklaşık €1.170 ile €2.040 arasındadır.\n\nSeyir yakıtı dahildir. Yiyecek, içecek ve KDV ayrıdır: mürettebata alışveriş listesi verebilir, kumanyayı kendiniz getirebilir veya bizden menü isteyebilirsiniz.'],
+        ['Maske 5 ile 2027’de bir hafta ne kadar?', 'Fiyat, mürettebatıyla birlikte teknenin tamamı içindir: günlük Mayıs ve Ekim’de €2.000, Haziran ve Eylül’de €2.750, Temmuz ve Ağustos’ta €3.500. Yedi gün için €14.000, €19.250 veya €24.500 eder. On iki kişiye bölündüğünde hafta kişi başı yaklaşık €1.170 ile €2.040 arasındadır.\n\nSeyir yakıtı dahildir. Yiyecek, içecek ve KDV ayrıdır: mürettebata alışveriş listesi verebilir, kumanyayı kendiniz getirebilir veya bizden menü isteyebilirsiniz.'],
         ['Güvertede ve suda', 'Uzanmak için üç yer var: baş güvertedeki minderler, flybridge’deki şezlonglar ve kıç güvertedeki koltuk. 75 HP bot su kayağını ve ringoyu çekiyor; ayrıca kano, SUP, şnorkel ve balık tutma ekipmanı bulunuyor. Akşamlar için tavla, okey ve oyun kağıtları hazır.'],
         ['Fethiye’den nereye gidilir?', 'Fethiye, kıyının en sakin sularından birinde. Kısa seyirler ve birkaç saatte bir yeni bir koy için [Göcek adaları haftası](/tr/rotalar/fethiye-gocek-islands/) idealdir. Likya kıyısını daha çok görmek isterseniz doğuya, [Kaş ve Kekova’ya](/tr/rotalar/fethiye-kas-kekova/) gidin.\n\nKoylar, hava ve ulaşım için [Göcek ve Fethiye mavi yolculuk rehberimize](/tr/gocek-fethiye-mavi-yolculuk/) bakın.'],
       ],
       faq: [
         ['Maske 5 kaç misafir alır?', 'Hepsi banyolu altı kabinde on iki misafire kadar: bir master, dört çift kişilik ve bir ranzalı kabin.'],
-        ['Maske 5 kiralama fiyatı ne kadar?', '2027’de teknenin tamamı haftalık Mayıs ve Ekim’de €14.000, Haziran ve Eylül’de €22.750, Temmuz ve Ağustos’ta €24.500’dür. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.'],
+        ['Maske 5 kiralama fiyatı ne kadar?', '2027’de teknenin tamamı günlük Mayıs ve Ekim’de €2.000, Haziran ve Eylül’de €2.750, Temmuz ve Ağustos’ta €3.500’dür; haftalık €14.000 ile €24.500 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.'],
         ['Maske 5 nereden kalkar?', 'Ana limanı Fethiye’dir. En yakın havalimanı Dalaman, araçla yaklaşık 50 dakika sürer. Göcek çok yakındır; oradan binmek isterseniz sorun.'],
         ['Klima gece boyunca açık kalabilir mi?', 'Evet. Maske 5’te klima için günlük saat sınırı yoktur; her gulette böyle değildir.'],
         ['Yunan adalarına gidebilir miyiz?', 'Türk bayraklı bir teknenin Yunan adalarına gidebilmesi için hem Türk hem Yunan sörvey onayı gerekir. Baştan söyleyin, rezervasyondan önce tarihleriniz için teyit edelim. Çıkış ve giriş masrafları, transit log ve Yunan liman ücretleri ayrıca ödenir.'],
