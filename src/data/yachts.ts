@@ -141,10 +141,10 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
     amenities: ['Air conditioning with no daily limit', 'TV in every cabin', 'Flybridge with loungers and sofas', 'Teak decks', 'Shaded aft deck with a dining table for the whole group', 'Foredeck sun mattresses', 'Swim platform', 'Internet in Turkish waters', 'Wine cooler', 'Coffee machine and ice maker', 'Hair dryer', 'Twin 280 HP Iveco engines'],
     tagline: 'A crisp white 2021 gulet from Fethiye with a big flybridge, six en-suite cabins and air conditioning you can leave on all night.' },
   // Mehmet Ayaz: day rates from eceyachting.com/mehmetayaz.yat; the Kekova fuel supplement is from the owner (2026-12-26).
-  'mehmet-ayaz': { price: { eur: 1500, per: 'day' }, april: 1500, seasons: [1900, 2000, 2500],
+  'mehmet-ayaz': { crew: 4, price: { eur: 1500, per: 'day' }, april: 1500, seasons: [1900, 2000, 2500],
     routeFee: {
-      en: { title: 'Kekova route: + €1,000', text: 'A mandatory extra fuel charge of €1,000 is added to the charter rate for cruises to Kekova.' },
-      tr: { title: 'Kekova rotası: + €1.000', text: 'Kekova rotasında kira fiyatına €1.000 ekstra yakıt ücreti eklenir. Bu ücret zorunludur.' },
+      en: { title: 'Kekova route: + €1,000', text: 'A mandatory extra fuel charge of €1,000 per trip is added to the charter rate for cruises to Kekova.' },
+      tr: { title: 'Kekova rotası: + €1.000', text: 'Kekova rotasında kira fiyatına tur başına €1.000 ekstra yakıt ücreti eklenir. Bu ücret zorunludur.' },
     } },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
