@@ -44,7 +44,6 @@ const g: Record<string, string> = {
 "kaya-guneri-2": "2026/11/kaya-guneri-2-gulet-{1-12}.jpg",
 "calm-down": "2026/11/trawler-calm-down-{1-12}.jpg",
 "grande-mare": "2024/05/Grande-Mare-Gulet-{1-12}.jpg",
-"maske-5": "2023/02/maske-5-gulet-photo-{1,2,3,4,6,7,8,9,10,12,13,14}.jpeg",
 "queen-lila": "2026/11/queen-lila-gulet-{1,3,5,7,9,11,13,15,17}.jpg",
 "kaptan-yilmaz-3": "2026/11/kaptan-yilmaz-3-gulet-{1-12}.jpg",
 "berrak-su": "2026/11/berrak-su-gulet-{1-12}.jpg",
