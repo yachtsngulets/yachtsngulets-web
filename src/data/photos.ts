@@ -24,10 +24,8 @@ export const photos: Record<string, string[]> = {
   ...mioPhotos,
   ...remziPhotos,
   ...ubiPhotos,
-  // Best first. The aft-deck and cabin photos come from the operator's Drive album (owner, 2026-12-26): the copies on
-  // miryaguletcharter.com have gray bars above and below.
-  'belleza-del-mar': [11, 2, '1y1vB3QNpRPjczavz3BsfXQ_lFhBNjuGP', 1, '1TA2V_niCOt2U3n2e_BDkwyQQipWFbjZY', '1Sqx5ZFGT7P7mlDjdn0WyNzRvpJ2FDT8f', '1KMGOE1Unkqdgm5MPMg1hPDpyi7ES3wrO', '1bi7qK9CTzDfQU-aTwgQ6WkUpgdXVN1Hw', 9, 10, 3]
-    .map((i) => (typeof i === 'number' ? `${M}2026/11/belleza-del-mar-gulet-${i}.jpg` : `https://lh3.googleusercontent.com/d/${i}=w2000`)),
+  // Best first: aerial at anchor, stern, aft-deck table, mooring, then cabins and bathrooms.
+  'belleza-del-mar': [11, 2, 4, 1, 5, 6, 7, 8, 9, 10, 3].map((i) => `${M}2026/11/belleza-del-mar-gulet-${i}.jpg`),
   // Best first: numbers = our own photos, names = photos on the Golden Yachting page the owner sent (2026-12-26), for the sails, dressed cabins and bunk cabin.
   'maske-5': [6, 'ee66cceae81a64b3cada432b5b9b0a15-jpg-D7U.jpg', 2, 8, 'c56720752f2badcc0b10a4053543e67b-jpg-do8.jpg', 'dac3b0f98947b96bee2c55f30039e0cc-jpg-O05.jpg', 13, 'daa897182d592db4161f4059949e0de0-jpg-xGw.jpg', '61784179d96b80d469bbf7155f27bea5-jpg-3fg.jpg', '2ac824a54b9d2e234a8036b7ad7b0cb9-jpeg-txg.jpeg', 14, 7]
     .map((i) => (typeof i === 'number' ? `${M}2023/02/maske-5-gulet-photo-${i}.jpeg` : `https://foto.goldenyachting.com/templates/goldenyachting/uploads/2023/04/04/goldenyachting_${i}`)),
