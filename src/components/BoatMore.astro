@@ -26,6 +26,8 @@ const terms = termsOf(y);
 const apa = terms === 'apa';
 const ct = customTerms[y.slug]?.[tr ? 'tr' : 'en'];
 const greek = ct?.greek ? ` ${ct.greek}` : '';
+const fee = y.routeFee?.[lang];
+const feeFaq = fee ? ` ${fee.text}` : '';
 const inc = ct?.inc ?? ({
   apa: tr ? ['Seçtiğiniz tarihler için yatın tamamı', 'Kaptan ve tam profesyonel mürettebat', 'Nevresim, havlu ve günlük kabin temizliği', 'Yatta listelenen su oyuncakları', 'Yat sigortası']
     : ['The whole yacht for your dates', 'Captain and a full professional crew', 'Bed linen, towels and daily housekeeping', 'The water toys listed for the yacht', 'Yacht insurance'],
@@ -54,6 +56,7 @@ const rates: [string, string, string][] = wr ? (tr
   : tr
   ? [['Düşük sezon', 'Mayıs, Ekim', rv(0)], ['Orta sezon', 'Haziran, Eylül', rv(1)], ['Yüksek sezon', 'Temmuz, Ağustos', rv(2)]]
   : [['Low season', 'May, October', rv(0)], ['Mid season', 'June, September', rv(1)], ['High season', 'July, August', rv(2)]];
+if (y.april) rates.unshift([tr ? 'Sezon başı' : 'Early season', tr ? 'Nisan' : 'April', `${eur(y.april)} / ${per}`]);
 
 const g = y.guests ?? 0;
 const best: string[] = [];
@@ -76,13 +79,13 @@ const specs = (tr
 
 const faq: [string, string][] = boatExtra[y.slug]?.[lang].faq ?? (tr ? [
   [`${y.name} kaç misafir alır?`, `${y.name}${y.guests ? `, ${y.cabins} kabinde ${y.guests} misafire kadar` : `, ${y.cabins} kabiniyle`} konaklama sunar${plan ? ` (${plan})` : ''}. Gündüz kullanımı için daha fazla misafir mümkün olabilir; danışmanınıza sorun.`],
-  [`${y.name} kiralamanın maliyeti nedir?`, ct ? ct.cost + greek : `${y.price ? `Fiyatlar ${eur(y.price.eur)}’den başlar (${per === 'hafta' ? 'haftalık' : 'günlük'}, yatın tamamı için, kişi başı değil). ` : 'Fiyat tarihlerinize göre verilir. '}${apa ? 'Bunun üzerine yiyecek, içecek, yakıt ve liman ücretleri için APA eklenir.' : terms === 'croatia' ? 'Yakıt, yiyecek, içecek ve marina ücretleri dahil tüm masraflar ayrıca ve her biri kendi ücretiyle faturalanır.' : 'Yiyecek, içecek ve KDV ayrıca fiyatlandırılır.'} Kesin rakam teklifinizde yazar.`],
+  [`${y.name} kiralamanın maliyeti nedir?`, ct ? ct.cost + greek : `${y.price ? `Fiyatlar ${eur(y.price.eur)}’den başlar (${per === 'hafta' ? 'haftalık' : 'günlük'}, yatın tamamı için, kişi başı değil). ` : 'Fiyat tarihlerinize göre verilir. '}${apa ? 'Bunun üzerine yiyecek, içecek, yakıt ve liman ücretleri için APA eklenir.' : terms === 'croatia' ? 'Yakıt, yiyecek, içecek ve marina ücretleri dahil tüm masraflar ayrıca ve her biri kendi ücretiyle faturalanır.' : 'Yiyecek, içecek ve KDV ayrıca fiyatlandırılır.'} Kesin rakam teklifinizde yazar.${feeFaq}`],
   [`${y.name} nereden kalkar?`, port ? `${y.name}, ${loc(port)} konuşludur. Tek yön rotalar ve farklı limanlardan biniş, ek bir transfer ücretiyle çoğu zaman mümkündür.` : 'Kalkış limanı tarihlerinize göre belirlenir.'],
   ...(y.region === 'turkey' ? [['Yunan adalarına gidebilir miyiz?', 'Evet. Bodrum, Marmaris ve Fethiye’den Onikiadalar kısa bir mesafededir. Pasaport, Yunan seyir vergisi ve transit log gerekir; tüm işlemleri biz ayarlarız.' + greek] as [string, string]] : []),
   ['Tek kabin kiralayabilir miyiz?', `Hayır. ${y.name} yalnızca bütün olarak, özel kiralanır; yat bütünüyle sizin grubunuza aittir.`],
 ] : [
   [`How many guests can ${y.name} take?`, `${y.name} sleeps ${y.guests ? `up to ${y.guests} guests in ${y.cabins} cabins` : `guests in ${y.cabins} cabins`}${plan ? ` (${plan})` : ''}. More guests may be possible for day use; ask your broker.`],
-  [`How much does it cost to charter ${y.name}?`, ct ? ct.cost + greek : `${y.price ? `Rates start from ${eur(y.price.eur)} per ${per} for the whole yacht, not per person. ` : 'Rates are quoted for your dates. '}${apa ? 'An APA is added on top for food, drinks, fuel and port fees.' : terms === 'croatia' ? 'All running costs, including fuel, food, drinks and marina fees, are billed separately, each at its own rate.' : 'Food, drinks and VAT are priced separately.'} Your written offer shows the exact figure.`],
+  [`How much does it cost to charter ${y.name}?`, ct ? ct.cost + greek : `${y.price ? `Rates start from ${eur(y.price.eur)} per ${per} for the whole yacht, not per person. ` : 'Rates are quoted for your dates. '}${apa ? 'An APA is added on top for food, drinks, fuel and port fees.' : terms === 'croatia' ? 'All running costs, including fuel, food, drinks and marina fees, are billed separately, each at its own rate.' : 'Food, drinks and VAT are priced separately.'} Your written offer shows the exact figure.${feeFaq}`],
   [`Where does ${y.name} start from?`, port ? `${y.name} is based in ${port}. One-way routes and embarkation from other ports are often possible for a delivery fee.` : 'The embarkation port depends on your dates.'],
   ...(y.region === 'turkey' ? [['Can we sail to the Greek islands?', 'Yes. From Bodrum, Marmaris and Fethiye the Dodecanese are a short hop. You will need passports, the Greek cruising tax and a transit log; we arrange all the formalities.' + greek] as [string, string]] : []),
   ['Can we book a single cabin?', `No. ${y.name} is chartered privately as a whole yacht, so your group has her entirely to itself.`],
@@ -108,7 +111,8 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 <section id="rates">
   <h2>{tr ? 'Kiralama fiyatları ve dahil olanlar' : 'Charter rates & what is included'}</h2>
   <table class="spec rates"><thead><tr><th scope="col">{tr ? 'Sezon' : 'Season'}</th><th scope="col">{tr ? 'Aylar' : 'Months'}</th><th scope="col">{tr ? 'Fiyat (yatın tamamı)' : 'Rate (whole yacht)'}</th></tr></thead>
-    <tbody>{rates.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>)}</tbody></table>
+    <tbody>{rates.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>)}</tbody>
+    {fee && <tfoot><tr class="rfee"><td colspan="3"><b>{fee.title}</b>{fee.text}</td></tr></tfoot>}</table>
   {ct?.greek && <p class="gnote"><b>{tr ? 'Yunan adaları turları' : 'Greek islands cruises'}</b> {ct.greek}</p>}
   <div class="incx" id="included">
     <div class="ib ib-ok"><h3>{tr ? 'Kiralama bedeline dahil' : 'Included in the charter fee'}</h3><ul class="ok">{inc.map((x) => <li>{x}</li>)}</ul></div>
@@ -137,6 +141,8 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { background: var(--sand); border-radius: 999px; padding: 8px 14px; font-size: 15px; }
+.rates .rfee td { padding: 14px 18px; background: #fff; border: 1px solid var(--gold); border-left-width: 4px; color: var(--navy); }
+.rates .rfee b { display: block; margin-bottom: 4px; }
 .gnote { margin: 16px 0 0; padding: 16px 20px; background: #fff; border: 1px solid var(--gold); border-left-width: 4px; border-radius: 12px; }
 .gnote b { display: block; margin-bottom: 4px; }
 .incx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 12px; }

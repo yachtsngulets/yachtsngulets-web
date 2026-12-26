@@ -38,6 +38,7 @@ const kind = tr ? typeLabel.toLowerCase() : ({ 'Sailing Yacht': 'luxury sailing 
 const eur = (n: number) => `€${n.toLocaleString('en-US')}`;
 const terms = termsOf(y);
 const greek = customTerms[y.slug]?.[tr ? 'tr' : 'en'].greek;
+const fee = y.routeFee?.[lang];
 
 // SEO (same as the standard yacht page, so the trial changes nothing for search)
 const title = own?.title ?? (tr ? `${y.name}: ${y.length} m ${typeLabel} Kiralama${port ? `, ${port}` : ''}` : `${y.name}: ${y.length} m ${y.type} Charter${y.port ? ` in ${y.port}` : ''}`);
@@ -166,6 +167,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
           <a href="#rates">{tr ? 'Sezon fiyatları' : 'Seasonal rates'} →</a>
         </div>
         {greek && <p class="sp-greek"><b>{tr ? 'Yunan adaları turları' : 'Greek islands cruises'}</b>{greek}</p>}
+        {fee && <p class="sp-greek"><b>{fee.title}</b>{fee.text}</p>}
         <dl class="sp-tiles4">
           <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length}<small> m</small></dd><span>{ft(y.length)} ft</span></div>
           {y.guests && <div><dt>{tr ? 'Misafir' : 'Guests'}</dt><dd>{y.guests}</dd><span>{tr ? 'gece konaklama' : 'overnight'}</span></div>}
