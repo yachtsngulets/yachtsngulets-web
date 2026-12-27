@@ -7,6 +7,7 @@ export const apaSlugs = new Set([
   'carpe-diem-v', 'dragon-fly', 'good-life', 'virtuoso', 'aegean-schatz', 'mar-mar', 'coral', 'oguz-khan', 'meira',
   'all-about-u-2', 'queen-of-makri', 'boa-kingdom', 'canaria', 'calm-down', 'archsea', 'deep-water', 'tanway', 'ariela',
   'sanref-falcon-115', 'go', 'rem', 'tersane-8', 'puravida', 'ubi-bene',
+  'de-love', // 30% APA, owner confirmed 2026-12-27
   'remzi-yilmaz', 'mio-vento', // 30% APA, owner's 2027 fleet sheet (2026-12-23)
 ]);
 export type Terms = 'apa' | 'croatia' | 'gulet';
@@ -148,6 +149,9 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
   archsea: apaTerms({ crew: ['six', '6'], apa: 40,
     en: 'In 2027 the whole yacht costs €35,000 a week in May and October, €46,200 in June and September and €53,900 in July and August.',
     tr: '2027’de yatın tamamı haftalık Mayıs ve Ekim’de €35.000, Haziran ve Eylül’de €46.200, Temmuz ve Ağustos’ta €53.900’dür.' }),
+  'de-love': apaTerms({ crew: ['seven', '7'], apa: 30,
+    en: 'In 2027 the whole yacht costs €70,000 a week in April, May and October, €87,500 in June and September and €98,000 in July and August.',
+    tr: '2027’de yatın tamamı haftalık Nisan, Mayıs ve Ekim’de €70.000, Haziran ve Eylül’de €87.500, Temmuz ve Ağustos’ta €98.000’dir.' }),
   'ubi-bene': {
     en: {
       inc: ['The whole yacht and her crew of seven', 'Fuel for round trips from Marmaris to the Gulf of Hisarönü or the Göcek islands', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],
