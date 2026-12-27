@@ -39,7 +39,7 @@ const names = Object.fromEntries(yachts.map((y) => [y.slug, y.name]));
       <div class="th"><h2>Tüm talepler</h2><button type="button" id="csv" class="b2">Excel için indir (CSV)</button></div>
       <div class="s"><table><thead><tr><th>Tarih</th><th>Talep no</th><th>Tekne</th><th>Sayfa</th><th>Form</th><th>Kaynak</th><th>Pazar</th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
-    <p class="n">Saatler Türkiye saatidir. Kaynak ve form bilgisi 27 Aralık 2026’dan sonraki taleplerde kaydedilir. Adında “test” geçen talepler sayılmaz. Müşteri adı ve iletişim bilgisi bu sayfada yer almaz; talep numarasıyla e-postanızda bulabilirsiniz.</p>
+    <p class="n">Saatler Türkiye saatidir. Kaynak ve form bilgisi 27 Aralık 2026’dan sonraki taleplerde kaydedilir. Bülten başvurusu, onay e-postası gönderilen adres sayısıdır; onaylamayanlar listeye girmez. Adında “test” geçen talepler sayılmaz. Müşteri adı ve iletişim bilgisi bu sayfada yer almaz; talep numarasıyla e-postanızda bulabilirsiniz.</p>
   </div>
 </main>
 <script type="application/json" id="names" set:html={JSON.stringify(names)}></script>
@@ -118,7 +118,7 @@ function render() {
   const boats = new Set(rows.map((r) => r.boat).filter((b) => b !== NO_BOAT)).size;
   const kpi: [string, string | number][] = [
     ['Talep', rows.length], ['Bugün', rows.filter((r) => r.day === to).length], ['Sorulan tekne', boats],
-    ['Rehber indiren', guide.filter((d) => dayOf(d) >= from).length], ['Bülten kaydı', news.filter((d) => dayOf(d) >= from).length],
+    ['Rehber indiren', guide.filter((d) => dayOf(d) >= from).length], ['Bülten başvurusu', news.filter((d) => dayOf(d) >= from).length],
   ];
   $('kpi').replaceChildren(...kpi.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', String(v))); return d; }));
   chart(rows, from, to);
