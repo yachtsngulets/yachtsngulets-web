@@ -96,6 +96,7 @@ const bodrum: Region = {
         ['Can we sail from Bodrum to the Greek islands?', 'Yes. Kos, Kalymnos, Leros and Patmos are popular. We arrange the port clearance; you only need a passport valid for Schengen travel, and Greek port fees and cruising tax are added to the price.'],
         ['Is a fortnight from Bodrum too long?', 'Not at all. Two weeks lets you combine Gökova with Knidos and the Gulf of Hisarönü, or Turkey with the Dodecanese, without long passages.'],
         ['Do we need a boating licence to hire a yacht in Bodrum?', 'No. All of our yachts come with a professional captain and crew, so nobody in your group needs a licence or any sailing experience.'],
+        ['Can we sail from Bodrum to Patmos and back in 7 nights?', 'Yes. [A week from Bodrum to Patmos by private gulet](/bodrum-to-patmos-and-back-7-nights-private-gulet-small-group/) gives you time for Kos, Kalymnos, Leros, Patmos and Lipsi. In late August the meltemi blows from the north, so the captain sails early in the day and keeps the route flexible. If you can travel within a window of dates rather than on one fixed day, you will have more gulets to choose from.'],
       ],
     },
     tr: {
@@ -496,6 +497,7 @@ const turkey: Region = {
         ['When is the best time to hire a yacht in Turkey?', 'June and September for warm water and fewer boats. July and August are hottest and busiest; May and October are quieter and better value.'],
         ['Is it safe to holiday on a yacht in Turkey?', 'Yes. The coast is calm and welcoming, and every yacht we offer is licensed, insured and inspected in person by our team.'],
         ['Do we need a visa for Turkey?', 'US, Canadian and most European visitors can enter visa-free for short stays; check the current rules for your passport before you travel.'],
+        ['Can we send a private crewed yacht inquiry for summer 2027 before our dates are fixed?', 'Please do. A month, a rough group size and a preferred coast are enough to start. We will show you which yachts still have open weeks, and once you have a favorite we can place an option on it while your group settles the dates.'],
       ],
     },
     tr: {
@@ -625,6 +627,7 @@ const greece: Region = {
         ['Which Greek islands are best for a first yacht holiday?', 'The Dodecanese: short distances, sheltered water and a wonderful variety of islands.'],
         ['How much does it cost to hire a yacht in Greece?', 'Starting in Turkey is often better value. Ask your broker for a side-by-side comparison for your dates.'],
         ['Do we need a licence to rent a yacht in Greece?', 'Not with us. Every yacht comes with a professional captain and crew.'],
+        ['Can we rent a private crewed yacht for 10 to 14 guests and visit both Turkey and the Dodecanese?', 'Yes. Up to twelve guests is straightforward on any of our yachts approved for Greek waters. For thirteen or fourteen, the yacht also needs Lloyd’s Register class certification, which many of our larger gulets hold. Tell us your exact number early and we will only suggest yachts that can take all of you to the islands.'],
       ],
     },
     tr: {
