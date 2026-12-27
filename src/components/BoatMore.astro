@@ -56,6 +56,10 @@ const rates: [string, string, string][] = wr ? (tr
   : tr
   ? [['Düşük sezon', 'Mayıs, Ekim', rv(0)], ['Orta sezon', 'Haziran, Eylül', rv(1)], ['Yüksek sezon', 'Temmuz, Ağustos', rv(2)]]
   : [['Low season', 'May, October', rv(0)], ['Mid season', 'June, September', rv(1)], ['High season', 'July, August', rv(2)]];
+if (y.september && sz && !wr) {
+  rates[1][1] = tr ? 'Haziran' : 'June';
+  rates.push([rates[1][0], tr ? 'Eylül' : 'September', `${eur(y.september)} / ${per}`]);
+}
 if (y.april) rates.unshift([tr ? 'Sezon başı' : 'Early season', tr ? 'Nisan' : 'April', `${eur(y.april)} / ${per}`]);
 
 const g = y.guests ?? 0;
