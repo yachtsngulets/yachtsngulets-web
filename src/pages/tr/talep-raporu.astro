@@ -1,0 +1,200 @@
+---
+// Private lead report for the brokers. The page itself holds no data: it loads it from /api/stats
+// with the key in the link (after #, so the key never reaches server logs or analytics).
+import '../../styles/global.css';
+import { yachts } from '../../data/yachts';
+const names = Object.fromEntries(yachts.map((y) => [y.slug, y.name]));
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Talep raporu | Mirya Yachting</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header><div class="w"><p class="eb">Mirya Yachting · yachtsngulets.com</p><h1>Talep raporu</h1><p id="upd" role="status">Yükleniyor…</p></div></header>
+<main class="w">
+  <section id="gate" hidden>
+    <h2>Bu sayfa ekibe özel</h2>
+    <p id="gate-t">Raporu açmak için e-postanızdaki özel bağlantıyı kullanın. Bağlantı elinizde yoksa ekip adreslerine gönderebiliriz.</p>
+    <button type="button" id="ask" class="b">Bağlantıyı e-postayla gönder</button>
+  </section>
+  <div id="rep" hidden>
+    <div class="f" role="group" aria-label="Dönem" id="range">
+      <button type="button" data-d="7">Son 7 gün</button><button type="button" data-d="30" aria-pressed="true">Son 30 gün</button><button type="button" data-d="90">Son 90 gün</button><button type="button" data-d="0">Tümü</button>
+    </div>
+    <dl class="k" id="kpi"></dl>
+    <section><h2 id="ch-h">Günlere göre talepler</h2><div id="chart"></div></section>
+    <div class="g">
+      <section><h2>Teknelere göre</h2><div id="by-yacht"></div></section>
+      <section><h2>Sayfalara göre</h2><div id="by-page"></div></section>
+      <section><h2>Nereden geldiler</h2><div id="by-src"></div></section>
+      <section><h2>Pazarlara göre</h2><div id="by-market"></div></section>
+    </div>
+    <section>
+      <div class="th"><h2>Tüm talepler</h2><button type="button" id="csv" class="b2">Excel için indir (CSV)</button></div>
+      <div class="s"><table><thead><tr><th>Tarih</th><th>Talep no</th><th>Tekne</th><th>Sayfa</th><th>Form</th><th>Kaynak</th><th>Pazar</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <p class="n">Saatler Türkiye saatidir. Kaynak ve form bilgisi 27 Aralık 2026’dan sonraki taleplerde kaydedilir. Adında “test” geçen talepler sayılmaz. Müşteri adı ve iletişim bilgisi bu sayfada yer almaz; talep numarasıyla e-postanızda bulabilirsiniz.</p>
+  </div>
+</main>
+<script type="application/json" id="names" set:html={JSON.stringify(names)}></script>
+<script>
+type Lead = { ref: string; date: string; page: string; pageId: string; form: string; source: string; yacht: string; market: string; lang: string; test: boolean };
+type Row = Lead & { day: string; boat: string };
+const $ = (id: string) => document.getElementById(id)!;
+const names: Record<string, string> = JSON.parse($('names').textContent!);
+const byLength = Object.values(names).sort((a, b) => b.length - a.length);
+const FORMS: Record<string, string> = { 'yacht finder': 'Üç yat seçin', 'yacht page quick form': 'Tekne sayfası', 'quote form': 'Teklif formu' };
+const SRC: Record<string, string> = { direct: 'Doğrudan', 'google-ads': 'Google reklamı', google: 'Google arama', bing: 'Bing', facebook: 'Facebook', instagram: 'Instagram', chatgpt: 'ChatGPT', yahoo: 'Yahoo', duckduckgo: 'DuckDuckGo', yandex: 'Yandex', pinterest: 'Pinterest', youtube: 'YouTube', perplexity: 'Perplexity' };
+const MARKET: Record<string, string> = { 'North America': 'Kuzey Amerika', 'South America': 'Güney Amerika', 'Australia & NZ': 'Avustralya ve Yeni Zelanda', Europe: 'Avrupa', Other: 'Diğer' };
+const NONE = 'Kayıt yok', NO_BOAT = 'Belirli tekne yok';
+const dayOf = (d: string | number) => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+const show = (day: string, o: Intl.DateTimeFormatOptions) => new Date(day + 'T12:00:00Z').toLocaleDateString('tr-TR', { timeZone: 'UTC', ...o });
+const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+
+// Yacht: the yacht page itself, else what the guest typed in the form, else a title that starts with a yacht's name.
+function boat(l: Lead): string {
+  const slug = /^(?:tr\/)?yacht:([^/]+)/.exec(l.pageId)?.[1];
+  if (slug) return names[slug] ?? names[slug.replace(/-(gulet|yat|yacht)$/, '')] ?? (l.yacht || l.page.split(':')[0]);
+  if (l.yacht) return byLength.find((n) => n.toLowerCase() === l.yacht.toLowerCase()) ?? l.yacht;
+  if (!l.pageId) return byLength.find((n) => new RegExp(`^${n.replace(/[^\p{L}\p{N} ]/gu, '.')}(?![\p{L}\p{N}])`, 'iu').test(l.page)) ?? NO_BOAT;
+  return NO_BOAT;
+}
+let all: Row[] = [], guide: string[] = [], news: string[] = [], days = 30;
+
+function bars(id: string, rows: Row[], key: (r: Row) => string) {
+  const m = new Map<string, number>();
+  for (const r of rows) m.set(key(r), (m.get(key(r)) ?? 0) + 1);
+  const list = [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
+  const box = $(id); box.replaceChildren();
+  if (!list.length) { box.append(el('p', 'n', 'Bu dönemde talep yok.')); return; }
+  const max = list[0][1];
+  const draw = (items: typeof list) => items.map(([label, n]) => {
+    const r = el('div', 'r'), t = el('div', 't'), bar = el('i');
+    bar.style.width = `${(n / max) * 100}%`;
+    t.append(bar); r.append(el('span', 'l', label), el('b', '', String(n)), t);
+    return r;
+  });
+  box.append(...draw(list.slice(0, 8)));
+  if (list.length > 8) { const b = el('button', 'b2', `${list.length - 8} satır daha`); b.addEventListener('click', () => b.replaceWith(...draw(list.slice(8)))); box.append(b); }
+}
+function chart(rows: Row[], from: string, to: string) {
+  const every: string[] = [];
+  for (let t = Date.parse(from + 'T12:00:00Z'); t <= Date.parse(to + 'T12:00:00Z'); t += 864e5) every.push(new Date(t).toISOString().slice(0, 10));
+  const monthly = every.length > 92;
+  $('ch-h').textContent = monthly ? 'Aylara göre talepler' : 'Günlere göre talepler';
+  const keys = monthly ? [...new Set(every.map((d) => d.slice(0, 7)))] : every;
+  const count = (k: string) => rows.filter((r) => r.day.startsWith(k)).length;
+  const values = keys.map(count), max = Math.max(1, ...values), step = Math.ceil(keys.length / 8);
+  const box = el('div', 'c');
+  keys.forEach((k, i) => {
+    const name = monthly ? show(k + '-15', { month: 'long', year: 'numeric' }) : show(k, { day: 'numeric', month: 'long', weekday: 'long' });
+    const col = el('div', 'col'), bar = el('i');
+    col.tabIndex = 0; col.dataset.tip = `${name}: ${values[i]} talep`; col.setAttribute('aria-label', col.dataset.tip); col.setAttribute('role', 'img');
+    if (i > keys.length / 2) col.classList.add('rt');
+    bar.style.height = `${(values[i] / max) * 100}%`;
+    const plot = el('div', 'p'); plot.append(bar);
+    col.append(plot, el('span', 'x', i % step ? '' : monthly ? show(k + '-15', { month: 'short' }) : show(k, { day: 'numeric', month: 'short' })));
+    box.append(col);
+  });
+  const top = el('p', 'n', `En yoğun ${monthly ? 'ay' : 'gün'}: ${rows.length ? max : 0} talep`);
+  $('chart').replaceChildren(top, box);
+}
+const inRange = () => {
+  const to = dayOf(Date.now());
+  const first = all.length ? all[all.length - 1].day : to;
+  const from = days ? dayOf(Date.now() - (days - 1) * 864e5) : first;
+  return { from, to, rows: all.filter((r) => r.day >= from) };
+};
+const src = (r: Row) => (r.source ? SRC[r.source] ?? r.source : NONE);
+const cells = (r: Row) => [new Date(r.date).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), r.ref, r.boat, r.page, r.form ? FORMS[r.form] ?? r.form : NONE, src(r), MARKET[r.market] ?? r.market];
+function render() {
+  const { from, to, rows } = inRange();
+  const boats = new Set(rows.map((r) => r.boat).filter((b) => b !== NO_BOAT)).size;
+  const kpi: [string, string | number][] = [
+    ['Talep', rows.length], ['Bugün', rows.filter((r) => r.day === to).length], ['Sorulan tekne', boats],
+    ['Rehber indiren', guide.filter((d) => dayOf(d) >= from).length], ['Bülten kaydı', news.filter((d) => dayOf(d) >= from).length],
+  ];
+  $('kpi').replaceChildren(...kpi.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', String(v))); return d; }));
+  chart(rows, from, to);
+  bars('by-yacht', rows, (r) => r.boat); bars('by-page', rows, (r) => r.page); bars('by-src', rows, src); bars('by-market', rows, (r) => MARKET[r.market] ?? r.market);
+  $('rows').replaceChildren(...rows.map((r) => { const tr = el('tr'); tr.append(...cells(r).map((c) => el('td', '', c))); return tr; }));
+  document.querySelectorAll<HTMLElement>('#range button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.d) === days)));
+}
+$('range').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (b) { days = Number(b.dataset.d); render(); } });
+$('csv').addEventListener('click', () => {
+  // A leading ' keeps Excel from running a cell that starts like a formula (page and yacht text come from visitors).
+  const q = (s: string) => `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  const head = ['Tarih', 'Talep no', 'Tekne', 'Sayfa', 'Form', 'Kaynak', 'Pazar'];
+  const csv = '\ufeff' + [head, ...inRange().rows.map(cells)].map((r) => r.map(q).join(';')).join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), download: `talep-raporu-${dayOf(Date.now())}.csv` });
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$('ask').addEventListener('click', async () => {
+  const b = $('ask') as HTMLButtonElement; b.disabled = true;
+  const ok = await fetch('/api/stats/', { method: 'POST' }).then((r) => r.ok, () => false);
+  $('gate-t').textContent = ok ? 'Bağlantı ekip adreslerine gönderildi. Birkaç dakika içinde e-postanıza bakın.' : 'Gönderilemedi. Lütfen birazdan tekrar deneyin.';
+  b.disabled = ok;
+});
+async function load() {
+  const key = location.hash.slice(1);
+  const gate = (msg?: string) => { $('upd').textContent = ''; $('gate').hidden = false; if (msg) $('gate-t').textContent = msg; };
+  if (!key) return gate();
+  try {
+    const r = await fetch('/api/stats/', { headers: { Authorization: `Bearer ${key}` } });
+    if (r.status === 401) return gate('Bu bağlantı artık geçerli değil. Ekip adreslerine yenisini gönderebiliriz.');
+    if (!r.ok) throw new Error(String(r.status));
+    const d: { updated: string; leads: Lead[]; guide: string[]; newsletter: string[] } = await r.json();
+    all = d.leads.filter((l) => !l.test).map((l) => ({ ...l, day: dayOf(l.date), boat: boat(l) }));
+    guide = d.guide; news = d.newsletter;
+    $('upd').textContent = `Canlı veri · ${new Date(d.updated).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}`;
+    $('rep').hidden = false; render();
+  } catch { $('upd').textContent = 'Rapor şu an yüklenemedi. Sayfayı birazdan yenileyin.'; }
+}
+window.addEventListener('hashchange', () => location.reload());
+load();
+</script>
+<style is:global>
+body { margin: 0; background: #fff; color: #0B2B3C; font: 16px/1.5 Inter, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.w { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { background: #0B2B3C; color: #fff; padding: 28px 0 24px; border-bottom: 4px solid #C9A96E; }
+header p { margin: 0; color: #c9d6dc; font-size: 14px; }
+header .eb { color: #C9A96E; }
+header h1 { margin: 4px 0; color: #fff; font-size: 34px; line-height: 1.15; }
+main { padding-block: 24px 64px !important; }
+main h2 { font: 600 18px/1.3 Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: none; margin: 0 0 12px; color: #0B2B3C; }
+main section { margin-top: 36px; min-width: 0; }
+.f { display: flex; flex-wrap: wrap; gap: 8px; }
+.f button, .b2 { font: 500 15px Inter, system-ui, sans-serif; min-height: 44px; padding: 0 16px; border: 1px solid #cfd9dd; border-radius: 6px; background: #fff; color: #0B2B3C; cursor: pointer; }
+.f button[aria-pressed=true] { background: #0B2B3C; border-color: #0B2B3C; color: #fff; }
+.b { font: 600 16px Inter, system-ui, sans-serif; min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #0B2B3C; color: #fff; cursor: pointer; }
+.b:disabled { opacity: .5; cursor: default; }
+.k { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin: 24px 0 0; padding: 18px 20px; background: #F4EFE7; border-radius: 6px; }
+.k dt { font-size: 14px; color: #51656F; } .k dd { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.2; }
+.n { color: #51656F; font-size: 14px; margin: 0 0 12px; max-width: 80ch; } main > div > .n { margin-top: 24px; }
+.c { display: flex; border-bottom: 0; }
+.col { flex: 1 1 0; min-width: 0; position: relative; outline: 0; }
+.p { height: 180px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #cfd9dd; }
+.p i { display: block; width: calc(100% - 2px); max-width: 24px; background: #1F8F95; border-radius: 4px 4px 0 0; }
+.col:hover .p, .col:focus-visible .p { background: #F4EFE7; }
+.x { display: block; height: 22px; font-size: 12px; color: #51656F; white-space: nowrap; padding-top: 4px; }
+.col:hover::after, .col:focus-visible::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 0; z-index: 2; background: #0B2B3C; color: #fff; font-size: 13px; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+.col.rt:hover::after, .col.rt:focus-visible::after { left: auto; right: 0; }
+.g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-bottom: 12px; font-size: 15px; }
+.r .l { overflow-wrap: anywhere; } .r b { font-variant-numeric: tabular-nums; }
+.t { grid-column: 1 / -1; height: 8px; background: #F4EFE7; border-radius: 0 4px 4px 0; } .t i { display: block; height: 100%; background: #1F8F95; border-radius: 0 4px 4px 0; }
+.th { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 8px; } .th h2 { margin: 0; }
+.s { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; } th { text-align: left; font-weight: 600; color: #51656F; } th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid #E3E8EA; vertical-align: top; }
+td:nth-child(-n+3) { white-space: nowrap; } td:nth-child(4) { min-width: 220px; }
+@media (max-width: 760px) { .g { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</body>
+</html>
