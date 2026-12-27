@@ -48,6 +48,21 @@ const MIO = ['The whole boat costs €2,000 a day in May and October, €2,500 i
   'Teknenin tamamı Mayıs ve Ekim’de günlük €2.000, Haziran ve Eylül’de €2.500, Temmuz ve Ağustos’ta €3.000’dir; haftalık €14.000 ile €21.000 arasıdır. Üzerine yiyecek, içecek, liman ücretleri ve diğer giderler için %30 APA ile KDV eklenir.'];
 const REMZI = ['The whole boat costs €14,000 a week in May and October, €17,500 in June and September and €21,000 in July and August. A 30% APA for food, drinks, port fees and other running costs is added on top, plus VAT.',
   'Teknenin tamamı haftalık Mayıs ve Ekim’de €14.000, Haziran ve Eylül’de €17.500, Temmuz ve Ağustos’ta €21.000’dir. Üzerine yiyecek, içecek, liman ücretleri ve diğer giderler için %30 APA ile KDV eklenir.'];
+// Motor yachts where the APA share is known: everything that runs the week is paid from the APA.
+const apaTerms = (o: { crew: [en: string, tr: string]; apa: number; en: string; tr: string }): { en: T; tr: T } => ({
+  en: {
+    inc: [`The whole yacht and her crew of ${o.crew[0]}`, 'Bed linen, towels and daily housekeeping', 'The water toys listed for the yacht', 'Yacht insurance'],
+    exc: [`APA of ${o.apa} percent of the charter fee, for cruising fuel, food and drinks, port and marina fees`, 'VAT', 'Airport transfers', 'Greek port fees and cruising tax in Greek waters', 'Crew gratuity, customarily 10 to 15 percent'],
+    cost: `${o.en} A ${o.apa}% APA for fuel, food, drinks and port fees is added on top, plus VAT.`,
+    note: 'The captain manages the APA and gives you an itemized account at the end. Any balance is refunded.',
+  },
+  tr: {
+    inc: [`Yatın tamamı ve ${o.crew[1]} kişilik mürettebat`, 'Nevresim, havlu ve günlük kabin temizliği', 'Yatta listelenen su oyuncakları', 'Yat sigortası'],
+    exc: [`Kiralama bedelinin %${o.apa}’${o.apa === 30 ? 'u' : 'ı'} kadar APA: seyir yakıtı, yiyecek ve içecekler, liman ve marina ücretleri`, 'KDV', 'Havalimanı transferleri', 'Yunan sularında liman ücretleri ve seyir vergisi', 'Mürettebat bahşişi (genellikle %10–15)'],
+    cost: `${o.tr} Üzerine yakıt, yiyecek, içecek ve liman ücretleri için %${o.apa} APA ile KDV eklenir.`,
+    note: 'APA’yı kaptan yönetir ve tur sonunda ayrıntılı döküm verir. Kalan tutar iade edilir.',
+  },
+});
 export const customTerms: Record<string, { en: T; tr: T }> = {
   tango: {
     en: {
@@ -126,6 +141,13 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
     en: 'A week costs €25,200 in May and October, €35,000 in June and September and €49,000 in July and August, for the whole yacht. Cruising fuel and Turkish harbor fees (except Göcek) are included; food, drinks and VAT are extra.',
     tr: 'Yatın tamamı için haftalık fiyat Mayıs ve Ekim’de €25.200, Haziran ve Eylül’de €35.000, Temmuz ve Ağustos’ta €49.000’dir. Seyir yakıtı ve Türkiye’deki liman ücretleri (Göcek hariç) dahildir; yiyecek, içecek ve KDV ayrıdır.',
   }),
+  // APA shares and 2027 rates: owner's ebluecruise.com pages (2026-12-27).
+  'deep-water': apaTerms({ crew: ['seven', '7'], apa: 30,
+    en: 'The whole yacht costs €77,000 a week in April, May and October and €91,000 a week from June to September.',
+    tr: 'Yatın tamamı Nisan, Mayıs ve Ekim’de haftalık €77.000, Haziran’dan Eylül sonuna kadar haftalık €91.000’dir.' }),
+  archsea: apaTerms({ crew: ['six', '6'], apa: 40,
+    en: 'In 2027 the whole yacht costs €35,000 a week in May and October, €46,200 in June and September and €53,900 in July and August.',
+    tr: '2027’de yatın tamamı haftalık Mayıs ve Ekim’de €35.000, Haziran ve Eylül’de €46.200, Temmuz ve Ağustos’ta €53.900’dür.' }),
   'ubi-bene': {
     en: {
       inc: ['The whole yacht and her crew of seven', 'Fuel for round trips from Marmaris to the Gulf of Hisarönü or the Göcek islands', 'Transit log for Turkish waters', 'Bed linen, bath and beach towels, daily cleaning', 'Wi-Fi in Turkish waters', 'Yacht insurance'],

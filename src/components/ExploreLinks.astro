@@ -39,9 +39,15 @@ const vipT = luxuryYachts.filter((o) => o.slug !== y?.slug)
 // Rotate within each tier so the same few yachts are not linked from every page.
 const rot = <T,>(arr: T[], k: number) => (arr.length ? [...arr.slice(k % arr.length), ...arr.slice(0, k % arr.length)] : arr);
 const vip = [0, 1, 2].flatMap((t) => rot(vipT.filter(([, x]) => x === t).map(([o]) => o), hash(self)));
-for (const o of vip.slice(0, kind === 'boat' ? 2 : 3)) add(`/boats/${o.slug}/`, vipAnchor(o));
+const motorTr = kind === 'boat' && y?.type === 'Motor Yacht' && y.region === 'turkey';
+for (const o of vip.slice(0, motorTr ? 1 : kind === 'boat' ? 2 : 3)) add(`/boats/${o.slug}/`, vipAnchor(o));
 
 if (kind === 'boat' && y) {
+  // Motor yachts point to Archsea and Deep Water by name (owner, 2026-12-27: rank for the yachts' own names).
+  if (motorTr) {
+    if (y.port !== 'Marmaris') add('/boats/archsea/', 'Archsea, a 31-meter motor yacht in Bodrum with a flybridge jacuzzi');
+    else add('/boats/deep-water/', 'Deep Water, a 39-meter motor yacht in Marmaris with a water slide');
+  }
   // Other Marmaris yachts and four-cabin gulets point to Mio Vento (owner, 2026-12-22: rank for "4 cabin gulet Marmaris").
   if (y.port === 'Marmaris') add('/boats/mio-vento/', 'Mio Vento, a 4-cabin gulet in Marmaris for up to 8 guests');
   else if (y.cabins === 4 && y.region === 'turkey') add('/boats/mio-vento/', 'a 4-cabin gulet charter from Marmaris, for families and small groups');

@@ -5,7 +5,7 @@
 // Below: similar yachts carousel and a closing band. Typography follows the homepage (Outfit, Unbounded, Montserrat).
 import ExploreLinks from './ExploreLinks.astro';
 import '@fontsource/unbounded/500.css';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import YachtPhoto from './YachtPhoto.astro';
 import YachtCard from './YachtCard.astro';
@@ -47,8 +47,12 @@ const desc = own?.desc ?? (tr
   : `Charter ${y.name}, a ${y.length}-meter ${kind}${y.port ? ` based in ${y.port}` : ''}, with ${y.cabins} cabins${y.guests ? ` for up to ${y.guests} guests` : ''}${y.crew ? ` and ${y.crew} crew` : ''}. ${y.price ? `From ${eur(y.price.eur)} per ${y.price.per}.` : 'Price on request.'}`);
 const self = `${site.url}${boatUrl(lang, y)}`;
 const fleetUrl = L(lang, '/all-boats/');
+
+const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
+// First gallery photo for link previews and search results: same settings as the gallery image, so no extra file is built.
+const shot = pics[0] ? new URL((await getImage({ src: pics[0], width: 1400, height: 1050, fit: 'cover', format: 'webp', quality: 76 })).src, site.url).href : undefined;
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Product', name: tr ? `${y.name} ${typeLabel} kiralama` : `${y.name} ${y.type} charter`, description: tagline, category: typeLabel, brand: { '@type': 'Brand', name: site.name },
+  { '@context': 'https://schema.org', '@type': 'Product', name: tr ? `${y.name} ${typeLabel} kiralama` : `${y.name} ${y.type} charter`, description: tagline, category: typeLabel, ...(shot ? { image: [shot] } : {}), brand: { '@type': 'Brand', name: site.name },
     ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: self,
       priceSpecification: { '@type': 'UnitPriceSpecification', price: y.price.eur, priceCurrency: 'EUR', unitText: y.price.per === 'week' ? 'WEEK' : 'DAY' } } } : {}) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -56,8 +60,6 @@ const schema = [
     { '@type': 'ListItem', position: 2, name: tr ? 'Filomuz' : 'The Fleet', item: site.url + fleetUrl },
     { '@type': 'ListItem', position: 3, name: y.name, item: self } ] },
 ];
-
-const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
 // Greek and Croatian yachts based where our routes start show those routes (e.g. Rhodes/Kos); others keep the featured set.
 const ownPort = y.region !== 'turkey' ? allRoutes.filter((r) => r.region === y.region && r.port === y.port) : [];
 const routes = ownPort.length
@@ -118,7 +120,7 @@ const highlights = (tr ? [
 
 const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z';
 ---
-<Base lang={lang} title={title} description={desc} schema={schema}>
+<Base lang={lang} title={title} description={desc} schema={schema} image={shot}>
   <div class="sp">
     <section class="sp-split">
       <div class="sp-pics" data-gallery>

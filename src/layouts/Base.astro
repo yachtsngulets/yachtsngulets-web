@@ -9,7 +9,7 @@ import { ui, altPath, L, type Lang } from '../i18n';
 import { yachts } from '../data/yachts';
 import outfit300 from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
 interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang; canonical?: string; heroFont?: boolean }
-const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath, heroFont = false } = Astro.props;
+const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath, heroFont = false, image } = Astro.props;
 const t = ui[lang];
 const items = menu[lang];
 const alt = altPath(Astro.url.pathname, yachts);
@@ -52,6 +52,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
   <meta property="og:description" content={metaDesc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+  {image && <meta property="og:image" content={image} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b2b3c" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

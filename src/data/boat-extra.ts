@@ -1,5 +1,6 @@
 // Yacht-specific page copy: overrides the generic title, description, H1 line, story and FAQ on a yacht page and
 // adds extra sections. Section text supports [link](/url/), **bold**, blank-line paragraphs and "- " bullets.
+import { namedExtra } from './boat-extra-named';
 type Copy = { title: string; desc: string; sub: string; story: string[]; secs: [h: string, t: string][]; faq: [q: string, a: string][] };
 export type BoatExtra = { en: Copy; tr: Copy; alts?: Record<string, [en: string, tr: string]> };
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -8,6 +9,7 @@ export const extraMd = (t: string) => t.split(/\n\n+/).map((b) => (b.startsWith(
   ? `<ul>${b.split('\n').map((l) => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(b)}</p>`)).join('');
 
 export const boatExtra: Record<string, BoatExtra> = {
+  ...namedExtra,
   'albatros-explorer': {
     en: {
       title: 'Albatros Explorer: 6-Cabin Trawler for 12, Fethiye',
@@ -157,7 +159,7 @@ export const boatExtra: Record<string, BoatExtra> = {
         ['Five cabins, and who sleeps where', 'Ubi Bene has one master, two VIP doubles and two triples. Every cabin has its own bathroom, and the air conditioning runs around the clock.\n\n- **Three generations:** grandparents in the master, parents in the VIP cabins, up to six children or cousins in the triples.\n- **Two families:** each set of parents takes a large double, the children share the triples, and there is a cabin to spare for a nanny or a grandparent.\n- **Five couples:** three have a double, and two couples stay in the triple cabins. Tell us early and we will confirm how those beds can be set up.\n\nTraveling with friends rather than family? Our [cabin guide for couples](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) shows what to ask before you book.'],
         ['What it costs to charter Ubi Bene', 'The rate is for the whole yacht and her crew: €42,000 for seven days in May or October, €45,500 in June or September and €49,000 in July or August. With twelve on board, that works out at roughly €3,500 to €4,100 each.\n\nOn top comes an APA of 15 percent, €6,300 to €7,350 for a week, which covers food and drinks, anything special you ask us to stock, port and mooring fees outside Marmaris, and extra fuel. Fuel is already in the rate for round trips from Marmaris to the Gulf of Hisarönü or the Göcek islands. A Greek islands route adds €2,000 for fuel, and if you leave the route agreed at booking, the extra fuel is charged. For any other route, we confirm the fuel cost before you book. The captain keeps the accounts and gives you an itemized statement at the end: whatever is left is refunded, and anything above the APA is charged separately. VAT is added. To see how that compares, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
         ['Where to sail from Marmaris', 'A yacht that sails this well deserves a route with some open water. From Marmaris you can follow the Bozburun peninsula into the [Gulf of Hisarönü](/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/), where mornings are calm and the afternoon breeze is made for canvas. One-way weeks to [Bodrum](/routes/marmaris-to-bodrum/) or [Fethiye](/routes/marmaris-to-fethiye/) cover more ground.\n\nThe Greek islands are close too: [Rhodes and Symi](/7-nights-8-days-marmaris-south-dodecanese-islands-itinerary/) fit neatly into seven nights. For bays, weather and airport transfers, see our [guide to a blue cruise from Marmaris](/blue-cruise-marmaris/).'],
-        ['Other five-cabin luxury yachts to compare', 'If Ubi Bene is taken for your dates, these five-cabin yachts are the closest matches:\n\n- [Long Island](/boats/long-island/), 39 meters, Marmaris\n- [White Soul](/boats/white-soul/), 38 meters, Marmaris\n- [North Wind](/boats/north-wind/), 47 meters, built in 2023, Marmaris\n- [Babylon](/boats/babylon/), 41 meters, Bodrum'],
+        ['Other five-cabin luxury yachts to compare', 'If Ubi Bene is taken for your dates, these five-cabin yachts are the closest matches:\n\n- [Long Island](/boats/long-island/), 39 meters, Marmaris\n- [White Soul](/boats/white-soul/), 38 meters, Marmaris\n- [North Wind](/boats/north-wind/), 47 meters, built in 2023, Marmaris\n- [Babylon](/boats/babylon/), 41 meters, Bodrum\n\nFor a wider choice, see [Ubi Bene next to four other large yachts](/oguz-khan-de-love-ubi-bene-deep-water-archsea-compared/).'],
       ],
       faq: [
         ['How many guests can Ubi Bene take?', 'Up to twelve guests in five en-suite cabins: one master, two VIP doubles and two triples.'],

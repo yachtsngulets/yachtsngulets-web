@@ -93,6 +93,7 @@ const bodrum: Region = {
       faq: [
         ['How much does it cost to hire a gulet in Bodrum for a week?', 'The live prices above show the current range. A classic gulet for a family starts at around the lowest figure shown, while large luxury gulets and motor yachts can run well into six figures. Food, drinks and VAT are usually on top; your written offer spells out exactly what is included.'],
         ['Can we rent a private yacht in Bodrum just for our family?', 'Yes. Every yacht on this page is chartered privately, with her own captain and crew, for your group only. Nobody else comes aboard.'],
+        ['Which large yachts are based in Bodrum?', 'Two very different ones to start with: [Oguz Khan, a 51-meter motor sailer](/boats/oguz-khan/) launched in 2025, with ten crew for twelve guests, and [Archsea, a 31-meter motor yacht](/boats/archsea/) with a main-deck master suite and a jacuzzi on the flybridge, for up to nine.'],
         ['Can we sail from Bodrum to the Greek islands?', 'Yes. Kos, Kalymnos, Leros and Patmos are popular. We arrange the port clearance; you only need a passport valid for Schengen travel, and Greek port fees and cruising tax are added to the price.'],
         ['Is a fortnight from Bodrum too long?', 'Not at all. Two weeks lets you combine Gökova with Knidos and the Gulf of Hisarönü, or Turkey with the Dodecanese, without long passages.'],
         ['Do we need a boating licence to hire a yacht in Bodrum?', 'No. All of our yachts come with a professional captain and crew, so nobody in your group needs a licence or any sailing experience.'],
@@ -157,6 +158,7 @@ const bodrum: Region = {
       faq: [
         ['Bodrum’da bir haftalık gulet kiralama ne kadar?', 'Yukarıdaki güncel fiyatlar aralığı gösteriyor. Bir aile için klasik gulet en düşük rakamdan başlar; büyük lüks guletler ve motor yatlar çok daha yükseğe çıkabilir. Yiyecek, içecek ve KDV genellikle ayrıdır; yazılı teklifiniz neyin dahil olduğunu açıkça gösterir.'],
         ['Bodrum’da sadece ailemiz için özel yat kiralayabilir miyiz?', 'Evet. Bu sayfadaki tüm yatlar kaptanı ve mürettebatıyla yalnızca sizin grubunuza kiralanır. Başka kimse yata binmez.'],
+        ['Bodrum’da hangi büyük yatlar var?', 'Birbirinden çok farklı iki örnek: 2025’te denize inen, on iki misafire on mürettebatlı [51 metrelik motor sailer Oguz Khan](/tr/boats/oguz-khan-yat/) ve ana güvertede master süiti, flybridge’inde jakuzisi olan, dokuz kişilik [31 metrelik motor yat Archsea](/tr/boats/archsea-yat/).'],
         ['Bodrum’dan Yunan adalarına gidebilir miyiz?', 'Evet. İstanköy, Kalimnos, Leros ve Patmos çok tercih edilir. Liman işlemlerini biz ayarlarız; Schengen için geçerli pasaport yeterlidir. Yunan liman ücretleri ve seyir vergisi fiyata eklenir.'],
         ['Ehliyet gerekiyor mu?', 'Hayır. Tüm yatlarımız profesyonel kaptan ve mürettebatla gelir; grubunuzda kimsenin belgeye ya da deneyime ihtiyacı yoktur.'],
       ],
@@ -229,6 +231,7 @@ const marmaris: Region = {
         ['Can we rent a yacht in Marmaris for just a few days?', 'Outside July and August, many yachts take shorter charters of three to five nights. Ask your broker and we will tell you which are free.'],
         ['Do you have a 4-cabin gulet in Marmaris?', 'Yes. [Mio Vento is a 4-cabin gulet based in Marmaris](/boats/mio-vento/), 26 meters long and refitted in 2025, for up to eight guests with a crew of five. Rates start from €2,000 a day for the whole boat.'],
         ['Can we charter a luxury sailing yacht in Marmaris?', 'Yes. [Ubi Bene is a 44-meter luxury sailing yacht based in Marmaris](/boats/ubi-bene/), with two masts and a high-end sailing rig. She has five cabins for twelve guests and a crew of seven. Rates start from €6,000 a day for the whole yacht, plus a 15% APA for running costs.'],
+        ['Which large yachts are based in Marmaris?', 'For fourteen guests, look at [De Love, a 50-meter motor sailer gulet](/boats/de-love/) built in 2024 with seven master-size cabins. For twelve who prefer engines to sails, [Deep Water is a 39-meter motor yacht](/boats/deep-water/) with six cabins and a water slide.'],
         ['Can we visit Rhodes or Symi from Marmaris?', 'Yes. We arrange the clearance for entering Greece. Greek port fees and cruising tax are added to the price.'],
         ['Is Marmaris good for a family holiday on a yacht?', 'It is one of the best. The water is calm, passages are short and the village stops are relaxed and welcoming to children.'],
         ['Do we need a boat licence to hire a yacht in Marmaris?', 'No. Every yacht comes with a professional captain and crew.'],
@@ -294,6 +297,7 @@ const marmaris: Region = {
         ['Marmaris’te birkaç günlüğüne yat kiralayabilir miyiz?', 'Temmuz ve ağustos dışında birçok yat üç ila beş gecelik kiralamaları kabul ediyor. Danışmanınıza sorun, hangilerinin boş olduğunu söyleyelim.'],
         ['Marmaris’te 4 kabinli gulet var mı?', 'Evet. [Marmaris çıkışlı 4 kabinli gulet Mio Vento](/tr/boats/mio-vento-gulet/) 26 metre boyunda, 2025’te yenilendi ve beş kişilik mürettebatıyla sekiz misafire kadar ağırlıyor. Teknenin tamamı günlük €2.000’den başlıyor.'],
         ['Marmaris’te lüks yelkenli yat kiralayabilir miyiz?', 'Evet. [Marmaris çıkışlı lüks yelkenli yat Ubi Bene](/tr/boats/ubi-bene-gulet/) 44 metre boyunda, iki direkli ve üst düzey yelken donanımına sahip. Beş kabininde on iki misafiri yedi kişilik mürettebatıyla ağırlar. Yatın tamamı günlük €6.000’den başlıyor; üzerine %15 APA eklenir.'],
+        ['Marmaris’te hangi büyük yatlar var?', 'On dört kişiyseniz 2024 yapımı, hepsi master boyda yedi kabinli [50 metrelik motor sailer gulet De Love](/tr/boats/de-love-yat/). On iki kişiyseniz ve motor yat istiyorsanız altı kabinli, su kaydıraklı [39 metrelik motor yat Deep Water](/tr/boats/deep-water-yat/).'],
         ['Marmaris’ten Rodos veya Sömbeki’ye gidebilir miyiz?', 'Evet. Yunanistan’a giriş işlemlerini biz ayarlarız. Yunan liman ücretleri ve seyir vergisi fiyata eklenir.'],
         ['Marmaris aileyle yat tatili için uygun mu?', 'En iyilerinden biri. Deniz sakin, seyirler kısa, köy durakları rahat ve çocuklara karşı çok sıcak.'],
       ],
