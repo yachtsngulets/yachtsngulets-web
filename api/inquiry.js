@@ -1,5 +1,6 @@
 import { brevo, market, esc, isEmail, ids } from './_brevo.js';
 import { leadRef, leadEmail } from './_leadmail.js';
+import { leadTag } from './_stats.js';
 
 async function optional(step, run) {
   try { await run(); } catch (e) { console.error(`inquiry: ${step} failed`, e); }
@@ -36,11 +37,17 @@ export default async function handler(req, res) {
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
     const ua = String(req.headers['user-agent'] || '').slice(0, 300);
     const sender = { email: process.env.BREVO_SENDER_EMAIL, name: 'Mirya Yachting' };
-    await brevo('/smtp/email', {
+    const lead = {
       sender, to: String(process.env.BROKER_EMAIL || '').split(',').map((e) => e.trim()).filter(isEmail).map((email) => ({ email })), replyTo: { email: d.email, name: d.name },
       subject: `New request ${ref} from ${d.page_title ? String(d.page_title).split(' | ')[0] : d.page_id || 'the website'} · ${d.name} (${m}${d.lang === 'tr' ? ', TR' : ''})`,
       htmlContent: leadEmail(d, { ref, site, market: m, ip, ua }),
-    });
+    };
+    // The tag feeds the lead report (/api/stats). If Brevo ever refuses it, the lead still goes out without it.
+    try { await brevo('/smtp/email', { ...lead, tags: [leadTag(d)] }); } catch (e) {
+      if (!/ 400:/.test(e.message)) throw e;
+      console.error('inquiry: tag refused', e);
+      await brevo('/smtp/email', lead);
+    }
     // 2. Everything below is secondary. A failure is logged, and the guest still sees a successful request.
     await optional('contact', () => saveContact(d, m));
     const first = esc(String(d.name).split(' ')[0]);
