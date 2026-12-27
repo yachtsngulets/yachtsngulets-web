@@ -112,3 +112,5 @@ const g: Record<string, string> = {
 };
 const exp = (t: string): string[] => { const m = t.match(/\{([^}]*)\}/); if (!m) return [t]; const [a, b] = m[1].split('-'); const vals = /^\d+-\d+$/.test(m[1]) ? Array.from({ length: +b - +a + 1 }, (_, i) => String(+a + i)) : m[1].split(','); return vals.map((v) => t.replace(m[0], v)); };
 export const gallery: Record<string, string[]> = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.split(' ').flatMap(exp).map((p) => M + p)]));
+// Archsea's full set is on the owner's ebluecruise.com (photos.ts holds 01 to 03).
+gallery.archsea = ['04', '14', '12', '16', '05', '19', '20', '07', '23'].map((n) => `https://ebluecruise.com/yachts/archsea/archsea-motor-yacht-bodrum-${n}.webp`);
