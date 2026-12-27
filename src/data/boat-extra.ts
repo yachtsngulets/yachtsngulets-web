@@ -8,6 +8,74 @@ export const extraMd = (t: string) => t.split(/\n\n+/).map((b) => (b.startsWith(
   ? `<ul>${b.split('\n').map((l) => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(b)}</p>`)).join('');
 
 export const boatExtra: Record<string, BoatExtra> = {
+  'albatros-explorer': {
+    en: {
+      title: 'Albatros Explorer: 6-Cabin Trawler for 12, Fethiye',
+      desc: 'Charter Albatros Explorer, a 23 m trawler in Fethiye built in 2023: 6 en-suite cabins for 12 guests and a crew of 4. From €2,700 a day, cruising fuel included.',
+      sub: '6-cabin trawler yacht for 12 guests, Fethiye',
+      story: [
+        'Most trawlers in our fleet sleep eight to ten. Albatros Explorer sleeps twelve, in six cabins that each have their own shower and toilet. If your group has outgrown the usual four-cabin boat but you would rather be on a motor yacht than a gulet, she is well worth a look.',
+        'She was built in 2023 and is 23 meters (75 feet) long and 7.3 meters wide, which is generous for her length. A trawler has no masts or rigging to work around, so the upper deck is one big teak terrace with sofas, sun loungers and a bar. Dinner is on the deck below, at a long table under the shade.',
+        'Two 400 HP engines carry her along at about ten knots, enough to reach the next cove before lunch without anyone spilling their coffee. Downtime happens in the saloon, with satellite TV and an American bar, or over a game of backgammon or okey, the Turkish tile game your crew will happily teach you.',
+      ],
+      secs: [
+        ['Six cabins, and who sleeps where', 'There is one master cabin, four doubles and one twin. Every cabin has its own bathroom and air conditioning.\n\n- **Two or three families:** the adults take the master and the doubles, and two of the children share the twin.\n- **Five couples:** a double bed for every couple, with the twin free for two more friends.\n- **Six couples:** one couple would be in single beds, so tell us and we will suggest a yacht with six doubles. Our [cabin guide for couples traveling together](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) shows what to look for.'],
+        ['What a week on Albatros Explorer costs', 'The rate is for the whole yacht and her crew of four, not per person:\n\n- **April:** €2,700 a day, €18,900 for seven days\n- **May and October:** €3,200 a day, €22,400 for seven days\n- **June and September:** €3,750 a day, €26,250 for seven days\n- **July and August:** €4,500 a day, €31,500 for seven days\n\nSplit twelve ways, a week works out at roughly €1,575 to €2,625 each. Cruising fuel is included, which matters on a motor yacht: on many of them it is billed on top. Food, drinks and VAT are extra. To compare, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
+        ['Where to cruise from Fethiye', 'For short hops and a swim before every meal, take the [week around the Göcek islands](/7-nights-8-days-fethiye-to-gocek-islands-itinerary/). To cover more of the Lycian coast, head east to [Kaş and the sunken city of Kekova](/routes/fethiye-kas-kekova/), a route that suits a yacht with engines like hers.\n\nFor bays, weather and airport transfers, see our [guide to a blue cruise from Göcek and Fethiye](/blue-cruise-gocek/).'],
+        ['Other trawlers to compare', 'If your group is smaller, or she is taken for your dates, look at these:\n\n- [Simay M](/boats/simay-m/), 26 meters, five cabins for ten guests, from Fethiye\n- [Compass](/boats/compass/), 23 meters, four cabins for eight guests, from Fethiye\n- [Calm Down](/boats/calm-down/), 30 meters, six cabins for twelve guests, from Bodrum\n\nOr see all our [motor yachts and trawlers](/boat-category/motor-yachts/).'],
+      ],
+      faq: [
+        ['How many guests can Albatros Explorer take?', 'Up to twelve guests in six en-suite cabins: one master, four doubles and one twin.'],
+        ['How much does it cost to charter Albatros Explorer?', 'The whole yacht costs €2,700 a day in April, €3,200 in May and October, €3,750 in June and September and €4,500 in July and August. Cruising fuel is included; food, drinks and VAT are extra.'],
+        ['What is a trawler yacht?', 'A motor yacht with the solid, roomy hull of a working boat. She has no sails and is built for steady cruising and living space rather than top speed, so you get wide decks and full-size cabins at a comfortable ten knots or so.'],
+        ['Is fuel included on this trawler?', 'Yes, fuel for cruising is included in the rate. Fuel for the tender and for water sports is paid on top.'],
+        ['Where does Albatros Explorer start from?', 'Fethiye is her home port. Dalaman is the nearest airport, about 50 minutes away by car. Ask us if you would rather board in Göcek.'],
+        ['Can we sail to the Greek islands?', 'A Turkish-flagged yacht needs both Turkish and Greek survey approvals to land on the Greek islands. Tell us early if Greece matters to you and we will confirm it for your dates before you book.'],
+        ['Can I hire Albatros Explorer for just a few days?', 'She is priced by the day, so send us your dates and we will check. Shorter charters are easiest to place outside July and August.'],
+        ['Can we book a single cabin?', 'No. She is chartered as a whole yacht, so your group has her to itself.'],
+      ],
+    },
+    tr: {
+      title: 'Albatros Explorer: Fethiye’den 12 Kişilik Trawler',
+      desc: 'Fethiye çıkışlı, 2023 yapımı 23 metrelik Albatros Explorer trawler: banyolu 6 kabin, 12 misafir, 4 kişilik mürettebat. Yakıt dahil, günlük €2.700’den başlar.',
+      sub: 'Fethiye’de 12 kişilik, 6 kabinli trawler yat',
+      story: [
+        'Filomuzdaki trawler’ların çoğu sekiz ila on kişiliktir. Albatros Explorer ise her birinin kendi duşu ve tuvaleti olan altı kabinde on iki misafir ağırlıyor. Grubunuz dört kabinli tekneye sığmıyorsa ama gulet yerine motor yat istiyorsanız tam size göre.',
+        '2023’te yapıldı; 23 metre boyunda ve 7,3 metre eninde, yani boyuna göre oldukça geniş. Trawler’da direk ve yelken donanımı olmadığından üst güverte koltukları, şezlongları ve barıyla büyük bir terasa dönüşüyor. Akşam yemeği ise bir alt kattaki gölgeli kıç güvertede, uzun masada yeniyor.',
+        'İki adet 400 HP motorla yaklaşık on knot hızla seyrediyor; öğle yemeğinden önce bir sonraki koya varmak için yeterli. Dinlenmek isteyenler için uydu yayınlı TV’si ve Amerikan barı olan bir salon, oyun sevenler için de tavla ve okey var.',
+      ],
+      secs: [
+        ['Altı kabin, kim nerede kalır?', 'Teknede bir master, dört çift kişilik ve bir twin kabin var. Her kabinin kendi banyosu ve kliması bulunuyor.\n\n- **İki üç aile:** yetişkinler master ve çift kişilik kabinlerde, çocuklardan ikisi twin kabinde.\n- **Beş çift:** her çifte çift kişilik yatak; twin kabin iki arkadaşa daha kalır.\n- **Altı çift:** çiftlerden biri tek kişilik yataklarda kalır. Yazın, altı kabini de çift kişilik olan bir yat önerelim.'],
+        ['Albatros Explorer ile bir hafta ne kadar?', 'Fiyat kişi başı değil, dört kişilik mürettebatıyla teknenin tamamı içindir:\n\n- **Nisan:** günlük €2.700, yedi gün €18.900\n- **Mayıs ve Ekim:** günlük €3.200, yedi gün €22.400\n- **Haziran ve Eylül:** günlük €3.750, yedi gün €26.250\n- **Temmuz ve Ağustos:** günlük €4.500, yedi gün €31.500\n\nOn iki kişiye bölündüğünde hafta kişi başı yaklaşık €1.575 ile €2.625 arasındadır. Seyir yakıtı dahildir; pek çok motor yatta yakıt ayrıca ödenir. Yiyecek, içecek ve KDV ayrıdır.'],
+        ['Fethiye’den nereye gidilir?', 'Kısa seyirler ve bol yüzme molası için [Göcek adaları haftası](/tr/rotalar/fethiye-gocek-islands/) idealdir. Likya kıyısını daha çok görmek isterseniz doğuya, [Kaş ve Kekova’ya](/tr/rotalar/fethiye-kas-kekova/) gidin.\n\nKoylar, hava ve ulaşım için [Göcek ve Fethiye mavi yolculuk rehberimize](/tr/gocek-fethiye-mavi-yolculuk/) bakın.'],
+        ['Karşılaştırabileceğiniz diğer trawler’lar', 'Grubunuz daha küçükse veya tarihleriniz doluysa şunlara bakın:\n\n- [Simay M](/tr/boats/simay-m-yat/), 26 metre, beş kabin, on misafir, Fethiye\n- [Compass](/tr/boats/compass-yat/), 23 metre, dört kabin, sekiz misafir, Fethiye\n- [Calm Down](/tr/boats/calm-down-yat/), 30 metre, altı kabin, on iki misafir, Bodrum\n\nTümü için: [motor yatlar ve trawler’lar](/tr/boat-category/motor-yatlar/).'],
+      ],
+      faq: [
+        ['Albatros Explorer kaç misafir alır?', 'Hepsi banyolu altı kabinde on iki misafire kadar: bir master, dört çift kişilik ve bir twin kabin.'],
+        ['Albatros Explorer kiralama fiyatı ne kadar?', 'Teknenin tamamı günlük Nisan’da €2.700, Mayıs ve Ekim’de €3.200, Haziran ve Eylül’de €3.750, Temmuz ve Ağustos’ta €4.500’dür. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.'],
+        ['Trawler yat nedir?', 'Çalışma teknelerinin sağlam ve geniş gövdesini taşıyan bir motor yattır. Yelkeni yoktur; yüksek hız için değil, dengeli seyir ve geniş yaşam alanı için yapılır.'],
+        ['Fiyata yakıt dahil mi?', 'Evet, seyir yakıtı fiyata dahildir. Bot ve su sporları yakıtı ayrıca ödenir.'],
+        ['Albatros Explorer nereden kalkar?', 'Ana limanı Fethiye’dir. En yakın havalimanı Dalaman, araçla yaklaşık 50 dakika sürer. Göcek’ten binmek isterseniz sorun.'],
+        ['Yunan adalarına gidebilir miyiz?', 'Türk bayraklı bir teknenin Yunan adalarına gidebilmesi için hem Türk hem Yunan sörvey onayı gerekir. Baştan söyleyin, rezervasyondan önce tarihleriniz için teyit edelim.'],
+        ['Birkaç günlüğüne kiralayabilir miyiz?', 'Fiyat günlük verilir; tarihlerinizi yazın, müsaitliği kontrol edelim. Kısa kiralamalar Temmuz ve Ağustos dışında daha kolay ayarlanır.'],
+        ['Tek kabin kiralayabilir miyiz?', 'Hayır. Tekne bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
+      ],
+    },
+    alts: {
+      '6b2b7683aa6b8-1798010499': ['White trawler yacht Albatros Explorer under way off Fethiye, seen from the bow', 'Beyaz trawler yat Albatros Explorer Fethiye açıklarında seyirde, baştan görünüm'],
+      '6abe597979e6f_1790859641': ['Long table set for dinner on the shaded aft deck of Albatros Explorer', 'Albatros Explorer’ın gölgeli kıç güvertesinde akşam yemeği için kurulmuş uzun masa'],
+      '6abe597a094e2_1790859642': ['Sofas and coffee table on the teak upper deck of Albatros Explorer', 'Albatros Explorer’ın tik kaplı üst güvertesinde koltuklar ve sehpa'],
+      '6abe597c3b580_1790859644': ['Saloon with a large sofa, wall TV and bar on the trawler Albatros Explorer', 'Albatros Explorer trawler’ında geniş koltuklu, televizyonlu ve barlı salon'],
+      '6abe5981ea0cc_1790859649': ['Cabin with a double bed and a small sofa on Albatros Explorer', 'Albatros Explorer’da çift kişilik yataklı ve küçük koltuklu kabin'],
+      '6b2b76a737130-1798010535': ['Albatros Explorer cruising toward the sunset near Fethiye, stern view', 'Albatros Explorer Fethiye yakınlarında gün batımına doğru seyrederken, kıçtan'],
+      '6abe59801f8e1_1790859648': ['Double cabin with wood-slat wall and TV on Albatros Explorer', 'Albatros Explorer’da ahşap çıtalı duvarı ve televizyonu olan çift kişilik kabin'],
+      '6abe59835426f_1790859651': ['Twin cabin with two single beds on the trawler Albatros Explorer', 'Albatros Explorer trawler’ında iki tek kişilik yataklı twin kabin'],
+      '6abe5985b360e_1790859653': ['En-suite bathroom with a glass shower on Albatros Explorer', 'Albatros Explorer’da cam duşakabinli kabin banyosu'],
+      '6abe597dc02b8_1790859645': ['Loungers on the forward deck of Albatros Explorer in the evening sun', 'Akşam güneşinde Albatros Explorer’ın ön güvertesinde şezlonglar'],
+      '6abe597ad5af9_1790859642': ['Dining table with sea views on both sides on Albatros Explorer', 'Albatros Explorer’da iki yanı deniz manzaralı yemek masası'],
+      '6abe597647887_1790859638': ['Albatros Explorer from directly above, with canoes and a paddleboard stowed on the roof', 'Albatros Explorer tam tepeden, çatısında kano ve SUP'],
+    },
+  },
   'mio-vento': {
     en: {
       title: 'Mio Vento: 4-Cabin Gulet Charter in Marmaris, Turkey',

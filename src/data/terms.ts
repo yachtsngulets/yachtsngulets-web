@@ -86,6 +86,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Kiralamalar genellikle cumartesiden cumartesiye yapılır. Biniş 17:00’den itibaren, iniş son gün kahvaltıdan sonra en geç 10:00’dadır.',
     },
   },
+  // Inclusions from albatrosyachting.com, the page the owner sent (2026-12-27). "VAT" without a rate.
+  'albatros-explorer': {
+    en: {
+      inc: ['The whole yacht and her crew of four', 'Fuel for cruising', 'Transit log for Turkish waters', 'Wi-Fi', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Private marina fees', 'Fuel for the tender and water sports', 'Airport and land transfers', 'Land tours', 'Crew gratuity'],
+      cost: 'The whole yacht costs €2,700 a day in April, €3,200 in May and October, €3,750 in June and September and €4,500 in July and August, or €18,900 to €31,500 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'Your written offer lists every item before you book.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 4 kişilik mürettebatı', 'Seyir yakıtı', 'Türk karasuları için transit log', 'Wi-Fi', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Özel marina ücretleri', 'Bot ve su sporları yakıtı', 'Havalimanı ve kara transferleri', 'Kara turları', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Nisan’da €2.700, Mayıs ve Ekim’de €3.200, Haziran ve Eylül’de €3.750, Temmuz ve Ağustos’ta €4.500’dür; haftalık €18.900 ile €31.500 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
+    },
+  },
   // Inclusions from Golden Yachting's page, 2027 rates from ebluecruise.com (owner, 2026-12-26). No meal prices.
   'maske-5': {
     en: {
