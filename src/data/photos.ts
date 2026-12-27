@@ -7,6 +7,7 @@ import { barbarosPhotos } from './fleet-barbaros';
 import { mioPhotos } from './fleet-miovento';
 import { remziPhotos } from './fleet-remzi';
 import { ubiPhotos } from './fleet-ubibene';
+import { albatrosPhotos } from './fleet-albatros';
 // Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
 // Yachts missing here use the illustrated placeholder until photos are supplied.
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
@@ -24,6 +25,7 @@ export const photos: Record<string, string[]> = {
   ...mioPhotos,
   ...remziPhotos,
   ...ubiPhotos,
+  ...albatrosPhotos,
   // Best first: aerial at anchor, stern, aft-deck table, mooring, then cabins and bathrooms.
   'belleza-del-mar': [11, 2, 4, 1, 5, 6, 7, 8, 9, 10, 3].map((i) => `${M}2026/11/belleza-del-mar-gulet-${i}.jpg`),
   // Best first: numbers = our own photos, names = photos on the Golden Yachting page the owner sent (2026-12-26), for the sails, dressed cabins and bunk cabin.
