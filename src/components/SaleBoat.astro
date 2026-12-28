@@ -48,13 +48,13 @@ const waText = tr ? `Merhaba, ${s.ref} numaralı satılık tekne hakkında bilgi
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}`;
 const askPhotos = tr ? `${s.ref} için daha fazla fotoğraf görmek istiyorum.` : `Please send me more photos of ${s.ref}.`;
 const crumbs: [string, string][] = [[tr ? 'Ana sayfa' : 'Home', tr ? '/tr/' : '/'], [hubCopy[lang].h1, saleHub[lang]], [saleTypes[s.type].many[lang], typeUrl(s.type, lang)]];
-const schema = [
+const schema = s.sample ? [] : [
   { '@context': 'https://schema.org', '@type': 'Product', name: h1, sku: s.ref, category: type, description: s.lede[lang], ...(pics[0] ? { image: [new URL(pics[0].full, site.url).href] } : {}),
     ...(s.eur ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: s.eur, url: self, availability: `https://schema.org/${sold ? 'SoldOut' : 'InStock'}`, itemCondition: 'https://schema.org/UsedCondition' } } : {}) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, [s.ref, saleUrl(s, lang)] as [string, string]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) },
 ];
 ---
-<Base lang={lang} title={title} description={desc} schema={schema} image={pics[0] && new URL(pics[0].full, site.url).href} sale={s.ref}>
+<Base lang={lang} title={title} description={desc} schema={schema} image={pics[0] && new URL(pics[0].full, site.url).href} sale={s.ref} noindex={s.sample}>
   <section class="sb-top"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map(([l, u]) => <><a href={u}>{l}</a> / </>)}{s.ref}</nav>
     <div class="sb-h">

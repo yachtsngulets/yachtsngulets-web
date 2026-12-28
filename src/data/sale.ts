@@ -58,6 +58,10 @@ const samples: SaleYacht[] = [
 const order = { available: 0, 'under-offer': 1, sold: 2 };
 export const saleYachts = [...listings, ...(showSamples ? samples : [])].sort((a, b) => order[a.status] - order[b.status]);
 
+/** One sample listing on the live site, so the owner can see the layout there: noindex, and left out of the menu, lists and sitemaps. */
+export const demoListing = samples[0];
+export const demoSlug: T2 = { en: 'sample-listing', tr: 'ornek-ilan' };
+
 // Names stay out: stop the build if a listing mentions a yacht from our charter fleet.
 for (const s of listings) {
   const text = JSON.stringify(s);
@@ -82,7 +86,7 @@ export const saleTypes: Record<SaleType, { slug: T2; one: T2; many: T2; url: T2 
   motor: { slug: { en: 'motor-yachts', tr: 'motor-yatlar' }, one: { en: 'Motor yacht', tr: 'Motor yat' }, many: { en: 'Motor yachts for sale', tr: 'Satılık motor yatlar' }, url: { en: 'motor-yacht-for-sale', tr: 'satilik-motor-yat' } },
   sailing: { slug: { en: 'sailing-yachts', tr: 'yelkenli-yatlar' }, one: { en: 'Sailing yacht', tr: 'Yelkenli yat' }, many: { en: 'Sailing yachts for sale', tr: 'Satılık yelkenli yatlar' }, url: { en: 'sailing-yacht-for-sale', tr: 'satilik-yelkenli-yat' } },
 };
-/** A type page exists only while there is at least one yacht of that type, so Google never sees an empty category. */
+/** Types with at least one yacht. The others have a page too, but it is noindex and nothing links to it, so Google never sees an empty category. */
 export const liveTypes = (Object.keys(saleTypes) as SaleType[]).filter((t) => saleYachts.some((s) => s.type === t));
 
 export const saleHub: T2 = { en: '/yachts-for-sale/', tr: '/tr/satilik-tekneler/' };
@@ -93,7 +97,8 @@ export const typeUrl = (t: SaleType, lang: Lang) => `${saleHub[lang]}${saleTypes
 /** EN/TR pairs for the language switch and hreflang. */
 export const salePairs: [string, string][] = [
   [saleHub.en, saleHub.tr],
-  ...liveTypes.map((t) => [typeUrl(t, 'en'), typeUrl(t, 'tr')] as [string, string]),
+  [`${saleHub.en}${demoSlug.en}/`, `${saleHub.tr}${demoSlug.tr}/`],
+  ...(Object.keys(saleTypes) as SaleType[]).map((t) => [typeUrl(t, 'en'), typeUrl(t, 'tr')] as [string, string]),
   ...saleYachts.map((s) => [saleUrl(s, 'en'), saleUrl(s, 'tr')] as [string, string]),
 ];
 export const num = (n: number, lang: Lang) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
