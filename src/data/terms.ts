@@ -102,6 +102,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Kiralamalar genellikle cumartesiden cumartesiye yapılır. Biniş 17:00’den itibaren, iniş son gün kahvaltıdan sonra en geç 10:00’dadır.',
     },
   },
+  // Rates and inclusions from guletbookers.com, the price page the owner sent (2026-12-28). "VAT" without a rate, no daily fuel-hour limit (owner's rules).
+  'caferoglu-8': {
+    en: {
+      inc: ['The whole yacht and her crew of four', 'Fuel for cruising', 'Harbor fees in Turkish waters', 'Bed linen, towels and beach towels', 'Cooking and service of your meals', 'Cleaning, fresh water and cooking gas'],
+      exc: ['Food and drinks', 'VAT', 'Transit log', 'Water sports equipment and its fuel', 'Harbor fees and formalities in Greek waters', 'Airport transfers', 'Land tours', 'Crew gratuity'],
+      cost: 'The whole yacht costs €1,750 a day in May and October, €2,000 in June and September and €2,600 in July and August, or €12,250 to €18,200 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'Your written offer lists every item before you book.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 4 kişilik mürettebatı', 'Seyir yakıtı', 'Türk sularında liman ücretleri', 'Nevresim, havlu ve plaj havlusu', 'Yemeklerin hazırlanması ve servisi', 'Temizlik, kullanım suyu ve mutfak gazı'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Transit log', 'Su sporları ekipmanı ve yakıtı', 'Yunan sularında liman ücretleri ve işlemler', 'Havalimanı transferleri', 'Kara turları', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.750, Haziran ve Eylül’de €2.000, Temmuz ve Ağustos’ta €2.600’dür; haftalık €12.250 ile €18.200 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
+    },
+  },
   // Inclusions from albatrosyachting.com, the page the owner sent (2026-12-27). "VAT" without a rate.
   'albatros-explorer': {
     en: {

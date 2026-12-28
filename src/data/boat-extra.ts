@@ -10,6 +10,73 @@ export const extraMd = (t: string) => t.split(/\n\n+/).map((b) => (b.startsWith(
   ? `<ul>${b.split('\n').map((l) => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(b)}</p>`)).join('');
 
 export const boatExtra: Record<string, BoatExtra> = {
+  'caferoglu-8': {
+    en: {
+      title: 'Caferoglu 8: 8-Cabin Gulet for 16 Guests, Marmaris',
+      desc: 'Charter Caferoglu 8, a 35 m gulet in Marmaris with 8 cabins for 16 guests and a crew of 4. 2027 rates from €1,750 a day, cruising fuel included.',
+      sub: '8-cabin gulet for 16 guests, Marmaris',
+      story: [
+        'Sixteen people is an awkward number on land. It means two villas, three rental cars and a restaurant that sighs when you call. On Caferoglu 8 it means eight cabins, one crew and a table that is already laid.',
+        'She is a traditional wooden gulet, 35 meters (115 feet) long and 7.5 meters wide, built in 2006. Her decks, paint, varnish and outdoor upholstery were renewed in 2020. Below, the cabins are paneled in dark varnished wood; above, there is teak underfoot from bow to stern.',
+        'What sets her apart is how much room there is to sit down together. There is a round-ended table with cushioned benches on the aft deck, a long one on the foredeck and another in the saloon. Breakfast in the sun and dinner in the shade are both easy, and the children can have a table to themselves.',
+      ],
+      secs: [
+        ['Eight cabins, and who sleeps where', 'Caferoglu 8 has two master cabins, four doubles and two twins.\n\n- **Four families:** the parents take the masters and two of the doubles, and the children share the twins and the remaining doubles.\n- **Six couples and four friends:** every couple has a double bed, and the friends pair up in the twins.\n- **Eight couples:** two couples would be in single beds, so tell us first. Our [cabin guide for couples traveling together](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) explains what to look for.\n\nThe air conditioning runs for four to six hours a day. If you like it on all night, let us know and we will suggest another yacht.'],
+        ['What a week on Caferoglu 8 costs', 'The rate is for the whole yacht and her crew of four, not per person:\n\n- **May and October:** €1,750 a day, €12,250 for seven days\n- **June and September:** €2,000 a day, €14,000 for seven days\n- **July and August:** €2,600 a day, €18,200 for seven days\n\nWith all sixteen places filled, a week works out at roughly €765 to €1,140 each. Cruising fuel and Turkish harbor fees are included. Food, drinks and VAT are extra. To compare, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
+        ['Where to cruise from Marmaris', 'The classic week rounds the Bozburun peninsula into the [Gulf of Hisarönü](/7-nights-8-days-marmaris-gulf-of-hisaronu-itinerary/), with short passages and a new bay for every swim. If you would rather finish somewhere else, sail one way to [Fethiye](/routes/marmaris-to-fethiye/) or [Bodrum](/routes/marmaris-to-bodrum/).\n\nFor bays, weather and airport transfers, see our [guide to a blue cruise from Marmaris](/blue-cruise-marmaris/).'],
+        ['Other gulets for sixteen or more', '- [Vesta 1 Sevil](/boats/vesta-1-sevil/), 32 meters, Marmaris: eight cabins for sixteen, with a jacuzzi\n- [Caferoglu 7](/boats/caferoglu-7/), 39 meters, Marmaris: ten cabins for twenty\n- [Kaptan Mehmet Bugra](/boats/kaptan-mehmet-bugra/), 34 meters, Marmaris: eight cabins for eighteen and a crew of seven\n\nFor bigger parties, see our [yachts for large groups](/blue-cruise-for-large-groups/).'],
+      ],
+      faq: [
+        ['How many guests can Caferoglu 8 take?', 'Up to sixteen guests in eight cabins: two masters, four doubles and two twins.'],
+        ['How much does it cost to charter Caferoglu 8?', 'The whole yacht costs €1,750 a day in May and October, €2,000 in June and September and €2,600 in July and August. Cruising fuel is included; food, drinks and VAT are extra.'],
+        ['Where does Caferoglu 8 start from?', 'Marmaris. Dalaman is the nearest airport, about an hour and a half away by car, and we can arrange the transfer.'],
+        ['Who is in the crew?', 'Four people: a captain, a cook and two deckhands. The cook prepares every meal on board and the crew serves it.'],
+        ['Can we sail to the Greek islands on Caferoglu 8?', 'She is listed for the Greek islands with up to twelve guests. We confirm the paperwork for your dates before you book. If there are more of you and Greece is a must, we have other yachts that can take a larger group across.'],
+        ['Is Caferoglu 8 a good yacht for a family reunion?', 'Yes. Eight cabins keep the generations comfortably apart at night, and three dining tables bring everyone back together, or let them split up when they need to.'],
+        ['Can we hire Caferoglu 8 for just a few days?', 'She is priced by the day, so send us your dates and we will check. Shorter charters are easiest to place outside July and August.'],
+        ['Can we book a single cabin?', 'No. She is chartered as a whole yacht, so your group has her to itself.'],
+      ],
+    },
+    tr: {
+      title: 'Caferoglu 8: Marmaris’ten 16 Kişilik 8 Kabinli Gulet',
+      desc: 'Marmaris çıkışlı 35 metrelik Caferoglu 8 guleti: 8 kabin, 16 misafir, 4 kişilik mürettebat. 2027 fiyatları günlük €1.750’den başlar, seyir yakıtı dahil.',
+      sub: 'Marmaris’te 16 kişilik, 8 kabinli gulet',
+      story: [
+        'On altı kişiyle karada tatil yapmak zordur: iki villa, üç kiralık araç ve her akşam yer bulma derdi. Caferoglu 8’de ise sekiz kabin, tek mürettebat ve çoktan kurulmuş bir sofra var.',
+        '2006’da yapılmış geleneksel bir ahşap gulet; 35 metre boyunda, 7,5 metre eninde. Güvertesi, boya ve verniği ile dış mefruşatı 2020’de yenilendi. Kabinler koyu renk vernikli ahşapla kaplı, güverteler ise baştan kıça tik.',
+        'Onu farklı kılan, birlikte oturulacak yerin bolluğu. Kıç güvertede minderli oturma gruplu bir masa, baş güvertede uzun bir masa, salonda da bir üçüncüsü var. Kahvaltıyı güneşte, akşam yemeğini gölgede yapabilir, çocuklara ayrı masa kurabilirsiniz.',
+      ],
+      secs: [
+        ['Sekiz kabin, kim nerede kalır?', 'Teknede iki master, dört çift kişilik ve iki twin kabin var.\n\n- **Dört aile:** anne babalar master ve iki çift kişilik kabinde, çocuklar twin kabinlerde ve kalan çift kişiliklerde.\n- **Altı çift ve dört arkadaş:** her çifte çift kişilik yatak, arkadaşlara twin kabinler.\n- **Sekiz çift:** iki çift tek kişilik yataklarda kalır; önceden yazın, size uygun bir tekne önerelim.\n\nKlima günde dört ila altı saat çalışır. Gece boyunca açık kalmasını isterseniz söyleyin, başka bir tekne önerelim.'],
+        ['Caferoglu 8 ile bir hafta ne kadar?', 'Fiyat kişi başı değil, dört kişilik mürettebatıyla teknenin tamamı içindir:\n\n- **Mayıs ve Ekim:** günlük €1.750, yedi gün €12.250\n- **Haziran ve Eylül:** günlük €2.000, yedi gün €14.000\n- **Temmuz ve Ağustos:** günlük €2.600, yedi gün €18.200\n\nOn altı kişiye bölündüğünde hafta kişi başı yaklaşık €765 ile €1.140 arasındadır. Seyir yakıtı ve Türk sularındaki liman ücretleri dahildir. Yiyecek, içecek ve KDV ayrıdır.'],
+        ['Marmaris’ten nereye gidilir?', 'Klasik hafta, Bozburun yarımadasını dolaşıp [Hisarönü Körfezi’ne](/tr/rotalar/marmaris-hisaronu/) girer: kısa seyirler, her yüzme molasında yeni bir koy. Turu başka bir limanda bitirmek isterseniz [Fethiye’ye](/tr/rotalar/marmaris-to-fethiye/) veya [Bodrum’a](/tr/rotalar/marmaris-to-bodrum/) tek yön gidebilirsiniz.\n\nKoylar, hava ve ulaşım için [Marmaris çıkışlı mavi tur rehberimize](/tr/marmaris-baslangicli-mavi-tur/) bakın.'],
+        ['On altı kişi ve üzeri için diğer guletler', '- [Vesta 1 Sevil](/tr/boats/vesta-1-sevil-gulet/), 32 metre, Marmaris: on altı kişiye sekiz kabin ve jakuzi\n- [Caferoglu 7](/tr/boats/caferoglu-7-gulet/), 39 metre, Marmaris: yirmi kişiye on kabin\n- [Kaptan Mehmet Bugra](/tr/boats/kaptan-mehmet-bugra-gulet/), 34 metre, Marmaris: on sekiz kişiye sekiz kabin, yedi mürettebat'],
+      ],
+      faq: [
+        ['Caferoglu 8 kaç misafir alır?', 'Sekiz kabinde on altı misafire kadar: iki master, dört çift kişilik ve iki twin kabin.'],
+        ['Caferoglu 8 kiralama fiyatı ne kadar?', 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.750, Haziran ve Eylül’de €2.000, Temmuz ve Ağustos’ta €2.600’dür. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.'],
+        ['Caferoglu 8 nereden kalkar?', 'Marmaris’ten. En yakın havalimanı Dalaman, araçla yaklaşık bir buçuk saat sürer; transferi ayarlayabiliriz.'],
+        ['Mürettebat kimlerden oluşur?', 'Dört kişi: kaptan, aşçı ve iki gemici. Yemekleri aşçı teknede hazırlar, servisi mürettebat yapar.'],
+        ['Caferoglu 8 ile Yunan adalarına gidebilir miyiz?', 'Yunan adaları için on iki misafire kadar listeleniyor. Rezervasyondan önce belgeleri tarihleriniz için teyit ederiz. Daha kalabalıksanız ve Yunan adaları şartsa, büyük grupla geçiş yapabilen başka teknelerimiz var.'],
+        ['Birkaç günlüğüne kiralayabilir miyiz?', 'Fiyat günlük verilir; tarihlerinizi yazın, müsaitliği kontrol edelim. Kısa kiralamalar Temmuz ve Ağustos dışında daha kolay ayarlanır.'],
+        ['Tek kabin kiralayabilir miyiz?', 'Hayır. Tekne bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
+      ],
+    },
+    alts: {
+      '01-': ['Wooden gulet Caferoglu 8 at anchor below pine-covered hills near Marmaris', 'Ahşap gulet Caferoglu 8 Marmaris yakınlarında çamlı tepelerin önünde demirde'],
+      '02-': ['Port side of the two-masted gulet Caferoglu 8 in a quiet bay', 'İki direkli Caferoglu 8 guleti sakin bir koyda, iskele tarafından'],
+      '04-': ['Sun mattresses and the outside helm on the upper deck of Caferoglu 8', 'Caferoglu 8’in üst güvertesinde güneşlenme minderleri ve dış dümen'],
+      '06-': ['Oval aft-deck dining table with cushioned benches on Caferoglu 8', 'Caferoglu 8’in kıç güvertesinde minderli oturma gruplu oval yemek masası'],
+      '07-': ['Long dining table on the teak foredeck of Caferoglu 8', 'Caferoglu 8’in tik baş güvertesinde uzun yemek masası'],
+      '08-': ['Wood-paneled saloon of Caferoglu 8 with a dining table by the windows', 'Caferoglu 8’in ahşap kaplı salonunda pencere kenarında yemek masası'],
+      '09-': ['Saloon of Caferoglu 8 with a corner sofa, bar and inside helm', 'Caferoglu 8’in köşe koltuklu, barlı ve iç dümenli salonu'],
+      '10-': ['Master cabin with a wide wooden bed on the gulet Caferoglu 8', 'Caferoglu 8 guletinde geniş ahşap yataklı master kabin'],
+      '11-': ['Double cabin with a side sofa on Caferoglu 8', 'Caferoglu 8’de yan koltuklu çift kişilik kabin'],
+      '12-': ['Large double cabin with a wardrobe and its own bathroom on Caferoglu 8', 'Caferoglu 8’de gardıroplu ve kendi banyosu olan geniş çift kişilik kabin'],
+      '13-': ['Twin cabin with two single beds on Caferoglu 8', 'Caferoglu 8’de iki tek kişilik yataklı twin kabin'],
+      '15-': ['Mosaic-tiled shower in a cabin bathroom on Caferoglu 8', 'Caferoglu 8’de mozaik kaplı duşlu kabin banyosu'],
+    },
+  },
   ...namedExtra,
   ...groupExtra,
   'albatros-explorer': {
