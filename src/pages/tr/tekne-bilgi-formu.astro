@@ -1,0 +1,126 @@
+---
+// Form for owners who want to sell their yacht (owner's request, 2026-12-28). No login; noindex and not linked
+// from anywhere: Mirya sends the link to the owners. Answers are emailed by api/owner.js.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { sections } from '../../../api/_ownerform.js';
+interface Field { id: string; label: string; type?: 'num' | 'area' | 'one' | 'many'; opts?: string[]; req?: boolean; unit?: string; ph?: string; wide?: boolean; input?: string; auto?: string }
+const secs = sections as { h: string; p?: string; fields: Field[] }[];
+---
+<Base lang="tr" title="Satılık Tekne Bilgi Formu" description="Teknenizin satış ilanı için bilgi formu." noindex>
+  <section class="of-top"><div class="wrap of-w">
+    <h1>Satılık tekne bilgi formu</h1>
+    <p>Teknenizin yachtsngulets.com’daki satış ilanını bu bilgilerle hazırlarız. Yalnızca yıldızlı alanlar zorunlu, bilmediklerinizi boş bırakabilirsiniz.</p>
+    <p class="of-note"><b>Teknenizin adı ilanda yayınlanmaz.</b> İlan MS-101 gibi bir referans numarasıyla çıkar.</p>
+  </div></section>
+  <section class="of-band"><div class="wrap of-w">
+    <form id="of" data-wa={site.whatsapp} novalidate>
+      {secs.map((s, i) => (
+        <div class="of-s">
+          <h2>{i + 1}. {s.h}</h2>
+          {s.p && <p class="of-p">{s.p}</p>}
+          <div class="of-g">{s.fields.map((x) => x.opts ? (
+            <fieldset class:list={{ wide: x.wide || x.type === 'many' }}>
+              <legend>{x.label}{x.req && <span class="rq"> *</span>}</legend>
+              <div class="of-o">{x.opts.map((o) => <label><input type={x.type === 'many' ? 'checkbox' : 'radio'} name={x.id} value={o} required={x.req} />{o}</label>)}</div>
+            </fieldset>
+          ) : (
+            <label class:list={['of-f', { wide: x.wide || x.type === 'area' }]}>
+              <span>{x.label}{x.unit && <small> ({x.unit})</small>}{x.req && <span class="rq"> *</span>}</span>
+              {x.type === 'area' ? <textarea name={x.id} rows="3" maxlength="1500"></textarea>
+                : <input type={x.input ?? 'text'} name={x.id} required={x.req} maxlength="200" inputmode={x.type === 'num' ? 'decimal' : undefined} autocomplete={x.auto ?? 'off'} placeholder={x.ph && x.ph} />}
+            </label>
+          ))}</div>
+        </div>
+      ))}
+      <label class="of-ok"><input type="checkbox" name="onay" value="yes" required /><span>Verdiğim bilgilerin doğru olduğunu, 1. bölüm dışındaki bilgilerin tekne adı belirtilmeden ilanda kullanılabileceğini ve benimle iletişime geçilmesini onaylıyorum. <a href="/tr/gizlilik-politikasi/" target="_blank">Gizlilik politikası</a><span class="rq"> *</span></span></label>
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+      <button type="submit" class="btn btn-cta">Formu gönder</button>
+      <p class="of-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div id="of-done" tabindex="-1" hidden>
+      <h2>Teşekkürler, formunuz bize ulaştı</h2>
+      <p>Form numaranız: <b id="of-ref"></b>. Bilgileri inceleyip sizi arayacağız.</p>
+      <p>Son adım fotoğraflar: en fazla 10 fotoğrafı WhatsApp’tan gönderin.</p>
+      <a class="btn btn-cta" id="of-wa" href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">Fotoğrafları WhatsApp’tan gönderin</a>
+    </div>
+  </div></section>
+</Base>
+<script>
+  const f = document.getElementById('of') as HTMLFormElement;
+  const msg = f.querySelector('.of-msg') as HTMLElement;
+  const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+  const KEY = 'tekne-formu';
+  const read = () => { const o: Record<string, string | string[]> = {}; const d = new FormData(f); for (const k of new Set(d.keys())) { const v = d.getAll(k).map(String); o[k] = v.length > 1 ? v : v[0]; } return o; };
+  // Answers survive a refresh in this tab, and are cleared once the form is sent.
+  try {
+    const old = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+    for (const el of f.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea')) {
+      if (el.name === 'onay' || el.name === 'company_website' || !(el.name in old)) continue;
+      if (el.type === 'radio' || el.type === 'checkbox') (el as HTMLInputElement).checked = [old[el.name]].flat().includes(el.value); else el.value = String(old[el.name]);
+    }
+  } catch { /* storage blocked */ }
+  f.addEventListener('input', () => { try { sessionStorage.setItem(KEY, JSON.stringify(read())); } catch { /* storage blocked */ } });
+
+  // Bot guard (api/_ticket.js): the ticket is fetched on the first real touch or key press.
+  let ticket: Promise<string> | null = null, since = 0;
+  const getTicket = () => { since = Date.now(); ticket = fetch('/api/subscribe/').then((r) => r.json()).then((j) => { since = Date.now(); return j.ticket as string; }).catch(() => { ticket = null; return ''; }); };
+  for (const ev of ['pointerdown', 'keydown', 'input']) f.addEventListener(ev, (e) => { if (e.isTrusted && !ticket) getTicket(); });
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    btn.disabled = true; msg.textContent = 'Gönderiliyor…';
+    // A long form can outlive its ticket (two hours), so an old one is renewed here.
+    if (!ticket || Date.now() - since > 90 * 6e4) getTicket();
+    const pass = await ticket;
+    await new Promise((r) => setTimeout(r, Math.max(0, since + 2500 - Date.now())));
+    try {
+      const r = await fetch('/api/owner/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...read(), ticket: pass }) });
+      if (!r.ok) throw new Error(String(r.status));
+      const ref = (await r.json()).ref || '';
+      try { sessionStorage.removeItem(KEY); } catch { /* storage blocked */ }
+      document.getElementById('of-ref')!.textContent = ref;
+      (document.getElementById('of-wa') as HTMLAnchorElement).href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Merhaba, ${ref} numaralı satılık tekne formunun fotoğraflarını gönderiyorum.`)}`;
+      const done = document.getElementById('of-done')!;
+      f.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
+    } catch (err) {
+      ticket = null;
+      msg.textContent = (err as Error).message === '400' ? 'Lütfen telefon ve e-posta alanlarını kontrol edip tekrar deneyin.' : 'Üzgünüz, gönderilemedi. Yazdıklarınız duruyor; lütfen tekrar deneyin ya da WhatsApp’tan bize yazın: +90 537 053 8416.';
+      btn.disabled = false;
+    }
+  });
+</script>
+<style is:global>
+  /* Owners come here only to fill in the form: no charter buttons on top of it. */
+  .mbar, .wa-float, .hdr-cta { display: none !important; }
+</style>
+<style>
+.of-w { max-width: 940px; }
+.of-top { background: var(--deep); color: #e3eef2; padding-block: clamp(36px, 5vw, 64px); }
+.of-top h1 { color: #fff; font-size: clamp(30px, 4vw, 48px); }
+.of-top p { max-width: 62ch; }
+.of-note { margin: 18px 0 0; padding-left: 16px; border-left: 3px solid var(--gold); }
+.of-band { background: var(--sand); padding-block: clamp(28px, 4vw, 56px); }
+.of-s { background: #fff; padding: clamp(20px, 3vw, 34px); margin-bottom: 18px; }
+.of-s h2 { font-size: 24px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.of-p { color: var(--mute); }
+.of-g { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.wide { grid-column: 1 / -1; }
+.of-f { display: grid; gap: 6px; align-content: start; font-weight: 500; font-size: 15px; }
+.of-f small { color: var(--mute); font-weight: 400; font-size: 14px; }
+.of-f input, .of-f textarea { font: 16px var(--sans); padding: 11px 13px; min-height: 48px; width: 100%; border: 1px solid #b9c6cd; border-radius: 6px; background: #fff; color: var(--ink); }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { padding: 0; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+.of-o { display: flex; flex-wrap: wrap; gap: 8px; }
+.of-o label { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 15px; border: 1px solid #b9c6cd; border-radius: 6px; cursor: pointer; font-size: 15px; }
+.of-o label:has(:checked) { border-color: var(--sea-d); background: #e8f4f4; }
+.of-o input, .of-ok input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--sea-d); }
+.rq { color: var(--coral-d); }
+.of-ok { display: flex; gap: 12px; align-items: flex-start; margin: 26px 0; }
+.of-ok input { margin-top: 4px; }
+.of-msg { margin: 14px 0 0; font-weight: 500; }
+.hp { position: absolute; left: -9999px; }
+#of-done { background: #fff; padding: clamp(24px, 5vw, 56px); outline: 0; }
+@media (max-width: 640px) { .of-g { grid-template-columns: 1fr; } #of .btn { width: 100%; } }
+</style>
