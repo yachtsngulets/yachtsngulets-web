@@ -114,6 +114,9 @@ const samples: SaleYacht[] = [
 const order = { available: 0, 'under-offer': 1, sold: 2 };
 export const saleYachts = [...listings, ...(showSamples ? samples : [])].sort((a, b) => order[a.status] - order[b.status]);
 
+/** Newest listings first (references only count up), without the sold ones. The homepage shows these. */
+export const newestForSale = (n: number) => saleYachts.filter((s) => s.status !== 'sold').sort((a, b) => b.ref.localeCompare(a.ref)).slice(0, n);
+
 /** One sample listing on the live site, so the owner can see the layout there: noindex, and left out of the menu, lists and sitemaps. */
 export const demoListing = samples[0];
 export const demoSlug: T2 = { en: 'sample-listing', tr: 'ornek-ilan' };

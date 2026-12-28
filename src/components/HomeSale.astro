@@ -1,0 +1,77 @@
+---
+// Homepage: the three newest yachts for sale. Follows the listings in src/data/sale.ts by itself (newest reference first,
+// sold yachts drop out) and disappears when nothing is for sale. Kept low on the page: the homepage is about charter.
+import { Image } from 'astro:assets';
+import YachtArt from './YachtArt.astro';
+import { REMOTE } from '../data/photos';
+import { ft } from '../data/yachts';
+import { newestForSale, salePhotos, saleTypes, saleUrl, saleHub, num } from '../data/sale';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const cards = newestForSale(3).map((s) => {
+  const type = saleTypes[s.type].one[lang];
+  const cover = salePhotos(s)[0];
+  return {
+    s, cover: cover && (typeof cover !== 'string' || REMOTE) ? cover : undefined, href: saleUrl(s, lang),
+    alt: tr ? `${s.port.tr} bölgesinde satılık ${num(s.length, lang)} metrelik ${type.toLowerCase()}` : `${s.length} m ${type.toLowerCase()} for sale in ${s.port.en}`,
+    title: tr ? `${s.port.tr}, satılık ${num(s.length, lang)} m ${type.toLowerCase()}` : `${s.length} m ${type.toLowerCase()} for sale, ${s.port.en}`,
+    meta: [
+      !tr && `${ft(s.length)} ft`,
+      s.built && (tr ? `${s.built} yapımı` : `Built ${s.built}`),
+      `${s.cabins} ${tr ? 'kabin' : 'cabins'}`,
+    ].filter(Boolean).join(' · '),
+  };
+});
+---
+{cards.length > 0 && (
+  <section class="hs">
+    <div class="hs-w">
+      <div class="hs-h">
+        <div>
+          <h2>{tr ? 'Satılık tekneler' : 'Yachts for sale'}</h2>
+          <p>{tr ? 'Kiralamanın yanında satışa çıkan teknelere de aracılık ediyoruz. En son eklenen ilanlar burada.' : 'We also help owners sell and buyers find the right boat. These are the latest to come on the market with us.'}</p>
+        </div>
+        <a href={saleHub[lang]} class="hs-all">{tr ? 'Tüm satılık tekneler' : 'All yachts for sale'}</a>
+      </div>
+      <div class="hs-g">
+        {cards.map(({ s, cover, href, alt, title, meta }) => (
+          <article>
+            <a href={href} class="hs-i" tabindex="-1" aria-hidden="true">
+              {cover ? <Image src={cover} width={960} height={640} fit="cover" alt={alt} widths={[480, 960]} sizes="(max-width: 700px) 100vw, 380px" format="webp" quality={76} loading="lazy" decoding="async" />
+                : <YachtArt tone={s.length % 4} motor={s.type === 'motor'} label={alt} />}
+              {s.status === 'under-offer' && <span class="hs-st">{tr ? 'Opsiyonlu' : 'Under offer'}</span>}
+            </a>
+            <h3><a href={href}>{title}</a></h3>
+            <p class="hs-m">{meta}</p>
+            <p class="hs-f"><b>{s.eur ? <span data-eur={s.eur}>€{num(s.eur, 'en')}</span> : (tr ? 'Fiyat için sorunuz' : 'Price on request')}</b><span>Ref. {s.ref}</span></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.hs { background: #fff; border-top: 1px solid #e3e8ea; padding-block: clamp(60px, 7vw, 96px); }
+.hs-w { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.hs-h { display: flex; justify-content: space-between; align-items: end; gap: 20px 60px; flex-wrap: wrap; margin-bottom: 36px; }
+.hs-h h2 { font: 300 clamp(26px, 3vw, 38px)/1.18 var(--h); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 12px; color: var(--navy); }
+.hs-h p { max-width: 56ch; margin: 0; font-size: 15.5px; line-height: 1.75; color: #3d5562; }
+.hs a { color: inherit; }
+.hs-all { font: 500 13.5px/1 var(--b); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding-bottom: 7px; border-bottom: 2px solid var(--gl); }
+.hs-all:hover { border-bottom-color: var(--navy); }
+.hs-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 26px; }
+.hs-i { position: relative; display: block; overflow: hidden; }
+.hs-i :global(img), .hs-i :global(.art) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .6s; }
+.hs article:hover .hs-i :global(img) { transform: scale(1.04); }
+.hs-st { position: absolute; left: 0; top: 18px; background: var(--navy); color: #fff; padding: 7px 14px; font: 600 12.5px var(--b); }
+.hs h3 { font: 400 20px/1.3 var(--h); text-transform: none; letter-spacing: 0; margin: 18px 0 6px; color: var(--navy); }
+.hs h3 a { text-decoration: none; }
+.hs h3 a:hover { color: #1F8F95; }
+.hs-m { margin: 0 0 12px; font-size: 14px; color: #4a5f6a; }
+.hs-f { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding-top: 12px; border-top: 1px solid #e3e8ea; font-size: 13.5px; color: #4a5f6a; }
+.hs-f b { font: 400 20px/1.2 var(--h); color: var(--navy); }
+@media (max-width: 960px) { .hs-g { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .hs-g { grid-template-columns: 1fr; } }
+</style>
