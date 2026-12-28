@@ -49,7 +49,7 @@ type Row = Lead & { day: string; boat: string };
 const $ = (id: string) => document.getElementById(id)!;
 const names: Record<string, string> = JSON.parse($('names').textContent!);
 const byLength = Object.values(names).sort((a, b) => b.length - a.length);
-const FORMS: Record<string, string> = { 'yacht finder': 'Üç yat seçin', 'yacht page quick form': 'Tekne sayfası', 'quote form': 'Teklif formu' };
+const FORMS: Record<string, string> = { 'yacht finder': 'Üç yat seçin', 'yacht page quick form': 'Tekne sayfası', 'quote form': 'Teklif formu', 'yacht sale': 'Satılık tekne' };
 const SRC: Record<string, string> = { direct: 'Doğrudan', 'google-ads': 'Google reklamı', google: 'Google arama', bing: 'Bing', facebook: 'Facebook', instagram: 'Instagram', chatgpt: 'ChatGPT', yahoo: 'Yahoo', duckduckgo: 'DuckDuckGo', yandex: 'Yandex', pinterest: 'Pinterest', youtube: 'YouTube', perplexity: 'Perplexity' };
 const MARKET: Record<string, string> = { 'North America': 'Kuzey Amerika', 'South America': 'Güney Amerika', 'Australia & NZ': 'Avustralya ve Yeni Zelanda', Europe: 'Avrupa', Other: 'Diğer' };
 const NONE = 'Kayıt yok', NO_BOAT = 'Belirli tekne yok';

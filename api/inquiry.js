@@ -12,7 +12,7 @@ async function saveContact(d, m) {
   const name = String(d.name).split(' ');
   const contact = (extra) => ({
     email: d.email, updateEnabled: true,
-    attributes: { FIRSTNAME: name[0], LASTNAME: name.slice(1).join(' '), MARKET: m, TIMEZONE: d.tz, STAGE: 'Inquiry', INTEREST: d.style || (d.form === 'yacht finder' ? 'Three-yacht shortlist' : undefined), DESTINATION: d.destination, ...extra },
+    attributes: { FIRSTNAME: name[0], LASTNAME: name.slice(1).join(' '), MARKET: m, TIMEZONE: d.tz, STAGE: 'Inquiry', INTEREST: d.form === 'yacht sale' ? 'Buying a yacht' : d.style || (d.form === 'yacht finder' ? 'Three-yacht shortlist' : undefined), DESTINATION: d.destination, ...extra },
     listIds: ids(process.env.BREVO_LIST_INQUIRY),
   });
   if (!d.phone) return brevo('/contacts', contact());
@@ -27,7 +27,9 @@ export default async function handler(req, res) {
   // The full quote form always sends a "phone" key and requires it; the short forms on yacht, region and guide pages have no phone field.
   // The yacht finder has an optional WhatsApp field: blank is fine, a number must look like one.
   const finder = d.form === 'yacht finder';
-  const phoneOk = !('phone' in d) || (finder && !String(d.phone || '').trim()) || String(d.phone || '').replace(/\D/g, '').length >= 7;
+  // So does the yachts-for-sale form.
+  const sale = d.form === 'yacht sale';
+  const phoneOk = !('phone' in d) || ((finder || sale) && !String(d.phone || '').trim()) || String(d.phone || '').replace(/\D/g, '').length >= 7;
   if (!isEmail(d.email) || !d.name || !phoneOk || d.consent !== 'yes') return res.status(400).json({ ok: false, error: 'invalid' });
   const m = market(d.tz);
   try {
@@ -54,10 +56,16 @@ export default async function handler(req, res) {
     const tr = d.lang === 'tr';
     await optional('guest confirmation', () => brevo('/smtp/email', {
       sender, to: [{ email: d.email, name: d.name }],
-      subject: finder
+      subject: sale
+        ? (tr ? 'Satılık tekne talebinizi aldık' : 'We have your enquiry about a yacht for sale')
+        : finder
         ? (tr ? 'Üç yatınızı seçmeye başladık' : 'Your three hand-picked yachts are on their way')
         : (tr ? 'Talebinizi aldık. Yat önerileriniz yolda.' : 'We have your request. Your shortlist is on its way.'),
-      htmlContent: finder
+      htmlContent: sale
+        ? (tr
+          ? `<p>Merhaba ${first},</p><p>Teşekkür ederiz. ${d.yacht ? `<b>${esc(d.yacht)}</b> numaralı tekne hakkındaki` : 'Satılık tekne'} talebiniz bize ulaştı. 24 saat içinde size kişisel olarak yanıt vereceğiz.</p><p>Boy, bütçe veya kullanım amacı gibi eklemek istediğiniz bir şey olursa bu e-postayı yanıtlamanız yeterli.</p><p>Sevgiyle,<br>Mirya Yachting ekibi</p>`
+          : `<p>Dear ${first},</p><p>Thank you. We have your enquiry about ${d.yacht ? `the yacht with reference <b>${esc(d.yacht)}</b>` : 'buying a yacht'}, and you will hear from us personally within 24 hours.</p><p>If you would like to add anything, such as size, budget or how you plan to use her, simply reply to this email.</p><p>Warm regards,<br>The Mirya Yachting team</p>`)
+        : finder
         ? (tr
           ? `<p>Merhaba ${first},</p><p>Teşekkür ederiz. Danışmanınız ${esc(d.when || 'seçtiğiniz dönem')} için ${esc(d.guests || 'grubunuza')} uygun üç yatı şimdiden seçmeye başladı. Önerileri, her yat için dürüst notlarla birlikte 24 saat içinde göndereceğiz.</p><p>Eklemek istediğiniz bir şey olursa (özel bir gün, tercih ettiğiniz liman, beslenme tercihleri) bu e-postayı yanıtlamanız yeterli.</p><p>Sevgiyle,<br>Mirya Yachting ekibi</p>`
           : `<p>Dear ${first},</p><p>Thank you. Your broker is already looking through the fleet for ${esc(d.when || 'your dates')}, ${esc(d.guests || 'your group')}, and will send you three hand-picked yachts with candid notes on each within 24 hours.</p><p>If there is anything we should know (a special occasion, a favorite harbor, dietary preferences), simply reply to this email.</p><p>Warm regards,<br>The Mirya Yachting team</p>`)

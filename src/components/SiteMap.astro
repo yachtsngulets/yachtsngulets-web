@@ -7,6 +7,7 @@ import { routes, routePath } from '../data/routes';
 import { trPosts } from '../data/articles-tr';
 import { yachts } from '../data/yachts';
 import { destTr, itinTr } from '../data/tr';
+import { saleHub, saleUrl, saleYachts, saleTypes, typeUrl, liveTypes } from '../data/sale';
 import { L, boatUrl, routeUrl, type Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -34,6 +35,11 @@ const sections: [string, Link[], boolean?][] = tr ? [
   ['Journal', posts.map((p: any) => [p.title, `/${p.slug}/`] as Link).sort(az), true],
   ['Company & legal', [['About us', '/about-us/'], ['Agency cooperation', '/travel-and-yacht-agency-cooperation-with-mirya-yachting/'], ['Contact us', '/contact-us/'], ['Privacy policy', '/privacy/'], ['Terms of use', '/terms/']]],
 ];
+sections.splice(1, 0, [tr ? 'Satılık tekneler' : 'Yachts for sale', [
+  [tr ? 'Tüm satılık tekneler' : 'All yachts for sale', saleHub[lang]],
+  ...liveTypes.map((t) => [saleTypes[t].many[lang], typeUrl(t, lang)] as Link),
+  ...saleYachts.map((s) => [`${saleTypes[s.type].one[lang]}, ${s.port[lang]}, ${s.length} m`, saleUrl(s, lang), s.ref] as Link),
+]]);
 const count = yachts.length;
 ---
 <Base lang={lang} title={tr ? 'Site haritası' : 'Sitemap: Every Page, Yacht and Guide'} description={tr ? `Mirya Yachting sitesindeki tüm sayfalar tek yerde: destinasyonlar, rotalar, blog yazıları ve ${count} teknelik filomuz.` : `Every page on the site in one place: destinations, itineraries, sailing guides, journal articles and all ${count} yachts in our fleet, A to Z.`}>
