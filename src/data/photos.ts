@@ -8,6 +8,7 @@ import { mioPhotos } from './fleet-miovento';
 import { remziPhotos } from './fleet-remzi';
 import { ubiPhotos } from './fleet-ubibene';
 import { albatrosPhotos } from './fleet-albatros';
+import { onlyReachable } from './reach';
 // Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
 // Yachts missing here use the illustrated placeholder until photos are supplied.
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
@@ -85,3 +86,12 @@ export const routePhotos: Record<string, { src: string; alt: string; tr: string 
   'bodrum-north-dodecanese': { src: M + '2022/12/Rhodes-Island.jpg', alt: 'A limestone bay on the island of Rhodes in the Dodecanese', tr: 'Onikiadalar’da Rodos adasında kireçtaşı bir koy' },
   'gocek-to-kekova': { src: M + '2025/12/turkey-destination.jpg', alt: 'The lagoon of Ölüdeniz near Fethiye, start of the Lycian coast', tr: 'Likya kıyısının başlangıcı, Fethiye yakınlarında Ölüdeniz lagünü' },
 };
+
+// King of the Sea: full-size photos from turkyacht.com (link sent by the owner, 2026-12-28), fetched at build.
+// If that host stops answering, the smaller set above stays in place.
+const king = 'cruise-to-turkey-king-of-the-sea';
+export const kingLarge = REMOTE ? await onlyReachable([
+  'DJI_20250515211823_0002_D', 'DJI_20250516013356_0126_D', 'DSC07789', 'DSC07762', 'DSC07632-HDR', 'DSC07652-HDR',
+  'DSC07461-HDR', 'DSC07456-HDR', 'DSC07278', 'DSC07221', 'DSC07294', 'DJI_20250516011951_0098_D',
+].map((n) => `https://www.turkyacht.com/wp-content/uploads/2024/02/${n}.jpg`)) : [];
+if (kingLarge.length >= 6) photos[king] = kingLarge;
