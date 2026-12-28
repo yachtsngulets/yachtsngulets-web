@@ -73,13 +73,15 @@ if (kind === 'boat' && y) {
   add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', 'how much it costs to charter a yacht in Turkey for a week');
   add('/best-time-to-charter-a-yacht-in-turkey/', 'the best month to hire a yacht in Turkey');
 } else {
+  if (cat === 'gulets') add('/yachts-for-sale/gulets/', 'Turkish gulets for sale, if you would rather own one');
+  if (cat === 'motor-yachts') add('/yachts-for-sale/', 'yachts for sale in Turkey, if you are thinking of buying');
   add('/blue-cruise-bodrum/', 'what a week on a yacht from Bodrum looks like');
   add('/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye');
   if (cat !== 'luxury-yachts') add('/boat-category/luxury-yachts/', 'the VIP yachts our brokers recommend first');
   if (cat !== 'motor-yachts') add('/blue-cruise-for-large-groups/', 'gulets for large groups of up to 36 guests');
   add('/gulet-or-motor-yacht/', 'a gulet or a motor yacht: which suits your group');
 }
-const shown = links.slice(0, 7);
+const shown = links.slice(0, kind === 'category' ? 8 : 7);
 ---
 <nav class="band xl" aria-label="Plan further">
   <div class="wrap">

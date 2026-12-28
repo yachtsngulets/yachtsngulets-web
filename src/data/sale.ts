@@ -20,12 +20,15 @@ export interface SaleYacht {
   eur?: number; vat?: T2; // no price = price on request; vat says only whether VAT is paid, never a rate
   lede: T2; story: Record<Lang, string[]>; points: Record<Lang, string[]>;
   kit?: Record<Lang, [string, string[]][]>;
+  shots?: T2[]; // what each photo shows, in photo order: used only as alt text
   sample?: boolean;
 }
 
 /** Real listings. The URL is built from type, port, length and ref: once live, a change to those needs a 301 in vercel.json. */
 const listings: SaleYacht[] = [
-  { ref: 'MS-101', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 38, beam: 8.2, draft: 3.95, built: 2008, refit: 2023, cabins: 6, guests: 12, crew: 7, baths: 6,
+  { ref: 'MS-101', 
+    shots: [{ en: 'Under way, seen from ahead', tr: 'Seyir hâlinde, baştan görünüm' }, { en: 'Teak deck with tables, sofas and sun loungers', tr: 'Masa, koltuk ve şezlonglarıyla tik güverte' }, { en: 'Foredeck with jacuzzi, sun beds and jet ski', tr: 'Jakuzi, güneşlenme minderleri ve jet ski ile baş güverte' }, { en: 'Shaded aft deck with the dining table laid', tr: 'Gölgeli kıç güvertede hazır yemek masası' }, { en: 'Sun loungers on the teak deck', tr: 'Tik güvertede şezlonglar' }, { en: 'Dining table in the saloon', tr: 'Salondaki yemek masası' }, { en: 'Master cabin with a curved sofa', tr: 'Oval koltuklu master kabin' }, { en: 'Double bed and sofa in a master cabin', tr: 'Master kabinde çift kişilik yatak ve koltuk' }, { en: 'Double cabin with portholes', tr: 'Lumbozlu çift kişilik kabin' }, { en: 'Cabin bathroom', tr: 'Kabin banyosu' }],
+    type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 38, beam: 8.2, draft: 3.95, built: 2008, refit: 2023, cabins: 6, guests: 12, crew: 7, baths: 6,
     hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '2 × Scania, 500 hp', tr: '2 × Scania, 500 hp' }, hours: { en: 'Over 4,000', tr: '4.000 üzeri' }, generators: { en: '2 × Cummins Onan, 27 kW', tr: '2 × Cummins Onan, 27 kW' }, cruise: 10, max: 12, fuel: 4000, water: 5000,
     flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
     eur: 2000000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
@@ -43,7 +46,9 @@ const listings: SaleYacht[] = [
     kit: {
       en: [['Navigation', ['Radar', 'Chart plotter', 'Autopilot', 'VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system', 'Jacuzzi']], ['Deck and water', ['Tender', 'Jet ski', '2 iAqua sea scooters', 'Canoe and paddleboard', 'Water skis and wakeboard', 'Big Mable and banana', 'Snorkeling gear', 'Awnings and sun loungers', 'Swim platform']]],
       tr: [['Seyir', ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi', 'Jakuzi']], ['Güverte ve su', ['Servis botu', 'Jet ski', '2 adet iAqua su altı scooterı', 'Kano ve paddle board', 'Su kayağı ve wakeboard', 'Big Mable ve banana', 'Şnorkel takımı', 'Tente ve şezlonglar', 'Yüzme platformu']]] } },
-  { ref: 'MS-102', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 32, beam: 7.45, draft: 3.55, built: 1999, refit: 2026, cabins: 5, guests: 10, crew: 5, baths: 5,
+  { ref: 'MS-102', 
+    shots: [{ en: 'Seen from above, with her tenders alongside', tr: 'Yukarıdan görünüm, servis botları bordada' }, { en: 'Aft deck with an oval dining table', tr: 'Oval yemek masasıyla kıç güverte' }, { en: 'Varnished deckhouse and sun beds', tr: 'Vernikli üst yapı ve güneşlenme minderleri' }, { en: 'Foredeck with a curved sofa and sun beds', tr: 'Oval koltuk ve minderlerle baş güverte' }, { en: 'Wood-paneled saloon with bar', tr: 'Ahşap kaplı salon ve bar' }, { en: 'Saloon seating and bar counter', tr: 'Salonda oturma grubu ve bar tezgâhı' }, { en: 'Double cabin with sofa and paneled walls', tr: 'Koltuklu, ahşap kaplı çift kişilik kabin' }, { en: 'Double cabin with a chaise longue', tr: 'Uzanma koltuklu çift kişilik kabin' }, { en: 'Double cabin with desk and portholes', tr: 'Masalı ve lumbozlu çift kişilik kabin' }, { en: 'Bathroom washbasin', tr: 'Banyo lavabosu' }],
+    type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 32, beam: 7.45, draft: 3.55, built: 1999, refit: 2026, cabins: 5, guests: 10, crew: 5, baths: 5,
     hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '1 × Caterpillar, 534 hp', tr: '1 × Caterpillar, 534 hp' }, hours: { en: 'Not known', tr: 'Bilinmiyor' }, generators: { en: '2 × Cummins Onan, 22.5 kW and 27 kW', tr: '2 × Cummins Onan, 22,5 kW ve 27 kW' }, cruise: 9, max: 11, fuel: 3500, water: 4000,
     flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
     eur: 1100000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
@@ -61,7 +66,9 @@ const listings: SaleYacht[] = [
     kit: {
       en: [['Navigation', ['Radar', 'Chart plotter', 'Autopilot', 'VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system']], ['Deck and water', ['Tender', 'Jet ski', 'Canoe and paddleboard', 'Water skis and wakeboard', 'Big Mable and ringo', 'Snorkeling gear', 'Awnings and sun loungers']]],
       tr: [['Seyir', ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi']], ['Güverte ve su', ['Servis botu', 'Jet ski', 'Kano ve paddle board', 'Su kayağı ve wakeboard', 'Big Mable ve ringo', 'Şnorkel takımı', 'Tente ve şezlonglar']]] } },
-  { ref: 'MS-103', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 28, beam: 7.2, draft: 2.6, built: 1999, refit: 2023, cabins: 6, guests: 12, crew: 4, baths: 6,
+  { ref: 'MS-103', 
+    shots: [{ en: 'At anchor in a clear bay, seen from above', tr: 'Berrak bir koyda demirli, yukarıdan görünüm' }, { en: 'Shaded aft deck with a long dining table', tr: 'Uzun yemek masasıyla gölgeli kıç güverte' }, { en: 'Wheel, bench seating and wine cooler on deck', tr: 'Güvertede dümen, oturma alanı ve şarap dolabı' }, { en: 'Foredeck with sun beds', tr: 'Güneşlenme minderleriyle baş güverte' }, { en: 'Side deck and curved seating at sunset', tr: 'Gün batımında yan güverte ve oval oturma alanı' }, { en: 'Wooden saloon with sofa and table', tr: 'Koltuk ve masasıyla ahşap salon' }, { en: 'Double cabin with a painting above the bed', tr: 'Yatağın üzerinde tablo olan çift kişilik kabin' }, { en: 'Double cabin with a sofa', tr: 'Koltuklu çift kişilik kabin' }, { en: 'Cabin with double bed and wardrobe', tr: 'Çift kişilik yataklı, gardıroplu kabin' }, { en: 'Bathroom with glass shower', tr: 'Cam duşakabinli banyo' }],
+    type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 28, beam: 7.2, draft: 2.6, built: 1999, refit: 2023, cabins: 6, guests: 12, crew: 4, baths: 6,
     hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '1 × Caterpillar, 480 hp', tr: '1 × Caterpillar, 480 hp' }, hours: { en: 'Not known', tr: 'Bilinmiyor' }, generators: { en: '2 × Cummins Onan, 22 kW and 9.5 kW', tr: '2 × Cummins Onan, 22 kW ve 9,5 kW' }, cruise: 8, max: 11, fuel: 2000, water: 12000,
     flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
     eur: 800000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
@@ -156,6 +163,9 @@ export const typeUrl = (t: SaleType, lang: Lang) => `${saleHub[lang]}${saleTypes
 /** EN/TR pairs for the language switch and hreflang. */
 export const salePairs: [string, string][] = [
   [saleHub.en, saleHub.tr],
+  // buyer guides (src/data/articles-sale.ts)
+  ['/how-to-buy-a-gulet-in-turkey/', '/tr/satilik-gulet-alirken-nelere-dikkat-edilmeli/'],
+  ['/what-does-a-gulet-cost-to-buy-and-run/', '/tr/gulet-fiyatlari-ve-yillik-giderler/'],
   [`${saleHub.en}${demoSlug.en}/`, `${saleHub.tr}${demoSlug.tr}/`],
   ...(Object.keys(saleTypes) as SaleType[]).map((t) => [typeUrl(t, 'en'), typeUrl(t, 'tr')] as [string, string]),
   ...saleYachts.map((s) => [saleUrl(s, 'en'), saleUrl(s, 'tr')] as [string, string]),

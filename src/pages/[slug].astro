@@ -9,6 +9,10 @@ import LongTail from '../components/LongTail.astro';
 import PostAside from '../components/PostAside.astro';
 import PostCta from '../components/PostCta.astro';
 import GuideOffer from '../components/GuideOffer.astro';
+import SalePostCta from '../components/SalePostCta.astro';
+import SaleForm from '../components/SaleForm.astro';
+import SaleCard from '../components/SaleCard.astro';
+import { newestForSale } from '../data/sale';
 import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
@@ -49,8 +53,9 @@ const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : 
 const gul = (y: any) => y.region === 'turkey' && ['Gulet', 'Luxury Gulet', 'Motor Sailer'].includes(y.type);
 const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (y.guests ?? 0) >= (p.minGuests ?? 0) && (p.pool !== 'greek' || (!y.turkeyOnly && (y.port === 'Bodrum' || y.port === 'Marmaris')))) : [];
 const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any);
-const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
-if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
+const forSale = kind === 'post' && p.sale ? newestForSale(3) : []; // buyer guides show these, never charter yachts
+const related = kind === 'post' && p.sale ? posts.filter((r: any) => r.sale && r.slug !== p.slug) : kind === 'post' ? [...posts, ...guides].filter((r: any) => !r.sale).filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
+if (kind === 'post' && !p.sale && related.length < 3) related.push(...posts.filter((r: any) => !r.sale && r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
 ---
 {reg ? <RegionPage r={reg} /> : kind === 'route' ? <RoutePage r={r} /> : kind === 'sales' ? <SalesGuide p={p} pool={salesPool} /> : kind === 'dest' ? (
   <Base overlay title={d.title} description={d.desc ?? d.lede} schema={[crumb(d.name)]}>
@@ -87,25 +92,28 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
     </div></nav>
   </Base>
 ) : (
-  <Base title={p.title} description={p.excerpt} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }]}>
+  <Base title={p.title} description={p.excerpt} sale={p.sale} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }]}>
     <PageHead h={p.h1 ?? p.title} lede={p.excerpt} crumbs={p.guide ? [] : [['Journal', '/blog/']]}>
       {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>}
-      <PostCta variant="top" slug={p.slug} pick={pick} />
+      {p.sale ? <SalePostCta variant="top" /> : <PostCta variant="top" slug={p.slug} pick={pick} />}
     </PageHead>
     <article class="band"><div class="wrap post-g">
       <div class="prose">
-        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && <PostCta variant="mid" slug={p.slug} pick={pick} />}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} /></>)}
+        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && !p.sale && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && (p.sale ? <SalePostCta variant="mid" /> : <PostCta variant="mid" slug={p.slug} pick={pick} />)}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} /></>)}
         {p.body.length < 5 && <PostCta variant="mid" slug={p.slug} pick={pick} />}
         {p.body.length < 3 && <BrokerCard />}
-        <GuideOffer variant="inline" h="h3" />
+        {!p.sale && <GuideOffer variant="inline" h="h3" />}
       </div>
-      <aside class="post-a"><PostAside /></aside>
+      <aside class="post-a">{p.sale ? <SalePostCta variant="side" /> : <PostAside />}</aside>
     </div></article>
-    <section class="band sand"><div class="wrap">
+    {p.sale ? forSale.length > 0 && <section class="band sand"><div class="wrap">
+      <h2>Gulets and yachts for sale now</h2>
+      <div class="sale-l">{forSale.map((s) => <SaleCard s={s} />)}</div>
+    </div></section> : <section class="band sand"><div class="wrap">
       <div class="head"><div><span class="eyebrow">{pick.label}</span><h2>Yachts our guests love for this kind of trip</h2></div><a class="btn btn-ghost" href={pick.more}>See all yachts</a></div>
       <div class="grid g3">{pick.list.map((y) => <YachtCard y={y} />)}</div>
-    </div></section>
-    <CtaBand img={pick.img} />
+    </div></section>}
+    {p.sale ? <section class="band" id="enquire"><div class="wrap sale-f"><div><h2>What are you looking for?</h2><p class="lede">A few lines are enough. We will reply with the yachts that fit, by reference number.</p></div><SaleForm type="gulet" /></div></section> : <CtaBand img={pick.img} />}
     {related.length > 0 && <section class="band"><div class="wrap">
       <h2>Keep reading</h2>
       <div class="grid g3">{related.map((r) => <a class="rel" href={`/${r.slug}/`}><b>{r.title}</b><span>{r.excerpt}</span></a>)}</div>
@@ -113,6 +121,9 @@ if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any)
   </Base>
 )}
 <style>
+.sale-f { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); scroll-margin-top: 100px; }
+@media (max-width: 900px) { .sale-f { grid-template-columns: 1fr; } }
+.sale-l { display: grid; gap: 28px; margin-top: 28px; }
 .hl { display: grid; gap: 18px; margin: 0; }
 .hl dt { font: 600 24px/1.2 var(--serif); }
 .hl dd { margin: 4px 0 0; color: var(--mute); }

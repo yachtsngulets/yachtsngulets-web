@@ -3,6 +3,7 @@
 export type Article = {
   slug: string; title: string; h1?: string; excerpt: string; date: string;
   guide?: boolean; // evergreen guide page (no "Published" line, not in Journal crumb)
+  sale?: boolean; // buyer guide: the page shows yachts for sale instead of charter yachts and charter buttons
   body: [string, string][];
 };
 

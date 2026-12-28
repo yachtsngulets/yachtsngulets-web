@@ -1,7 +1,9 @@
 // Turkish posts at the old /tr/ URLs, newly written.
 import type { Article } from './articles';
+import { saleBatchTr } from './articles-sale';
 
 export const trPosts: Article[] = [
+  ...saleBatchTr,
   { slug: 'bodrum-baslangicli-mavi-yolculuk-turlari', date: '2026-12-15', title: 'Bodrum Başlangıçlı Mavi Yolculuk Turları',
     excerpt: 'Bodrum’dan hangi rotalar yapılır, hangi yat seçilir ve nelere dikkat edilmeli: kısa bir rehber.', body: [
     ['Neden Bodrum?', 'Gulet ustalığının merkezi, deneyimli mürettebat ve hem Gökova’ya hem Yunan adalarına kolay erişim.'],

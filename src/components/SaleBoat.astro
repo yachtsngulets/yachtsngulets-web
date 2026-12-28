@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import YachtArt from './YachtArt.astro';
 import SaleCard from './SaleCard.astro';
 import SaleForm from './SaleForm.astro';
+import BuyerGuides from './BuyerGuides.astro';
 import { REMOTE } from '../data/photos';
 import { ft } from '../data/yachts';
 import { site } from '../data/site';
@@ -18,13 +19,14 @@ const tr = lang === 'tr';
 const type = saleTypes[s.type].one[lang];
 const n = (v: number) => num(v, lang);
 const m = (v: number) => (tr ? `${n(v)} m` : `${v} m (${ft(v)} ft)`);
-const h1 = tr ? `${s.port.tr}, satılık ${n(s.length)} m ${type.toLowerCase()}` : `${s.length} m ${type.toLowerCase()} for sale in ${s.port.en}`;
+const wood = s.hull?.en === 'Wood';
+const h1 = tr ? `${s.port.tr}, satılık ${n(s.length)} m ${wood ? 'ahşap ' : ''}${type.toLowerCase()}` : `${s.length} m (${ft(s.length)} ft) ${wood ? 'wooden ' : ''}${type.toLowerCase()} for sale in ${s.port.en}`;
 const cap = type.replace(/ y/, ' Y'); // Motor Yacht, Motor Yat in titles
-const title = tr ? `Satılık ${cap} ${s.port.tr}: ${n(s.length)} m, ${s.cabins} Kabin (${s.ref})` : `${cap} for Sale in ${s.port.en}: ${s.length} m, ${s.cabins} Cabins (${s.ref})`;
+const title = tr ? `Satılık ${cap} ${s.port.tr}: ${n(s.length)} m, ${s.cabins} Kabin (${s.ref})` : `${cap} for Sale in ${s.port.en}: ${s.length} m / ${ft(s.length)} ft, ${s.cabins} Cabins (${s.ref})`;
 const price = s.eur ? `€${n(s.eur)}` : tr ? 'Fiyat için sorunuz' : 'Price on request';
 const desc = tr
   ? `${s.port.tr} bölgesinde satılık ${n(s.length)} metrelik ${type.toLowerCase()}: ${s.cabins} kabin${s.built ? `, ${s.built} yapımı` : ''}. ${s.eur ? `Fiyat ${price}.` : `${price}.`} Ref. ${s.ref}. Tüm bilgiler ve ek fotoğraflar talep üzerine.`
-  : `${s.length} m ${type.toLowerCase()} for sale in ${s.port.en}: ${s.cabins} cabins${s.built ? `, built ${s.built}` : ''}. ${s.eur ? `Asking ${price}.` : `${price}.`} Ref. ${s.ref}. Full details and more photos on request.`;
+  : `${s.length} m (${ft(s.length)} ft) ${type.toLowerCase()} for sale in ${s.port.en}: ${s.cabins} cabins${s.built ? `, built ${s.built}` : ''}. ${s.eur ? `Asking ${price}.` : `${price}.`} Ref. ${s.ref}. Full details and more photos on request.`;
 const st = { available: tr ? 'Satılık' : 'For sale', 'under-offer': tr ? 'Opsiyonlu' : 'Under offer', sold: tr ? 'Satıldı' : 'Sold' }[s.status];
 const sold = s.status === 'sold';
 const self = site.url + saleUrl(s, lang);
@@ -32,7 +34,13 @@ const self = site.url + saleUrl(s, lang);
 const raw = salePhotos(s).filter((p) => typeof p !== 'string' || REMOTE);
 // The full-size view uses a processed copy too, so no original file is ever linked.
 const pics = await Promise.all(raw.map(async (src) => ({ src, full: (await getImage({ src, width: 1600, height: 1067, fit: 'cover', format: 'webp', quality: 78 })).src })));
-const alt = (i: number) => (tr ? `Satılık ${type.toLowerCase()} ${s.ref}, fotoğraf ${i + 1}` : `${type} for sale, ref. ${s.ref}, photo ${i + 1}`);
+// The first photo names the yacht type and place; the others say what they show.
+const alt = (i: number) => {
+  const shot = s.shots?.[i]?.[lang];
+  if (!shot) return tr ? `Satılık ${type.toLowerCase()} ${s.ref}, fotoğraf ${i + 1}` : `${type} for sale, ref. ${s.ref}, photo ${i + 1}`;
+  return i === 0 ? `${h1}: ${shot.charAt(0).toLocaleLowerCase(tr ? 'tr' : 'en')}${shot.slice(1)}` : `${shot}, ${type.toLowerCase()} ${s.ref}`;
+};
+const prop = (name: string, value?: string | number, unitText?: string) => (value === undefined ? [] : [{ '@type': 'PropertyValue', name, value, ...(unitText ? { unitText } : {}) }]);
 
 type Row = [string, string | number | undefined | false];
 const rows = (r: Row[]) => r.filter(([, v]) => v !== undefined && v !== false && v !== '') as [string, string | number][];
@@ -49,8 +57,9 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}`;
 const askPhotos = tr ? `${s.ref} için daha fazla fotoğraf görmek istiyorum.` : `Please send me more photos of ${s.ref}.`;
 const crumbs: [string, string][] = [[tr ? 'Ana sayfa' : 'Home', tr ? '/tr/' : '/'], [hubCopy[lang].h1, saleHub[lang]], [saleTypes[s.type].many[lang], typeUrl(s.type, lang)]];
 const schema = s.sample ? [] : [
-  { '@context': 'https://schema.org', '@type': 'Product', name: h1, sku: s.ref, category: type, description: s.lede[lang], ...(pics[0] ? { image: [new URL(pics[0].full, site.url).href] } : {}),
-    ...(s.eur ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: s.eur, url: self, availability: `https://schema.org/${sold ? 'SoldOut' : 'InStock'}`, itemCondition: 'https://schema.org/UsedCondition' } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'Product', name: h1, sku: s.ref, category: type, description: s.lede[lang], url: self, ...(pics.length ? { image: pics.map((p) => new URL(p.full, site.url).href) } : {}),
+    additionalProperty: [...prop(tr ? 'Boy' : 'Length', s.length, 'm'), ...prop(tr ? 'En' : 'Beam', s.beam, 'm'), ...prop(tr ? 'Yapım yılı' : 'Year built', s.built), ...prop(tr ? 'Yenileme yılı' : 'Year refitted', s.refit), ...prop(tr ? 'Kabin' : 'Cabins', s.cabins), ...prop(tr ? 'Misafir' : 'Guests', s.guests), ...prop(tr ? 'Bulunduğu yer' : 'Location', s.port[lang])],
+    ...(s.eur ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: s.eur, url: self, availability: `https://schema.org/${sold ? 'SoldOut' : 'InStock'}`, itemCondition: 'https://schema.org/UsedCondition', seller: { '@id': `${site.url}/#org` } } } : {}) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [...crumbs, [s.ref, saleUrl(s, lang)] as [string, string]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) },
 ];
 ---
@@ -107,7 +116,7 @@ const schema = s.sample ? [] : [
       <section>
         <h2>{tr ? 'Bundan sonra ne olur?' : 'What happens next'}</h2>
         <p>{tr ? 'Referans numarasıyla bize yazın. Teknenin adını, tüm teknik bilgilerini ve ek fotoğraflarını sizinle doğrudan paylaşalım, ardından yerinde inceleme için gün belirleyelim. Satın alma, bağımsız ekspertiz ve deniz testinden sonra yazılı sözleşmeyle tamamlanır.' : 'Write to us with the reference number. We will share the yacht’s name, full particulars and more photos with you directly, then arrange a viewing. A purchase is completed under a written agreement, after an independent survey and a sea trial.'}</p>
-        <p><a href={saleHub[lang]}>{tr ? 'Adım adım tekne satın alma rehberi' : 'How buying a yacht in Turkey works, step by step'}</a></p>
+        <p><a href={saleHub[lang]}>{tr ? 'Adım adım tekne satın alma rehberi' : 'How buying a yacht in Turkey works, step by step'}</a> · <a href={typeUrl(s.type, lang)}>{tr ? `Tüm ${saleTypes[s.type].many.tr.toLowerCase()}` : `All ${saleTypes[s.type].many.en.toLowerCase()} in Turkey`}</a></p>
         <p class="small mute">{tr ? 'Bilgiler tekne sahibinden alınmıştır, iyi niyetle sunulur ve sözleşme niteliği taşımaz. Alıcı, bilgileri kendi uzmanına doğrulatmalıdır.' : 'Particulars come from the owner, are given in good faith and do not form part of a contract. Buyers should have them checked by their own surveyor.'}</p>
       </section>
     </div>
@@ -119,6 +128,7 @@ const schema = s.sample ? [] : [
   </div>
 
   {more.length > 0 && <section class="band sand"><div class="wrap"><h2>{tr ? 'Diğer satılık tekneler' : 'Other yachts for sale'}</h2><div class="sb-list">{more.map((o) => <SaleCard s={o} lang={lang} />)}</div></div></section>}
+  {!s.sample && <BuyerGuides lang={lang} />}
 </Base>
 
 <script>
