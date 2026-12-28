@@ -9,12 +9,12 @@ const HUB = '/blue-cruise-for-large-groups/';
 export const groupExtra: Record<string, BoatExtra> = {
   'cruise-to-turkey-king-of-the-sea': {
     en: {
-      title: 'King of the Sea Yacht: 47 m Gulet for 22 Guests, Marmaris',
-      desc: 'Charter King of the Sea, a 47 m motor sailer gulet built in 2024 in Marmaris: 10 cabins for 22 guests, 10 crew, foredeck jacuzzi, jet skis. From €70,000 a week.',
-      sub: '47-meter yacht for groups of up to 22, Marmaris',
+      title: 'King of the Sea Yacht: 50 m Gulet for 22 Guests, Marmaris',
+      desc: 'Charter King of the Sea, a 50 m motor sailer gulet built in 2024 in Marmaris: 10 cabins for 22 guests, 10 crew, foredeck jacuzzi, jet skis. From €70,000 a week.',
+      sub: '50-meter yacht for groups of up to 22, Marmaris',
       story: [
         'Most yachts of this standard stop at twelve guests. King of the Sea sleeps twenty-two. If you have ever tried to book something special for two or three families at once, you will know what a difference that makes.',
-        'She was built in 2024 and is 47 meters (154 feet) long and 10 meters wide, with ten cabins and a crew of ten. Some people call her a gulet, others a motor sailer or simply a yacht. She has the two masts and teak decks of the first and the finish of the last.',
+        'She was built in 2024 and is 50 meters (164 feet) long and 10 meters wide, with ten cabins and a crew of ten. Some people call her a gulet, others a motor sailer or simply a yacht. She has the two masts and teak decks of the first and the finish of the last.',
         'The best spot on board is at the foot of the front mast, where a jacuzzi sits between two wide sun pads. The jet skis are parked just ahead of it, and by the second morning somebody will have worked out how to get from one to the other without putting on shoes.',
       ],
       secs: [
@@ -26,8 +26,8 @@ export const groupExtra: Record<string, BoatExtra> = {
       faq: [
         ['How many guests can King of the Sea take?', 'Up to 22 guests in ten cabins: eight doubles and two triples.'],
         ['How much does it cost to charter the yacht King of the Sea?', 'The whole yacht costs €70,000 a week in May and October, €87,500 in June and September and €94,500 in July and August. Food, drinks and VAT are added.'],
-        ['Is King of the Sea a gulet or a motor sailer?', 'You will see her listed as both. She has two masts and the wide teak decks of a gulet, and at 47 meters she belongs to the motor sailer class.'],
-        ['When was King of the Sea built?', 'In 2024. She is 47 meters long and 10 meters wide.'],
+        ['Is King of the Sea a gulet or a motor sailer?', 'You will see her listed as both. She has two masts and the wide teak decks of a gulet, and at 50 meters she belongs to the motor sailer class.'],
+        ['When was King of the Sea built?', 'In 2024. She is 50 meters long and 10 meters wide.'],
         ['Where is King of the Sea based?', 'In Marmaris, Turkey. Dalaman is the nearest airport, about an hour and a half away by car. Boarding in Bodrum or Göcek is often possible for a delivery fee.'],
         ['Can we rent King of the Sea for a family reunion or a birthday?', 'Yes, that is what her ten cabins are best at. Tell us the occasion and the crew can bake the cake, decorate the deck and plan the evening. A DJ or live music can be arranged at extra cost.'],
         ['Can we visit the Greek islands on King of the Sea?', 'Symi and Rhodes are close to Marmaris. A Turkish-flagged yacht needs both Turkish and Greek survey approvals to go, and there are extra rules for more than twelve guests, so tell us early and we will confirm it for your dates before you book.'],
@@ -35,12 +35,12 @@ export const groupExtra: Record<string, BoatExtra> = {
       ],
     },
     tr: {
-      title: 'King of the Sea Yat: 22 Kişilik 47 m Gulet, Marmaris',
-      desc: 'Marmaris çıkışlı King of the Sea: 2024 yapımı 47 metrelik motorsailer, 10 kabin, 22 misafir, 10 mürettebat, baş güvertede jakuzi, jet ski. Haftalık €70.000’den.',
+      title: 'King of the Sea Yat: 22 Kişilik 50 m Gulet, Marmaris',
+      desc: 'Marmaris çıkışlı King of the Sea: 2024 yapımı 50 metrelik motorsailer, 10 kabin, 22 misafir, 10 mürettebat, baş güvertede jakuzi, jet ski. Haftalık €70.000’den.',
       sub: 'Marmaris’te 22 kişilik grup yatı',
       story: [
         'Bu standarttaki yatların çoğu on iki misafirde durur. King of the Sea yirmi iki kişiyi ağırlar. İki üç aile için aynı anda güzel bir yat aradıysanız bunun ne kadar işe yaradığını bilirsiniz.',
-        '2024’te yapıldı; 47 metre boyunda ve 10 metre genişliğinde. On kabini ve on kişilik mürettebatı var. Kimi gulet der, kimi motorsailer. İki direği ve tik güvertesiyle guleti, işçiliğiyle süper yatı andırır.',
+        '2024’te yapıldı; 50 metre boyunda ve 10 metre genişliğinde. On kabini ve on kişilik mürettebatı var. Kimi gulet der, kimi motorsailer. İki direği ve tik güvertesiyle guleti, işçiliğiyle süper yatı andırır.',
         'Teknenin en güzel yeri ön direğin dibidir: iki geniş güneşlenme alanının arasında bir jakuzi var. Jet skiler de hemen önünde durur.',
       ],
       secs: [
@@ -52,14 +52,14 @@ export const groupExtra: Record<string, BoatExtra> = {
       faq: [
         ['King of the Sea kaç misafir alır?', 'On kabinde 22 misafire kadar: sekiz çift kişilik ve iki üç kişilik kabin.'],
         ['King of the Sea kiralama fiyatı ne kadar?', 'Yatın tamamı haftalık Mayıs ve Ekim’de €70.000, Haziran ve Eylül’de €87.500, Temmuz ve Ağustos’ta €94.500’dür. Yiyecek, içecek ve KDV ayrıca eklenir.'],
-        ['King of the Sea kaç yılında yapıldı?', '2024’te. Boyu 47 metre, genişliği 10 metre.'],
+        ['King of the Sea kaç yılında yapıldı?', '2024’te. Boyu 50 metre, genişliği 10 metre.'],
         ['King of the Sea nereden kalkar?', 'Ana limanı Marmaris’tir. En yakın havalimanı Dalaman, araçla yaklaşık bir buçuk saat sürer. Bodrum veya Göcek’ten biniş, transfer ücretiyle çoğu zaman mümkündür.'],
         ['King of the Sea ile Yunan adalarına gidebilir miyiz?', 'Sömbeki ve Rodos Marmaris’e yakındır. Türk bayraklı bir teknenin gidebilmesi için hem Türk hem Yunan sörvey onayı gerekir; on ikiden fazla misafir için ek kurallar var. Baştan söyleyin, rezervasyondan önce tarihleriniz için teyit edelim.'],
         ['Tek kabin kiralayabilir miyiz?', 'Hayır. King of the Sea bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
       ],
     },
     alts: {
-      'DJI_20250515211823_0002_D.': ['King of the Sea, a 47-meter two-masted yacht, at anchor on calm blue water', '47 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
+      'DJI_20250515211823_0002_D.': ['King of the Sea, a 50-meter two-masted yacht, at anchor on calm blue water', '50 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
       'DJI_20250516013356_0126_D.': ['King of the Sea at dusk with her masts and underwater lights glowing', 'King of the Sea akşamüstü, direk ve sualtı ışıkları yanarken'],
       'DJI_20250516011951_0098_D.': ['The yacht King of the Sea lit up at night, from directly above', 'King of the Sea yatının gece ışıkları yanarken tepeden görünümü'],
       'DSC07789.': ['Teak foredeck of King of the Sea with two jet skis', 'King of the Sea’nin iki jet skili tik baş güvertesi'],
@@ -71,7 +71,7 @@ export const groupExtra: Record<string, BoatExtra> = {
       'DSC07278.': ['Double cabin on King of the Sea with a window over the bed', 'King of the Sea’de yatağın üstünde penceresi olan çift kişilik kabin'],
       'DSC07221.': ['Triple cabin on King of the Sea with a double and a single bed', 'King of the Sea’de bir çift ve bir tek kişilik yataklı üç kişilik kabin'],
       'DSC07294.': ['En-suite bathroom on King of the Sea with two black basins', 'King of the Sea’de iki siyah lavabolu kabin banyosu'],
-      'Yacht-king-of-the-sea-photo-1.': ['King of the Sea, a 47-meter two-masted yacht, at anchor on calm blue water', '47 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
+      'Yacht-king-of-the-sea-photo-1.': ['King of the Sea, a 50-meter two-masted yacht, at anchor on calm blue water', '50 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
       'king-of-the-sea-photo-3.': ['Side view of the gulet King of the Sea off the Turkish coast', 'King of the Sea guletinin Türkiye kıyısında yandan görünümü'],
       'king-of-the-sea-yacht.': ['King of the Sea under way, seen from the bow', 'King of the Sea seyir halinde, baştan görünüm'],
       'Yacht-king-of-the-sea-photo-4.': ['King of the Sea at dusk with her underwater lights on', 'King of the Sea akşamüstü, sualtı ışıkları yanarken'],
@@ -96,7 +96,7 @@ export const groupExtra: Record<string, BoatExtra> = {
         ['Twelve cabins, six of them twins', 'Elara 1 has six double cabins and six twins, for twenty-four guests in all.\n\n- **Company trips and sports clubs:** colleagues or teammates share a twin, and nobody has to share a bed.\n- **Six couples and their children:** a double for each couple, twins for the kids.\n- **A big birthday:** the couples and the singles are equally well looked after. See [birthday parties on a private yacht](/birthday-yacht-celebrations/).\n\nTwelve couples would mean six pairs in single beds. In that case [Love Boat](/boats/love-boat/) or [Boreas](/boats/boreas/), with ten doubles each, will suit you better.'],
         ['What it costs to charter Elara 1 in 2027', 'The rate is for the whole gulet and her crew:\n\n- **April, May and October:** €28,500 a week\n- **June and September:** €35,000 a week\n- **July and August:** €40,000 a week\n\nBetween twenty-four guests, that is about €1,200 to €1,700 each for the week. Cruising fuel and Turkish harbor fees are included. Food, drinks and VAT are added.'],
         ['The Greek islands with more than 12 guests', 'You do not have to split up to see Greece. Elara 1 passes her Turkish and Greek surveys every year and holds the papers for groups of more than twelve, so all twenty-four of you can go. The usual week is [Bodrum to the North Dodecanese and back](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).\n\nPrefer to stay in Turkey? Loop around the pine-lined bays of the [Gulf of Gökova](/one-week-blue-cruise-from-bodrum-to-the-gulf-of-gokova-return/), or read our [guide to a blue cruise from Bodrum](/blue-cruise-bodrum/).'],
-        ['Gulets to compare with Elara 1', '- [Love Boat](/boats/love-boat/), 40 meters, Bodrum: sixteen cabins for thirty-six\n- [King of the Sea](/boats/cruise-to-turkey-king-of-the-sea/), 47 meters, Marmaris, built in 2024: ten cabins for twenty-two\n- [Queen of Salmakis](/boats/queen-of-salmakis/), 40 meters, Bodrum: eight cabins for sixteen\n\nOr see all our [gulets and yachts for large groups](' + HUB + ') side by side.'],
+        ['Gulets to compare with Elara 1', '- [Love Boat](/boats/love-boat/), 40 meters, Bodrum: sixteen cabins for thirty-six\n- [King of the Sea](/boats/cruise-to-turkey-king-of-the-sea/), 50 meters, Marmaris, built in 2024: ten cabins for twenty-two\n- [Queen of Salmakis](/boats/queen-of-salmakis/), 40 meters, Bodrum: eight cabins for sixteen\n\nOr see all our [gulets and yachts for large groups](' + HUB + ') side by side.'],
       ],
       faq: [
         ['How many guests can the gulet Elara 1 take?', 'Up to 24 guests in twelve cabins: six doubles and six twins.'],
@@ -123,7 +123,7 @@ export const groupExtra: Record<string, BoatExtra> = {
         ['On iki kabin, altısı twin', 'Elara 1’de altı çift kişilik ve altı twin kabin var; toplam yirmi dört misafir.\n\n- **Şirket gezileri ve spor kulüpleri:** ekip arkadaşları twin kabinde kalır, kimse yatak paylaşmaz.\n- **Altı çift ve çocukları:** her çifte çift kişilik kabin, çocuklara twin kabinler.\n- **Kalabalık doğum günleri:** çiftler de yalnız gelenler de rahat eder.\n\nOn iki çiftseniz altı çift ayrı yataklarda kalır. O durumda onar çift kişilik kabini olan [Love Boat](/tr/boats/love-boat-gulet/) veya [Boreas](/tr/boats/boreas-gulet/) daha uygundur.'],
         ['Elara 1 kiralama fiyatı (2027)', 'Fiyat, mürettebatıyla birlikte teknenin tamamı içindir:\n\n- **Nisan, Mayıs ve Ekim:** haftalık €28.500\n- **Haziran ve Eylül:** haftalık €35.000\n- **Temmuz ve Ağustos:** haftalık €40.000\n\nYirmi dört kişiye bölündüğünde kişi başı yaklaşık €1.200 ile €1.700 arasındadır. Seyir yakıtı ve Türkiye’deki liman ücretleri dahildir. Yiyecek, içecek ve KDV ayrıca eklenir.'],
         ['12 kişiden kalabalık grupla Yunan adaları', 'Yunan adaları için grubu bölmeniz gerekmez. Elara 1 her yıl Türk ve Yunan sörveylerinden geçer ve on ikiden fazla misafir için gereken belgelere sahiptir; yirmi dört kişi birlikte gidebilirsiniz. En sevilen hafta [Bodrum çıkışlı Kuzey Onikiada](/tr/rotalar/bodrum-north-dodecanese/) rotasıdır.\n\nTürkiye’de kalmak isterseniz [Gökova Körfezi](/tr/7-gece-8-gun-bodrum-gokova-korfezi-bodrum-rotasi/) turuna veya [Bodrum rehberimize](/tr/bodrum-baslangicli-mavi-yolculuk-turlari/) bakın.'],
-        ['Elara 1 ile karşılaştırabileceğiniz guletler', '- [Love Boat](/tr/boats/love-boat-gulet/), Bodrum’da 40 metre; otuz altı misafire on altı kabin\n- [King of the Sea](/tr/boats/cruise-to-turkey-king-of-the-sea-yat/), Marmaris’te 47 metre, 2024 yapımı; yirmi iki misafire on kabin\n- [Queen of Salmakis](/tr/boats/queen-of-salmakis-gulet/), Bodrum’da 40 metre; on altı misafire sekiz kabin'],
+        ['Elara 1 ile karşılaştırabileceğiniz guletler', '- [Love Boat](/tr/boats/love-boat-gulet/), Bodrum’da 40 metre; otuz altı misafire on altı kabin\n- [King of the Sea](/tr/boats/cruise-to-turkey-king-of-the-sea-yat/), Marmaris’te 50 metre, 2024 yapımı; yirmi iki misafire on kabin\n- [Queen of Salmakis](/tr/boats/queen-of-salmakis-gulet/), Bodrum’da 40 metre; on altı misafire sekiz kabin'],
       ],
       faq: [
         ['Elara 1 kaç misafir alır?', 'On iki kabinde 24 misafire kadar: altı çift kişilik ve altı twin kabin.'],

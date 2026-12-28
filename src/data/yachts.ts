@@ -33,7 +33,7 @@ const Y: Yacht[] = [
     tagline: 'A 51-meter statement yacht from Bodrum, launched in 2025: ten crew, twelve guests and a sea pool off the stern.', tone: 1 },
   { slug: 'all-about-u-2', name: 'All About You 2', type: 'Motor Sailer', length: 49.9, built: '2019', guests: 12, cabins: 6, crew: 10, price: { eur: 175000, per: 'week' }, port: 'Bodrum', region: 'turkey', featured: true,
     tagline: 'Ten crew for twelve guests on a fifty-meter showpiece. The name is no exaggeration.', tone: 2 },
-  { slug: 'cruise-to-turkey-king-of-the-sea', name: 'King of The Sea', type: 'Motor Sailer', length: 47, built: '2024', guests: 22, cabins: 10, crew: 10, price: { eur: 70000, per: 'week' }, seasons: [70000, 87500, 94500], cabinPlan: '8 double and 2 triple cabins',
+  { slug: 'cruise-to-turkey-king-of-the-sea', name: 'King of The Sea', type: 'Motor Sailer', length: 50, built: '2024', guests: 22, cabins: 10, crew: 10, price: { eur: 70000, per: 'week' }, seasons: [70000, 87500, 94500], cabinPlan: '8 double and 2 triple cabins',
     toys: ['Jet skis', 'Water skis', 'Wakeboard', 'Paddleboards', 'Canoe', 'Tender', 'Snorkeling & fishing gear'],
     amenities: ['Foredeck jacuzzi', 'Flybridge', 'Air conditioning', 'Wi-Fi', 'Teak decks', 'Underwater lights', 'Twin 750 HP engines'], port: 'Marmaris', region: 'turkey',
     tagline: 'Launched in 2024 with ten cabins: a superyacht with room for the whole extended family.', tone: 3 },
