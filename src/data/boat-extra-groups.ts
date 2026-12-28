@@ -39,7 +39,7 @@ export const groupExtra: Record<string, BoatExtra> = {
       desc: 'Marmaris çıkışlı King of the Sea: 2024 yapımı 47 metrelik motorsailer, 10 kabin, 22 misafir, 10 mürettebat, baş güvertede jakuzi, jet ski. Haftalık €70.000’den.',
       sub: 'Marmaris’te 22 kişilik grup yatı',
       story: [
-        'Bu standarttaki yatların çoğu on iki misafirde durur. King of the Sea yirmi iki kişiyi ağırlar. İki üç aile için aynı anda güzel bir yat aradıysanız bunun ne kadar zor bulunduğunu bilirsiniz.',
+        'Bu standarttaki yatların çoğu on iki misafirde durur. King of the Sea yirmi iki kişiyi ağırlar. İki üç aile için aynı anda güzel bir yat aradıysanız bunun ne kadar işe yaradığını bilirsiniz.',
         '2024’te yapıldı; 47 metre boyunda ve 10 metre genişliğinde. On kabini ve on kişilik mürettebatı var. Kimi gulet der, kimi motorsailer. İki direği ve tik güvertesiyle guleti, işçiliğiyle süper yatı andırır.',
         'Teknenin en güzel yeri ön direğin dibidir: iki geniş güneşlenme alanının arasında bir jakuzi var. Jet skiler de hemen önünde durur.',
       ],
@@ -59,6 +59,18 @@ export const groupExtra: Record<string, BoatExtra> = {
       ],
     },
     alts: {
+      'DJI_20250515211823_0002_D.': ['King of the Sea, a 47-meter two-masted yacht, at anchor on calm blue water', '47 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
+      'DJI_20250516013356_0126_D.': ['King of the Sea at dusk with her masts and underwater lights glowing', 'King of the Sea akşamüstü, direk ve sualtı ışıkları yanarken'],
+      'DJI_20250516011951_0098_D.': ['The yacht King of the Sea lit up at night, from directly above', 'King of the Sea yatının gece ışıkları yanarken tepeden görünümü'],
+      'DSC07789.': ['Teak foredeck of King of the Sea with two jet skis', 'King of the Sea’nin iki jet skili tik baş güvertesi'],
+      'DSC07762.': ['Two sun pads at the foot of the mast on the foredeck of King of the Sea', 'King of the Sea’nin baş güvertesinde direğin dibindeki iki güneşlenme alanı'],
+      'DSC07632-HDR.': ['Dining table laid for a group on the shaded aft deck of King of the Sea', 'King of the Sea’nin gölgeli kıç güvertesinde grup için kurulmuş yemek masası'],
+      'DSC07652-HDR.': ['Long cushioned lounge on the aft deck of King of the Sea, facing a wooded bay', 'King of the Sea’nin kıç güvertesinde ormanlık koya bakan geniş minder'],
+      'DSC07461-HDR.': ['Saloon of King of the Sea with a long white sofa and wide windows', 'King of the Sea’nin uzun beyaz kanepeli, geniş pencereli salonu'],
+      'DSC07456-HDR.': ['Indoor dining table for a large group on the yacht King of the Sea', 'King of the Sea yatında kalabalık gruplar için kapalı yemek masası'],
+      'DSC07278.': ['Double cabin on King of the Sea with a window over the bed', 'King of the Sea’de yatağın üstünde penceresi olan çift kişilik kabin'],
+      'DSC07221.': ['Triple cabin on King of the Sea with a double and a single bed', 'King of the Sea’de bir çift ve bir tek kişilik yataklı üç kişilik kabin'],
+      'DSC07294.': ['En-suite bathroom on King of the Sea with two black basins', 'King of the Sea’de iki siyah lavabolu kabin banyosu'],
       'Yacht-king-of-the-sea-photo-1.': ['King of the Sea, a 47-meter two-masted yacht, at anchor on calm blue water', '47 metrelik çift direkli King of the Sea sakin mavi suda demirde'],
       'king-of-the-sea-photo-3.': ['Side view of the gulet King of the Sea off the Turkish coast', 'King of the Sea guletinin Türkiye kıyısında yandan görünümü'],
       'king-of-the-sea-yacht.': ['King of the Sea under way, seen from the bow', 'King of the Sea seyir halinde, baştan görünüm'],
@@ -208,7 +220,7 @@ export const groupExtra: Record<string, BoatExtra> = {
   boreas: {
     en: {
       title: 'Boreas Gulet: 16 Cabins for 36 Guests, Bodrum, Turkey',
-      desc: 'Charter the gulet Boreas in Bodrum, Turkey: 43 m ketch refitted in 2023, 16 cabins for 36 guests, 8 crew, Greek islands possible. From €5,000 a day.',
+      desc: 'Charter the gulet Boreas in Bodrum, Turkey: 43 m ketch refitted in 2023, 16 cabins for 36 guests, 8 crew, Greek islands possible. From €5,500 a day.',
       sub: '16-cabin gulet for groups of up to 36, Bodrum',
       story: [
         'Boreas was the Greek god of the north wind, and the name suits a boat with masts this tall. She is a 43-meter (141-foot) ketch out of Bodrum, white below and varnished wood above.',
@@ -217,13 +229,13 @@ export const groupExtra: Record<string, BoatExtra> = {
       ],
       secs: [
         ['Sixteen cabins, ten of them masters', 'Boreas has ten master cabins, two quads and four twins.\n\n- **Ten couples and their friends:** ten masters, so no couple gets a lesser room.\n- **Families with children:** the quads sleep four, which is hard to find on any yacht.\n- **Retreats and wellness groups:** twins for guests who come alone, and a wide deck for yoga before breakfast.\n- **Weddings and reunions:** one boat for the whole party.\n\nSee how she compares with our other [gulets and yachts for large groups](' + HUB + ').'],
-        ['What it costs to charter Boreas', 'Boreas starts from €5,000 a day for the whole gulet and her crew, or €35,000 for seven days. Shared between thirty-six guests, that is under €1,000 each for the week. June to September costs more, and we quote the exact rate for your dates.\n\nCruising fuel and Turkish harbor fees are included. Food, drinks and VAT are added. For worked examples, see [what it costs to rent a yacht for 20 or 30 people](/how-much-does-it-cost-to-rent-a-yacht-for-20-or-30-people/).'],
+        ['What it costs to charter Boreas', 'The rate is for the whole gulet and her crew, by the day:\n\n- **April, May and October:** €5,500 a day, or €38,500 for a week\n- **June and September:** €6,000 a day, or €42,000 for a week\n- **July and August:** €7,000 a day, or €49,000 for a week\n\nShared between thirty-six guests, a week works out at about €1,070 to €1,360 each.\n\nCruising fuel and Turkish harbor fees are included. Food, drinks and VAT are added. For worked examples, see [what it costs to rent a yacht for 20 or 30 people](/how-much-does-it-cost-to-rent-a-yacht-for-20-or-30-people/).'],
         ['Turkey and the Greek islands from Bodrum', 'Boreas is surveyed by both the Turkish and the Greek side every season and carries the papers to take more than twelve guests, so a full group can visit [Kos and the North Dodecanese](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).\n\nIf the wind she is named after is blowing in high summer, the pine-lined [Gulf of Gökova](/one-week-blue-cruise-from-bodrum-to-the-gulf-of-gokova-return/) has shelter. For more, see our [guide to a blue cruise from Bodrum](/blue-cruise-bodrum/).'],
         ['Gulets to compare with Boreas', '- [Love Boat](/boats/love-boat/), 40 meters, Bodrum: sixteen cabins for thirty-six, with an indoor dining saloon\n- [Grand Admiral](/boats/grand-admiral/), 46 meters, Fethiye: eighteen cabins for thirty-six\n- [Tersane 8](/boats/tersane-8/), 44 meters, Fethiye: fourteen cabins for thirty-two'],
       ],
       faq: [
         ['How many guests can the gulet Boreas take?', 'Up to 36 guests in sixteen cabins: ten masters, two quads and four twins.'],
-        ['How much does it cost to charter Boreas?', 'Rates start from €5,000 a day for the whole gulet, or €35,000 for a week. High summer costs more, and we quote for your dates. Food, drinks and VAT are added.'],
+        ['How much does it cost to charter Boreas?', 'In 2027 the whole gulet costs €5,500 a day in April, May and October, €6,000 in June and September and €7,000 in July and August. That is €38,500 to €49,000 for a week. Food, drinks and VAT are added.'],
         ['Can Boreas sail to the Greek islands with more than 12 guests?', 'Yes. She is surveyed by both the Turkish and the Greek side every season and carries the papers for groups of more than twelve. Greek port fees and cruising tax are extra.'],
         ['When was Boreas built?', 'In 2008, with a refit in 2023. She is 43 meters long and 10 meters wide, with twin 450 HP Cummins engines and a top speed of about 12 knots.'],
         ['Where is Boreas based?', 'In Bodrum, Turkey. Milas-Bodrum airport is about 40 minutes from town by car.'],
@@ -233,7 +245,7 @@ export const groupExtra: Record<string, BoatExtra> = {
     },
     tr: {
       title: 'Boreas Gulet: 16 Kabin, 36 Kişilik, Bodrum',
-      desc: 'Bodrum çıkışlı Boreas gulet: 43 metre, 2023’te yenilendi, 16 kabin, 36 misafir, 8 mürettebat, kalabalık grupla Yunan adaları mümkün. Günlük €5.000’den.',
+      desc: 'Bodrum çıkışlı Boreas gulet: 43 metre, 2023’te yenilendi, 16 kabin, 36 misafir, 8 mürettebat, kalabalık grupla Yunan adaları mümkün. Günlük €5.500’den.',
       sub: 'Bodrum’da 36 kişilik, 16 kabinli gulet',
       story: [
         'Boreas, Yunan mitolojisinde kuzey rüzgârının tanrısıdır; direkleri bu kadar uzun bir tekneye yakışan bir ad. Bodrum çıkışlı, 43 metrelik, ketch armalı bir gulet.',
@@ -242,13 +254,13 @@ export const groupExtra: Record<string, BoatExtra> = {
       ],
       secs: [
         ['On altı kabin, onu master', 'Boreas’ta on master, iki dört kişilik ve dört twin kabin var.\n\n- **On çift ve arkadaşları:** on çiftin hepsine master kabin.\n- **Çocuklu aileler:** dört kişilik kabin, yatlarda kolay bulunmaz.\n- **Yoga ve sağlık kampları:** tek gelenlere twin kabin, sabah dersine geniş güverte.\n- **Düğünler ve aile buluşmaları:** bütün gruba tek tekne.'],
-        ['Boreas kiralama fiyatı', 'Boreas’ın fiyatı, mürettebatıyla birlikte teknenin tamamı için günlük €5.000’den, yedi gün için €35.000’den başlar. Otuz altı kişiye bölündüğünde haftalık kişi başı €1.000’in altındadır. Haziran-Eylül arası daha yüksektir; kesin fiyatı tarihlerinize göre veririz.\n\nSeyir yakıtı ve Türkiye’deki liman ücretleri dahildir. Yiyecek, içecek ve KDV ayrıca eklenir.'],
+        ['Boreas kiralama fiyatı', 'Fiyat, mürettebatıyla birlikte teknenin tamamı için günlüktür:\n\n- **Nisan, Mayıs ve Ekim:** günlük €5.500, haftalık €38.500\n- **Haziran ve Eylül:** günlük €6.000, haftalık €42.000\n- **Temmuz ve Ağustos:** günlük €7.000, haftalık €49.000\n\nOtuz altı kişiye bölündüğünde bir hafta kişi başı yaklaşık €1.070 ile €1.360 arasındadır.\n\nSeyir yakıtı ve Türkiye’deki liman ücretleri dahildir. Yiyecek, içecek ve KDV ayrıca eklenir.'],
         ['Bodrum’dan Türkiye kıyıları ve Yunan adaları', 'Boreas her sezon hem Türk hem Yunan tarafınca denetlenir ve on ikiden fazla misafir için gereken belgeleri taşır; kalabalık bir grupla [İstanköy ve Kuzey Onikiada](/tr/rotalar/bodrum-north-dodecanese/) haftası yapılabilir.\n\nYazın kuzey rüzgârı sert eserse [Gökova Körfezi’nin](/tr/7-gece-8-gun-bodrum-gokova-korfezi-bodrum-rotasi/) çamlı koyları korunaklıdır. Ayrıntılar [Bodrum rehberimizde](/tr/bodrum-baslangicli-mavi-yolculuk-turlari/).'],
         ['Boreas ile karşılaştırabileceğiniz guletler', '- [Love Boat](/tr/boats/love-boat-gulet/), Bodrum’da 40 metre; otuz altı misafire on altı kabin, kapalı yemek salonu\n- [Grand Admiral](/tr/boats/grand-admiral-gulet/), Fethiye’de 46 metre; otuz altı misafire on sekiz kabin\n- [Tersane 8](/tr/boats/tersane-8-gulet/), Fethiye’de 44 metre; otuz iki misafire on dört kabin'],
       ],
       faq: [
         ['Boreas kaç misafir alır?', 'On altı kabinde 36 misafire kadar: on master, iki dört kişilik ve dört twin kabin.'],
-        ['Boreas kiralama fiyatı ne kadar?', 'Teknenin tamamı günlük €5.000’den, haftalık €35.000’den başlar. Yaz ayları daha yüksektir; tarihlerinize göre fiyat veririz. Yiyecek, içecek ve KDV ayrıca eklenir.'],
+        ['Boreas kiralama fiyatı ne kadar?', '2027’de teknenin tamamı günlük Nisan, Mayıs ve Ekim’de €5.500, Haziran ve Eylül’de €6.000, Temmuz ve Ağustos’ta €7.000’dir. Haftalığı €38.500 ile €49.000 arasındadır. Yiyecek, içecek ve KDV ayrıca eklenir.'],
         ['Boreas on ikiden fazla misafirle Yunan adalarına gidebilir mi?', 'Evet. Her sezon Türk ve Yunan tarafınca denetlenir ve gereken belgeleri taşır. Yunan liman ücretleri ve seyir vergisi ayrıdır.'],
         ['Boreas kaç yılında yapıldı?', '2008’de yapıldı, 2023’te yenilendi. Boyu 43 metre, genişliği 10 metre; iki adet 450 HP Cummins motoru var.'],
         ['Boreas nereden kalkar?', 'Ana limanı Bodrum’dur. Milas-Bodrum Havalimanı şehir merkezine araçla yaklaşık 40 dakikadır.'],
