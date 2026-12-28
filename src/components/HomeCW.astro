@@ -15,6 +15,7 @@ import Price from './Price.astro';
 import HomeGuide from './HomeGuide.astro';
 import YachtFinder from './YachtFinder.astro';
 import GuideOffer from './GuideOffer.astro';
+import HomeSale from './HomeSale.astro';
 import { HERO, REMOTE, photos, destPhotos } from '../data/photos';
 import { yachts, ft, type Yacht } from '../data/yachts';
 import { destinations, itineraries, reviews, posts } from '../data/content';
@@ -257,6 +258,8 @@ const ports = ['Bodrum', 'Marmaris', 'Fethiye,Göcek', 'Split'];
       ))}
     </div>
   </section>
+
+  <HomeSale lang={lang} />
 
   {!tr && <GuideOffer />}
 
