@@ -25,9 +25,11 @@ const priced = pool.filter((y) => weekly(y));
 const wk = (y: Yacht) => weekly(y) ?? Infinity;
 const minWk = Math.min(...priced.map(wk));
 const ports = [...new Set(pool.map((y) => y.port).filter(Boolean))] as string[];
-const bands = ([[2, 4, '2 to 4 cabins', 'Couples, families, small groups'], [5, 6, '5 to 6 cabins', 'Up to 12 guests'], [7, 8, '7 to 8 cabins', 'Up to 16 guests'], [9, 99, '9 cabins or more', 'Large groups, 18+']] as [number, number, string, string][])
+// Large-group page: tabs by guests instead of cabins.
+const size = (y: Yacht) => (p.minGuests ? y.guests ?? 0 : Number(y.cabins));
+const bands = (p.minGuests ? [[14, 16, '14 to 16 guests', '6 to 8 cabins'], [17, 20, '17 to 20 guests', '7 to 10 cabins'], [21, 29, '21 to 24 guests', '8 to 12 cabins'], [30, 99, '30 to 36 guests', '14 to 18 cabins']] as [number, number, string, string][] : [[2, 4, '2 to 4 cabins', 'Couples, families, small groups'], [5, 6, '5 to 6 cabins', 'Up to 12 guests'], [7, 8, '7 to 8 cabins', 'Up to 16 guests'], [9, 99, '9 cabins or more', 'Large groups, 18+']] as [number, number, string, string][])
   .map(([a, b, label, sub]) => {
-    const list = pool.filter((y) => y.cabins >= a && y.cabins <= b);
+    const list = pool.filter((y) => size(y) >= a && size(y) <= b);
     const w = list.map(weekly).filter((x): x is number => !!x).sort((x, y) => x - y);
     return { id: `c${a}`, label, sub, list: [...list].sort((x, y) => wk(x) - wk(y)), count: list.length, from: w[0], typical: w[Math.floor(w.length / 2)] };
   }).filter((b) => b.count > 0);
@@ -48,6 +50,9 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   { '@context': 'https://schema.org', '@type': 'ItemList', name: p.picksH, itemListElement: picks.map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/boats/${y.slug}/`, name: y.name })) },
 ];
+const compare = (p.compareSlugs ?? []).map((s) => yachts.find((y) => y.slug === s)).filter((y): y is Yacht => !!y);
+// Gulets certified for Greek islands cruises with more than 12 guests (owner, 2026-12-20). Others: confirmed per booking.
+const greek12 = new Set(['queen-of-salmakis', 'kaptan-mehmet-bugra', 'love-boat', 'elara-1', 'boreas', 'nevra-queen', 'lycian-queen-gulet', 'parss']);
 const inc = ['The private yacht for your dates', 'Captain and full crew', 'Fuel for normal cruising', 'Harbor fees in Turkish waters', 'Bed linen, towels and daily housekeeping'];
 const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Greek port fees and cruising tax, if you cross', 'Motorized water toys on some yachts', 'Crew gratuity'];
 ---
@@ -64,7 +69,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
         {Number.isFinite(minWk) && <p class="sg-from"><span>From</span><b>{eur(minWk)}</b><span>per week, whole yacht with crew</span></p>}
         <div class="sg-cta">
           <a href="#enquire" class="btn btn-cta">Get my shortlist</a>
-          <a href="#by-size" class="sg-ghost">Browse by cabins</a>
+          <a href="#by-size" class="sg-ghost">{p.minGuests ? 'Browse by group size' : 'Browse by cabins'}</a>
         </div>
       </div>
     </section>
@@ -105,7 +110,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
           {bands.map((b) => (
             <div class="sg-tp" role="tabpanel" data-panel={b.id}>
               <div class="sg-grid">{b.list.slice(0, 6).map((y) => <YachtCard y={y} />)}</div>
-              {b.count > 6 && <details class="sg-more"><summary>Show all {b.count} yachts with {b.label}</summary><div class="sg-grid">{b.list.slice(6).map((y) => <YachtCard y={y} />)}</div></details>}
+              {b.count > 6 && <details class="sg-more"><summary>Show all {b.count} yachts {p.minGuests ? 'for' : 'with'} {b.label}</summary><div class="sg-grid">{b.list.slice(6).map((y) => <YachtCard y={y} />)}</div></details>}
             </div>
           ))}
         </div>
@@ -138,6 +143,22 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
         </table>
       </div>
     </section>
+
+    {compare.length > 0 && (
+    <section class="band sand" id="compare">
+      <div class="wrap">
+        <p class="eyebrow">Side by side</p>
+        <h2>Our large-group yachts compared</h2>
+        <p class="sg-sub">Largest first. Prices are the lowest weekly rate for the whole yacht with crew.</p>
+        <div class="sg-scroll" tabindex="0" role="region" aria-label="Large-group yachts compared">
+          <table class="sg-tab sg-cmp">
+            <thead><tr><th scope="col">Yacht</th><th scope="col">Guests</th><th scope="col">Cabins</th><th scope="col">Length</th><th scope="col">Home port</th><th scope="col">Week from</th><th scope="col">Greek islands with 12+ guests</th></tr></thead>
+            <tbody>{compare.map((y) => <tr><th scope="row"><a href={`/boats/${y.slug}/`}>{y.name}</a></th><td>{y.guests}</td><td>{y.cabins}{y.cabinPlan && <small>{y.cabinPlan.replace(/ cabins?$/, '')}</small>}</td><td>{y.length} m</td><td>{y.port}</td><td>{weekly(y) ? eur(weekly(y)!) : 'On request'}</td><td>{greek12.has(y.slug) ? 'Yes, certified' : 'Ask for your dates'}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    )}
 
     <section class="band sg-guide">
       <div class="wrap">
@@ -198,7 +219,7 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
           </div>
           <div class="sg-2">
             <label>Start date<input type="date" name="start" /></label>
-            <label>Guests<input type="number" name="adults" min="1" max="40" value="8" inputmode="numeric" /></label>
+            <label>Guests<input type="number" name="adults" min="1" max="40" value={p.minGuests ? 20 : 8} inputmode="numeric" /></label>
           </div>
           <label>Anything we should know?<textarea name="message" rows="3"></textarea></label>
           <label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>I agree to be contacted about this request. <a href="/privacy/">Privacy</a></span></label>
@@ -223,6 +244,10 @@ const exc = ['Food and drinks (full-board package or pay as you go)', 'VAT', 'Gr
 </script>
 
 <style>
+.sg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sg-cmp { min-width: 820px; }
+.sg-cmp small { display: block; color: var(--mute); font-size: 12.5px; }
+.sg-cmp tbody th, .sg-cmp tbody td { vertical-align: top; }
 .sg { --h: 'Outfit', var(--sans); --navy: #0B2B3C; --gl: #C9A96E; }
 .sg-hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(90px, 12vw, 170px) clamp(48px, 6vw, 80px); }
 .sg-hero :global(.sg-bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

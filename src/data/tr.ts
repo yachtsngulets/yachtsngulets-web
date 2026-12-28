@@ -26,7 +26,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı, 2025’te denize inen 51 metrelik bir başyapıt: on mürettebat, on iki misafir ve kıçta deniz havuzu.', cabinPlan: '1 master süit, 4 çift kişilik ve çift kişilik yatağa dönüşebilen 1 twin' },
   'all-about-u-2': { tagline: 'Elli metrelik bir gösteriş yatında on iki misafire on kişilik mürettebat. İsmi boşuna değil.' },
-  'cruise-to-turkey-king-of-the-sea': { tagline: '2024’te denize indi, on kabinli: geniş aileyi bir arada ağırlayabilen nadir süper yatlardan.' },
+  'cruise-to-turkey-king-of-the-sea': { tagline: '2024’te denize indi, on kabinli: geniş aileyi bir arada ağırlayan bir süper yat.', cabinPlan: '8 çift kişilik ve 2 üç kişilik kabin' },
   'de-love': { tagline: 'Elli metre, 2024 yapımı ve hepsi master boyda yedi kabin: on dört misafir, eşit konfor.', cabinPlan: '1 master ve 6 VIP kabin, hepsi master boyda' },
   'boa-kingdom': { tagline: 'Kırk metrede beş ferah kabin; pek az guletin ulaşabildiği bir işçilik.' },
   'mare-nostrum': { tagline: 'Beş master kabin ve sekiz kişilik mürettebat: herkes kral gibi uyur, kimse kısa çöpü çekmez.', cabinPlan: '5 master, 1 twin' },

@@ -15,6 +15,12 @@ const HOME = [
   'planning a week or a fortnight on a private yacht in Turkey',
 ];
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const GROUP = [
+  'gulets and yachts for large groups, from 14 to 36 guests',
+  'one private yacht for 20, 24 or 30 people: how they compare',
+  'which gulets take more than 12 guests to the Greek islands',
+  'hiring a big gulet for a family reunion or company trip',
+];
 const portGuide: Record<string, [string, string]> = {
   Bodrum: ['/blue-cruise-bodrum/', 'what a week on a yacht from Bodrum looks like'],
   Marmaris: ['/blue-cruise-marmaris/', 'sailing from Marmaris to the quiet Bozburun peninsula'],
@@ -43,6 +49,8 @@ const motorTr = kind === 'boat' && y?.type === 'Motor Yacht' && y.region === 'tu
 for (const o of vip.slice(0, motorTr ? 1 : kind === 'boat' ? 2 : 3)) add(`/boats/${o.slug}/`, vipAnchor(o));
 
 if (kind === 'boat' && y) {
+  // Yachts for 14 or more point to the large-group page (owner, 2026-12-28).
+  if ((y.guests ?? 0) >= 14 && y.region === 'turkey') add('/blue-cruise-for-large-groups/', GROUP[hash(self) % GROUP.length]);
   // Motor yachts point to Archsea and Deep Water by name (owner, 2026-12-27: rank for the yachts' own names).
   if (motorTr) {
     if (y.port !== 'Marmaris') add('/boats/archsea/', 'Archsea, a 31-meter motor yacht in Bodrum with a flybridge jacuzzi');
@@ -60,6 +68,7 @@ if (kind === 'boat' && y) {
   add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', `how much a week on a yacht like ${y.name} really costs`);
 } else if (kind === 'region') {
   if (region === 'bodrum' || region === 'greece') add('/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/', 'which Greek islands you can sail to from Turkey');
+  if (region !== 'croatia') add('/blue-cruise-for-large-groups/', 'hiring one yacht for a group of 14 to 36');
   add('/routes/', 'day-by-day seven-night yacht itineraries');
   add('/how-much-does-it-cost-to-charter-a-yacht-in-turkey/', 'how much it costs to charter a yacht in Turkey for a week');
   add('/best-time-to-charter-a-yacht-in-turkey/', 'the best month to hire a yacht in Turkey');
@@ -67,6 +76,7 @@ if (kind === 'boat' && y) {
   add('/blue-cruise-bodrum/', 'what a week on a yacht from Bodrum looks like');
   add('/blue-cruise-gocek/', 'the calmest bays for a yacht holiday, around Göcek and Fethiye');
   if (cat !== 'luxury-yachts') add('/boat-category/luxury-yachts/', 'the VIP yachts our brokers recommend first');
+  if (cat !== 'motor-yachts') add('/blue-cruise-for-large-groups/', 'gulets for large groups of up to 36 guests');
   add('/gulet-or-motor-yacht/', 'a gulet or a motor yacht: which suits your group');
 }
 const shown = links.slice(0, 7);

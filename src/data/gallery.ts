@@ -93,6 +93,7 @@ const g: Record<string, string> = {
 "all-about-u-2": "2026/11/all-about-u-2-gulet-{1-12}.jpg",
 "meira": "2026/11/meira-gulet-{1-12}.jpg",
 "de-love": "2026/11/de-love-gulet-{1-12}.jpg",
+"cruise-to-turkey-king-of-the-sea": "2025/10/Yacht-king-of-the-sea-photo-{9,8,4,5,10,12}.webp",
 "mare-nostrum": "2026/11/mare-nostrum-gulet-{1-12}.jpg",
 "la-bella-vita": "2024/05/La-Bella-Vita-2023-{4,22,26,32,35,38,41,50,99,123,148,151}.jpg",
 "carpe-diem-v": "2026/11/carpe-diem-v-gulet-{1-12}.jpg",
