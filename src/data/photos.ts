@@ -8,6 +8,7 @@ import { mioPhotos } from './fleet-miovento';
 import { remziPhotos } from './fleet-remzi';
 import { ubiPhotos } from './fleet-ubibene';
 import { albatrosPhotos } from './fleet-albatros';
+import { caferoglu8Photos } from './fleet-caferoglu8';
 import { ametistPhotos } from './fleet-ametist';
 import { onlyReachable } from './reach';
 // Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
@@ -28,6 +29,7 @@ export const photos: Record<string, string[]> = {
   ...remziPhotos,
   ...ubiPhotos,
   ...albatrosPhotos,
+  ...caferoglu8Photos,
   ...ametistPhotos,
   // Best first: aerial at anchor, stern, aft-deck table, mooring, then cabins and bathrooms.
   'belleza-del-mar': [11, 2, 4, 1, 5, 6, 7, 8, 9, 10, 3].map((i) => `${M}2026/11/belleza-del-mar-gulet-${i}.jpg`),
