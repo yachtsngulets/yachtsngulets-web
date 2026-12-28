@@ -162,7 +162,11 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Yüksek sezonda kiralamalar cumartesiden cumartesiye yapılır. Mayıs ve Ekim’de süreyi siz belirlersiniz.',
     },
   },
-  'prenses-esila': prenses,
+  // Turkish waters only (owner, 2026-12-28), so no Greek islands costs in her list.
+  'prenses-esila': {
+    en: { ...prenses.en, exc: prenses.en.exc.filter((x) => !x.startsWith('Greek islands')) },
+    tr: { ...prenses.tr, exc: prenses.tr.exc.filter((x) => !x.startsWith('Yunan adaları')) },
+  },
   // Greek islands supplement: owner, 2026-12-25 (Prenses Bugce only).
   'prenses-bugce': {
     en: { ...prenses.en, greek: 'For Greek islands cruises in May, June, September and October, a mandatory supplement of €3,000 per week is added to the charter rate. It applies only to Greek islands cruises.' },

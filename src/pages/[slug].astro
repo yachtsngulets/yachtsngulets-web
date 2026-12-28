@@ -47,7 +47,7 @@ const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'B
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 const gul = (y: any) => y.region === 'turkey' && ['Gulet', 'Luxury Gulet', 'Motor Sailer'].includes(y.type);
-const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (y.guests ?? 0) >= (p.minGuests ?? 0) && (p.pool !== 'greek' || y.port === 'Bodrum' || y.port === 'Marmaris')) : [];
+const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (y.guests ?? 0) >= (p.minGuests ?? 0) && (p.pool !== 'greek' || (!y.turkeyOnly && (y.port === 'Bodrum' || y.port === 'Marmaris')))) : [];
 const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any);
 const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
 if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
