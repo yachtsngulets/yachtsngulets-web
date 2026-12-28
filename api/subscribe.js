@@ -1,9 +1,17 @@
 import { brevo, market, isEmail, ids } from './_brevo.js';
+import { newTicket, ticketOk } from './_ticket.js';
 
+// GET  /api/subscribe -> ticket for the bot guard (see _ticket.js).
 // POST /api/subscribe -> Brevo double opt-in (contact joins the list only after confirming).
 export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ ticket: newTicket() });
+  }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const d = req.body || {};
+  if (d.company_website) return res.status(200).json({ ok: true }); // honeypot
+  if (!ticketOk(d.ticket)) return res.status(403).json({ ok: false, error: 'ticket' });
   if (!isEmail(d.email)) return res.status(400).json({ ok: false, error: 'invalid' });
   try {
     await brevo('/contacts/doubleOptinConfirmation', {
