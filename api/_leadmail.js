@@ -2,7 +2,7 @@
 import { esc } from './_brevo.js';
 
 const C = { navy: '#0B2B3C', lagoon: '#1F8F95', gold: '#C9A96E', sand: '#F4EFE7', line: '#E3E8EA', muted: '#51656F', mint: '#EAF5F4', wa: '#1FA855' };
-const FORMS = { 'yacht finder': 'Pick three yachts for me', 'yacht page quick form': 'Yacht page inquiry', 'quote form': 'Quote request', newsletter: 'Newsletter' };
+const FORMS = { 'yacht finder': 'Pick three yachts for me', 'yacht page quick form': 'Yacht page inquiry', 'quote form': 'Quote request', 'yacht sale': 'Yacht for sale enquiry', newsletter: 'Newsletter' };
 
 export function leadRef(now = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
@@ -15,15 +15,16 @@ export function leadEmail(d, { ref, site, market, ip, ua, now = new Date() }) {
   const link = (u, t) => `<a href="${esc(u)}" style="color:${C.lagoon};text-decoration:underline">${esc(t || u)}</a>`;
   const digits = String(d.phone || '').replace(/[^\d]/g, '');
   const first = String(d.name || '').split(' ')[0];
-  const waText = encodeURIComponent(d.lang === 'tr' ? `Merhaba ${first}, Mirya Yachting'den yazıyorum. Talebiniz için teşekkürler.` : `Hello ${first}, this is Mirya Yachting. Thank you for your charter request.`);
-  const mailSubj = encodeURIComponent(d.lang === 'tr' ? 'Yat kiralama talebiniz' : 'Your yacht charter request');
+  const sale = d.form === 'yacht sale'; // a purchase, not a charter
+  const waText = encodeURIComponent(d.lang === 'tr' ? `Merhaba ${first}, Mirya Yachting'den yazıyorum. Talebiniz için teşekkürler.` : `Hello ${first}, this is Mirya Yachting. Thank you for your ${sale ? 'enquiry about a yacht for sale' : 'charter request'}.`);
+  const mailSubj = encodeURIComponent(d.lang === 'tr' ? (sale ? 'Satılık tekne talebiniz' : 'Yat kiralama talebiniz') : sale ? 'Your yacht purchase enquiry' : 'Your yacht charter request');
   const btn = (href, label, bg) => `<a href="${esc(href)}" style="display:inline-block;background:${bg};color:#fff;font-weight:700;font-size:14px;padding:11px 18px;border-radius:6px;text-decoration:none;margin:0 8px 8px 0">${label}</a>`;
 
   const fields = [
     ['Full name', d.name && esc(d.name)],
     ['Phone / WhatsApp', digits && `${link('tel:+' + digits, d.phone)} &nbsp;<a href="https://wa.me/${digits}?text=${waText}" style="color:${C.wa};font-weight:700;text-decoration:none">WhatsApp &rarr;</a>`],
     ['Email', d.email && link('mailto:' + d.email, d.email)],
-    ['Yacht / route', d.yacht && esc(d.yacht)],
+    [sale ? 'Yacht (reference)' : 'Yacht / route', d.yacht && esc(d.yacht)],
     ['Destination', d.destination && esc(d.destination)],
     ['When', d.when && esc(d.when)],
     ['Guests', d.guests && esc(d.guests)],
@@ -33,6 +34,7 @@ export function leadEmail(d, { ref, site, market, ip, ua, now = new Date() }) {
     ['Adults', d.adults && esc(d.adults)],
     ['Children', d.children && esc(d.children)],
     ['Style', d.style && esc(d.style)],
+    ['Planned use', d.use && esc(d.use)],
     ['Budget', d.budget && esc(d.budget)],
     ['Country', d.country && esc(d.country)],
     ['Preferred contact', d.channel && esc(d.channel)],
@@ -68,7 +70,7 @@ export function leadEmail(d, { ref, site, market, ip, ua, now = new Date() }) {
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fff;border:1px solid ${C.line}">
   <tr><td style="background:${C.navy};padding:22px 24px 18px;border-bottom:4px solid ${C.gold}">
     <div style="font-size:11px;letter-spacing:3px;color:${C.gold};font-weight:700">MIRYA YACHTING</div>
-    <div style="font-size:22px;color:#fff;font-weight:700;margin-top:6px">New charter request ${esc(ref)}</div>
+    <div style="font-size:22px;color:#fff;font-weight:700;margin-top:6px">New ${sale ? 'yacht purchase enquiry' : 'charter request'} ${esc(ref)}</div>
     <div style="font-size:13px;color:#B9C8CF;margin-top:4px">${formName} · yachtsngulets.com</div>
   </td></tr>
   <tr><td style="padding:20px 24px 4px">

@@ -1,0 +1,120 @@
+---
+// /yachts-for-sale/ and /tr/satilik-tekneler/: all types on one page.
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import SaleCard from './SaleCard.astro';
+import SaleForm from './SaleForm.astro';
+import { routePhotos } from '../data/photos';
+import { site } from '../data/site';
+import { extraMd } from '../data/boat-extra';
+import { hubCopy } from '../data/sale-copy';
+import { saleYachts, saleTypes, saleHub, saleUrl, typeUrl, liveTypes, type SaleType } from '../data/sale';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const c = hubCopy[lang];
+const ph = routePhotos['gocek-round'];
+const types = Object.keys(saleTypes) as SaleType[];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: tr ? 'Ana sayfa' : 'Home', item: site.url + (tr ? '/tr/' : '/') },
+    { '@type': 'ListItem', position: 2, name: c.h1, item: site.url + saleHub[lang] } ] },
+  ...(saleYachts.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: saleYachts.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + saleUrl(s, lang) })) }] : []),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} schema={schema} sale>
+  <section class="sh-top">
+    <div class="wrap sh-top-in">
+      <div class="sh-t">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a> / {c.h1}</nav>
+        <h1>{c.h1}</h1>
+        <p class="lede">{c.lede}</p>
+        <div class="sh-b"><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a><a class="btn btn-ghost" href="#listings">{tr ? 'İlanlara bakın' : 'See the yachts'}</a></div>
+      </div>
+      <Photo src={ph.src} alt={tr ? ph.tr : ph.alt} class="sh-ph" eager w={1000} h={760} sizes="(max-width: 900px) 100vw, 50vw" />
+    </div>
+  </section>
+
+  <section class="band sand" id="listings"><div class="wrap">
+    {saleYachts.length ? <>
+      <h2>{c.listH}</h2>
+      <div class="sh-list">{saleYachts.map((s) => <SaleCard s={s} lang={lang} />)}</div>
+    </> : <div class="sh-empty"><h2>{c.emptyH}</h2><p class="lede">{c.emptyP}</p><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a></div>}
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>{c.typesH}</h2>
+    <div class="sh-types">{types.map((t) => {
+      const live = liveTypes.includes(t);
+      return <div><h3>{live ? <a href={typeUrl(t, lang)}>{saleTypes[t].many[lang]}</a> : saleTypes[t].many[lang]}</h3><p>{c.types[t]}</p>{!live && <a href="#enquire">{tr ? 'Bu tip için bize yazın' : 'Ask us about this type'}</a>}</div>;
+    })}</div>
+  </div></section>
+
+  <section class="band deep"><div class="wrap sh-ref">
+    <h2>{c.refH}</h2>
+    <div>{c.ref.map((p) => <p>{p}</p>)}</div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>{c.stepsH}</h2><p class="lede">{c.stepsP}</p>
+    <ol class="sh-steps">{c.steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol>
+  </div></section>
+
+  <section class="band sand"><div class="wrap sh-flag">
+    <h2>{c.flagH}</h2>
+    <dl>{c.flag.map(([h, p]) => <div><dt>{h}</dt><dd>{p}</dd></div>)}</dl>
+  </div></section>
+
+  <section class="band"><div class="wrap sh-try">
+    <div><h2>{c.tryH}</h2><div set:html={extraMd(c.try)} /></div>
+    <div class="sh-faq"><h2>{tr ? 'Sık sorulan sorular' : 'Questions buyers ask'}</h2>{c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </div></section>
+
+  <section class="band sand" id="enquire"><div class="wrap sh-enq">
+    <div><h2>{tr ? 'Nasıl bir tekne arıyorsunuz?' : 'What are you looking for?'}</h2><p class="lede">{tr ? 'Birkaç satır yeter. Uygun tekneleri referans numaralarıyla size yazalım.' : 'A few lines are enough. We will reply with the yachts that fit, by reference number.'}</p></div>
+    <div class="sh-form"><SaleForm lang={lang} /></div>
+  </div></section>
+</Base>
+<style>
+section[id] { scroll-margin-top: 100px; }
+.sh-top { background: var(--deep); color: #fff; }
+.sh-top-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: stretch; padding-right: 0; max-width: none; padding-left: max(5vw, calc((100vw - var(--w)) / 2 + 18px)); }
+.sh-t { padding-block: clamp(44px, 7vw, 104px); align-self: center; }
+.sh-top .crumbs { color: #b8ccd4; }
+.sh-top .lede { color: #d6e4ea; }
+.sh-top :global(.sh-ph) { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+.sh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.sh-list { display: grid; gap: 28px; margin-top: 32px; }
+.sh-empty { max-width: 720px; }
+.sh-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 40px; margin-top: 28px; }
+.sh-types > div { border-top: 2px solid var(--deep); padding: 20px 0 28px; }
+.sh-types h3 { font-size: 26px; }
+.sh-types p { color: var(--mute); }
+.sh-ref { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); }
+.sh-ref p { font-size: 18px; color: #d6e4ea; max-width: 62ch; }
+.sh-steps { list-style: none; counter-reset: s; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 36px 48px; }
+.sh-steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; }
+.sh-steps li::before { content: counter(s); grid-row: span 2; font: 300 44px/1 var(--serif); color: var(--gold-d); }
+.sh-steps h3 { margin: 0 0 6px; }
+.sh-steps p { margin: 0; color: var(--mute); }
+.sh-flag { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 5vw, 80px); }
+.sh-flag dl { margin: 0; }
+.sh-flag dl div { display: grid; grid-template-columns: 200px 1fr; gap: 8px 28px; padding: 18px 0; border-top: 1px solid #d5cdbf; }
+.sh-flag dt { font-weight: 600; }
+.sh-flag dd { margin: 0; }
+.sh-try { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); }
+.sh-faq details { border-top: 1px solid var(--line); padding: 16px 0; }
+.sh-faq summary { cursor: pointer; font-weight: 600; }
+.sh-faq p { margin: 10px 0 0; color: var(--mute); }
+.sh-enq { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+.sh-form { background: #fff; padding: clamp(20px, 3vw, 36px); }
+@media (max-width: 900px) {
+  .sh-top-in { grid-template-columns: 1fr; padding-inline: 0; gap: 0; }
+  .sh-t { padding-inline: max(5vw, 18px); }
+  .sh-top :global(.sh-ph) { min-height: 0; aspect-ratio: 3 / 2; }
+  .sh-ref, .sh-flag, .sh-try, .sh-enq { grid-template-columns: 1fr; }
+  .sh-flag dl div { grid-template-columns: 1fr; }
+}
+</style>

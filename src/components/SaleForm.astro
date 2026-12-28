@@ -1,0 +1,40 @@
+---
+// Buyer enquiry. With `yacht` it is about one listing; without it the visitor describes what they want.
+// data-kind="yacht sale" tells api/inquiry.js to word the emails for a purchase, not a charter.
+import { L, type Lang } from '../i18n';
+import type { SaleType, SaleYacht } from '../data/sale';
+interface Props { lang?: Lang; yacht?: SaleYacht; type?: SaleType }
+const { lang = 'en', yacht, type } = Astro.props;
+const tr = lang === 'tr';
+const styles = tr ? ['Gulet', 'Motor yat', 'Yelkenli yat', 'Kararsızım'] : ['Gulet', 'Motor yacht', 'Sailing yacht', 'Not sure yet'];
+const uses = tr ? ['Özel kullanım', 'Kiralama', 'İkisi de'] : ['Private use', 'Charter', 'Both'];
+const budgets = tr ? ['€250.000’ye kadar', '€250.000 – €500.000', '€500.000 – €1 milyon', '€1 – €3 milyon', '€3 milyon üzeri', 'Görüşerek belirleyelim'] : ['Up to €250,000', '€250,000 to €500,000', '€500,000 to €1 million', '€1 to €3 million', 'Over €3 million', 'Prefer to discuss'];
+---
+<form class="sf" data-form="inquiry" data-kind="yacht sale" novalidate>
+  <label>{tr ? 'Ad soyad' : 'Full name'}<input type="text" name="name" required autocomplete="name" /></label>
+  <label>{tr ? 'E-posta' : 'Email'}<input type="email" name="email" required autocomplete="email" /></label>
+  <label>{tr ? 'WhatsApp veya telefon (isteğe bağlı)' : 'WhatsApp or phone (optional)'}<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder={tr ? '+90…' : '+1…'} /></label>
+  {yacht ? <>
+    <input type="hidden" name="yacht" value={yacht.ref} />
+  </> : <>
+    <label>{tr ? 'Aradığınız tip' : 'Type of yacht'}<select name="style">{styles.map((o, i) => <option selected={i === ['gulet', 'motor', 'sailing'].indexOf(type ?? '')}>{o}</option>)}</select></label>
+    <label>{tr ? 'Kullanım amacı' : 'How you will use her'}<select name="use">{uses.map((o) => <option>{o}</option>)}</select></label>
+    <label>{tr ? 'Bütçe' : 'Budget'}<select name="budget">{budgets.map((o) => <option>{o}</option>)}</select></label>
+  </>}
+  <label class="wide">{tr ? 'Mesajınız (isteğe bağlı)' : 'Your message (optional)'}<textarea name="message" id="sale-msg" rows="3" placeholder={yacht ? (tr ? 'Sorularınız, görmek istediğiniz tarih…' : 'Your questions, or when you would like to view her…') : (tr ? 'Boy, kabin sayısı, bölge…' : 'Length, number of cabins, area…')}></textarea></label>
+  <label class="chk wide"><input type="checkbox" name="consent" value="yes" required /> <span>{tr ? 'Bu talep hakkında benimle iletişime geçilmesini kabul ediyorum. ' : 'I agree to be contacted about this request. '}<a href={L(lang, '/privacy/')}>{tr ? 'Gizlilik' : 'Privacy'}</a></span></label>
+  <input type="hidden" name="lang" value={lang} />
+  <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+  <button type="submit" class="btn btn-cta wide">{yacht ? (tr ? 'Bilgi isteyin' : 'Request details') : (tr ? 'Aradığımı gönder' : 'Send my brief')}</button>
+  <p class="small q-msg wide" role="status" aria-live="polite">{tr ? '24 saat içinde kişisel yanıt.' : 'A personal reply within 24 hours.'}</p>
+</form>
+<style>
+.sf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+.wide { grid-column: 1 / -1; }
+.sf label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; align-content: end; }
+.sf input:not([type=checkbox]), .sf select, .sf textarea { font: 16px var(--sans); padding: 11px 13px; border: 1px solid #c1cdd3; background: #fff; color: var(--ink); min-height: 48px; width: 100%; border-radius: 6px; }
+.sf label.chk { display: flex; gap: 10px; font-weight: 400; align-items: flex-start; }
+.sf .chk input { width: 20px; height: 20px; flex: none; accent-color: var(--sea); margin-top: 2px; }
+.sf .q-msg { margin: 0; color: var(--mute); }
+.hp { position: absolute; left: -9999px; }
+</style>

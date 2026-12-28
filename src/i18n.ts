@@ -2,6 +2,7 @@
 import type { Yacht } from './data/yachts';
 import { routes, routePath } from './data/routes';
 import { legacyFaqs, faqCats } from './data/faq-legacy';
+import { salePairs } from './data/sale';
 export type Lang = 'en' | 'tr';
 
 // EN path -> TR path for every page that exists in both languages.
@@ -41,6 +42,8 @@ const pairs: [string, string][] = [
 pairs.push(...legacyFaqs.map((f) => [`/faqs/${f.en.slug}/`, `/tr/faqs/${f.tr.slug}/`] as [string, string]));
 pairs.push(...faqCats.map((c) => [`/faq-category/${c.en}/`, `/tr/faq-category/${c.tr}/`] as [string, string]));
 pairs.push(...routes.map((r) => [routePath(r), routePath(r, 'tr')] as [string, string]));
+// yachts for sale: hub, type pages and listings
+pairs.push(...salePairs);
 export const trPath = Object.fromEntries(pairs) as Record<string, string>;
 const enPath = Object.fromEntries(pairs.map(([a, b]) => [b, a])) as Record<string, string>;
 

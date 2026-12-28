@@ -1,10 +1,13 @@
 // Main navigation with mega panels (EN + TR). Every href must be a built page.
 import { destPhotos } from './photos';
+import { liveTypes, saleHub, saleTypes, typeUrl } from './sale';
 export type Col = { h: string; links: [string, string][] };
 export type Card = { href: string; label: string; sub: string; img: { src: string; alt: string } };
 export type Item = { label: string; href: string; cols: Col[]; cards?: Card[]; note?: [string, string, string] };
 const F = '/boat-category/luxury-yachts/';
 const FT = '/tr/boat-category/luks-yatlar/';
+// Type pages exist only while a yacht of that type is listed, so the menu follows the listings.
+const sale = (lang: 'en' | 'tr'): Col => ({ h: lang === 'tr' ? 'Satılık' : 'For sale', links: [[saleHub[lang], lang === 'tr' ? 'Tüm satılık tekneler' : 'All yachts for sale'], ...liveTypes.map((t) => [typeUrl(t, lang), saleTypes[t].many[lang]] as [string, string])] });
 const ALL = '/all-boats/';
 const ALLT = '/tr/butun-tekneler/';
 const dc = (slug: string, href: string, label: string, sub: string, tr = false): Card => ({ href, label, sub, img: { src: destPhotos[slug].src, alt: tr ? destPhotos[slug].tr : destPhotos[slug].alt } });
@@ -14,6 +17,7 @@ export const menu: Record<'en' | 'tr', Item[]> = {
     { label: 'Yachts', href: ALL, cols: [
       { h: 'Our yachts', links: [[F, 'Luxury yachts'], ['/boat-category/gulets/', 'Gulets'], ['/boat-category/motor-yachts/', 'Motor yachts'], [ALL, 'All yachts']] },
       { h: 'The gulet experience', links: [['/turkish-gulets/', 'Meet the Turkish gulet'], ['/gulet-charter/', 'Prices and how to book'], ['/gulet-cruises-turkey/', 'Planning your gulet cruise'], ['/gulet-greek-islands/', 'Sailing on to the Greek islands'], ['/blue-cruise-for-large-groups/', 'Yachts for large groups'], ['/birthday-yacht-celebrations/', 'Birthday yacht charters']] },
+      sale('en'),
     ], note: ['Not sure where to start?', 'Tell us your dates and group, and your broker will shortlist the right yachts within 24 hours.', '/request-a-quote/'] },
     { label: 'Destinations', href: '/turkey/', cols: [
       { h: 'Turkey', links: [['/blue-cruise-bodrum/', 'Bodrum'], ['/blue-cruise-marmaris/', 'Marmaris'], ['/blue-cruise-gocek/', 'Göcek & Fethiye'], ['/turkey/', 'All of Turkey']] },
@@ -30,6 +34,7 @@ export const menu: Record<'en' | 'tr', Item[]> = {
   tr: [
     { label: 'Yatlar', href: ALLT, cols: [
       { h: 'Yatlarımız', links: [[FT, 'Lüks yatlar'], ['/tr/boat-category/guletler/', 'Guletler'], ['/tr/boat-category/motor-yatlar/', 'Motor yatlar'], [ALLT, 'Tüm yatlar']] },
+      sale('tr'),
     ], note: ['Nereden başlayacağınızdan emin değil misiniz?', 'Tarihlerinizi ve grubunuzu yazın, danışmanınız 24 saat içinde size uygun yatları seçsin.', '/tr/teklif-isteyin/'] },
     { label: 'Destinasyonlar', href: '/tr/turkiye-destinasyonu/', cols: [
       { h: 'Türkiye', links: [['/tr/bodrum-baslangicli-mavi-yolculuk-turlari/', 'Bodrum'], ['/tr/marmaris-baslangicli-mavi-tur/', 'Marmaris'], ['/tr/gocek-fethiye-mavi-yolculuk/', 'Göcek ve Fethiye'], ['/tr/turkiye-destinasyonu/', 'Tüm Türkiye']] },

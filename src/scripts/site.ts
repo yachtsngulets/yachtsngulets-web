@@ -2,6 +2,7 @@ import { fx, site } from '../data/site';
 
 type Cur = keyof typeof fx;
 const TR = document.documentElement.lang.startsWith('tr');
+const SALE = /^\/(yachts-for-sale|tr\/satilik-tekneler)\//.test(location.pathname); // purchase prices, not charter rates
 const sym: Record<Cur, string> = { EUR: '€', USD: 'US$', AUD: 'A$', GBP: '£' };
 
 function guessCurrency(): Cur {
@@ -21,7 +22,7 @@ function renderPrices(c: Cur) {
     const eur = Number(el.dataset.eur);
     const v = Math.round((eur * fx[c]) / 50) * 50;
     el.textContent = `${sym[c]}${v.toLocaleString('en-US')}`;
-    el.title = c === 'EUR' ? '' : TR ? `Yaklaşık tutar. Sözleşmeler euro üzerinden yapılır (€${eur.toLocaleString('en-US')}).` : `Approximate. Charters are contracted in euros (€${eur.toLocaleString('en-US')}).`;
+    el.title = c === 'EUR' ? '' : SALE ? (TR ? `Yaklaşık tutar. İstenen fiyat €${eur.toLocaleString('en-US')}.` : `Approximate. The asking price is €${eur.toLocaleString('en-US')}.`) : TR ? `Yaklaşık tutar. Sözleşmeler euro üzerinden yapılır (€${eur.toLocaleString('en-US')}).` : `Approximate. Charters are contracted in euros (€${eur.toLocaleString('en-US')}).`;
   });
 }
 const sel = document.getElementById('cur') as HTMLSelectElement | null;
@@ -78,7 +79,7 @@ try {
 function pageId(): string {
   const seg = location.pathname.split('/').filter(Boolean);
   const tr = seg[0] === 'tr' ? (seg.shift(), 'tr/') : '';
-  const kinds: Record<string, string> = { boats: 'yacht', routes: 'route', rotalar: 'route', 'boat-category': 'category', blog: 'blog' };
+  const kinds: Record<string, string> = { boats: 'yacht', routes: 'route', rotalar: 'route', 'boat-category': 'category', blog: 'blog', 'yachts-for-sale': 'sale', 'satilik-tekneler': 'sale' };
   if (!seg.length) return tr + 'home';
   if (seg.length > 1 && kinds[seg[0]]) return tr + kinds[seg[0]] + ':' + seg.slice(1).join('/');
   return tr + 'page:' + seg.join('/');

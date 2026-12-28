@@ -1,0 +1,14 @@
+---
+import SaleBoat from '../../components/SaleBoat.astro';
+import SaleTypePage from '../../components/SaleTypePage.astro';
+import { saleYachts, saleSlug, saleTypes, demoListing, demoSlug, type SaleType, type SaleYacht } from '../../data/sale';
+export function getStaticPaths() {
+  return [
+    ...(Object.keys(saleTypes) as SaleType[]).map((type) => ({ params: { slug: saleTypes[type].slug.en }, props: { type } })),
+    ...saleYachts.map((s) => ({ params: { slug: saleSlug(s, 'en') }, props: { s } })),
+    { params: { slug: demoSlug.en }, props: { s: demoListing } },
+  ];
+}
+const { type, s } = Astro.props as { type?: SaleType; s?: SaleYacht };
+---
+{type ? <SaleTypePage type={type} lang="en" /> : <SaleBoat s={s!} lang="en" />}
