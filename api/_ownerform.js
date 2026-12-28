@@ -24,7 +24,7 @@ export const sections = [
   { h: 'Bayrak ve belgeler', fields: [
     f('bayrak', 'Bayrak'), f('kullanim', 'Kullanım', { type: 'one', opts: ['Özel', 'Ticari kiralama'] }), f('lloyd', 'Lloyd (class) belgesi var mı?', { type: 'one', opts: ['Var', 'Yok'] }), f('ce', 'CE belgesi var mı?', { type: 'one', opts: ['Var', 'Yok'] }),
     f('belge', 'Diğer geçerli belgeler', { ph: 'Ör. ticari belge' }), f('ekspertiz', 'Son ekspertiz veya sörvey tarihi') ] },
-  { h: 'Fiyat, komisyon ve KDV', p: 'Komisyon, net fiyat ve KDV ayrıntıları yalnızca bizde kalır.', fields: [
+  { h: 'Fiyat, KDV ve teslim', p: 'Komisyon, net fiyat ve KDV ayrıntıları yalnızca bizde kalır.', fields: [
     // Owners give either a sale price with a commission, or a net price. `when` shows a field for one of the two only.
     f('fiyatTipi', 'Fiyatı nasıl vermek istersiniz?', { type: 'one', opts: ['Satış fiyatı ve komisyon', 'Net fiyat (komisyonsuz)'], wide: true, hidden: true }),
     f('fiyat', 'Satış fiyatı', { type: 'num', unit: 'euro', when: 'Satış fiyatı ve komisyon' }), f('komisyon', 'Komisyon oranı', { type: 'num', unit: '%', hidden: true, when: 'Satış fiyatı ve komisyon' }),
@@ -33,7 +33,9 @@ export const sections = [
     f('kdv', 'KDV verdiğiniz fiyata dahil mi?', { type: 'one', opts: ['Dahil', 'Hariç', 'KDV alınmayacak', 'Bilmiyorum'], wide: true, hidden: true }),
     f('kdvOran', 'Alınacak KDV oranı veya tutarı', { ph: 'Yüzde ya da euro olarak', hidden: true }), f('kdvOdendi', 'Teknenin KDV’si daha önce ödendi mi?', { type: 'one', opts: ['Evet', 'Hayır', 'Bilmiyorum'], hidden: true }),
     f('kdvSart', 'KDV hangi şartlarda alınacak?', { type: 'area', ph: 'Ör. alıcı Türk şirketi, yabancı şirket veya şahıs olursa; fatura kesilirse', hidden: true }),
-    f('fiyatGoster', 'Fiyat ilanda görünsün mü?', { type: 'one', opts: ['Evet', 'Hayır, “fiyat için sorunuz” yazsın'], wide: true }) ] },
+    f('fiyatGoster', 'Fiyat ilanda görünsün mü?', { type: 'one', opts: ['Evet', 'Hayır, “fiyat için sorunuz” yazsın'], wide: true }),
+    f('teslim', 'Satış halinde tekne ne zaman teslim edilir?', { type: 'one', opts: ['Hemen', 'Sezon sonunda', 'Anlaşmaya göre'], wide: true }),
+    f('teslimNot', 'Teslim tarihi veya şartı', { ph: 'Ör. Ekim sonu, mevcut rezervasyonlar bittikten sonra', wide: true }) ] },
   { h: 'Donanım', p: 'Teknede bulunanları işaretleyin.', fields: [
     f('dSeyir', 'Seyir', { type: 'many', opts: ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet', 'Baş pervanesi', 'Stabilizer'] }),
     f('dKonfor', 'Konfor', { type: 'many', opts: ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV', 'Müzik sistemi', 'Jakuzi'] }),
