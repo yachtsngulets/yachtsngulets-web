@@ -15,6 +15,7 @@ export interface SaleYacht {
   built?: number; refit?: number;
   cabins: number; guests?: number; crew?: number; baths?: number;
   hull?: T2; engines?: T2; generators?: T2; cruise?: number; max?: number; fuel?: number; water?: number;
+  hours?: T2; papers?: T2; survey?: T2; handover?: T2; // engine hours, certificates, last survey, when the buyer can take her
   flag?: T2; use?: T2; // e.g. commercial charter licence or private use
   eur?: number; vat?: T2; // no price = price on request; vat says only whether VAT is paid, never a rate
   lede: T2; story: Record<Lang, string[]>; points: Record<Lang, string[]>;
@@ -23,7 +24,26 @@ export interface SaleYacht {
 }
 
 /** Real listings. The URL is built from type, port, length and ref: once live, a change to those needs a 301 in vercel.json. */
-const listings: SaleYacht[] = [];
+const listings: SaleYacht[] = [
+  { ref: 'MS-101', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 38, beam: 8.2, draft: 3.95, built: 2008, refit: 2023, cabins: 6, guests: 12, crew: 7, baths: 6,
+    hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '2 × Scania, 500 hp', tr: '2 × Scania, 500 hp' }, hours: { en: 'Over 4,000', tr: '4.000 üzeri' }, generators: { en: '2 × Cummins Onan, 27 kW', tr: '2 × Cummins Onan, 27 kW' }, cruise: 10, max: 12, fuel: 4000, water: 5000,
+    flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
+    eur: 2000000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
+    lede: { en: 'A 38-meter wooden gulet with six cabins, wide decks and a working charter business: the bookings already signed can come with her.', tr: 'Altı kabinli, geniş güverteli, 38 metrelik ahşap bir gulet. Üstelik işleyen bir kiralama işiyle birlikte: imzalanmış rezervasyonları da devralabilirsiniz.' },
+    story: {
+      en: ['Built in 2008, she has worked as a crewed charter gulet out of Bodrum and is well known in the market. Twelve guests sleep in two master cabins and four doubles, with six bathrooms between them. The crew of seven have their own quarters forward, with eight berths.',
+        'In 2023 the planking was opened up along the rubbing strake to check for rot. Only one spot needed a local repair, and the hull was then repainted from top to bottom. Parts of the deck were renewed in 2026, and her last survey dates from June 2026. The owner carries out routine maintenance every year.',
+        'As of December 28, 2026, twelve charter weeks were under contract, and the owner is willing to transfer them with the yacht. She can be handed over straight away.'],
+      tr: ['2008 yapımı tekne, Bodrum çıkışlı mürettebatlı kiralamada çalıştı ve piyasada iyi tanınıyor. On iki misafir iki master ve dört çift kişilik kabinde konaklıyor, teknede altı banyo var. Yedi kişilik mürettebatın baş altında sekiz yataklı kendi bölümü bulunuyor.',
+        '2023’te dış borda, çürük kontrolü için kuşak hizasından açıldı. Yalnızca tek noktada lokal değişim gerekti, ardından gövdenin altı ve üstü komple boyandı. Güvertede 2026’da lokal yenilemeler yapıldı, son sörvey de Haziran 2026 tarihli. Düzenli bakımları her yıl yapılıyor.',
+        '28 Aralık 2026 itibarıyla 12 haftalık kiralama sözleşmesi imzalanmış durumda ve tekne bu işleriyle birlikte devredilebilir. Teslim hemen yapılabilir.'] },
+    points: {
+      en: ['Twelve charter weeks under contract, transferable to the buyer', 'Six cabins, two masters and four doubles, with six bathrooms', 'Hull checked and fully repainted in 2023, deck work in 2026', 'Jacuzzi on the foredeck and a wide upper sun deck', 'Sold with the equipment and water toys on board'],
+      tr: ['Alıcıya devredilebilen 12 haftalık kiralama sözleşmesi', 'İki master ve dört çift kişilik olmak üzere altı kabin, altı banyo', '2023’te kontrol edilip komple boyanan gövde, 2026’da güverte yenilemesi', 'Baş güvertede jakuzi, üstte geniş bir güneşlenme güvertesi', 'Üzerindeki donanım ve su oyuncaklarıyla birlikte satılıyor'] },
+    kit: {
+      en: [['Navigation', ['Radar', 'Chart plotter', 'Autopilot', 'VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system', 'Jacuzzi']], ['Deck and water', ['Tender', 'Jet ski', '2 iAqua sea scooters', 'Canoe and paddleboard', 'Water skis and wakeboard', 'Big Mable and banana', 'Snorkeling gear', 'Awnings and sun loungers', 'Swim platform']]],
+      tr: [['Seyir', ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi', 'Jakuzi']], ['Güverte ve su', ['Servis botu', 'Jet ski', '2 adet iAqua su altı scooterı', 'Kano ve paddle board', 'Su kayağı ve wakeboard', 'Big Mable ve banana', 'Şnorkel takımı', 'Tente ve şezlonglar', 'Yüzme platformu']]] } },
+];
 
 // Layout samples: only on Vercel preview builds (noindex) or with SALE_SAMPLES=true. Never on the live site.
 const showSamples = process.env.VERCEL_ENV === 'preview' || process.env.SALE_SAMPLES === 'true';
