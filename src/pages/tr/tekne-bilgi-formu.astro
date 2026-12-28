@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { sections } from '../../../api/_ownerform.js';
-interface Field { id: string; label: string; type?: 'num' | 'area' | 'one' | 'many'; opts?: string[]; req?: boolean; unit?: string; ph?: string; wide?: boolean; input?: string; auto?: string }
+interface Field { id: string; label: string; type?: 'num' | 'area' | 'one' | 'many'; opts?: string[]; req?: boolean; unit?: string; ph?: string; wide?: boolean; input?: string; auto?: string; hidden?: boolean; when?: string }
 const secs = sections as { h: string; p?: string; fields: Field[] }[];
 ---
 <Base lang="tr" title="Satılık Tekne Bilgi Formu" description="Teknenizin satış ilanı için bilgi formu." noindex>
@@ -20,20 +20,20 @@ const secs = sections as { h: string; p?: string; fields: Field[] }[];
           <h2>{i + 1}. {s.h}</h2>
           {s.p && <p class="of-p">{s.p}</p>}
           <div class="of-g">{s.fields.map((x) => x.opts ? (
-            <fieldset class:list={{ wide: x.wide || x.type === 'many' }}>
-              <legend>{x.label}{x.req && <span class="rq"> *</span>}</legend>
+            <fieldset class:list={{ wide: x.wide || x.type === 'many' }} data-when={x.when}>
+              <legend>{x.label}{x.hidden && <small> (yayınlanmaz)</small>}{x.req && <span class="rq"> *</span>}</legend>
               <div class="of-o">{x.opts.map((o) => <label><input type={x.type === 'many' ? 'checkbox' : 'radio'} name={x.id} value={o} required={x.req} />{o}</label>)}</div>
             </fieldset>
           ) : (
-            <label class:list={['of-f', { wide: x.wide || x.type === 'area' }]}>
-              <span>{x.label}{x.unit && <small> ({x.unit})</small>}{x.req && <span class="rq"> *</span>}</span>
-              {x.type === 'area' ? <textarea name={x.id} rows="3" maxlength="1500"></textarea>
+            <label class:list={['of-f', { wide: x.wide || x.type === 'area' }]} data-when={x.when}>
+              <span>{x.label}{x.unit && <small> ({x.unit})</small>}{x.hidden && <small> (yayınlanmaz)</small>}{x.req && <span class="rq"> *</span>}</span>
+              {x.type === 'area' ? <textarea name={x.id} rows="3" maxlength="1500" placeholder={x.ph}></textarea>
                 : <input type={x.input ?? 'text'} name={x.id} required={x.req} maxlength="200" inputmode={x.type === 'num' ? 'decimal' : undefined} autocomplete={x.auto ?? 'off'} placeholder={x.ph && x.ph} />}
             </label>
           ))}</div>
         </div>
       ))}
-      <label class="of-ok"><input type="checkbox" name="onay" value="yes" required /><span>Verdiğim bilgilerin doğru olduğunu, 1. bölüm dışındaki bilgilerin tekne adı belirtilmeden ilanda kullanılabileceğini ve benimle iletişime geçilmesini onaylıyorum. <a href="/tr/gizlilik-politikasi/" target="_blank">Gizlilik politikası</a><span class="rq"> *</span></span></label>
+      <label class="of-ok"><input type="checkbox" name="onay" value="yes" required /><span>Verdiğim bilgilerin doğru olduğunu, “yayınlanmaz” olarak belirtilenler dışındaki bilgilerin tekne adı belirtilmeden ilanda kullanılabileceğini ve benimle iletişime geçilmesini onaylıyorum. <a href="/tr/gizlilik-politikasi/" target="_blank">Gizlilik politikası</a><span class="rq"> *</span></span></label>
       <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
       <button type="submit" class="btn btn-cta">Formu gönder</button>
       <p class="of-msg" role="status" aria-live="polite"></p>
@@ -62,6 +62,14 @@ const secs = sections as { h: string; p?: string; fields: Field[] }[];
   } catch { /* storage blocked */ }
   f.addEventListener('input', () => { try { sessionStorage.setItem(KEY, JSON.stringify(read())); } catch { /* storage blocked */ } });
 
+  // Price fields follow the choice "sale price and commission" or "net price"; hidden ones are not sent.
+  const pick = () => {
+    const v = f.querySelector<HTMLInputElement>('[name=fiyatTipi]:checked')?.value;
+    f.querySelectorAll<HTMLElement>('[data-when]').forEach((w) => { w.hidden = w.dataset.when !== v; w.querySelectorAll('input').forEach((i) => (i.disabled = w.hidden)); });
+  };
+  f.addEventListener('change', pick);
+  pick();
+
   // Bot guard (api/_ticket.js): the ticket is fetched on the first real touch or key press.
   let ticket: Promise<string> | null = null, since = 0;
   const getTicket = () => { since = Date.now(); ticket = fetch('/api/subscribe/').then((r) => r.json()).then((j) => { since = Date.now(); return j.ticket as string; }).catch(() => { ticket = null; return ''; }); };
@@ -86,7 +94,7 @@ const secs = sections as { h: string; p?: string; fields: Field[] }[];
       f.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
     } catch (err) {
       ticket = null;
-      msg.textContent = (err as Error).message === '400' ? 'Lütfen telefon ve e-posta alanlarını kontrol edip tekrar deneyin.' : 'Üzgünüz, gönderilemedi. Yazdıklarınız duruyor; lütfen tekrar deneyin ya da WhatsApp’tan bize yazın: +90 537 053 8416.';
+      msg.textContent = (err as Error).message === '400' ? 'Lütfen yıldızlı alanları ve e-posta adresini kontrol edip tekrar deneyin.' : 'Üzgünüz, gönderilemedi. Yazdıklarınız duruyor; lütfen tekrar deneyin ya da WhatsApp’tan bize yazın: +90 537 053 8416.';
       btn.disabled = false;
     }
   });
@@ -108,7 +116,7 @@ const secs = sections as { h: string; p?: string; fields: Field[] }[];
 .of-g { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
 .wide { grid-column: 1 / -1; }
 .of-f { display: grid; gap: 6px; align-content: start; font-weight: 500; font-size: 15px; }
-.of-f small { color: var(--mute); font-weight: 400; font-size: 14px; }
+.of-f small, legend small { color: var(--mute); font-weight: 400; font-size: 14px; }
 .of-f input, .of-f textarea { font: 16px var(--sans); padding: 11px 13px; min-height: 48px; width: 100%; border: 1px solid #b9c6cd; border-radius: 6px; background: #fff; color: var(--ink); }
 fieldset { border: 0; padding: 0; margin: 0; }
 legend { padding: 0; font-weight: 500; font-size: 15px; margin-bottom: 6px; }

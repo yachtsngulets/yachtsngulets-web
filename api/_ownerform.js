@@ -1,6 +1,7 @@
 // Fields of the yacht owner's form (/tr/tekne-bilgi-formu/), shared by the page and the email.
 // Same questions as the Word form. Types: text (default), num, area, one (radio), many (tick boxes).
 // Section 1 is for our records only: its answers never go into a public listing (the yacht's name is never published).
+// Single fields with hidden: true follow the same rule (commission, net price, VAT details).
 const f = (id, label, o = {}) => ({ id, label, ...o });
 export const sections = [
   { h: 'Tekne ve iletişim', p: 'Bu bölüm ilanda yayınlanmaz.', hidden: true, fields: [
@@ -18,11 +19,20 @@ export const sections = [
     f('kabin', 'Misafir kabini sayısı', { type: 'num' }), f('duzen', 'Kabin düzeni', { ph: 'Ör. 2 master, 4 çift kişilik' }),
     f('misafir', 'Gece konaklayan misafir sayısı', { type: 'num' }), f('banyo', 'Banyo sayısı', { type: 'num' }), f('murettebat', 'Mürettebat sayısı', { type: 'num' }) ] },
   { h: 'Motor ve depolar', fields: [
-    f('motor', 'Motor', { ph: 'Adet, marka, beygir' }), f('saat', 'Motor çalışma saati', { type: 'num', unit: 'saat' }), f('jenerator', 'Jeneratör', { ph: 'Adet, marka, kVA' }),
+    f('motor', 'Motor', { ph: 'Adet, marka, beygir' }), f('saat', 'Motor çalışma saati', { req: true, ph: 'Her motor için, ör. 1.250 / 1.300' }), f('jenerator', 'Jeneratör', { ph: 'Adet, marka, kVA' }),
     f('seyir', 'Seyir hızı', { type: 'num', unit: 'knot' }), f('azami', 'Azami hız', { type: 'num', unit: 'knot' }), f('yakit', 'Yakıt deposu', { type: 'num', unit: 'litre' }), f('su', 'Tatlı su deposu', { type: 'num', unit: 'litre' }) ] },
-  { h: 'Bayrak ve satış', fields: [
-    f('bayrak', 'Bayrak'), f('kullanim', 'Kullanım', { type: 'one', opts: ['Özel', 'Ticari kiralama'] }), f('belge', 'Geçerli belgeler', { ph: 'Ör. ticari belge, klas' }), f('ekspertiz', 'Son ekspertiz veya sörvey tarihi'),
-    f('kdv', 'KDV durumu', { type: 'one', opts: ['Ödenmiş', 'Ödenmemiş', 'Bilmiyorum'], wide: true }), f('fiyat', 'İstenen fiyat', { type: 'num', unit: 'euro' }),
+  { h: 'Bayrak ve belgeler', fields: [
+    f('bayrak', 'Bayrak'), f('kullanim', 'Kullanım', { type: 'one', opts: ['Özel', 'Ticari kiralama'] }), f('lloyd', 'Lloyd (class) belgesi var mı?', { type: 'one', opts: ['Var', 'Yok'] }), f('ce', 'CE belgesi var mı?', { type: 'one', opts: ['Var', 'Yok'] }),
+    f('belge', 'Diğer geçerli belgeler', { ph: 'Ör. ticari belge' }), f('ekspertiz', 'Son ekspertiz veya sörvey tarihi') ] },
+  { h: 'Fiyat, komisyon ve KDV', p: 'Komisyon, net fiyat ve KDV ayrıntıları yalnızca bizde kalır.', fields: [
+    // Owners give either a sale price with a commission, or a net price. `when` shows a field for one of the two only.
+    f('fiyatTipi', 'Fiyatı nasıl vermek istersiniz?', { type: 'one', opts: ['Satış fiyatı ve komisyon', 'Net fiyat (komisyonsuz)'], wide: true, hidden: true }),
+    f('fiyat', 'Satış fiyatı', { type: 'num', unit: 'euro', when: 'Satış fiyatı ve komisyon' }), f('komisyon', 'Komisyon oranı', { type: 'num', unit: '%', hidden: true, when: 'Satış fiyatı ve komisyon' }),
+    f('komisyonDahil', 'Komisyon satış fiyatına dahil mi?', { type: 'one', opts: ['Dahil', 'Hariç'], wide: true, hidden: true, when: 'Satış fiyatı ve komisyon' }),
+    f('net', 'Size kalacak net fiyat', { type: 'num', unit: 'euro', hidden: true, when: 'Net fiyat (komisyonsuz)' }),
+    f('kdv', 'KDV verdiğiniz fiyata dahil mi?', { type: 'one', opts: ['Dahil', 'Hariç', 'KDV alınmayacak', 'Bilmiyorum'], wide: true, hidden: true }),
+    f('kdvOran', 'Alınacak KDV oranı veya tutarı', { ph: 'Yüzde ya da euro olarak', hidden: true }), f('kdvOdendi', 'Teknenin KDV’si daha önce ödendi mi?', { type: 'one', opts: ['Evet', 'Hayır', 'Bilmiyorum'], hidden: true }),
+    f('kdvSart', 'KDV hangi şartlarda alınacak?', { type: 'area', ph: 'Ör. alıcı Türk şirketi, yabancı şirket veya şahıs olursa; fatura kesilirse', hidden: true }),
     f('fiyatGoster', 'Fiyat ilanda görünsün mü?', { type: 'one', opts: ['Evet', 'Hayır, “fiyat için sorunuz” yazsın'], wide: true }) ] },
   { h: 'Donanım', p: 'Teknede bulunanları işaretleyin.', fields: [
     f('dSeyir', 'Seyir', { type: 'many', opts: ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet', 'Baş pervanesi', 'Stabilizer'] }),
