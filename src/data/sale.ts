@@ -43,6 +43,42 @@ const listings: SaleYacht[] = [
     kit: {
       en: [['Navigation', ['Radar', 'Chart plotter', 'Autopilot', 'VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system', 'Jacuzzi']], ['Deck and water', ['Tender', 'Jet ski', '2 iAqua sea scooters', 'Canoe and paddleboard', 'Water skis and wakeboard', 'Big Mable and banana', 'Snorkeling gear', 'Awnings and sun loungers', 'Swim platform']]],
       tr: [['Seyir', ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi', 'Jakuzi']], ['Güverte ve su', ['Servis botu', 'Jet ski', '2 adet iAqua su altı scooterı', 'Kano ve paddle board', 'Su kayağı ve wakeboard', 'Big Mable ve banana', 'Şnorkel takımı', 'Tente ve şezlonglar', 'Yüzme platformu']]] } },
+  { ref: 'MS-102', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 32, beam: 7.45, draft: 3.55, built: 1999, refit: 2026, cabins: 5, guests: 10, crew: 5, baths: 5,
+    hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '1 × Caterpillar, 534 hp', tr: '1 × Caterpillar, 534 hp' }, hours: { en: 'Not known', tr: 'Bilinmiyor' }, generators: { en: '2 × Cummins Onan, 22.5 kW and 27 kW', tr: '2 × Cummins Onan, 22,5 kW ve 27 kW' }, cruise: 9, max: 11, fuel: 3500, water: 4000,
+    flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
+    eur: 1100000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
+    lede: { en: 'A classic Bodrum-built gulet of 32 meters with five cabins and iroko planking, fresh from a 2026 refit that stripped and re-caulked her hull below the waterline.', tr: 'Beş kabinli, dış kaplaması iroko, 32 metrelik klasik bir Bodrum guleti. 2026’da su altı gövdesi komple açılıp yeniden kalafatlandı.' },
+    story: {
+      en: ['She was built in Bodrum in 1999 in the town’s classic gulet style, with iroko planking on the outside. Ten guests sleep in one master cabin and four doubles, with five bathrooms between them. The crew of five have five berths of their own forward.',
+        'The 2026 refit went where it matters most on a wooden yacht. The hull below the waterline was stripped completely and re-caulked, and the topsides and superstructure were repainted. Her last survey dates from June 2026, and the owner reports no upcoming maintenance.',
+        'As of December 28, 2026, four charters were under contract, and she can be transferred together with that business. She is sold with everything on board and can be handed over straight away.'],
+      tr: ['1999’da Bodrum’da, klasik Bodrum guleti çizgisinde inşa edildi. Dış kaplaması iroko. On misafir bir master ve dört çift kişilik kabinde konaklıyor, teknede beş banyo var. Beş kişilik mürettebatın baş altında beş yataklı kendi bölümü bulunuyor.',
+        '2026 bakımı, ahşap bir teknede en önemli yere odaklandı: su altındaki gövde komple açılıp yeniden kalafatlandı, borda ve üst yapı baştan boyandı. Son sörvey Haziran 2026 tarihli. Tekne sahibinin verdiği bilgiye göre yaklaşan bir bakım ihtiyacı yok.',
+        '28 Aralık 2026 itibarıyla dört kiralama sözleşmesi imzalanmış durumda ve tekne bu işleriyle birlikte devredilebilir. Üzerindeki her şeyle satılıyor, teslim hemen yapılabilir.'] },
+    points: {
+      en: ['Hull below the waterline stripped and re-caulked in 2026', 'Topsides and superstructure repainted in 2026', 'Classic Bodrum build with iroko planking', 'Four charters under contract, transferable to the buyer', 'Sold with everything on board'],
+      tr: ['2026’da komple açılıp yeniden kalafatlanan su altı gövdesi', '2026’da boyanan borda ve üst yapı', 'İroko dış kaplamalı klasik Bodrum yapımı', 'Alıcıya devredilebilen dört kiralama sözleşmesi', 'Üzerindeki her şeyle birlikte satılıyor'] },
+    kit: {
+      en: [['Navigation', ['Radar', 'Chart plotter', 'Autopilot', 'VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system']], ['Deck and water', ['Tender', 'Jet ski', 'Canoe and paddleboard', 'Water skis and wakeboard', 'Big Mable and ringo', 'Snorkeling gear', 'Awnings and sun loungers']]],
+      tr: [['Seyir', ['Radar', 'Chart plotter', 'Otopilot', 'VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi']], ['Güverte ve su', ['Servis botu', 'Jet ski', 'Kano ve paddle board', 'Su kayağı ve wakeboard', 'Big Mable ve ringo', 'Şnorkel takımı', 'Tente ve şezlonglar']]] } },
+  { ref: 'MS-103', type: 'gulet', status: 'available', port: { en: 'Bodrum', tr: 'Bodrum' }, length: 28, beam: 7.2, draft: 2.6, built: 1999, refit: 2023, cabins: 6, guests: 12, crew: 4, baths: 6,
+    hull: { en: 'Wood', tr: 'Ahşap' }, engines: { en: '1 × Caterpillar, 480 hp', tr: '1 × Caterpillar, 480 hp' }, hours: { en: 'Not known', tr: 'Bilinmiyor' }, generators: { en: '2 × Cummins Onan, 22 kW and 9.5 kW', tr: '2 × Cummins Onan, 22 kW ve 9,5 kW' }, cruise: 8, max: 11, fuel: 2000, water: 12000,
+    flag: { en: 'Turkish', tr: 'Türk' }, use: { en: 'Commercial charter', tr: 'Ticari kiralama' }, papers: { en: 'Yacht operating license, no Lloyd’s class', tr: 'Yat işletme belgesi var, Lloyd belgesi yok' }, survey: { en: 'June 2026', tr: 'Haziran 2026' }, handover: { en: 'Immediate', tr: 'Hemen' },
+    eur: 800000, vat: { en: 'VAT exempt', tr: 'KDV’den muaf' },
+    lede: { en: 'Six cabins and room for twelve on a 28-meter wooden gulet: a roomy yacht for a large family, or a charter business with weeks already signed.', tr: '28 metrede altı kabin ve on iki kişilik yer: geniş bir aile için ferah bir ahşap gulet, ya da haftaları şimdiden satılmış bir kiralama işi.' },
+    story: {
+      en: ['Built in 1999, she makes generous use of her 28 meters. Twelve guests sleep in two master cabins and four doubles, with six bathrooms. The crew of four have four berths of their own forward.',
+        'In 2023 the cabin paneling was renewed, part of the bulwark rail was replaced where it was needed, the deck caulking was redone and the yacht was painted. Her last survey dates from June 2026.',
+        'As of December 28, 2026, six charter weeks were under contract. She is sold with everything on board and can be handed over straight away.'],
+      tr: ['1999 yapımı tekne, 28 metresini cömertçe kullanıyor. On iki misafir iki master ve dört çift kişilik kabinde konaklıyor, teknede altı banyo var. Dört kişilik mürettebatın baş altında dört yataklı kendi bölümü bulunuyor.',
+        '2023’te kabin kaplamaları yenilendi, küpeştenin bir bölümü lokal olarak değiştirildi, güverte sikaları yenilendi ve tekne boyandı. Son sörvey Haziran 2026 tarihli.',
+        '28 Aralık 2026 itibarıyla altı haftalık kiralama sözleşmesi imzalanmış durumda. Üzerindeki her şeyle satılıyor, teslim hemen yapılabilir.'] },
+    points: {
+      en: ['Six cabins, two masters and four doubles, with six bathrooms', 'Roomy layout, ideal for large families', 'Cabin paneling, deck caulking and paint renewed in 2023', 'Six charter weeks under contract', 'Sold with everything on board'],
+      tr: ['İki master ve dört çift kişilik olmak üzere altı kabin, altı banyo', 'Geniş ailelere uygun ferah yerleşim', '2023’te yenilenen kabin kaplamaları, güverte sikaları ve boya', 'İmzalanmış altı haftalık kiralama sözleşmesi', 'Üzerindeki her şeyle birlikte satılıyor'] },
+    kit: {
+      en: [['Navigation', ['VHF', 'AIS', 'Satellite / internet']], ['Comfort', ['Air conditioning', 'Watermaker', 'Ice maker', 'Washing machine', 'Dishwasher', 'TV and music system']], ['Deck and water', ['Tender', 'Canoe and paddleboard', 'Snorkeling gear', 'Awnings and sun loungers']]],
+      tr: [['Seyir', ['VHF', 'AIS', 'Uydu / internet']], ['Konfor', ['Klima', 'Su yapıcı', 'Buz makinesi', 'Çamaşır makinesi', 'Bulaşık makinesi', 'TV ve müzik sistemi']], ['Güverte ve su', ['Servis botu', 'Kano ve paddle board', 'Şnorkel takımı', 'Tente ve şezlonglar']]] } },
 ];
 
 // Layout samples: only on Vercel preview builds (noindex) or with SALE_SAMPLES=true. Never on the live site.
