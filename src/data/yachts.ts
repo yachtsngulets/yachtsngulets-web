@@ -24,6 +24,7 @@ export type Yacht = {
   september?: number; // September rate when it differs from June, same unit as price.per: seasons[1] is then June only
   april?: number; // April rate when the owner lists one, same unit as price.per: extra first row in the rate table
   routeFee?: Record<'en' | 'tr', { title: string; text: string }>; // mandatory surcharge for one route: shown by the headline price, inside the rate table and in the FAQ
+  turkeyOnly?: boolean; // owner: does not sail to the Greek islands. Shown on her page, and she is left out of Greek islands lists
   tagline: string; featured?: boolean; tone: number;
 };
 const Y: Yacht[] = [
@@ -141,7 +142,8 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   'tersane-8': { seasons: [34000, 38000, 42000] }, 'grand-admiral': { seasons: [38000, 42000, 46000] }, elena: { seasons: [1350, 1500, 1650] },
   // Mirya fleet sheet 2027 (owner, 2026-12-23). Prenses Esila and Bugce keep their day price; the table shows the sheet's weekly rates.
   'kaptan-mehmet-bugra': { seasons: [25200, 35000, 49000] },
-  'prenses-esila': { weekRates: [17500, 21000, 28000, 30100] }, 'prenses-bugce': { weekRates: [17500, 21000, 28000, 30100] },
+  // Prenses Esila: Turkish waters only this season (owner, 2026-12-28).
+  'prenses-esila': { weekRates: [17500, 21000, 28000, 30100], turkeyOnly: true }, 'prenses-bugce': { weekRates: [17500, 21000, 28000, 30100] },
   // Belleza Del Mar: operator's technical sheet + 2027 price chart, guletpoint.com/chart (owner, 2026-12-26).
   'belleza-del-mar': { length: 24, built: '2026', price: { eur: 14000, per: 'week' }, seasons: [14000, 17500, 21000],
     toys: ['Canoe', 'Paddleboard', 'Inflatable water toys', 'Snorkeling & fishing gear', 'Board and card games', 'Water skis, wakeboard and ringo at extra cost'],

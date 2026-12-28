@@ -107,14 +107,14 @@ const highlights = (tr ? [
   `${y.cabins} kabinde ${y.guests ? `${y.guests} misafire kadar` : 'grubunuza özel'} konaklama${cabinPlan ? ` (${cabinPlan})` : ''}`,
   y.crew && `${y.crew} kişilik profesyonel mürettebat, kaptanı dahil`,
   toys.length > 0 && `Su oyuncakları: ${toys.slice(0, 4).join(', ')}`,
-  port && `${port} çıkışlı; ${y.region === 'croatia' ? 'Dalmaçya adaları' : y.region === 'turkey' ? 'Türkiye kıyıları ve Yunan adaları' : 'Yunan adaları'} için ideal`,
+  port && `${port} çıkışlı; ${y.region === 'croatia' ? 'Dalmaçya adaları' : y.turkeyOnly ? 'Türkiye kıyıları' : y.region === 'turkey' ? 'Türkiye kıyıları ve Yunan adaları' : 'Yunan adaları'} için ideal`,
   'Ekibimiz tarafından yerinde incelendi',
 ] : [
   builtYear && `${builtYear === '2025' || builtYear === '2026' ? 'Delivered in' : 'Built in'} ${builtYear}${refit ? `, refitted ${refit}` : ''}: ${y.length} m (${ft(y.length)} ft) of ${kind}`,
   `${y.cabins} cabins for ${y.guests ? `up to ${y.guests} guests` : 'your group'}${cabinPlan ? ` (${cabinPlan})` : ''}`,
   y.crew && `A professional crew of ${y.crew}, captain included`,
   toys.length > 0 && `Toys on board: ${toys.slice(0, 4).join(', ')}`,
-  port && `Based in ${port}, ideally placed for ${y.region === 'croatia' ? 'the Dalmatian islands' : y.region === 'turkey' ? 'the Turkish coast and the Greek islands' : 'the Greek islands'}`,
+  port && `Based in ${port}, ideally placed for ${y.region === 'croatia' ? 'the Dalmatian islands' : y.turkeyOnly ? 'the Turkish coast' : y.region === 'turkey' ? 'the Turkish coast and the Greek islands' : 'the Greek islands'}`,
   'Personally inspected by our team',
 ]).filter(Boolean) as string[];
 
@@ -169,6 +169,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
           <a href="#rates">{tr ? 'Sezon fiyatları' : 'Seasonal rates'} →</a>
         </div>
         {greek && <p class="sp-greek"><b>{tr ? 'Yunan adaları turları' : 'Greek islands cruises'}</b>{greek}</p>}
+        {y.turkeyOnly && <p class="sp-greek"><b>{tr ? 'Yalnızca Türk karasuları' : 'Turkish waters only'}</b>{tr ? `${y.name} Yunan adalarına çıkmaz.` : `${y.name} does not sail to the Greek islands.`}</p>}
         {fee && <p class="sp-greek"><b>{fee.title}</b>{fee.text}</p>}
         <dl class="sp-tiles4">
           <div><dt>{tr ? 'Boy' : 'Length'}</dt><dd>{y.length}<small> m</small></dd><span>{ft(y.length)} ft</span></div>

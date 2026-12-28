@@ -25,7 +25,7 @@ const stops = stopsOf(r);
 const ports = r.port === 'Göcek' || r.port === 'Fethiye' ? ['Fethiye', 'Göcek'] : r.port === 'Bozburun' ? ['Marmaris', 'Bozburun'] : [r.port];
 const fit = (r.region === 'croatia' ? yachts.filter((y) => y.region === 'croatia')
   : r.region === 'greece' && (r.port === 'Kos' || r.port === 'Rhodes') ? yachts.filter((y) => y.region === 'greece' || y.port === 'Bodrum')
-  : yachts.filter((y) => y.region === 'turkey' && ports.includes(y.port ?? ''))).slice(0, 6);
+  : yachts.filter((y) => y.region === 'turkey' && ports.includes(y.port ?? '') && !(r.region === 'greece' && y.turkeyOnly))).slice(0, 6);
 const portQ = r.region === 'croatia' ? 'Split' : ports.join(',');
 const more = routes.filter((x) => x.port === r.port && x.id !== r.id);
 const moreAlt = more.length ? more : routes.filter((x) => x.region === r.region && x.id !== r.id).slice(0, 4);
