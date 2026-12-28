@@ -3,9 +3,14 @@
 import Base from '../layouts/Base.astro';
 import SaleCard from './SaleCard.astro';
 import SaleForm from './SaleForm.astro';
+import SaleTable from './SaleTable.astro';
+import BuyerGuides from './BuyerGuides.astro';
+import { extraMd } from '../data/boat-extra';
+import { ft } from '../data/yachts';
+import { saleCover } from '../data/sale-cover';
 import { site } from '../data/site';
 import { hubCopy, typeCopy } from '../data/sale-copy';
-import { saleYachts, saleTypes, saleHub, saleUrl, typeUrl, liveTypes, type SaleType } from '../data/sale';
+import { saleYachts, saleTypes, saleHub, saleUrl, typeUrl, liveTypes, num, type SaleType } from '../data/sale';
 import type { Lang } from '../i18n';
 interface Props { type: SaleType; lang?: Lang }
 const { type, lang = 'en' } = Astro.props;
@@ -14,6 +19,13 @@ const c = typeCopy[type][lang];
 const hub = hubCopy[lang].h1;
 const list = saleYachts.filter((s) => s.type === type);
 const others = liveTypes.filter((t) => t !== type);
+const cover = await saleCover(list);
+// The price sentence follows the listings, so it never goes out of date.
+const priced = list.filter((s) => s.eur && s.status !== 'sold').sort((a, b) => a.eur! - b.eur!);
+const [lo, hi] = [priced[0], priced[priced.length - 1]];
+const range = priced.length > 1 && (tr
+  ? `Bu sayfadaki fiyatlar ${num(lo.length, lang)} metrelik tekne için €${num(lo.eur!, lang)} ile ${num(hi.length, lang)} metrelik tekne için €${num(hi.eur!, lang)} arasında değişiyor.`
+  : `Asking prices on this page run from €${num(lo.eur!, lang)} for ${lo.length} meters (${ft(lo.length)} ft) to €${num(hi.eur!, lang)} for ${hi.length} meters (${ft(hi.length)} ft).`);
 const schema = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: tr ? 'Ana sayfa' : 'Home', item: site.url + (tr ? '/tr/' : '/') },
@@ -23,7 +35,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Base lang={lang} title={c.title} description={c.desc} schema={schema} sale noindex={!list.length}>
+<Base lang={lang} title={c.title} description={c.desc} schema={schema} image={cover} sale noindex={!list.length}>
   <section class="st-top"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={tr ? '/tr/' : '/'}>{tr ? 'Ana sayfa' : 'Home'}</a> / <a href={saleHub[lang]}>{hub}</a> / {c.h1}</nav>
     <h1>{c.h1}</h1>
@@ -31,10 +43,16 @@ const schema = [
     <p class="st-o"><a href={saleHub[lang]}>{tr ? 'Tüm satılık tekneler' : 'All yachts for sale'}</a>{others.map((t) => <a href={typeUrl(t, lang)}>{saleTypes[t].many[lang]}</a>)}</p>
   </div></section>
   <section class="band sand"><div class="wrap st-list">{list.map((s, i) => <SaleCard s={s} lang={lang} eager={i === 0} h="h2" />)}{!list.length && <div><h2>{hubCopy[lang].emptyH}</h2><p class="lede">{hubCopy[lang].emptyP}</p><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a></div>}</div></section>
-  <section class="band"><div class="wrap st-2">
+  {range && <section class="band"><div class="wrap">
+    <h2>{c.priceH}</h2>
+    <div class="st-price"><p>{range}</p>{c.price && <Fragment set:html={extraMd(c.price)} />}</div>
+    <SaleTable list={list} lang={lang} />
+  </div></section>}
+  <section class:list={['band', { sand: range }]}><div class="wrap st-2">
     <div><h2>{c.whoH}</h2>{c.who.map((p) => <p>{p}</p>)}<p><a class="st-try" href={c.tryHref}>{c.tryA}</a></p></div>
     <div><h2>{c.checkH}</h2><dl>{c.checks.map(([h, p]) => <div><dt>{h}</dt><dd>{p}</dd></div>)}</dl></div>
   </div></section>
+  <BuyerGuides lang={lang} />
   <section class="band sand" id="enquire"><div class="wrap st-2">
     <div><h2>{tr ? 'Sık sorulan sorular' : 'Questions buyers ask'}</h2>{c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     <div class="st-form"><h2>{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</h2><SaleForm lang={lang} type={type} /></div>
@@ -52,6 +70,7 @@ const schema = [
 .st-2 dl div { border-top: 1px solid var(--line); padding: 14px 0; }
 .st-2 dt { font-weight: 600; }
 .st-2 dd { margin: 2px 0 0; color: var(--mute); }
+.st-price { max-width: 72ch; }
 .st-try { font-weight: 600; }
 .st-2 details { border-top: 1px solid #d5cdbf; padding: 16px 0; }
 .st-2 summary { cursor: pointer; font-weight: 600; }

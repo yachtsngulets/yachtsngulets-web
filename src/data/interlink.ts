@@ -20,6 +20,7 @@ const HOME: string[] = [
 
 // Topical long-tail links, chosen when the article's slug or title matches.
 const TOPICS: [RegExp, L[]][] = [
+  [/10-percent-rule|bozburun-shipyards|turkish-gulets-different/i, [['what it takes to buy a gulet of your own in Turkey', '/how-to-buy-a-gulet-in-turkey/'], ['Turkish gulets for sale, with prices', '/yachts-for-sale/gulets/']]],
   [/cost|price|budget|apa|expens/i, [['how much it costs to charter a yacht in Turkey for a week', '/how-much-does-it-cost-to-charter-a-yacht-in-turkey/'], ['what the 10% rule for yachts means, and whether to own or charter', '/the-10-percent-rule-for-yachts-owning-vs-chartering/']]],
   [/greek|greece|island|dodecanese|cyclades|kos|rhodes|symi|mykonos/i, [['which Greek islands you can sail to from Turkey', '/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/'], ['chartering a crewed yacht in the Greek islands', '/greece/']]],
   [/bodrum|didyma|knidos|datca|datça/i, [['what a week on a yacht from Bodrum looks like', '/blue-cruise-bodrum/']]],
@@ -106,6 +107,7 @@ function linkFirst(text: string, re: RegExp, url: string): string | null {
 }
 
 export function interlink(a: Article): Article {
+  if (a.sale) return a; // buyer guides carry their own links
   const self = `/${a.slug}/`;
   const all = a.body.map(([, x]) => x).join('\n');
   const linked = new Set([...all.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]));

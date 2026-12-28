@@ -1,0 +1,28 @@
+---
+// Yachts for sale side by side. Shown once there are at least two to compare.
+import { ft } from '../data/yachts';
+import { saleTypes, saleUrl, num, type SaleYacht } from '../data/sale';
+import type { Lang } from '../i18n';
+interface Props { list: SaleYacht[]; lang?: Lang }
+const { list, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const rows = list.filter((s) => s.status !== 'sold');
+const heads = tr ? ['Tekne', 'Fiyat', 'Yapım', 'Yenileme', 'Kabin', 'Misafir'] : ['Yacht', 'Asking price', 'Built', 'Refit', 'Cabins', 'Guests'];
+const label = (s: SaleYacht) => (tr ? `${num(s.length, lang)} m ${saleTypes[s.type].one.tr.toLowerCase()}, ${s.port.tr}` : `${s.length} m (${ft(s.length)} ft) ${saleTypes[s.type].one.en.toLowerCase()}, ${s.port.en}`);
+---
+{rows.length > 1 && <div class="stb" tabindex="0" role="region" aria-label={tr ? 'Satılık tekne karşılaştırması' : 'Yachts for sale compared'}><table>
+  <thead><tr>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>{rows.map((s) => <tr>
+    <th scope="row"><a href={saleUrl(s, lang)}>{label(s)}</a><span>{s.ref}</span></th>
+    <td>{s.eur ? <span data-eur={s.eur}>€{num(s.eur, 'en')}</span> : (tr ? 'Sorunuz' : 'On request')}</td>
+    <td>{s.built ?? '–'}</td><td>{s.refit ?? '–'}</td><td>{s.cabins}</td><td>{s.guests ?? '–'}</td>
+  </tr>)}</tbody>
+</table></div>}
+<style>
+.stb { overflow-x: auto; margin-top: 24px; }
+.stb table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.stb thead th { font-size: 14px; font-weight: 500; color: var(--mute); padding: 0 16px 10px 0; }
+.stb tbody th, .stb td { border-top: 1px solid var(--line); padding: 14px 16px 14px 0; font-weight: 500; }
+.stb tbody th span { display: block; font-size: 13px; color: var(--mute); font-weight: 400; }
+.stb td:nth-child(2) { font-family: var(--serif); font-size: 19px; white-space: nowrap; }
+</style>

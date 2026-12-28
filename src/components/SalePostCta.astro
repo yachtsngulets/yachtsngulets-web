@@ -1,0 +1,40 @@
+---
+// Buttons for buyer guides (articles with sale: true): they lead to the yachts for sale, not to a charter quote.
+import { site } from '../data/site';
+import { typeUrl } from '../data/sale';
+import type { Lang } from '../i18n';
+interface Props { variant: 'top' | 'mid' | 'side'; lang?: Lang }
+const { variant, lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(tr ? 'Merhaba, satılık bir tekne arıyorum.' : 'Hello, I am looking for a yacht to buy.')}`;
+const ask = '#enquire'; // the buyer form at the end of the article
+const list = typeUrl('gulet', lang);
+const [h, p] = variant === 'side'
+  ? (tr ? ['Tekne mi arıyorsunuz?', 'Boyu, bütçeyi ve kabin sayısını yazın. Size uyan tekneleri 24 saat içinde gönderelim.'] : ['Looking for a yacht to buy?', 'Tell us the size, budget and number of cabins. We reply within 24 hours with the yachts that fit.'])
+  : (tr ? ['Aradığınız tekneyi anlatın', 'Her tekne sahibi ilan vermez. Ne istediğinizi bilirsek listede olmayan tekneleri de sorabiliriz.'] : ['Tell us what you are looking for', 'Not every owner advertises. If we know what you want, we can ask about yachts that are not on the list too.']);
+---
+{variant === 'top' ? (
+  <p class="spc-t">
+    <a class="btn btn-cta" href={list}>{tr ? 'Satılık guletlere bakın' : 'See gulets for sale'}</a>
+    <a class="btn btn-ghost" href={ask}>{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a>
+  </p>
+) : (
+  <aside class:list={['spc', variant]}>
+    <p class="spc-h">{h}</p>
+    <p>{p}</p>
+    <div>
+      <a class="btn btn-cta" href={ask}>{tr ? 'Bize yazın' : 'Send your brief'}</a>
+      <a class="spc-w" href={wa} rel="noopener" target="_blank">{tr ? 'veya WhatsApp’tan yazın' : 'or message us on WhatsApp'}</a>
+    </div>
+  </aside>
+)}
+<style>
+.spc-t { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.spc { margin: 40px 0; padding: 26px 28px; background: var(--deep); color: #fff; }
+.spc p { margin: 0 0 10px; color: #d6e4ea; }
+.spc .spc-h { font: 400 26px/1.2 var(--serif); color: #fff; }
+.spc div { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+.spc-w { color: #d6e4ea; font-size: 15px; }
+.spc-w:hover { color: #fff; }
+.spc.side { margin: 0; position: sticky; top: 110px; }
+</style>

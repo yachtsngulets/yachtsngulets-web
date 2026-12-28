@@ -94,10 +94,12 @@ import { batch4 } from './articles4';
 import { batch5 } from './articles5';
 import { batch6 } from './articles6';
 import { groupBatch } from './articles-groups';
+import { saleBatch } from './articles-sale';
 export const guides = rawGuides.map(interlink);
 const newPosts = [
   ...travelBatch,
   ...groupBatch,
+  ...saleBatch,
   {
     slug: 'best-time-to-charter-a-yacht-in-turkey', title: 'The Best Time to Charter a Yacht in Turkey', date: '2026-12-01',
     excerpt: 'June or September? Here is how the season really plays out, month by month, and how to pick the week that suits you to a T.',
