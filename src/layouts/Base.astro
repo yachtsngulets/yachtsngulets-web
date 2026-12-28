@@ -136,6 +136,7 @@ const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.wa)}`;
           <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={t.nlPh} />
           <button type="submit">{t.nlBtn}</button>
         </div>
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <p class="small nl-msg" role="status" aria-live="polite">{t.nlNote}</p>
       </form>
     </div>

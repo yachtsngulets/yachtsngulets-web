@@ -104,8 +104,8 @@ function showSendError(el: HTMLElement) {
     TR ? ' üzerinden ulaşın.' : '.',
   );
 }
-async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | null, ok: string) {
-  const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form).entries()), ...sourceInfo() };
+async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | null, ok: string, extra: Record<string, string> = {}) {
+  const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form).entries()), ...sourceInfo(), ...extra };
   data.form = form.dataset.kind ? form.dataset.kind : form.closest('.ymf') ? 'yacht page quick form' : form.dataset.form === 'newsletter' ? 'newsletter' : form.dataset.form === 'guide' ? 'guide' : 'quote form';
   data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   try {
@@ -118,11 +118,27 @@ async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | nul
   }
 }
 document.querySelectorAll<HTMLFormElement>('form[data-form="newsletter"]').forEach((f) => {
+  // Bot guard (api/_ticket.js): fetch the ticket on the first real touch or key press; scripted events don't count.
+  let ticket: Promise<string> | null = null;
+  let since = 0;
+  const human = (e: Event) => {
+    if (!e.isTrusted || (ticket && Date.now() - since < 36e5)) return;
+    since = Date.now();
+    ticket = fetch('/api/subscribe/').then((r) => r.json()).then((j) => { since = Date.now(); return j.ticket as string; }).catch(() => { ticket = null; return ''; });
+  };
+  for (const ev of ['pointerdown', 'keydown', 'input']) f.addEventListener(ev, human);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!f.reportValidity()) return;
     const msg = f.querySelector<HTMLElement>('.nl-msg');
-    if (await send(f, '/api/subscribe/', msg, '')) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) btn.disabled = true;
+    const pass = (await ticket) ?? '';
+    // A quick autofill and Enter is fine: wait until the ticket is old enough instead of refusing.
+    if (pass) await new Promise((r) => setTimeout(r, Math.max(0, since + 2500 - Date.now())));
+    const ok = await send(f, '/api/subscribe/', msg, '', { ticket: pass });
+    if (btn) btn.disabled = false;
+    if (ok) { if (msg) msg.textContent = TR ? 'Neredeyse tamam: onaylamak için lütfen e-postanızı kontrol edin.' : 'Almost there: please check your inbox to confirm.'; f.reset(); }
   });
 });
 document.querySelectorAll<HTMLFormElement>('form[data-form="guide"]').forEach((f) => {
