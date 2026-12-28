@@ -11,7 +11,7 @@ export function ownerEmail(d, ref) {
   const wa = digits.replace(/^00/, '').replace(/^0(?=5\d{9}$)/, '90').replace(/^(?=5\d{9}$)/, '90');
   const body = sections.map((s) => {
     const rows = s.fields.map((x) => [x, text(d[x.id])]).filter(([, v]) => v)
-      .map(([x, v]) => `<tr><td style="padding:9px 12px;border-top:1px solid ${C.line};width:38%;font-weight:700;vertical-align:top">${esc(x.label)}</td><td style="padding:9px 12px;border-top:1px solid ${C.line}">${esc(v).replace(/\n/g, '<br>')}${x.unit ? ` ${x.unit}` : ''}</td></tr>`).join('');
+      .map(([x, v]) => `<tr><td style="padding:9px 12px;border-top:1px solid ${C.line};width:38%;font-weight:700;vertical-align:top">${esc(x.label)}${x.hidden ? '<div style="color:#B3261E;font-size:12px">ilanda yayınlanmaz</div>' : ''}</td><td style="padding:9px 12px;border-top:1px solid ${C.line}">${esc(v).replace(/\n/g, '<br>')}${x.unit ? ` ${x.unit}` : ''}</td></tr>`).join('');
     if (!rows) return '';
     return `<tr><td colspan="2" style="padding:20px 12px 8px;font-size:17px;font-weight:700;color:${C.navy}">${s.h}${s.hidden ? ' <span style="background:#B3261E;color:#fff;font-size:12px;padding:3px 8px">İLANDA YAYINLANMAZ</span>' : ''}</td></tr>${rows}`;
   }).join('');
