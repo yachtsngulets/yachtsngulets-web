@@ -17,7 +17,10 @@ export const sections = [
     f('yapim', 'Yapım yılı', { type: 'num' }), f('yenileme', 'Son yenileme yılı', { type: 'num' }), f('yenilemeIs', 'Yenilemede neler yapıldı?', { type: 'area' }) ] },
   { h: 'Yaşam alanı', fields: [
     f('kabin', 'Misafir kabini sayısı', { type: 'num' }), f('duzen', 'Kabin düzeni', { ph: 'Ör. 2 master, 4 çift kişilik' }),
-    f('misafir', 'Gece konaklayan misafir sayısı', { type: 'num' }), f('banyo', 'Banyo sayısı', { type: 'num' }), f('murettebat', 'Mürettebat sayısı', { type: 'num' }) ] },
+    f('misafir', 'Gece konaklayan misafir sayısı', { type: 'num' }), f('banyo', 'Banyo sayısı', { type: 'num' }), f('murettebat', 'Mürettebat sayısı', { type: 'num' }),
+    f('murettebatYatak', 'Mürettebat yatak kapasitesi', { type: 'num', unit: 'kişi' }),
+    f('murettebatYer', 'Mürettebat nerede yatıyor? (birden fazla seçilebilir)', { type: 'many', opts: ['Baş altı', 'Özel mürettebat kabini'] }),
+    f('murettebatKabin', 'Özel mürettebat kabini sayısı', { type: 'num', ph: 'Varsa' }) ] },
   { h: 'Motor ve depolar', fields: [
     f('motor', 'Motor', { ph: 'Adet, marka, beygir' }), f('saat', 'Motor çalışma saati', { req: true, ph: 'Her motor için, ör. 1.250 / 1.300' }), f('jenerator', 'Jeneratör', { ph: 'Adet, marka, kVA' }),
     f('seyir', 'Seyir hızı', { type: 'num', unit: 'knot' }), f('azami', 'Azami hız', { type: 'num', unit: 'knot' }), f('yakit', 'Yakıt deposu', { type: 'num', unit: 'litre' }), f('su', 'Tatlı su deposu', { type: 'num', unit: 'litre' }) ] },
