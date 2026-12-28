@@ -33,8 +33,10 @@ const Y: Yacht[] = [
     tagline: 'A 51-meter statement yacht from Bodrum, launched in 2025: ten crew, twelve guests and a sea pool off the stern.', tone: 1 },
   { slug: 'all-about-u-2', name: 'All About You 2', type: 'Motor Sailer', length: 49.9, built: '2019', guests: 12, cabins: 6, crew: 10, price: { eur: 175000, per: 'week' }, port: 'Bodrum', region: 'turkey', featured: true,
     tagline: 'Ten crew for twelve guests on a fifty-meter showpiece. The name is no exaggeration.', tone: 2 },
-  { slug: 'cruise-to-turkey-king-of-the-sea', name: 'King of The Sea', type: 'Motor Sailer', length: 47, built: '2024', guests: 22, cabins: 10, crew: 10, price: { eur: 70000, per: 'week' }, port: 'Marmaris', region: 'turkey',
-    tagline: 'Launched in 2024 with ten cabins: the rare superyacht that brings the whole extended family along.', tone: 3 },
+  { slug: 'cruise-to-turkey-king-of-the-sea', name: 'King of The Sea', type: 'Motor Sailer', length: 47, built: '2024', guests: 22, cabins: 10, crew: 10, price: { eur: 70000, per: 'week' }, seasons: [70000, 87500, 94500], cabinPlan: '8 double and 2 triple cabins',
+    toys: ['Jet skis', 'Water skis', 'Wakeboard', 'Paddleboards', 'Canoe', 'Tender', 'Snorkeling & fishing gear'],
+    amenities: ['Foredeck jacuzzi', 'Flybridge', 'Air conditioning', 'Wi-Fi', 'Teak decks', 'Underwater lights', 'Twin 750 HP engines'], port: 'Marmaris', region: 'turkey',
+    tagline: 'Launched in 2024 with ten cabins: a superyacht with room for the whole extended family.', tone: 3 },
   { slug: 'de-love', name: 'De Love', type: 'Motor Sailer', length: 50, built: '2024', guests: 14, cabins: 7, crew: 7, price: { eur: 70000, per: 'week' }, april: 70000, seasons: [70000, 87500, 98000], cabinPlan: '1 master and 6 VIP cabins, all master-size',
     toys: ['Jet skis', 'Seabob', 'Ringo', 'Canoe', 'Paddleboard', 'Snorkeling & fishing gear'],
     amenities: ['24-hour air conditioning', 'Teak decks', 'Outdoor sofa and tables for the whole group', 'Foredeck sun mattresses', 'Underwater lights', 'Twin 750 HP Volvo engines', 'Cruises at 9 to 10 knots'], port: 'Marmaris', region: 'turkey',
@@ -156,6 +158,8 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
     } },
   // Eagle Eyes: 2027 day rates from deyachting.net/tr/detail/eagle-eyes-gulet (owner, 2026-12-27).
   'eagle-eyes': { price: { eur: 1500, per: 'day' }, seasons: [1500, 1800, 2200], september: 1900 },
+  // Large-group yachts: 2027 weekly rates from the owner's ebluecruise.com pages (2026-12-28).
+  'elara-1': { april: 28500, seasons: [28500, 35000, 40000] }, 'love-boat': { april: 28500, seasons: [28500, 37500, 42000] },
   'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...albatrosYachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));

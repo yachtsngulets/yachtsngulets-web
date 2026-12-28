@@ -7,7 +7,7 @@ export type Sec = { id: string; eb: string; h: string; t: string };
 export type SalesPage = {
   slug: string; title: string; desc: string; eb: string; h1: string; lede: string;
   pool: 'turkey' | 'greek';
-  heroSlug?: string; leadDaily?: number; leadCabins?: number; leadSlugs?: string[]; picksH: string; picksSub: string;
+  heroSlug?: string; leadDaily?: number; leadCabins?: number; leadSlugs?: string[]; minGuests?: number; compareSlugs?: string[]; picksH: string; picksSub: string;
   secs: Sec[]; faq: [string, string][]; ports: [string, string, string][];
 };
 
@@ -125,6 +125,48 @@ export const salesPages: SalesPage[] = [
       ['Marmaris', '/blue-cruise-marmaris/', 'The natural starting point for Symi and Rhodes.'],
       ['Greece', '/greece/', 'Our guide to the Greek islands by yacht.'],
       ['Routes', '/routes/', 'All 37 itineraries, including the Dodecanese.'],
+    ],
+  },
+  {
+    // Legacy post URL turned into a sales page (owner, 2026-12-28): rank for large-group searches. minGuests limits the
+    // pool and switches the tabs from cabins to group size; compareSlugs renders the side-by-side table.
+    slug: 'blue-cruise-for-large-groups', heroSlug: 'love-boat', minGuests: 14,
+    leadSlugs: ['cruise-to-turkey-king-of-the-sea', 'elara-1', 'love-boat', 'boreas', 'de-love', 'grand-admiral'],
+    compareSlugs: ['grand-admiral', 'boreas', 'love-boat', 'tersane-8', 'elara-1', 'cruise-to-turkey-king-of-the-sea', 'nevra-queen', 'kaptan-mehmet-bugra', 'queen-of-salmakis', 'lycian-queen-gulet', 'de-love', 'esma-sultan'],
+    title: 'Gulet Charter for Large Groups: Yachts for 14 to 36 Guests',
+    desc: 'Charter one private gulet or yacht for 14, 20, 24, 30 or 36 guests in Turkey and the Greek islands. Compare cabins, weekly prices and Greek island papers.',
+    eb: 'Large group yacht charter · Turkey and Greece',
+    h1: 'Gulets and yachts for large groups',
+    lede: 'Most crewed yachts stop at twelve guests. These ones start at fourteen and go up to thirty-six, so your whole party can sail on one boat, with one crew and one long lunch table.',
+    pool: 'turkey',
+    picksH: 'Six yachts that take the whole group',
+    picksSub: 'From fourteen guests in seven master-size cabins to thirty-six in eighteen. All based in Bodrum, Marmaris and Fethiye, and all inspected in person by our team.',
+    secs: [
+      { id: 'size', eb: 'Start here', h: 'Which gulet fits 14, 20, 24, 30 or 36 people?', t: '- **14 guests:** [De Love](/boats/de-love/) in Marmaris has seven master-size cabins, and [Esma Sultan](/boats/esma-sultan/) in Bodrum has seven cabins at a gentler price.\n- **16 to 18 guests:** eight-cabin gulets, such as [Queen of Salmakis](/boats/queen-of-salmakis/) in Bodrum, [Lycian Queen](/boats/lycian-queen-gulet/) in Fethiye and [Kaptan Mehmet Bugra](/boats/kaptan-mehmet-bugra/) in Marmaris.\n- **20 to 22 guests:** [Nevra Queen](/boats/nevra-queen/) and [King of the Sea](/boats/cruise-to-turkey-king-of-the-sea/), both in Marmaris with ten cabins.\n- **24 guests:** [Elara 1](/boats/elara-1/) in Bodrum, with twelve cabins, half of them twins.\n- **30 to 32 guests:** [Tersane 8](/boats/tersane-8/) in Fethiye, with fourteen cabins.\n- **36 guests:** [Love Boat](/boats/love-boat/) and [Boreas](/boats/boreas/) in Bodrum with sixteen cabins each, and [Grand Admiral](/boats/grand-admiral/) in Fethiye with eighteen.\n\nMore than thirty-six? Two or three yachts can sail the same route and meet for lunch and dinner.' },
+      { id: 'cabins', eb: 'Who sleeps where', h: 'Count the beds, not just the cabins', t: 'A yacht for twenty-four can be perfect for one group of twenty-four and wrong for another. It depends on who shares.\n\n- **Mostly couples:** look for doubles. Boreas has ten master cabins, and Love Boat has ten doubles.\n- **Colleagues or teammates:** look for twins. Elara 1 has six.\n- **Families:** look for triples and quads. Love Boat has four triples, King of the Sea two, and Boreas two cabins that sleep four.\n\nBefore you ask for a quote, write a quick list: how many couples, how many singles, how many children. It saves a week of emails. For couples only, see our [cabin guide for four or eight couples](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/).' },
+      { id: 'cost', eb: 'Budget', h: 'What a large gulet costs per person', t: 'You pay for the whole boat, so every extra guest brings the price per head down. For a week, before food, drinks and VAT:\n\n- **Elara 1 with 24 guests:** about €1,200 to €1,700 each\n- **Love Boat with 36 guests:** about €800 to €1,170 each\n- **King of the Sea with 22 guests:** about €3,200 to €4,300 each\n- **De Love with 14 guests:** €5,000 to €7,000 each, plus APA\n\nThe low figure is for May and October, the high one for July and August. We work through more group sizes in [how much it costs to rent a yacht for 20 or 30 people](/how-much-does-it-cost-to-rent-a-yacht-for-20-or-30-people/).' },
+      { id: 'greece', eb: 'The 12-guest question', h: 'Can a group of more than 12 sail to the Greek islands?', t: 'Yes, on the right yacht. A Turkish-flagged commercial yacht needs Turkish and Greek survey approvals before she can visit the islands. To take more than twelve guests, she must also meet Lloyd’s Register class standards and carry the papers, which are checked every year.\n\nMany of our larger gulets have them, including Elara 1, Love Boat, Boreas, Queen of Salmakis, Kaptan Mehmet Bugra, Nevra Queen, Lycian Queen and [Parss](/boats/parss/). A popular week for a big group is [Bodrum, Kos and the North Dodecanese](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/). For the background, read [the 12-guest rule explained](/the-12-guest-rule-on-yachts-explained/).' },
+      { id: 'occasions', eb: 'The occasion', h: 'Reunions, weddings, birthdays and company trips', t: '- **Family reunions:** three generations on one boat, with everyone home for dinner. See [how to plan a family reunion on a yacht](/family-reunion-on-a-private-yacht-one-boat-for-20-to-36-relatives/).\n- **Birthdays:** a cake baked on board and a party at anchor. See our [30th, 40th and 50th birthday charters](/birthday-yacht-celebrations/).\n- **Weddings:** many couples hold the ceremony ashore and take the whole party to sea afterwards.\n- **Company trips:** a morning meeting on the aft deck, then a swim. See how to plan a [seven-night corporate cruise from Bodrum](/corporate-group-cruise-7-nights-turkish-aegean-from-bodrum/).\n- **Yoga groups, sports clubs and alumni:** tell us your daily schedule and the captain will choose bays to suit it.\n\nDecorations can be arranged on request, and a DJ or live band at extra cost.' },
+      { id: 'flotilla', eb: 'Two ways to do it', h: 'One big gulet or two smaller yachts?', t: 'One big gulet is simpler and usually cheaper. Everybody is together, and nobody is texting to ask where the other boat has gone.\n\nTwo yachts make sense when the group has two speeds, such as families with toddlers and friends who want to stay up late, or when you want a higher standard of cabin for everyone. Esma Sultan and Queen of Salmakis, both in Bodrum, take thirty between them. Each yacht has her own crew and chef, and they can anchor in the same bay every night.' },
+      { id: 'plan', eb: 'Booking', h: 'How to book a yacht for a big group without the headaches', t: '- **Pick one organizer.** One person talks to us and to the captain. Committees do not book boats.\n- **Fix the dates first.** For July and August, start nine to twelve months ahead. The biggest gulets are booked early. May, June, September and October are easier.\n- **Collect the money early.** A deposit holds the yacht, and the balance is due before you board.\n- **Tell us about food.** Allergies, children’s meals and vegetarians are simple to plan for in advance.\n- **Need just a few days?** Three- and four-night charters are often possible outside July and August. See [short gulet charters](/short-gulet-charters-3-4-5-nights-gap-charters-one-way/).\n\nIf this is your first time, start with our overview of [private crewed yacht charters in Turkey](/).' },
+    ],
+    faq: [
+      ['What is the biggest gulet we can charter in Turkey?', 'In our fleet, by cabins, it is Grand Admiral in Fethiye: 46 meters, eighteen cabins and up to 36 guests. Love Boat and Boreas in Bodrum also take 36, in sixteen cabins.'],
+      ['Can I rent a yacht for 20 people in Turkey?', 'Yes. Nevra Queen sleeps 20 and King of the Sea 22, both in ten cabins from Marmaris. Elara 1 in Bodrum sleeps 24, which leaves a couple of cabins spare for a group of 20.'],
+      ['Can we hire one boat for 30 people to sleep on board?', 'Yes. Tersane 8 sleeps 32, and Love Boat, Boreas and Grand Admiral sleep 36. All of them come with captain, chef and crew.'],
+      ['How much does it cost to hire a gulet for 30 people for a week?', 'Our gulets for 30 or more start from about €28,500 a week for the whole boat in May or October, which is around €950 per person for thirty guests. Food, drinks and VAT are extra, and July and August cost more.'],
+      ['Can more than 12 guests sail from Turkey to the Greek islands on one yacht?', 'Yes, on a yacht with Turkish and Greek survey approvals and Lloyd’s Register class papers. Many of our larger gulets hold them, including Elara 1, Love Boat, Boreas and Queen of Salmakis.'],
+      ['Is there a gulet with a separate cabin for each of our 10 couples?', 'Yes. Boreas has ten master cabins and Love Boat has ten doubles, and both have extra cabins for friends or children.'],
+      ['Can we have a wedding or a big party on board?', 'Yes. The larger gulets have open decks with room for dinner and dancing. Decorations and a cake can be arranged with the crew, and a DJ or live band at extra cost.'],
+      ['Do we need a boat licence to hire a yacht for a large group?', 'No. Every yacht comes with her own licensed captain and crew.'],
+      ['How far ahead should we book for a group of 20 or more?', 'For July and August, nine to twelve months ahead. For May, June, September and October, four to six months is usually enough.'],
+      ['Can each family pay for its own cabin?', 'The yacht is booked as a whole on one contract, so one person signs for the group. How you divide the cost among yourselves is up to you, and most groups split it by cabin.'],
+    ],
+    ports: [
+      ['Bodrum', '/blue-cruise-bodrum/', 'Home of Elara 1, Love Boat and Boreas. The Gulf of Gökova, Kos and the North Dodecanese.'],
+      ['Marmaris', '/blue-cruise-marmaris/', 'Home of King of the Sea, De Love and Nevra Queen. Hisarönü, Bozburun, Symi and Rhodes.'],
+      ['Göcek & Fethiye', '/blue-cruise-gocek/', 'Grand Admiral, Tersane 8 and Lycian Queen sail from Fethiye. The calmest water, good for grandparents.'],
+      ['All routes', '/routes/', 'Day-by-day itineraries from every port.'],
     ],
   },
   {

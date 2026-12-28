@@ -31,10 +31,11 @@ import { regionByPath } from '../data/regions';
 export function getStaticPaths() {
   return [
     ...destinations.map((d) => ({ params: { slug: d.slug }, props: { kind: 'dest', d } })),
-    ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', p } })),
+    // a post or guide with a sales.ts entry renders as that sales page
+    ...posts.map((p) => ({ params: { slug: p.slug }, props: salesBySlug[p.slug] ? { kind: 'sales', p: salesBySlug[p.slug] } : { kind: 'post', p } })),
     ...guides.map((p) => ({ params: { slug: p.slug }, props: salesBySlug[p.slug] ? { kind: 'sales', p: salesBySlug[p.slug] } : { kind: 'post', p } })),
     // standalone sales pages that are not legacy guides
-    ...salesPages.filter((s) => !guides.some((g: any) => g.slug === s.slug)).map((p) => ({ params: { slug: p.slug }, props: { kind: 'sales', p } })),
+    ...salesPages.filter((s) => ![...guides, ...posts].some((g: any) => g.slug === s.slug)).map((p) => ({ params: { slug: p.slug }, props: { kind: 'sales', p } })),
     // itineraries that keep their legacy root URL
     ...allRoutes.filter((r) => r.en).map((r) => ({ params: { slug: r.en!.slice(1, -1) }, props: { kind: 'route', r } })),
   ];
@@ -46,7 +47,7 @@ const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'B
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 const gul = (y: any) => y.region === 'turkey' && ['Gulet', 'Luxury Gulet', 'Motor Sailer'].includes(y.type);
-const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (p.pool !== 'greek' || y.port === 'Bodrum' || y.port === 'Marmaris')) : [];
+const salesPool = kind === 'sales' ? yachts.filter((y) => gul(y) && (y.guests ?? 0) >= (p.minGuests ?? 0) && (p.pool !== 'greek' || y.port === 'Bodrum' || y.port === 'Marmaris')) : [];
 const pick = kind === 'post' ? pickYachts(p.slug, p.title, 'en') : (null as any);
 const related = kind === 'post' ? [...posts, ...guides].filter((r: any) => r.slug !== p.slug && pickYachts(r.slug, r.title, 'en').topic === pick.topic).slice(0, 3) : [];
 if (kind === 'post' && related.length < 3) related.push(...posts.filter((r: any) => r.slug !== p.slug && !related.includes(r)).slice(0, 3 - related.length));
