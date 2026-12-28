@@ -10,6 +10,7 @@ import { remziTr } from './fleet-remzi';
 import { ubiTr } from './fleet-ubibene';
 import { albatrosTr } from './fleet-albatros';
 import { caferoglu8Tr } from './fleet-caferoglu8';
+import { ametistTr } from './fleet-ametist';
 import { barbarosTr } from './fleet-barbaros';
 export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = {
   ...extraTr,
@@ -23,6 +24,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   ...ubiTr,
   ...albatrosTr,
   ...caferoglu8Tr,
+  ...ametistTr,
   'maske-5': { tagline: 'Fethiye çıkışlı, 2021 yapımı bembeyaz bir gulet: geniş flybridge, hepsi banyolu altı kabin ve gece boyunca açık kalabilen klima.', cabinPlan: '1 master, 4 çift kişilik, 1 ranzalı kabin; hepsi banyolu' },
   ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
@@ -92,6 +94,7 @@ Object.assign(termTr, {"5.5 m Zodiac tender (115 HP)": "5,5 m Zodiac bot (115 HP
 Object.assign(termTr, {"Tender (50 HP)": "Bot (50 HP)", "Air conditioning 6 hours a day": "Günde 6 saat klima", "Flybridge": "Flybridge", "Teak decks": "Tik güverte", "Saloon with bar, TV and music system": "Bar, TV ve müzik sistemli salon", "Watermaker and solar panels": "Su yapıcı ve güneş panelleri", "Underwater lights": "Sualtı aydınlatması", "Wi-Fi in Turkish waters": "Türk karasularında Wi-Fi"});
 Object.assign(termTr, { '2 Kayaks': '2 kano', 'Two masts with a full set of working sails': 'İki direk ve tam yelken takımı', 'Shaded aft deck with two dining tables': 'İki yemek masalı gölgeli kıç güverte', 'Saloon with bar and dining table': 'Bar ve yemek masalı salon', 'Wine cooler': 'Şarap soğutucu', 'Coffee machine and ice maker': 'Kahve ve buz makinesi', 'Safe': 'Kasa', 'Internet access': 'İnternet erişimi', 'Cruises at 10 knots, up to 13': '10 knot seyir, en fazla 13 knot' });
 Object.assign(termTr, {"Floating sea pool": "Yüzer deniz havuzu", "Canoes": "Kanolar", "6 m tender (150 HP)": "6 m bot (150 HP)", "4.6 m tender (80 HP)": "4,6 m servis botu (80 HP)", "Hot tub and bar on the flybridge": "Flybridge’de jakuzi ve bar", "Saloon with bar, dining table and grand piano": "Barlı, yemek masalı ve kuyruklu piyanolu salon", "Step-free corridor from the swim platform to the cabins": "Yüzme platformundan kabinlere basamaksız koridor", "Teak sun decks": "Tik güneşlenme güverteleri", "Steel hull, two masts": "Çelik gövde, iki direk", "Twin 750 HP engines": "2 x 750 HP motor", "Cruises at 11 to 14 knots": "11-14 knot seyir hızı", "Outdoor sofa and tables for the whole group": "Bütün grup için açık havada koltuk ve masalar", "Twin 750 HP Volvo engines": "2 x 750 HP Volvo motor", "Cruises at 9 to 10 knots": "9-10 knot seyir hızı", "Twin 650 HP MAN engines": "2 x 650 HP MAN motor", "Five-person jacuzzi on the flybridge": "Flybridge’de beş kişilik jakuzi", "Grill bar": "Izgara barı", "Electric awning": "Elektrikli tente", "Bose sound system and home theater": "Bose ses sistemi ve ev sineması", "Watermaker": "Su yapıcı"});
+Object.assign(termTr, { 'Foredeck seating with two tables': 'Baş güvertede iki masalı oturma alanı', 'Deck shower': 'Güverte duşu', 'Saloon with dining table, TV and music system': 'Yemek masası, TV ve müzik sistemi olan salon', '360 HP engine': '360 HP motor' });
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos', Kos: 'İstanköy', Athens: 'Atina' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };
