@@ -1,6 +1,7 @@
 // Privacy policy and terms of use, EN + TR. To be reviewed by the company before launch.
 type Doc = { title: string; h: string; desc: string; updated: string; sections: [string, string[]][] };
 const updated = { en: 'December 28, 2026', tr: '28 Aralık 2026' };
+const updatedTerms = { en: 'December 15, 2026', tr: '15 Aralık 2026' };
 
 export const privacy: Record<'en' | 'tr', Doc> = {
   en: {
@@ -67,7 +68,7 @@ export const privacy: Record<'en' | 'tr', Doc> = {
 
 export const terms: Record<'en' | 'tr', Doc> = {
   en: {
-    title: 'Terms of Use', h: 'Terms of Use', updated: updated.en,
+    title: 'Terms of Use', h: 'Terms of Use', updated: updatedTerms.en,
     desc: 'The terms that apply when you use the Mirya Yachting website, including how yacht details, prices and charter bookings work.',
     sections: [
       ['About these terms', ['These terms apply to your use of yachtsngulets.com, operated by Mirya Yachting, Marmaris, Türkiye. By using the website you accept them. They do not cover the charter itself: every charter is governed by its own written charter agreement, which you receive and sign before you pay anything.']],
@@ -85,7 +86,7 @@ export const terms: Record<'en' | 'tr', Doc> = {
     ],
   },
   tr: {
-    title: 'Kullanım Koşulları', h: 'Kullanım Koşulları', updated: updated.tr,
+    title: 'Kullanım Koşulları', h: 'Kullanım Koşulları', updated: updatedTerms.tr,
     desc: 'Mirya Yachting internet sitesinin kullanımına ilişkin koşullar: yat bilgileri, fiyatlar ve yat kiralama rezervasyonlarının nasıl işlediği.',
     sections: [
       ['Bu koşullar hakkında', ['Bu koşullar, Marmaris’te faaliyet gösteren Mirya Yachting tarafından işletilen yachtsngulets.com sitesinin kullanımı için geçerlidir. Siteyi kullanarak bu koşulları kabul etmiş olursunuz. Kiralamanın kendisi bu koşullara değil, ödeme yapmadan önce size gönderilen ve imzaladığınız yazılı kiralama sözleşmesine tabidir.']],
