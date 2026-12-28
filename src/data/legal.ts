@@ -1,6 +1,7 @@
 // Privacy policy and terms of use, EN + TR. To be reviewed by the company before launch.
 type Doc = { title: string; h: string; desc: string; updated: string; sections: [string, string[]][] };
-const updated = { en: 'December 15, 2026', tr: '15 Aralık 2026' };
+const updated = { en: 'December 28, 2026', tr: '28 Aralık 2026' };
+const updatedTerms = { en: 'December 15, 2026', tr: '15 Aralık 2026' };
 
 export const privacy: Record<'en' | 'tr', Doc> = {
   en: {
@@ -11,6 +12,7 @@ export const privacy: Record<'en' | 'tr', Doc> = {
       ['What we collect', [
         '<strong>When you request a quote:</strong> your name, email address, phone number (optional), country, preferred way of being contacted, and the trip details you choose to share, such as dates, destination, group size, budget and any message.',
         '<strong>When you join our newsletter:</strong> your email address, and the date you confirmed your subscription.',
+        '<strong>When you fill in our form for yacht owners:</strong> your name, phone number, email address (optional) and the details of your yacht. We use them to prepare the sale listing and to contact you. The yacht’s name and your contact details are not published.',
         '<strong>Automatically:</strong> your browser’s time zone, so that we can reply during your waking hours, and the page you sent the form from. Our hosting provider keeps standard server logs (IP address, browser type, time of request) for security.',
       ]],
       ['How we use it', [
@@ -40,6 +42,7 @@ export const privacy: Record<'en' | 'tr', Doc> = {
       ['Hangi verileri topluyoruz?', [
         '<strong>Teklif istediğinizde:</strong> adınız, e-posta adresiniz, telefon numaranız (isteğe bağlı), ülkeniz, tercih ettiğiniz iletişim yolu ve paylaşmayı seçtiğiniz tarih, destinasyon, kişi sayısı, bütçe ve mesaj gibi seyahat bilgileri.',
         '<strong>Bültene abone olduğunuzda:</strong> e-posta adresiniz ve aboneliğinizi onayladığınız tarih.',
+        '<strong>Tekne sahibi formunu doldurduğunuzda:</strong> adınız, telefon numaranız, e-posta adresiniz (isteğe bağlı) ve teknenizin bilgileri. Bunları satış ilanını hazırlamak ve size ulaşmak için kullanırız. Teknenizin adı ve iletişim bilgileriniz yayınlanmaz.',
         '<strong>Otomatik olarak:</strong> size uygun saatte dönebilmek için tarayıcınızın saat dilimi ve formu gönderdiğiniz sayfa. Barındırma sağlayıcımız güvenlik amacıyla standart sunucu kayıtları (IP adresi, tarayıcı türü, istek zamanı) tutar.',
       ]],
       ['Verileri ne için kullanıyoruz?', [
@@ -65,7 +68,7 @@ export const privacy: Record<'en' | 'tr', Doc> = {
 
 export const terms: Record<'en' | 'tr', Doc> = {
   en: {
-    title: 'Terms of Use', h: 'Terms of Use', updated: updated.en,
+    title: 'Terms of Use', h: 'Terms of Use', updated: updatedTerms.en,
     desc: 'The terms that apply when you use the Mirya Yachting website, including how yacht details, prices and charter bookings work.',
     sections: [
       ['About these terms', ['These terms apply to your use of yachtsngulets.com, operated by Mirya Yachting, Marmaris, Türkiye. By using the website you accept them. They do not cover the charter itself: every charter is governed by its own written charter agreement, which you receive and sign before you pay anything.']],
@@ -83,7 +86,7 @@ export const terms: Record<'en' | 'tr', Doc> = {
     ],
   },
   tr: {
-    title: 'Kullanım Koşulları', h: 'Kullanım Koşulları', updated: updated.tr,
+    title: 'Kullanım Koşulları', h: 'Kullanım Koşulları', updated: updatedTerms.tr,
     desc: 'Mirya Yachting internet sitesinin kullanımına ilişkin koşullar: yat bilgileri, fiyatlar ve yat kiralama rezervasyonlarının nasıl işlediği.',
     sections: [
       ['Bu koşullar hakkında', ['Bu koşullar, Marmaris’te faaliyet gösteren Mirya Yachting tarafından işletilen yachtsngulets.com sitesinin kullanımı için geçerlidir. Siteyi kullanarak bu koşulları kabul etmiş olursunuz. Kiralamanın kendisi bu koşullara değil, ödeme yapmadan önce size gönderilen ve imzaladığınız yazılı kiralama sözleşmesine tabidir.']],
