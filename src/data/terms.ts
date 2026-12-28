@@ -117,6 +117,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
     },
   },
+  // Inclusions from goldenyachting.com, the page the owner sent (2026-12-28). No meal prices, "VAT" without a rate.
+  'ametist-a': {
+    en: {
+      inc: ['The whole yacht and her crew', 'Fuel for cruising', 'Harbor fees and check-out formalities at the port of departure', 'Transit log and ship’s agency costs for Turkish waters', 'Mooring fees in Turkey', 'Air conditioning 8 hours a day', 'Bed linen and bath towels', 'Use of the equipment on board', 'Fresh water', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Tender fuel for water sports', 'Greek islands: exit and entry costs, transit log, and all port taxes and mooring fees abroad', 'Airport transfers', 'Entrance fees and optional shore excursions', 'Personal travel insurance', 'Crew gratuity'],
+      cost: 'The whole yacht costs €1,750 a day in May and October, €2,250 in June and September and €2,750 in July and August, or €12,250 to €19,250 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'In high season charters run Saturday to Saturday. In May and October you can choose your own length.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve mürettebatı', 'Seyir yakıtı', 'Başlangıç limanı masrafları ve çıkış işlemleri', 'Türk karasuları için transit log ve acente masrafları', 'Türkiye’de palamar ücretleri', 'Günde 8 saat klima', 'Nevresim ve banyo havluları', 'Teknedeki ekipmanın kullanımı', 'Kullanma suyu', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Su sporları için bot yakıtı', 'Yunan adaları: çıkış ve giriş masrafları, transit log, yurt dışındaki tüm liman vergileri ve palamar ücretleri', 'Havalimanı transferleri', 'Ören yeri girişleri ve isteğe bağlı kara turları', 'Kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.750, Haziran ve Eylül’de €2.250, Temmuz ve Ağustos’ta €2.750’dir; haftalık €12.250 ile €19.250 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yüksek sezonda kiralamalar cumartesiden cumartesiye yapılır. Mayıs ve Ekim’de süreyi siz belirlersiniz.',
+    },
+  },
   // Inclusions from Golden Yachting's page, 2027 rates from ebluecruise.com (owner, 2026-12-26). No meal prices.
   'maske-5': {
     en: {
