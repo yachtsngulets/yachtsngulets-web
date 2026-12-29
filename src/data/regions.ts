@@ -371,6 +371,7 @@ const gocek: Region = {
         ['Can we rent a yacht in Göcek and finish in Bodrum or Marmaris?', 'Yes, one-way charters are possible on many yachts, usually with a small repositioning fee.'],
         ['How far is Kekova from Göcek?', 'About a day and a half of easy cruising. A one-way week from Göcek to Kekova, or a fortnight there and back, works beautifully.'],
         ['Do we need a boating licence?', 'No. Every yacht comes with her own captain and crew.'],
+        ['Can we hire a small private gulet for a quiet week around Göcek and Fethiye, just 3 to 5 of us?', 'Yes, and this coast is made for it: short sailing times, calm bays and long swims. Three- and four-cabin gulets from Fethiye such as [Royal RTT](/boats/royal-rtt/) and [Maya](/boats/maya/) suit a party of three to five. You charter the whole boat, so the price of the yacht stays the same for three guests or five; only food and drinks change with the headcount.'],
       ],
     },
     tr: {
