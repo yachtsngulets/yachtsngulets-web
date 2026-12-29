@@ -5,7 +5,11 @@ export type Article = {
   guide?: boolean; // evergreen guide page (no "Published" line, not in Journal crumb)
   sale?: boolean; // buyer guide: the page shows yachts for sale instead of charter yachts and charter buttons
   body: [string, string][];
+  // Google Discover: a cover at least 1200 px wide (also og:image and Article schema image) and photos by section index.
+  // Never use a photo here that could tie a yacht for sale to her real name.
+  hero?: Pic; pics?: Record<number, Pic>;
 };
+export type Pic = { src: string; alt: string };
 
 export const guides: Article[] = [
   {

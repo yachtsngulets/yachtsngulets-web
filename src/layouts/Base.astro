@@ -8,8 +8,8 @@ import Member from '../components/Member.astro';
 import { ui, altPath, L, type Lang } from '../i18n';
 import { yachts } from '../data/yachts';
 import outfit300 from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
-interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; noindex?: boolean; lang?: Lang; canonical?: string; heroFont?: boolean; /** Yachts-for-sale pages: buttons lead to the buyer form (#enquire). A string is the listing's reference. */ sale?: boolean | string }
-const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath, heroFont = false, image, sale = false } = Astro.props;
+interface Props { title: string; description: string; overlay?: boolean; schema?: object[]; image?: string; /** Journal posts: article tags and a large image preview (Google Discover). */ article?: { date: string; imageAlt?: string }; noindex?: boolean; lang?: Lang; canonical?: string; heroFont?: boolean; /** Yachts-for-sale pages: buttons lead to the buyer form (#enquire). A string is the listing's reference. */ sale?: boolean | string }
+const { title, description, overlay = false, schema = [], noindex = false, lang = 'en', canonical: canonicalPath, heroFont = false, image, article, sale = false } = Astro.props;
 const t = ui[lang];
 const items = menu[lang];
 const alt = altPath(Astro.url.pathname, yachts);
@@ -45,18 +45,21 @@ const cta = sale ? { href: '#enquire', label: lang === 'tr' ? 'Bilgi isteyin' : 
   <meta name="description" content={metaDesc} />
   <link rel="canonical" href={canonical} />
   {(DRAFT || noindex) && <meta name="robots" content="noindex, nofollow" />}
+  {article && !DRAFT && !noindex && <meta name="robots" content="max-image-preview:large" />}
   {alt ? (<>
     <link rel="alternate" hreflang="en" href={new URL(alt.en, site.url).href} />
     <link rel="alternate" hreflang="tr" href={new URL(alt.tr, site.url).href} />
     <link rel="alternate" hreflang="x-default" href={new URL(alt.en, site.url).href} />
   </>) : <link rel="alternate" hreflang={lang} href={canonical} />}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={article ? 'article' : 'website'} />
+  {article && <meta property="article:published_time" content={article.date} />}
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={metaDesc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
   {image && <meta property="og:image" content={image} />}
+  {image && article && (<><meta property="og:image:width" content="1600" /><meta property="og:image:height" content="900" /><meta property="og:image:alt" content={article.imageAlt} /></>)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b2b3c" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

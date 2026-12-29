@@ -2,7 +2,8 @@
 // Anchor rule: only the homepage (/) is linked with "yacht charter in Turkey"-type anchors; vary the wording.
 import type { Article } from './articles';
 
-const D = (s: string, date: string, title: string, excerpt: string, body: [string, string][]): Article => ({ slug: s, date, title, excerpt, body });
+const D = (s: string, date: string, title: string, excerpt: string, body: [string, string][], img: Pick<Article, 'hero' | 'pics'> = {}): Article => ({ slug: s, date, title, excerpt, body, ...img });
+const M = 'https://miryaguletcharter.com/wp-content/uploads/';
 
 export const batch6: Article[] = [
   D('what-does-gulet-mean-turkish-boat-names-explained', '2026-12-29', 'What Does Gulet Mean? What Turkish Yachts Are Called, and How to Say It',
@@ -17,7 +18,16 @@ export const batch6: Article[] = [
     ['Can you buy a gulet?', 'You can. Wooden gulets change hands every year, some as family yachts and some as working charter businesses with bookings already in place. Have a look at the [Turkish gulets for sale](/yachts-for-sale/gulets/) we currently represent, each with her price, size and refit history. Before you fall for the varnish, read [how to buy a gulet in Turkey](/how-to-buy-a-gulet-in-turkey/) and [what a gulet costs to buy and run](/what-does-a-gulet-cost-to-buy-and-run/). Many buyers charter for a week first, which is the most enjoyable research you will ever do.'],
     ['A few words to use on board', 'Your crew will be delighted if you try these:\n\n- *Merhaba* (MEHR-ha-bah): hello\n- *Kaptan* (kap-TAHN): captain\n- *Koy* (koy): bay, as in "which *koy* tonight?"\n- *Demir* (deh-MEER): anchor, also the word for iron\n- *Teşekkürler* (teh-shek-kur-LEHR): thank you\n- *Şerefe* (sheh-reh-FEH): cheers'],
     ['Now you can say it, come and try it', 'A gulet makes much more sense once you have had breakfast on one. For the bigger picture, see our overview of [private yacht holidays in Turkey](/), or go straight to [the luxury yachts we know best](/boat-category/luxury-yachts/). Tell us your dates and how many of you there are, and your broker will [send a shortlist of gulets](/request-a-quote/) within 24 hours.'],
-  ]),
+  ], {
+    hero: { src: M + '2022/04/Y-ZUQ5uP.jpeg', alt: 'Two-masted Turkish gulet under full sail on the Aegean, seen from above' },
+    pics: {
+      1: { src: M + '2026/11/kaptan-kadir-gulet-5.jpg', alt: 'Varnished wooden gulet with a raked bow, anchored below pine-covered hills' },
+      2: { src: M + '2022/10/queen-of-salmakis-gulet-photo4.jpg', alt: 'Flat aynakıç stern of a Turkish gulet with her boarding bridge lowered' },
+      3: { src: M + '2025/12/SON-DE-MAR-08.jpg', alt: 'Son de Mar, a 45-meter motor sailer, with all her sails up' },
+      4: { src: M + '2022/04/gK-XOeC4-scaled.jpeg', alt: 'Gulet at anchor in a clear turquoise bay on a blue cruise' },
+      6: { src: M + '2022/04/FaGVjIo.jpeg', alt: 'Table set for a private group on the shaded aft deck of a gulet' },
+    },
+  }),
   D('oguz-khan-de-love-ubi-bene-deep-water-archsea-compared', '2026-12-27', 'Oguz Khan, De Love, Ubi Bene, Deep Water or Archsea?',
     'Five large yachts from Bodrum and Marmaris, side by side: who each one suits, how the cabins work, what a week costs and what is included.', [
     ['The short version', 'These five come up again and again when guests ask us about a large crewed yacht in Turkey. They are all privately chartered with a full crew, but they are not interchangeable:\n\n- **[Oguz Khan](/boats/oguz-khan/)**, 51 meters, Bodrum: the flagship. Twelve guests, ten crew.\n- **[De Love](/boats/de-love/)**, 50 meters, Marmaris: the fairest cabins. Fourteen guests in seven master-size rooms.\n- **[Ubi Bene](/boats/ubi-bene/)**, 44 meters, Marmaris: the sailor. Two tall masts and a high-end rig, for twelve.\n- **[Deep Water](/boats/deep-water/)**, 39 meters, Marmaris: the water-toy yacht. Twelve guests, with a slide into the sea.\n- **[Archsea](/boats/archsea/)**, 31 meters, Bodrum: the cozy one. Nine guests, six crew and a jacuzzi on the flybridge.'],
@@ -40,7 +50,14 @@ export const batch6: Article[] = [
     ['Thinking of buying? Charter first', 'Plenty of future owners charter before they buy, and it is money well spent. A week on board tells you more than any brochure: whether you prefer the broad decks of a gulet or the pace of a motor yacht, how many crew feels right, and how many weeks a year you would truly use. Our comparison of [a gulet and a motor yacht](/gulet-or-motor-yacht/) is a good place to begin. If you try both and still want your own, you will buy with your eyes open.'],
     ['Quick answers', '**Does the 10 percent include crew?** For a crewed yacht it is meant to, which is one reason the rule can prove too low on larger boats.\n\n**Does it include the loan?** No. Finance, depreciation and major refits come on top.\n\n**Does it apply to small boats?** It started as a rough guide for private boats of all sizes, and many owners of older boats report spending more.\n\n**Do I pay any of these costs as a charter guest?** Not directly. Crew wages, insurance of the yacht, maintenance and her home berth are the owner\'s responsibility. Your quote sets out what you do pay.'],
     ['All of the week, none of the upkeep', 'If the numbers point you toward chartering, start with our overview of [renting a private crewed yacht in Turkey](/), or go straight to [our hand-picked luxury yachts](/boat-category/luxury-yachts/). Tell us your dates, your group and a comfortable budget, and your broker will [send a tailored shortlist](/request-a-quote/) within 24 hours, with every cost spelled out before you sign.'],
-  ]),
+  ], {
+    hero: { src: M + '2026/11/good-life-gulet-5.jpg', alt: 'Good Life, a 39-meter luxury gulet, under sail on open water' },
+    pics: {
+      1: { src: M + '2025/12/SON-DE-MAR-09.jpg', alt: 'Varnished wooden ceiling and teak deck around the dining table on a motor sailer' },
+      3: { src: M + '2026/11/oguz-khan-gulet-6.jpg', alt: 'Motor sailer Oguz Khan at anchor in a quiet Turkish bay with her slide down' },
+      5: { src: M + '2026/11/canaria-gulet-10.jpg', alt: 'Lunch laid out on the aft deck of the gulet Canaria' },
+    },
+  }),
   D('all-inclusive-gulet-for-friends-and-family-what-one-price-covers', '2026-12-27', 'All-Inclusive Gulet Trips for Friends and Family: What One Price Can Cover',
     'Want one all-inclusive price for a gulet trip with friends and family, all adults? See what it can cover, what stays outside and how to compare quotes.', [
     ['Can you get an all-inclusive price on a gulet?', 'Yes, on many Turkish gulets, if you ask for it. All-inclusive is not the standard way gulets are priced, so the figure you see on a listing normally covers the yacht, her crew, fuel for normal cruising and Turkish harbor fees, with food, drinks and VAT on top. On request, we can put the extras you want into the same offer, so your group sees one total before anybody pays a deposit.\n\nIf you are only starting to look, our overview of [hiring a private yacht with crew in Turkey](/) shows how the whole thing works.'],
