@@ -1,4 +1,5 @@
-// Fields of the yacht owner's form (/tr/tekne-bilgi-formu/), shared by the page and the email.
+// Fields of the yacht owner's form (/tr/tekne-bilgi-formu/ and /sell-your-yacht/), shared by the pages and the email.
+// A new field also needs its English label in src/data/owner-form-en.ts.
 // Same questions as the Word form. Types: text (default), num, area, one (radio), many (tick boxes).
 // Section 1 is for our records only: its answers never go into a public listing (the yacht's name is never published).
 // Single fields with hidden: true follow the same rule (commission, net price, VAT details).

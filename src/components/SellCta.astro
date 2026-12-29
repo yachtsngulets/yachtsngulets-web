@@ -1,13 +1,16 @@
 ---
-// "Sell your yacht" box on the Turkish for-sale pages (owner's request, 2026-12-29). The owner's form is in Turkish only.
+// "Sell your yacht" box: for-sale pages and seller guides (owner's request, 2026-12-29).
 import { ownerForm } from '../data/sale';
+import type { Lang } from '../i18n';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const tr = lang === 'tr';
 ---
 <aside class="sell">
   <div>
-    <h2>Teknenizi satmak mı istiyorsunuz?</h2>
-    <p>Tekne bilgi formunu doldurun, bilgileri inceleyip sizi arayalım. Teknenizin adı ve iletişim bilgileriniz ilanda yayınlanmaz.</p>
+    <h2>{tr ? 'Teknenizi satmak mı istiyorsunuz?' : 'Thinking of selling your yacht?'}</h2>
+    <p>{tr ? 'Tekne bilgi formunu doldurun, bilgileri inceleyip sizi arayalım. Teknenizin adı ve iletişim bilgileriniz ilanda yayınlanmaz.' : 'Fill in the owner’s form and we will go through the details with you. Her name and your contact details are never published.'}</p>
   </div>
-  <a class="btn btn-cta" href={ownerForm}>Formu doldurun</a>
+  <a class="btn btn-cta" href={ownerForm[lang]}>{tr ? 'Formu doldurun' : 'Fill in the form'}</a>
 </aside>
 <style>
 .sell { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; background: var(--deep); color: #d6e4ea; padding: clamp(24px, 3.4vw, 44px); margin-top: 28px; }

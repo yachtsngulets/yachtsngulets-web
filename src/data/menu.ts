@@ -7,7 +7,7 @@ export type Item = { label: string; href: string; cols: Col[]; cards?: Card[]; n
 const F = '/boat-category/luxury-yachts/';
 const FT = '/tr/boat-category/luks-yatlar/';
 // Type pages exist only while a yacht of that type is listed, so the menu follows the listings.
-const sale = (lang: 'en' | 'tr'): Col => ({ h: lang === 'tr' ? 'Satılık' : 'For sale', links: [[saleHub[lang], lang === 'tr' ? 'Tüm satılık tekneler' : 'All yachts for sale'], ...liveTypes.map((t) => [typeUrl(t, lang), saleTypes[t].many[lang]] as [string, string]), ...(lang === 'tr' ? [[ownerForm, 'Teknenizi satışa çıkarın'] as [string, string]] : [])] });
+const sale = (lang: 'en' | 'tr'): Col => ({ h: lang === 'tr' ? 'Satılık' : 'For sale', links: [[saleHub[lang], lang === 'tr' ? 'Tüm satılık tekneler' : 'All yachts for sale'], ...liveTypes.map((t) => [typeUrl(t, lang), saleTypes[t].many[lang]] as [string, string]), [ownerForm[lang], lang === 'tr' ? 'Teknenizi satışa çıkarın' : 'Sell your yacht'] as [string, string]] });
 const ALL = '/all-boats/';
 const ALLT = '/tr/butun-tekneler/';
 const dc = (slug: string, href: string, label: string, sub: string, tr = false): Card => ({ href, label, sub, img: { src: destPhotos[slug].src, alt: tr ? destPhotos[slug].tr : destPhotos[slug].alt } });

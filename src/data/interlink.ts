@@ -21,7 +21,7 @@ const HOME: string[] = [
 // Topical long-tail links, chosen when the article's slug or title matches.
 const TOPICS: [RegExp, L[]][] = [
   [/bozburun-shipyards|basics-about-gulet|blue-voyage-turkey|blue-cruise-turkey/i, [['what a Turkish yacht is called, and what gulet means', '/what-does-gulet-mean-turkish-boat-names-explained/']]],
-  [/10-percent-rule|bozburun-shipyards|turkish-gulets-different/i, [['what it takes to buy a gulet of your own in Turkey', '/how-to-buy-a-gulet-in-turkey/'], ['Turkish gulets for sale, with prices', '/yachts-for-sale/gulets/']]],
+  [/10-percent-rule|bozburun-shipyards|turkish-gulets-different/i, [['what it takes to buy a gulet of your own in Turkey', '/how-to-buy-a-gulet-in-turkey/'], ['Turkish gulets for sale, with prices', '/yachts-for-sale/gulets/'], ['how to sell a yacht or gulet in Turkey', '/how-to-sell-a-yacht-in-turkey/']]],
   [/cost|price|budget|apa|expens/i, [['how much it costs to charter a yacht in Turkey for a week', '/how-much-does-it-cost-to-charter-a-yacht-in-turkey/'], ['what the 10% rule for yachts means, and whether to own or charter', '/the-10-percent-rule-for-yachts-owning-vs-chartering/']]],
   [/greek|greece|island|dodecanese|cyclades|kos|rhodes|symi|mykonos/i, [['which Greek islands you can sail to from Turkey', '/the-closest-greek-islands-to-turkey-your-gateway-to-paradise/'], ['chartering a crewed yacht in the Greek islands', '/greece/']]],
   [/bodrum|didyma|knidos|datca|datça/i, [['what a week on a yacht from Bodrum looks like', '/blue-cruise-bodrum/']]],

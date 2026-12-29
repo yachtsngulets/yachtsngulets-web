@@ -1,0 +1,123 @@
+---
+// Page for owners who want to sell: the form first, then how it works, papers, a live example and questions.
+// Open to Google since 2026-12-29 (owner's request). No charter buttons here: owners come to fill in the form.
+import Base from '../layouts/Base.astro';
+import OwnerForm from './OwnerForm.astro';
+import SaleCard from './SaleCard.astro';
+import { site } from '../data/site';
+import { extraMd } from '../data/boat-extra';
+import { sellCopy } from '../data/sell-copy';
+import { sellGuides } from '../data/articles-sell';
+import { newestForSale, ownerForm, saleHub } from '../data/sale';
+import { hubCopy } from '../data/sale-copy';
+import type { Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tr = lang === 'tr';
+const c = sellCopy[lang];
+const [live] = newestForSale(1);
+const home = tr ? '/tr/' : '/';
+const url = site.url + ownerForm[lang];
+// The broker, shown at the top for trust (owner's request, 2026-12-29). Facts are the ones on the About page.
+const phone = site.phones[0];
+const wa = `https://wa.me/${phone.tel.replace('+', '')}?text=${encodeURIComponent(tr ? 'Merhaba Barış Bey, teknemi satmak istiyorum.' : 'Hello Barış, I would like to sell my yacht.')}`;
+const broker = tr
+  ? { role: 'Yat brokeri, Mirya Yachting’in kurucusu', text: 'Turizmde 35 yıllık tecrübesi var. Şirketi 2011’de Marmaris’te kurdu. Teknenizin satışında muhatabınız o olacak.', aria: 'Yat brokeriniz', ask: 'WhatsApp’tan yazın', alt: 'Yat brokeri Barış Erdemir' }
+  : { role: 'Yacht broker and founder of Mirya Yachting', text: 'He has 35 years in tourism and founded the company in Marmaris in 2011. He will be your contact for the sale.', aria: 'Your yacht broker', ask: 'Message on WhatsApp', alt: 'Barış Erdemir, yacht broker in Turkey' };
+const [gUrl, gTitle, gText] = sellGuides[lang][0];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[tr ? 'Ana sayfa' : 'Home', home], [hubCopy[lang].h1, saleHub[lang]], [c.h1, ownerForm[lang]]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) },
+  { '@context': 'https://schema.org', '@type': 'Service', name: c.h1, description: c.desc, url, serviceType: tr ? 'Tekne satışına aracılık' : 'Yacht sales brokerage', provider: { '@id': `${site.url}/#org` }, availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, servicePhone: { '@type': 'ContactPoint', telephone: phone.tel, contactType: 'sales' } }, areaServed: { '@type': 'Country', name: tr ? 'Türkiye' : 'Turkey' } },
+  { '@context': 'https://schema.org', '@type': 'Person', name: 'Barış Erdemir', jobTitle: tr ? 'Yat brokeri' : 'Yacht broker', image: site.url + phone.photo, telephone: phone.tel, worksFor: { '@id': `${site.url}/#org` } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} schema={schema} sell>
+  <section class="se-top"><div class="wrap se-w se-h">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={home}>{tr ? 'Ana sayfa' : 'Home'}</a> / <a href={saleHub[lang]}>{hubCopy[lang].h1}</a> / {c.h1}</nav>
+    <div>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+      <p class="se-note"><b>{c.note[0]}</b> {c.note[1]}</p>
+    </div>
+    <aside class="se-bk" aria-label={broker.aria}>
+      <img src={phone.photo} alt={broker.alt} width="132" height="132" decoding="async" />
+      <div>
+        <p class="se-n">Barış Erdemir</p>
+        <p class="se-r">{broker.role}</p>
+        <p class="se-t">{broker.text}</p>
+        <p class="se-c"><a href={`tel:${phone.tel}`}>{phone.display}</a><a href={wa} rel="noopener" target="_blank">{broker.ask}</a></p>
+      </div>
+    </aside>
+  </div></section>
+  <section class="band sand se-form" id="form"><div class="wrap se-w">
+    <h2>{c.formH}</h2>
+    <p class="se-fp">{c.formP}</p>
+    <OwnerForm lang={lang} />
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>{c.stepsH}</h2>
+    <ol class="se-steps">{c.steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}</ol>
+  </div></section>
+  <section class="band sand"><div class="wrap se-2">
+    <div><h2>{c.whyH}</h2><dl>{c.why.map(([h, p]) => <div><dt>{h}</dt><dd set:html={extraMd(p)} /></div>)}</dl></div>
+    <div><h2>{c.papersH}</h2><p>{c.papersP}</p><ul>{c.papers.map((p) => <li>{p}</li>)}</ul>
+      <p class="se-g"><a href={gUrl}>{gTitle}</a><span>{gText}</span></p></div>
+  </div></section>
+  {live && <section class="band"><div class="wrap">
+    <h2>{c.liveH}</h2><p class="lede">{c.liveP}</p>
+    <div class="se-live"><SaleCard s={live} lang={lang} /></div>
+    <p><a href={saleHub[lang]}>{tr ? 'Tüm satılık tekneleri görün' : 'See all yachts for sale'}</a></p>
+  </div></section>}
+  <section class="band sand"><div class="wrap se-w">
+    <h2>{c.faqH}</h2>
+    {c.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <p class="se-end"><a class="btn btn-cta" href="#form">{c.jump}</a></p>
+  </div></section>
+</Base>
+<style is:global>
+  .mbar, .wa-float, .hdr-cta { display: none !important; }
+</style>
+<style>
+.se-w { max-width: 940px; }
+.se-top { background: var(--deep); color: #e3eef2; padding-block: clamp(36px, 5vw, 64px); }
+.se-top .crumbs { color: #b8ccd4; }
+.se-top h1 { color: #fff; font-size: clamp(30px, 4vw, 48px); }
+.se-top .lede { color: #d6e4ea; max-width: 62ch; }
+.se-top .se-w { max-width: 1180px; }
+.se-h { display: grid; grid-template-columns: 1fr 400px; gap: 0 clamp(32px, 5vw, 80px); align-items: center; }
+.se-h .crumbs { grid-column: 1 / -1; }
+.se-bk { background: #fff; color: var(--ink); padding: 24px; display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: start; }
+.se-bk img { width: 104px; height: 104px; object-fit: cover; border-radius: 50%; }
+.se-bk p { margin: 0; }
+.se-n { font: 400 25px/1.2 var(--serif); }
+.se-r { font-size: 15px; font-weight: 600; margin-top: 4px !important; }
+.se-t { font-size: 15px; line-height: 1.5; margin-top: 10px !important; }
+.se-c { display: grid; gap: 4px; margin-top: 12px !important; font-weight: 600; }
+.se-c a { padding-block: 4px; }
+@media (max-width: 980px) { .se-h { grid-template-columns: 1fr; gap: 24px; } .se-bk { max-width: 520px; } }
+@media (max-width: 480px) { .se-bk { padding: 18px; grid-template-columns: 76px 1fr; gap: 14px; } .se-bk img { width: 76px; height: 76px; } }
+.se-note { margin: 18px 0 0; padding-left: 16px; border-left: 3px solid var(--gold); }
+.se-form { scroll-margin-top: 80px; padding-block: clamp(28px, 4vw, 56px); }
+.se-fp { max-width: 62ch; margin-bottom: 24px; }
+.se-steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 56px; }
+.se-steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; }
+.se-steps li::before { content: counter(s); grid-row: span 2; font: 300 44px/1 var(--serif); color: var(--gold-d); }
+.se-steps h3 { margin: 0 0 6px; }
+.se-steps p { margin: 0; color: var(--mute); }
+.se-2 { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.se-2 dl { margin: 0; }
+.se-2 dl div { border-top: 1px solid #d5cdbf; padding: 16px 0; }
+.se-2 dt { font-weight: 600; }
+.se-2 dd { margin: 4px 0 0; }
+.se-2 dd :global(p) { margin: 0; }
+.se-2 li { margin-bottom: 8px; }
+.se-g { background: #fff; padding: 20px 22px; margin-top: 28px; display: grid; gap: 6px; }
+.se-g a { font-weight: 600; }
+.se-live { margin: 28px 0 20px; }
+details { border-top: 1px solid #d5cdbf; padding: 16px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 0; }
+.se-end { margin-top: 28px; }
+@media (max-width: 900px) { .se-2 { grid-template-columns: 1fr; } }
+</style>

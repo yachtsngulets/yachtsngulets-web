@@ -11,6 +11,7 @@ import LongTail from '../components/LongTail.astro';
 import PostAside from '../components/PostAside.astro';
 import PostCta from '../components/PostCta.astro';
 import GuideOffer from '../components/GuideOffer.astro';
+import SellCta from '../components/SellCta.astro';
 import SalePostCta from '../components/SalePostCta.astro';
 import SaleForm from '../components/SaleForm.astro';
 import SaleCard from '../components/SaleCard.astro';
@@ -96,19 +97,19 @@ if (kind === 'post' && !p.sale && related.length < 3) related.push(...posts.filt
     </div></nav>
   </Base>
 ) : (
-  <Base title={p.title} description={p.excerpt} sale={p.sale} image={cover} article={{ date: p.date, imageAlt: p.hero?.alt }} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, mainEntityOfPage: `${site.url}${Astro.url.pathname}`, ...(cover && { image: [cover] }), datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name, url: `${site.url}/about-us/` }, publisher: { '@id': `${site.url}/#org` } }]}>
+  <Base title={p.title} description={p.excerpt} sale={p.sale} sell={p.sell} image={cover} article={{ date: p.date, imageAlt: p.hero?.alt }} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, mainEntityOfPage: `${site.url}${Astro.url.pathname}`, ...(cover && { image: [cover] }), datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name, url: `${site.url}/about-us/` }, publisher: { '@id': `${site.url}/#org` } }]}>
     <PageHead h={p.h1 ?? p.title} lede={p.excerpt} crumbs={p.guide ? [] : [['Journal', '/blog/']]}>
       {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{p.hero && <> by the <a href="/about-us/">Mirya Yachting team</a></>}</p>}
-      {p.sale ? <SalePostCta variant="top" /> : <PostCta variant="top" slug={p.slug} pick={pick} />}
+      {p.sale ? <SalePostCta variant="top" sell={p.sell} /> : <PostCta variant="top" slug={p.slug} pick={pick} />}
     </PageHead>
     <article class="band">{p.hero && <div class="wrap"><Photo src={p.hero.src} alt={p.hero.alt} w={1600} h={900} widths={[640, 1200, 1600]} sizes="(max-width: 1320px) 100vw, 1280px" class="post-hero" eager /></div>}<div class="wrap post-g">
       <div class="prose">
-        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && !p.sale && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && (p.sale ? <SalePostCta variant="mid" /> : <PostCta variant="mid" slug={p.slug} pick={pick} />)}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} />{p.pics?.[i] && <Photo src={p.pics[i].src} alt={p.pics[i].alt} w={1200} h={675} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 720px" class="post-pic" />}</>)}
+        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && !p.sale && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && (p.sale ? <SalePostCta variant="mid" sell={p.sell} /> : <PostCta variant="mid" slug={p.slug} pick={pick} />)}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} />{p.pics?.[i] && <Photo src={p.pics[i].src} alt={p.pics[i].alt} w={1200} h={675} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 720px" class="post-pic" />}</>)}
         {p.body.length < 5 && <PostCta variant="mid" slug={p.slug} pick={pick} />}
         {p.body.length < 3 && <BrokerCard />}
         {!p.sale && <GuideOffer variant="inline" h="h3" />}
       </div>
-      <aside class="post-a">{p.sale ? <SalePostCta variant="side" /> : <PostAside />}</aside>
+      <aside class="post-a">{p.sale ? <SalePostCta variant="side" sell={p.sell} /> : <PostAside />}</aside>
     </div></article>
     {p.sale ? forSale.length > 0 && <section class="band sand"><div class="wrap">
       <h2>Gulets and yachts for sale now</h2>
@@ -117,7 +118,7 @@ if (kind === 'post' && !p.sale && related.length < 3) related.push(...posts.filt
       <div class="head"><div><span class="eyebrow">{pick.label}</span><h2>Yachts our guests love for this kind of trip</h2></div><a class="btn btn-ghost" href={pick.more}>See all yachts</a></div>
       <div class="grid g3">{pick.list.map((y) => <YachtCard y={y} />)}</div>
     </div></section>}
-    {p.sale ? <section class="band" id="enquire"><div class="wrap sale-f"><div><h2>What are you looking for?</h2><p class="lede">A few lines are enough. We will reply with the yachts that fit, by reference number.</p></div><SaleForm type="gulet" /></div></section> : <CtaBand img={pick.img} />}
+    {p.sell ? <section class="band"><div class="wrap"><SellCta /></div></section> : p.sale ? <section class="band" id="enquire"><div class="wrap sale-f"><div><h2>What are you looking for?</h2><p class="lede">A few lines are enough. We will reply with the yachts that fit, by reference number.</p></div><SaleForm type="gulet" /></div></section> : <CtaBand img={pick.img} />}
     {related.length > 0 && <section class="band"><div class="wrap">
       <h2>Keep reading</h2>
       <div class="grid g3">{related.map((r) => <a class="rel" href={`/${r.slug}/`}><b>{r.title}</b><span>{r.excerpt}</span></a>)}</div>
