@@ -43,7 +43,7 @@ const schema = [
     <p class="lede">{c.lede}</p>
     <p class="st-o"><a href={saleHub[lang]}>{tr ? 'Tüm satılık tekneler' : 'All yachts for sale'}</a>{others.map((t) => <a href={typeUrl(t, lang)}>{saleTypes[t].many[lang]}</a>)}</p>
   </div></section>
-  <section class="band sand"><div class="wrap st-list">{list.map((s, i) => <SaleCard s={s} lang={lang} eager={i === 0} h="h2" />)}{!list.length && <div><h2>{hubCopy[lang].emptyH}</h2><p class="lede">{hubCopy[lang].emptyP}</p><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a></div>}{tr && <SellCta />}</div></section>
+  <section class="band sand"><div class="wrap st-list">{list.map((s, i) => <SaleCard s={s} lang={lang} eager={i === 0} h="h2" />)}{!list.length && <div><h2>{hubCopy[lang].emptyH}</h2><p class="lede">{hubCopy[lang].emptyP}</p><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a></div>}<SellCta lang={lang} /></div></section>
   {range && <section class="band"><div class="wrap">
     <h2>{c.priceH}</h2>
     <div class="st-price"><p>{range}</p>{c.price && <Fragment set:html={extraMd(c.price)} />}</div>

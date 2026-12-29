@@ -49,7 +49,7 @@ const schema = [
       <h3 class="sh-cmp">{tr ? 'Boy, yaş ve fiyat karşılaştırması' : 'Size, age and price side by side'}</h3>
       <SaleTable list={saleYachts} lang={lang} />
     </> : <div class="sh-empty"><h2>{c.emptyH}</h2><p class="lede">{c.emptyP}</p><a class="btn btn-cta" href="#enquire">{tr ? 'Aradığınızı anlatın' : 'Tell us what you want'}</a></div>}
-    {tr && <SellCta />}
+    <SellCta lang={lang} />
   </div></section>
 
   <section class="band"><div class="wrap">

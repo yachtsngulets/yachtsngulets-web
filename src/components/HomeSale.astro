@@ -49,7 +49,7 @@ const cards = newestForSale(3).map((s) => {
           </article>
         ))}
       </div>
-      {tr && <p class="hs-sell">Teknenizi satmak mı istiyorsunuz? <a href={ownerForm}>Tekne bilgi formunu doldurun</a></p>}
+      <p class="hs-sell">{tr ? 'Teknenizi satmak mı istiyorsunuz?' : 'Thinking of selling your own?'} <a href={ownerForm[lang]}>{tr ? 'Tekne bilgi formunu doldurun' : 'Tell us about your yacht'}</a></p>
     </div>
   </section>
 )}

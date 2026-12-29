@@ -175,8 +175,8 @@ export const saleTypes: Record<SaleType, { slug: T2; one: T2; many: T2; url: T2 
 /** Types with at least one yacht. The others have a page too, but it is noindex and nothing links to it, so Google never sees an empty category. */
 export const liveTypes = (Object.keys(saleTypes) as SaleType[]).filter((t) => saleYachts.some((s) => s.type === t));
 
-/** Form for owners who want to sell (Turkish only). */
-export const ownerForm = '/tr/tekne-bilgi-formu/';
+/** Pages with the form for owners who want to sell. */
+export const ownerForm: T2 = { en: '/sell-your-yacht/', tr: '/tr/tekne-bilgi-formu/' };
 export const saleHub: T2 = { en: '/yachts-for-sale/', tr: '/tr/satilik-tekneler/' };
 const ascii = (s: string) => s.toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 export const saleSlug = (s: SaleYacht, lang: Lang) => `${saleTypes[s.type].url[lang]}-${ascii(s.port[lang])}-${Math.round(s.length)}m-${refKey(s.ref)}`;
@@ -188,6 +188,9 @@ export const salePairs: [string, string][] = [
   // buyer guides (src/data/articles-sale.ts)
   ['/how-to-buy-a-gulet-in-turkey/', '/tr/satilik-gulet-alirken-nelere-dikkat-edilmeli/'],
   ['/what-does-a-gulet-cost-to-buy-and-run/', '/tr/gulet-fiyatlari-ve-yillik-giderler/'],
+  // owners who want to sell, and their guide (src/data/articles-sell.ts)
+  [ownerForm.en, ownerForm.tr],
+  ['/how-to-sell-a-yacht-in-turkey/', '/tr/tekne-nasil-satilir/'],
   [`${saleHub.en}${demoSlug.en}/`, `${saleHub.tr}${demoSlug.tr}/`],
   ...(Object.keys(saleTypes) as SaleType[]).map((t) => [typeUrl(t, 'en'), typeUrl(t, 'tr')] as [string, string]),
   ...saleYachts.map((s) => [saleUrl(s, 'en'), saleUrl(s, 'tr')] as [string, string]),

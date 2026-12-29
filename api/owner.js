@@ -17,7 +17,7 @@ export function ownerEmail(d, ref) {
   }).join('');
   return `<!doctype html><html lang="tr"><body style="margin:0;background:#EEF2F3;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1d2b33">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fff;border:1px solid ${C.line}">
-<tr><td style="background:${C.navy};padding:22px 24px;border-bottom:4px solid ${C.gold};color:#fff"><div style="font-size:22px;font-weight:700">Satılık tekne formu ${esc(ref)}</div><div style="color:#B9C8CF;margin-top:4px">Tekne sahibi formu, yachtsngulets.com</div></td></tr>
+<tr><td style="background:${C.navy};padding:22px 24px;border-bottom:4px solid ${C.gold};color:#fff"><div style="font-size:22px;font-weight:700">Satılık tekne formu ${esc(ref)}</div><div style="color:#B9C8CF;margin-top:4px">Tekne sahibi formu, yachtsngulets.com${d.dil === 'en' ? ' (İngilizce sayfadan dolduruldu)' : ''}</div></td></tr>
 <tr><td style="padding:16px 24px 0">${wa ? `<a href="https://wa.me/${wa}" style="display:inline-block;background:#1FA855;color:#fff;font-weight:700;padding:11px 18px;text-decoration:none">WhatsApp’tan yazın</a>` : ''}</td></tr>
 <tr><td style="padding:4px 12px 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${body}</table></td></tr>
 <tr><td style="padding:14px 24px;background:${C.sand};color:${C.muted};font-size:12px">Tekne sahibi, bilgilerin tekne adı belirtilmeden ilanda kullanılmasına ve kendisiyle iletişime geçilmesine onay verdi.</td></tr>

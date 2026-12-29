@@ -12,6 +12,7 @@ import BrokerCard from '../../components/BrokerCard.astro';
 import PostCta from '../../components/PostCta.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PostAside from '../../components/PostAside.astro';
+import SellCta from '../../components/SellCta.astro';
 import SalePostCta from '../../components/SalePostCta.astro';
 import SaleForm from '../../components/SaleForm.astro';
 import SaleCard from '../../components/SaleCard.astro';
@@ -46,14 +47,14 @@ const crumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', ite
 const article = post && { '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.excerpt, inLanguage: 'tr', datePublished: post.date, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } };
 ---
 {reg ? <RegionPage r={reg} lang="tr" /> : r ? <RoutePage r={r} lang="tr" /> : post ? (
-<Base lang="tr" title={post.title} description={post.excerpt} sale={post.sale} schema={[crumb, article]}>
-  <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt}>{post.sale ? <SalePostCta variant="top" lang="tr" /> : <PostCta variant="top" slug={post.slug} pick={pick} lang="tr" />}</PageHead>
+<Base lang="tr" title={post.title} description={post.excerpt} sale={post.sale} sell={post.sell} schema={[crumb, article]}>
+  <PageHead lang="tr" h={post.h1 ?? post.title} lede={post.excerpt}>{post.sale ? <SalePostCta variant="top" lang="tr" sell={post.sell} /> : <PostCta variant="top" slug={post.slug} pick={pick} lang="tr" />}</PageHead>
   <article class="band"><div class="wrap post-g">
     <div class="prose">
-      {post.body.map(([h, t], i) => <>{i === 2 && !post.sale && <BrokerCard lang="tr" />}{i >= 4 && i === Math.max(4, Math.round(post.body.length * 0.65)) && (post.sale ? <SalePostCta variant="mid" lang="tr" /> : <PostCta variant="mid" slug={post.slug} pick={pick} lang="tr" />)}<h2>{h}</h2>{t.split('\n\n').map((para) => <p set:html={para} />)}</>)}
+      {post.body.map(([h, t], i) => <>{i === 2 && !post.sale && <BrokerCard lang="tr" />}{i >= 4 && i === Math.max(4, Math.round(post.body.length * 0.65)) && (post.sale ? <SalePostCta variant="mid" lang="tr" sell={post.sell} /> : <PostCta variant="mid" slug={post.slug} pick={pick} lang="tr" />)}<h2>{h}</h2>{t.split('\n\n').map((para) => <p set:html={para} />)}</>)}
         {post.body.length < 5 && <PostCta variant="mid" slug={post.slug} pick={pick} lang="tr" />}
     </div>
-    <aside class="post-a">{post.sale ? <SalePostCta variant="side" lang="tr" /> : <PostAside lang="tr" />}</aside>
+    <aside class="post-a">{post.sale ? <SalePostCta variant="side" lang="tr" sell={post.sell} /> : <PostAside lang="tr" />}</aside>
   </div></article>
   {post.sale ? forSale.length > 0 && <section class="band sand"><div class="wrap">
     <h2>Şu an satışta olan tekneler</h2>
@@ -62,7 +63,7 @@ const article = post && { '@context': 'https://schema.org', '@type': 'Article', 
     <div class="head"><div><span class="eyebrow">{pick.label}</span><h2>Bu tür bir gezi için misafirlerimizin sevdiği yatlar</h2></div><a class="btn btn-ghost" href={pick.more}>Tüm yatlar</a></div>
     <div class="grid g3">{pick.list.map((y: any) => <YachtCard y={y} lang="tr" />)}</div>
   </div></section>}
-  {post.sale ? <section class="band" id="enquire"><div class="wrap sale-f"><div><h2>Nasıl bir tekne arıyorsunuz?</h2><p class="lede">Birkaç satır yeter. Uygun tekneleri referans numaralarıyla size yazalım.</p></div><SaleForm lang="tr" type="gulet" /></div></section> : <CtaBand lang="tr" img={pick.img} />}
+  {post.sell ? <section class="band"><div class="wrap"><SellCta lang="tr" /></div></section> : post.sale ? <section class="band" id="enquire"><div class="wrap sale-f"><div><h2>Nasıl bir tekne arıyorsunuz?</h2><p class="lede">Birkaç satır yeter. Uygun tekneleri referans numaralarıyla size yazalım.</p></div><SaleForm lang="tr" type="gulet" /></div></section> : <CtaBand lang="tr" img={pick.img} />}
   {related.length > 0 && <section class="band"><div class="wrap">
     <h2>Okumaya devam edin</h2>
     <div class="grid g3">{related.map((r) => <a class="rel" href={`/tr/${r.slug}/`}><b>{r.title}</b><span>{r.excerpt}</span></a>)}</div>
