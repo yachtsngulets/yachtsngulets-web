@@ -60,6 +60,7 @@ if (y.september && sz && !wr) {
   rates[1][1] = tr ? 'Haziran' : 'June';
   rates.push([rates[1][0], tr ? 'Eylül' : 'September', `${eur(y.september)} / ${per}`]);
 }
+if (y.dateRates) rates.splice(0, rates.length, ...y.dateRates.map(([sEn, sTr, dEn, dTr, n]): [string, string, string] => [tr ? sTr : sEn, tr ? dTr : dEn, `${eur(n)} / ${per}`]));
 if (y.april) rates.unshift([tr ? 'Sezon başı' : 'Early season', tr ? 'Nisan' : 'April', `${eur(y.april)} / ${per}`]);
 
 const g = y.guests ?? 0;
@@ -114,7 +115,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
 <section id="rates">
   <h2>{tr ? 'Kiralama fiyatları ve dahil olanlar' : 'Charter rates & what is included'}</h2>
-  <table class="spec rates"><thead><tr><th scope="col">{tr ? 'Sezon' : 'Season'}</th><th scope="col">{tr ? 'Aylar' : 'Months'}</th><th scope="col">{tr ? 'Fiyat (yatın tamamı)' : 'Rate (whole yacht)'}</th></tr></thead>
+  <table class="spec rates"><thead><tr><th scope="col">{tr ? 'Sezon' : 'Season'}</th><th scope="col">{y.dateRates ? (tr ? 'Tarihler' : 'Dates') : tr ? 'Aylar' : 'Months'}</th><th scope="col">{tr ? 'Fiyat (yatın tamamı)' : 'Rate (whole yacht)'}</th></tr></thead>
     <tbody>{rates.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>)}</tbody>
     {fee && <tfoot><tr class="rfee"><td colspan="3"><b>{fee.title}</b>{fee.text}</td></tr></tfoot>}</table>
   {ct?.greek && <p class="gnote"><b>{tr ? 'Yunan adaları turları' : 'Greek islands cruises'}</b> {ct.greek}</p>}

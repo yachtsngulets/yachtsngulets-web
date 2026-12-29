@@ -97,6 +97,7 @@ Object.assign(termTr, {"Floating sea pool": "Yüzer deniz havuzu", "Canoes": "Ka
 Object.assign(termTr, { 'Foredeck seating with two tables': 'Baş güvertede iki masalı oturma alanı', 'Deck shower': 'Güverte duşu', 'Saloon with dining table, TV and music system': 'Yemek masası, TV ve müzik sistemi olan salon', '360 HP engine': '360 HP motor' });
 Object.assign(termTr, { '4.2 m tender (60 HP)': '4,2 m bot (60 HP)', 'Air conditioning 8 hours a day, set to run overnight if you prefer': 'Günde 8 saat klima; isterseniz geceden sabaha kadar çalışacak şekilde ayarlanır' });
 Object.assign(termTr, { 'Air conditioning about 6 hours a day, set to run overnight if you prefer': 'Günde ortalama 6 saat klima; isterseniz geceden sabaha kadar çalışacak şekilde ayarlanır' });
+Object.assign(termTr, { 'Jet ski at extra cost': 'Ek ücretle jet ski', 'Sundeck with loungers and shade': 'Şezlonglu ve gölgelikli üst güverte', 'Covered aft deck with two dining tables': 'İki yemek masalı, üstü kapalı kıç güverte', 'Saloon with bar and dining tables': 'Barlı ve yemek masalı salon', 'Swim platform': 'Yüzme platformu' });
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos', Kos: 'İstanköy', Athens: 'Atina' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };

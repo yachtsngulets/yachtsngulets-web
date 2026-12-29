@@ -1,6 +1,7 @@
 // Yacht-specific page copy: overrides the generic title, description, H1 line, story and FAQ on a yacht page and
 // adds extra sections. Section text supports [link](/url/), **bold**, blank-line paragraphs and "- " bullets.
 import { namedExtra } from './boat-extra-named';
+import { croatiaExtra } from './boat-extra-croatia';
 import { groupExtra } from './boat-extra-groups';
 type Copy = { title: string; desc: string; sub: string; story: string[]; secs: [h: string, t: string][]; faq: [q: string, a: string][] };
 export type BoatExtra = { en: Copy; tr: Copy; alts?: Record<string, [en: string, tr: string]> };
@@ -79,6 +80,7 @@ export const boatExtra: Record<string, BoatExtra> = {
   },
   ...namedExtra,
   ...groupExtra,
+  ...croatiaExtra,
   'ametist-a': {
     en: {
       title: 'Ametist A: 9-Cabin Gulet for 18 Guests, Bodrum',
