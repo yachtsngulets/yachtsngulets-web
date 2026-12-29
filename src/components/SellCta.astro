@@ -1,0 +1,17 @@
+---
+// "Sell your yacht" box on the Turkish for-sale pages (owner's request, 2026-12-29). The owner's form is in Turkish only.
+import { ownerForm } from '../data/sale';
+---
+<aside class="sell">
+  <div>
+    <h2>Teknenizi satmak mı istiyorsunuz?</h2>
+    <p>Tekne bilgi formunu doldurun, bilgileri inceleyip sizi arayalım. Teknenizin adı ve iletişim bilgileriniz ilanda yayınlanmaz.</p>
+  </div>
+  <a class="btn btn-cta" href={ownerForm}>Formu doldurun</a>
+</aside>
+<style>
+.sell { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; background: var(--deep); color: #d6e4ea; padding: clamp(24px, 3.4vw, 44px); margin-top: 28px; }
+.sell h2 { color: #fff; font-size: clamp(24px, 2.6vw, 34px); margin: 0 0 8px; }
+.sell p { margin: 0; max-width: 60ch; }
+@media (max-width: 800px) { .sell { grid-template-columns: 1fr; } .sell .btn { justify-self: start; } }
+</style>

@@ -1,6 +1,6 @@
 ---
-// Form for owners who want to sell their yacht (owner's request, 2026-12-28). No login; noindex and not linked
-// from anywhere: Mirya sends the link to the owners. Answers are emailed by api/owner.js.
+// Form for owners who want to sell their yacht (owner's request, 2026-12-28). No login; noindex. Linked from the
+// Turkish menu, footer, homepage and for-sale pages since 2026-12-29; Mirya also sends the link to owners. Answers are emailed by api/owner.js.
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 import { sections } from '../../../api/_ownerform.js';
@@ -10,8 +10,9 @@ const secs = sections as { h: string; p?: string; fields: Field[] }[];
 <Base lang="tr" title="Satılık Tekne Bilgi Formu" description="Teknenizin satış ilanı için bilgi formu." noindex>
   <section class="of-top"><div class="wrap of-w">
     <h1>Satılık tekne bilgi formu</h1>
-    <p>Teknenizin yachtsngulets.com’daki satış ilanını bu bilgilerle hazırlarız. Yalnızca yıldızlı alanlar zorunlu, bilmediklerinizi boş bırakabilirsiniz.</p>
-    <p class="of-note"><b>Teknenizin adı ilanda yayınlanmaz.</b> İlan MS-101 gibi bir referans numarasıyla çıkar.</p>
+    <p>Teknenizi Mirya Yachting aracılığıyla satmak istiyorsanız bu formu doldurun. Bilgileri inceleyip sizi ararız, yachtsngulets.com’daki satış ilanını da bu bilgilerle hazırlarız. Form ilanı kendiliğinden yayınlamaz.</p>
+    <p>Yalnızca yıldızlı alanlar zorunlu, bilmediklerinizi boş bırakabilirsiniz.</p>
+    <p class="of-note"><b>Teknenizin adı ve iletişim bilgileriniz ilanda yayınlanmaz.</b> İlan MS-101 gibi bir referans numarasıyla çıkar.</p>
   </div></section>
   <section class="of-band"><div class="wrap of-w">
     <form id="of" data-wa={site.whatsapp} novalidate>
