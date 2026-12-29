@@ -8,9 +8,10 @@ export const site = {
   tursab: '11615',
   url: 'https://yachtsngulets.com',
   since: 2011,
+  // label = the person; line = the wording shown next to the number (owner, 2026-12-29).
   phones: [
-    { label: 'Barış Erdemir', display: '+90 537 053 8416', tel: '+905370538416', photo: '/team/baris-erdemir.jpg' },
-    { label: 'Burcu Avcı Erdemir', display: '+90 544 878 4852', tel: '+905448784852', photo: '/team/burcu-avci-erdemir.jpg' },
+    { label: 'Barış Erdemir', line: { en: 'Barış Erdemir', tr: 'Barış Erdemir' }, display: '+90 537 053 8416', tel: '+905370538416', photo: '/team/baris-erdemir.jpg' },
+    { label: 'Burcu Avcı Erdemir', line: { en: 'Office mobile number', tr: 'Ofis cep telefonu' }, display: '+90 544 878 4852', tel: '+905448784852', photo: '/team/burcu-avci-erdemir.jpg' },
   ],
   whatsapp: '905370538416',
   email: 'miryayachting@gmail.com',

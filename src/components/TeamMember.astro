@@ -24,7 +24,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: p.la
       <p>{bio}</p>
       <p>{tr ? `${site.name}, ${site.since} yılından beri Marmaris’teki ofisinden özel yat kiralamaları düzenleyen bir aile şirketidir. Her misafir, yatları, mürettebatı ve koyları birebir tanıyan bir danışmanla çalışır; ilk e-postadan veda yemeğine kadar.` : `${site.name} is a family business that has arranged private yacht charters from its office in Marmaris since ${site.since}. Every guest works with a broker who knows the yachts, the crews and the coves first-hand, from the first email to the farewell dinner.`}</p>
       <p>{tr ? 'Yat seçimi, rota ya da tarihler hakkında doğrudan yazın:' : 'Reach out directly about yachts, routes or dates:'}</p>
-      <p><a class="btn btn-cta" href={`tel:${p.tel}`}>{p.display}</a> <a class="btn btn-ghost-d" href={wa} rel="noopener" target="_blank">WhatsApp</a></p>
+      <p><a class="btn btn-cta" href={`tel:${p.tel}`}>{who === 1 && `${p.line[lang]}: `}<span style="white-space:nowrap;display:inline;color:inherit;font-size:inherit">{p.display}</span></a> <a class="btn btn-ghost-d" href={wa} rel="noopener" target="_blank">WhatsApp</a></p>
     </div>
   </div></section>
   <CtaBand img="turkey" lang={lang} />
