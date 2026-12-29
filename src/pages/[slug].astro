@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { destPhotos } from '../data/photos';
+import { getImage } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import { destPhotos, REMOTE } from '../data/photos';
 import { pickYachts } from '../data/pick';
 import BrokerCard from '../components/BrokerCard.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -48,6 +50,8 @@ const { kind, d, p, r } = Astro.props as any;
 const reg = regionByPath[`/${Astro.params.slug}/`];
 const crumb = (name: string) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name, item: `${site.url}${Astro.url.pathname}` }] });
+// Cover of a journal post as a 1600x900 JPEG for og:image and the Article schema.
+const cover = kind === 'post' && p.hero && REMOTE ? new URL((await getImage({ src: p.hero.src, width: 1600, height: 900, fit: 'cover', format: 'jpeg', quality: 82 })).src, site.url).href : undefined;
 const fleet = kind === 'dest' ? yachts.filter((y) => y.region === d.slug) : [];
 const routes = kind === 'dest' ? itineraries.filter((r) => r.dest === d.slug) : [];
 const gul = (y: any) => y.region === 'turkey' && ['Gulet', 'Luxury Gulet', 'Motor Sailer'].includes(y.type);
@@ -92,14 +96,14 @@ if (kind === 'post' && !p.sale && related.length < 3) related.push(...posts.filt
     </div></nav>
   </Base>
 ) : (
-  <Base title={p.title} description={p.excerpt} sale={p.sale} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#org` } }]}>
+  <Base title={p.title} description={p.excerpt} sale={p.sale} image={cover} article={{ date: p.date, imageAlt: p.hero?.alt }} schema={[crumb(p.title), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, mainEntityOfPage: `${site.url}${Astro.url.pathname}`, ...(cover && { image: [cover] }), datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: site.name, url: `${site.url}/about-us/` }, publisher: { '@id': `${site.url}/#org` } }]}>
     <PageHead h={p.h1 ?? p.title} lede={p.excerpt} crumbs={p.guide ? [] : [['Journal', '/blog/']]}>
-      {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>}
+      {!p.guide && <p class="small mute">Published {new Date(p.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{p.hero && <> by the <a href="/about-us/">Mirya Yachting team</a></>}</p>}
       {p.sale ? <SalePostCta variant="top" /> : <PostCta variant="top" slug={p.slug} pick={pick} />}
     </PageHead>
-    <article class="band"><div class="wrap post-g">
+    <article class="band">{p.hero && <div class="wrap"><Photo src={p.hero.src} alt={p.hero.alt} w={1600} h={900} widths={[640, 1200, 1600]} sizes="(max-width: 1320px) 100vw, 1280px" class="post-hero" eager /></div>}<div class="wrap post-g">
       <div class="prose">
-        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && !p.sale && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && (p.sale ? <SalePostCta variant="mid" /> : <PostCta variant="mid" slug={p.slug} pick={pick} />)}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} /></>)}
+        {p.body.map(([h, x]: string[], i: number) => <>{i === 2 && !p.sale && <BrokerCard />}{i >= 4 && i === Math.max(4, Math.round(p.body.length * 0.65)) && (p.sale ? <SalePostCta variant="mid" /> : <PostCta variant="mid" slug={p.slug} pick={pick} />)}<h2>{h}</h2><Fragment set:html={x.split('\n\n').map(block).join('')} />{p.pics?.[i] && <Photo src={p.pics[i].src} alt={p.pics[i].alt} w={1200} h={675} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 720px" class="post-pic" />}</>)}
         {p.body.length < 5 && <PostCta variant="mid" slug={p.slug} pick={pick} />}
         {p.body.length < 3 && <BrokerCard />}
         {!p.sale && <GuideOffer variant="inline" h="h3" />}
@@ -136,6 +140,9 @@ if (kind === 'post' && !p.sale && related.length < 3) related.push(...posts.filt
 .other { display: flex; flex-wrap: wrap; gap: 10px; }
 .other a { padding: 12px 20px; border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); }
 .req { max-width: 700px; }
+:global(.post-hero), :global(.post-pic) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); }
+:global(.post-hero) { margin-bottom: clamp(28px, 4vw, 56px); }
+:global(.post-pic) { margin-block: 28px 8px; }
 .post-g { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; }
 .post-g .prose { max-width: 72ch; }
 @media (max-width: 1000px) { .post-g { grid-template-columns: 1fr; } .post-a { display: none; } }
