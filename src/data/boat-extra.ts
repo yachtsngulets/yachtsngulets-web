@@ -11,6 +11,72 @@ export const extraMd = (t: string) => t.split(/\n\n+/).map((b) => (b.startsWith(
   ? `<ul>${b.split('\n').map((l) => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inl(b)}</p>`)).join('');
 
 export const boatExtra: Record<string, BoatExtra> = {
+  'golden-story': {
+    en: {
+      title: 'Golden Story: 4-Cabin Trawler for 8 from Bodrum',
+      desc: 'Charter Golden Story, a 20 m trawler in Bodrum with 4 en-suite double cabins for 8 guests and a flybridge. From €1,400 a day, cruising fuel included.',
+      sub: '4-cabin trawler for 8 guests, Bodrum',
+      story: [
+        'Four couples, four double cabins, and nobody drawing straws for the bunk beds. Golden Story keeps things simple: every cabin has a double bed, its own bathroom and air conditioning.',
+        'She is a trawler, a motor yacht with the sturdy hull of a working boat, 20 meters (66 feet) long and 5.8 meters wide. Her hull is now a deep navy blue. Inside there is honey-colored wood, a long curved sofa and windows all the way around the saloon.',
+        'The best seat is upstairs. The flybridge has a dining table with a cushioned corner bench, and a wide sun mattress behind it, so lunch can drift into a nap and the nap into sundowners without anyone going down a step.',
+      ],
+      secs: [
+        ['Four double cabins, four bathrooms', 'All four cabins have a double bed, a private bathroom with a shower, and air conditioning.\n\n- **Four couples:** everyone gets the same deal, which settles the who-sleeps-where question before it starts.\n- **Two families:** parents take two of the cabins and the children share the others. They would be sharing double beds, so if yours need twins, tell us and we will suggest another yacht.\n- **A smaller group:** two or three couples have at least one cabin to spare for luggage.\n\nOur [cabin guide for couples traveling together](/gulet-charter-for-couples-4-couples-8-couples-cabin-guide/) has more on planning who goes where.'],
+        ['What a week on Golden Story costs', 'The rate is for the whole yacht and her crew, not per person:\n\n- **May and October:** €1,400 a day, €9,800 for seven days\n- **June and September:** €1,750 a day, €12,250 for seven days\n- **July and August:** €2,250 a day, €15,750 for seven days\n\nWith all eight places filled, a week works out at roughly €1,225 to €1,970 each. Cruising fuel is included. Food, drinks and VAT are extra: choose a menu, or have the boat stocked from your own shopping list. You can bring your own drinks. To compare, read [what a week on a private yacht costs](/how-much-does-it-cost-to-charter-a-yacht-in-turkey/).'],
+        ['Days on deck and in the water', 'Breakfast is on the shaded aft deck, where the table seats all eight. The foredeck has sun mattresses under an awning, and the swim platform and deck shower are at the stern. You also have a tender, a paddleboard, a canoe, and snorkeling and fishing gear. The galley has a wine cooler, an ice maker and a proper coffee machine, so the first cup of the day is not an afterthought.'],
+        ['Where to cruise from Bodrum', 'For pine-lined bays and quiet nights, take the [week in the Gulf of Gökova](/one-week-blue-cruise-from-bodrum-to-the-gulf-of-gokova-return/). For two countries in one trip, cross to Kos and the [northern Dodecanese islands](/7-nights-8-days-bodrum-north-dodecanese-islands-itinerary/).\n\nFor bays, weather and airport transfers, see our [guide to a blue cruise from Bodrum](/blue-cruise-bodrum/).'],
+      ],
+      faq: [
+        ['How many guests can Golden Story take?', 'Up to eight guests in four double cabins, each with its own bathroom.'],
+        ['How much does it cost to charter Golden Story?', 'The whole yacht costs €1,400 a day in May and October, €1,750 in June and September and €2,250 in July and August, or €9,800 to €15,750 a week. Cruising fuel is included; food, drinks and VAT are extra.'],
+        ['Where does Golden Story start from?', 'Bodrum is her home port. Milas-Bodrum is the nearest airport, and we can arrange the transfer.'],
+        ['What is a trawler yacht?', 'A motor yacht with the solid, roomy hull of a working boat. There are no sails, and with no mast in the way there is space for a large flybridge.'],
+        ['Can we sail to the Greek islands on Golden Story?', 'A Turkish-flagged yacht needs both Turkish and Greek survey approvals to land on the Greek islands. Tell us early and we will confirm it for your dates before you book. Customs, transit log and Greek port costs are paid on top.'],
+        ['Can I hire Golden Story for just a few days?', 'In May and October, yes: you choose the length. In high season she is usually chartered by the week, Saturday to Saturday.'],
+        ['Can we book a single cabin?', 'No. She is chartered as a whole yacht, so your group has her to itself.'],
+      ],
+    },
+    tr: {
+      title: 'Golden Story: Bodrum’dan 4 Kabinli, 8 Kişilik Trawler',
+      desc: 'Bodrum çıkışlı 20 metrelik Golden Story: banyolu 4 çift kişilik kabin, 8 misafir ve flybridge. Fiyatlar günlük €1.400’den başlar, seyir yakıtı dahildir.',
+      sub: 'Bodrum’da 8 kişilik, 4 kabinli trawler',
+      story: [
+        'Dört çift, dört çift kişilik kabin; ranzada kim yatacak tartışması yok. Golden Story’de her kabinin çift kişilik yatağı, kendi banyosu ve kliması var.',
+        'Golden Story bir trawler: çalışma teknelerinin sağlam gövdesini taşıyan bir motor yat. 20 metre boyunda, 5,8 metre eninde ve gövdesi artık koyu lacivert. İçeride bal rengi ahşap, uzun kavisli bir koltuk ve salonu çepeçevre dolaşan pencereler bulunuyor.',
+        'En güzel yeri üst katta. Flybridge’de minderli köşe oturma alanı olan bir yemek masası, arkasında da geniş bir güneşlenme minderi var; öğle yemeğinden gün batımına kadar aşağı inmeniz gerekmiyor.',
+      ],
+      secs: [
+        ['Dört çift kişilik kabin, dört banyo', 'Dört kabinin dördünde de çift kişilik yatak, duşlu özel banyo ve klima var.\n\n- **Dört çift:** herkesin kabini benzer düzende, kabin paylaşımı baştan çözülmüş olur.\n- **İki aile:** ebeveynler iki kabinde, çocuklar diğer ikisinde kalır. Çocuklar çift kişilik yatağı paylaşır; ayrı yatak isterseniz yazın, başka bir tekne önerelim.\n- **Daha küçük gruplar:** iki üç çift geldiğinizde en az bir kabin bavullara kalır.'],
+        ['Golden Story ile bir hafta ne kadar?', 'Fiyat, mürettebatıyla birlikte teknenin tamamı içindir:\n\n- **Mayıs ve Ekim:** günlük €1.400, yedi gün €9.800\n- **Haziran ve Eylül:** günlük €1.750, yedi gün €12.250\n- **Temmuz ve Ağustos:** günlük €2.250, yedi gün €15.750\n\nSekiz kişiye bölündüğünde hafta kişi başı yaklaşık €1.225 ile €1.970 arasındadır. Seyir yakıtı dahildir. Yiyecek, içecek ve KDV ayrıdır: bir menü seçebilir veya kumanyayı kendi listenize göre hazırlatabilirsiniz. İçeceklerinizi yanınızda getirebilirsiniz.'],
+        ['Güvertede ve suda', 'Kahvaltı, sekiz kişinin birlikte oturduğu gölgeli kıç güvertede. Baş güvertede tente altında güneşlenme minderleri, kıçta yüzme platformu ve güverte duşu var. Bot, SUP, kano, şnorkel ve balık tutma ekipmanı da teknede. Mutfakta şarap soğutucu, buz makinesi ve kahve makinesi bulunuyor.'],
+        ['Bodrum’dan nereye gidilir?', 'Çamlarla çevrili koylar ve sakin geceler için [Gökova Körfezi haftası](/tr/7-gece-8-gun-bodrum-gokova-korfezi-bodrum-rotasi/) idealdir. Tek yolculukta iki ülke isterseniz İstanköy’e ve [Kuzey Onikiadalar’a](/tr/rotalar/bodrum-north-dodecanese/) geçin.\n\nDiğer rotalar için [Bodrum çıkışlı mavi yolculuk sayfamıza](/tr/bodrum-baslangicli-mavi-yolculuk-turlari/) bakın.'],
+      ],
+      faq: [
+        ['Golden Story kaç misafir alır?', 'Her biri banyolu dört çift kişilik kabinde sekiz misafire kadar.'],
+        ['Golden Story kiralama fiyatı ne kadar?', 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.400, Haziran ve Eylül’de €1.750, Temmuz ve Ağustos’ta €2.250’dir; haftalık €9.800 ile €15.750 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.'],
+        ['Golden Story nereden kalkar?', 'Ana limanı Bodrum’dur. En yakın havalimanı Milas-Bodrum’dur; transferinizi ayarlayabiliriz.'],
+        ['Trawler yat nedir?', 'Çalışma teknelerinin sağlam ve geniş gövdesini taşıyan bir motor yattır. Yelkeni yoktur; direk olmadığı için geniş bir flybridge’e yer kalır.'],
+        ['Yunan adalarına gidebilir miyiz?', 'Türk bayraklı bir teknenin Yunan adalarına gidebilmesi için hem Türk hem Yunan sörvey onayı gerekir. Baştan söyleyin, rezervasyondan önce tarihleriniz için teyit edelim. Gümrük, transit log ve Yunan liman masrafları ayrıca ödenir.'],
+        ['Birkaç günlüğüne kiralayabilir miyiz?', 'Mayıs ve Ekim’de evet, süreyi siz belirlersiniz. Yüksek sezonda genellikle cumartesiden cumartesiye haftalık kiralanır.'],
+        ['Tek kabin kiralayabilir miyiz?', 'Hayır. Golden Story bütün olarak kiralanır ve yalnızca sizin grubunuza ait olur.'],
+      ],
+    },
+    alts: {
+      'story-03': ['Trawler yacht Golden Story with a navy blue hull, anchored in a clear bay near Bodrum', 'Lacivert gövdeli Golden Story trawler yatı Bodrum yakınlarında berrak bir koyda demirde'],
+      'story-06': ['Golden Story seen from behind, with her flybridge awning, aft deck and swim platform', 'Golden Story arkadan: flybridge tentesi, kıç güverte ve yüzme platformu'],
+      'story-09': ['Table laid for eight on the shaded aft deck of the trawler Golden Story', 'Golden Story trawlerinin gölgeli kıç güvertesinde sekiz kişilik kurulmuş masa'],
+      'story-14': ['Sun mattresses and an awning on the foredeck of Golden Story', 'Golden Story’nin baş güvertesinde güneşlenme minderleri ve tente'],
+      'story-19': ['Wooden dining table and cushioned corner bench on the flybridge of Golden Story', 'Golden Story’nin flybridge’inde ahşap yemek masası ve minderli köşe oturma alanı'],
+      'story-20': ['Wide sun mattress with cushions under the awning on the flybridge of Golden Story', 'Golden Story’nin flybridge’inde tente altında yastıklı geniş güneşlenme minderi'],
+      'story-22': ['Saloon of Golden Story with a curved cream sofa, wooden cabinets and windows on both sides', 'Golden Story’nin salonu: kavisli krem koltuk, ahşap dolaplar ve iki yanda pencereler'],
+      'story-28': ['Double cabin with a long sea-level window on the trawler Golden Story', 'Golden Story trawlerinde deniz seviyesinde uzun pencereli çift kişilik kabin'],
+      'story-32': ['Second double cabin on Golden Story, with the sea outside the window', 'Golden Story’de penceresinden deniz görünen ikinci çift kişilik kabin'],
+      'story-33': ['Double bed with orange pillows in a cabin on Golden Story', 'Golden Story’nin bir kabininde turuncu yastıklı çift kişilik yatak'],
+      'story-35': ['En-suite bathroom on Golden Story with a green glass basin and a tiled shower', 'Golden Story’de yeşil cam lavabolu ve mozaik duşlu kabin banyosu'],
+      'story-01': ['Golden Story from above, with solar panels on her roof and sun mattresses fore and aft', 'Golden Story yukarıdan: tavanında güneş panelleri, önde ve arkada güneşlenme minderleri'],
+    },
+  },
   'caferoglu-8': {
     en: {
       title: 'Caferoglu 8: 8-Cabin Gulet for 16 Guests, Marmaris',

@@ -14,7 +14,6 @@ const g: Record<string, string> = {
 "gazella": "2025/12/boat-gazella.jpeg 2025/12/gazella-gulet-.jpeg 2025/12/gazella-yacht.jpeg 2025/12/gg-gulet-photo-{1-9}.jpeg",
 "motto-gulet": "2025/09/boat-motto.jpg 2025/09/motto-gulet-in-turkey.jpg 2025/09/motto-gulet.jpg 2025/09/motto-yacht-in-turkey.jpg 2025/09/photo-1.jpg 2025/09/photo-2-{1-2}.jpg 2025/09/photo-{2-4}.jpg 2025/09/photo-5-1.jpg 2025/09/photo-5.jpg",
 "feyyaz-bey": "2026/11/feyyaz-bey-gulet-{1,3,5,7,9,11,13,15,17}.jpg",
-"golden-story": "2026/01/golden-story-boat.jpg 2026/01/golden-story-bodrum.jpg 2026/01/golden-story-trawler-yacht.jpg 2026/01/golden-story-turkey.jpg 2026/01/golden-story.jpg 2026/01/luxury-yacht-golden-story.jpg 2026/01/tgs-photo-{1-6}.jpg",
 "oggusto": "2026/11/trawler-oggusto-{1-12}.jpg",
 "compass": "2026/11/trawler-compass-{1-12}.jpg",
 "optimist": "2026/11/optimist-gulet-{1-12}.jpg",

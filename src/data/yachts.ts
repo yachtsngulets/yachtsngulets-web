@@ -171,7 +171,11 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
   'caferoglu-7': { price: { eur: 2000, per: 'day' }, seasons: [2000, 2400, 3150], september: 2500 },
   // Queen of RTT: 2027 rates from the owner (2026-12-29), fuel included, VAT extra.
   'queen-of-rtt': { price: { eur: 3500, per: 'day' }, seasons: [3500, 4750, 5500] },
-  'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250] },
+  // Golden Story: rates, specs and equipment checked against goldenyachting.com/en/yachts/golden-story (owner's link, 2026-12-29).
+  'golden-story': { price: { eur: 1400, per: 'day' }, seasons: [1400, 1750, 2250], cabinPlan: '4 double cabins, all en-suite',
+    toys: ['Tender', 'Paddleboard', 'Canoe', 'Snorkeling & fishing gear'],
+    amenities: ['Air conditioning in every cabin', 'TV', 'Wi-Fi', 'Flybridge with a dining table and sun mattresses', 'Teak decks', 'Shaded aft deck with a dining table for the whole group', 'Foredeck sun mattresses', 'Swim platform', 'Deck shower', 'Wine cooler', 'Coffee machine and ice maker', 'Barbecue', 'Solar panels', '5.8 m beam', 'Twin 450 HP engines'],
+    tagline: 'A navy-hulled trawler from Bodrum with four en-suite double cabins and a flybridge made for long dinners.' },
 };
 export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...albatrosYachts, ...ametistYachts, ...caferoglu8Yachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);

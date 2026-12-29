@@ -26,6 +26,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   ...caferoglu8Tr,
   ...ametistTr,
   'maske-5': { tagline: 'Fethiye çıkışlı, 2021 yapımı bembeyaz bir gulet: geniş flybridge, hepsi banyolu altı kabin ve gece boyunca açık kalabilen klima.', cabinPlan: '1 master, 4 çift kişilik, 1 ranzalı kabin; hepsi banyolu' },
+  'golden-story': { tagline: 'Bodrum çıkışlı, lacivert gövdeli bir trawler: hepsi banyolu dört çift kişilik kabin ve uzun akşam yemeklerine göre bir flybridge.', cabinPlan: '4 çift kişilik kabin, hepsi banyolu' },
   ...barbarosTr,
   'meira': { tagline: 'Elli beş metre, yalnızca on iki misafir için. Ferahlığın tarifi.' },
   'oguz-khan': { tagline: 'Bodrum çıkışlı, 2025’te denize inen 51 metrelik bir başyapıt: on mürettebat, on iki misafir ve kıçta deniz havuzu.', cabinPlan: '1 master süit, 4 çift kişilik ve çift kişilik yatağa dönüşebilen 1 twin' },
@@ -98,6 +99,7 @@ Object.assign(termTr, { 'Foredeck seating with two tables': 'Baş güvertede iki
 Object.assign(termTr, { '4.2 m tender (60 HP)': '4,2 m bot (60 HP)', 'Air conditioning 8 hours a day, set to run overnight if you prefer': 'Günde 8 saat klima; isterseniz geceden sabaha kadar çalışacak şekilde ayarlanır' });
 Object.assign(termTr, { 'Air conditioning about 6 hours a day, set to run overnight if you prefer': 'Günde ortalama 6 saat klima; isterseniz geceden sabaha kadar çalışacak şekilde ayarlanır' });
 Object.assign(termTr, { 'Jet ski at extra cost': 'Ek ücretle jet ski', 'Sundeck with loungers and shade': 'Şezlonglu ve gölgelikli üst güverte', 'Covered aft deck with two dining tables': 'İki yemek masalı, üstü kapalı kıç güverte', 'Saloon with bar and dining tables': 'Barlı ve yemek masalı salon', 'Swim platform': 'Yüzme platformu' });
+Object.assign(termTr, { 'Flybridge with a dining table and sun mattresses': 'Yemek masalı ve güneşlenme minderli flybridge', '5.8 m beam': '5,8 m genişlik' });
 export const tt = (s: string) => termTr[s] ?? s;
 export const portTr: Record<string, string> = { Rhodes: 'Rodos', Kos: 'İstanköy', Athens: 'Atina' };
 export const regionTr: Record<string, string> = { turkey: 'Türkiye', greece: 'Yunanistan', croatia: 'Hırvatistan' };
