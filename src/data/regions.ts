@@ -762,6 +762,7 @@ const croatia: Region = {
       faq: [
         ['How much does it cost to hire a yacht in Croatia for a week?', 'See the live prices on this page. In Croatia, fuel, marina fees and food are billed separately, and your offer lists each one.'],
         ['Can we rent a yacht from Split to Dubrovnik one way?', 'Yes, one-way weeks are popular. A repositioning fee may apply.'],
+        ['Can one yacht in Croatia take a group of 18?', 'Yes. [Tajna Mora](/boats/tajna-mora/) sleeps 18 in nine cabins and [Cataleya](/boats/cataleya/) sleeps 21. Both sail from Split with a full crew, and you charter the whole boat.'],
         ['When is the best time for a yacht holiday in Croatia?', 'June and September. July and August are hottest and busiest.'],
         ['Do we need a boating licence?', 'No. All of our yachts in Croatia come with a professional captain and crew.'],
       ],
@@ -824,6 +825,7 @@ const croatia: Region = {
       faq: [
         ['Hırvatistan’da bir haftalık yat kiralama ne kadar?', 'Bu sayfadaki güncel fiyatlara bakın. Hırvatistan’da yakıt, marina ücretleri ve yiyecek ayrı faturalanır; teklifiniz her birini listeler.'],
         ['Split’ten Dubrovnik’e tek yön kiralayabilir miyiz?', 'Evet, tek yön haftalar çok tercih ediliyor. Dönüş ücreti uygulanabilir.'],
+        ['Hırvatistan’da 18 kişi tek teknede kalabilir mi?', 'Evet. [Tajna Mora](/tr/boats/tajna-mora-gulet/) dokuz kabinde 18, [Cataleya](/tr/boats/cataleya-yat/) 21 misafir ağırlar. İkisi de Split’ten, mürettebatıyla ve bütün olarak kiralanır.'],
         ['Hırvatistan’da yat tatili için en iyi zaman?', 'Haziran ve eylül. Temmuz ve ağustos en sıcak ve kalabalık.'],
       ],
     },

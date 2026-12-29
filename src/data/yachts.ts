@@ -21,6 +21,7 @@ export type Yacht = {
   cabinPlan?: string; toys?: string[]; amenities?: string[];
   seasons?: [number, number, number]; // owner-confirmed rates: low (May, Oct), mid (Jun, Sep), high (Jul, Aug), same unit as price.per
   weekRates?: [number, number, number, number]; // weekly rates when July and August differ: May/Oct, Jun/Sep, Jul, Aug (shown instead of seasons)
+  dateRates?: [seasonEn: string, seasonTr: string, datesEn: string, datesTr: string, eur: number][]; // seasons that change mid-month, same unit as price.per (shown instead of seasons)
   september?: number; // September rate when it differs from June, same unit as price.per: seasons[1] is then June only
   april?: number; // April rate when the owner lists one, same unit as price.per: extra first row in the rate table
   routeFee?: Record<'en' | 'tr', { title: string; text: string }>; // mandatory surcharge for one route: shown by the headline price, inside the rate table and in the FAQ
