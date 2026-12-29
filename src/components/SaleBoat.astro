@@ -19,7 +19,7 @@ const tr = lang === 'tr';
 const type = saleTypes[s.type].one[lang];
 const n = (v: number) => num(v, lang);
 const m = (v: number) => (tr ? `${n(v)} m` : `${v} m (${ft(v)} ft)`);
-const wood = s.hull?.en === 'Wood';
+const wood = /wood/i.test(s.hull?.en ?? '');
 const h1 = tr ? `${s.port.tr}, satılık ${n(s.length)} m ${wood ? 'ahşap ' : ''}${type.toLowerCase()}` : `${s.length} m (${ft(s.length)} ft) ${wood ? 'wooden ' : ''}${type.toLowerCase()} for sale in ${s.port.en}`;
 const cap = type.replace(/ y/, ' Y'); // Motor Yacht, Motor Yat in titles
 const title = tr ? `Satılık ${cap} ${s.port.tr}: ${n(s.length)} m, ${s.cabins} Kabin (${s.ref})` : `${cap} for Sale in ${s.port.en}: ${s.length} m / ${ft(s.length)} ft, ${s.cabins} Cabins (${s.ref})`;
