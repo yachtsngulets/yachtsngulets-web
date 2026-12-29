@@ -147,6 +147,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Yüksek sezonda kiralamalar cumartesiden cumartesiye yapılır. Mayıs ve Ekim’de süreyi siz belirlersiniz.',
     },
   },
+  // Rates and inclusions from goldenyachting.com, the page the owner sent (2026-12-29). No meal prices, "VAT" without a rate.
+  'golden-story': {
+    en: {
+      inc: ['The whole yacht and her crew', 'Fuel for cruising', 'Harbor and mooring fees in the home port', 'Transit log for Turkish waters', 'Bed linen and towels, laundered for you', 'Use of the equipment on board', 'Fresh water', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Tender fuel for water sports', 'Greek islands: customs, transit log, port taxes and mooring fees', 'Airport transfers', 'Entrance fees and optional land tours', 'Personal travel insurance', 'Crew gratuity'],
+      cost: 'The whole yacht costs €1,400 a day in May and October, €1,750 in June and September and €2,250 in July and August, or €9,800 to €15,750 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'In high season charters run Saturday to Saturday. In May and October you can choose your own length.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve mürettebatı', 'Seyir yakıtı', 'Başlangıç limanında liman ve palamar ücretleri', 'Türk karasuları için transit log', 'Nevresim ve havlular ile bunların yıkanması', 'Teknedeki ekipmanın kullanımı', 'Kullanma suyu', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Su sporları için bot yakıtı', 'Yunan adaları: gümrük masrafları, transit log, liman vergileri ve palamar ücretleri', 'Havalimanı transferleri', 'Ören yeri girişleri ve isteğe bağlı kara turları', 'Kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Mayıs ve Ekim’de €1.400, Haziran ve Eylül’de €1.750, Temmuz ve Ağustos’ta €2.250’dir; haftalık €9.800 ile €15.750 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yüksek sezonda kiralamalar cumartesiden cumartesiye yapılır. Mayıs ve Ekim’de süreyi siz belirlersiniz.',
+    },
+  },
   // Inclusions from Golden Yachting's page, 2027 rates from ebluecruise.com (owner, 2026-12-26). No meal prices.
   'maske-5': {
     en: {
