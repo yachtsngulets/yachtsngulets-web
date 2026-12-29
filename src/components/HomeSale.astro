@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import YachtArt from './YachtArt.astro';
 import { REMOTE } from '../data/photos';
 import { ft } from '../data/yachts';
-import { newestForSale, salePhotos, saleTypes, saleUrl, saleHub, num } from '../data/sale';
+import { newestForSale, salePhotos, saleTypes, saleUrl, saleHub, ownerForm, num } from '../data/sale';
 import type { Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -49,6 +49,7 @@ const cards = newestForSale(3).map((s) => {
           </article>
         ))}
       </div>
+      {tr && <p class="hs-sell">Teknenizi satmak mı istiyorsunuz? <a href={ownerForm}>Tekne bilgi formunu doldurun</a></p>}
     </div>
   </section>
 )}
@@ -71,6 +72,8 @@ const cards = newestForSale(3).map((s) => {
 .hs h3 a:hover { color: #1F8F95; }
 .hs-m { margin: 0 0 12px; font-size: 14px; color: #4a5f6a; }
 .hs-f { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding-top: 12px; border-top: 1px solid #e3e8ea; font-size: 13.5px; color: #4a5f6a; }
+.hs-sell { margin: 40px 0 0; font-size: 16px; color: #3d5562; }
+.hs-sell a { font-weight: 600; color: var(--navy); text-decoration-color: var(--gl); text-underline-offset: 4px; }
 .hs-f b { font: 400 20px/1.2 var(--h); color: var(--navy); }
 @media (max-width: 960px) { .hs-g { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .hs-g { grid-template-columns: 1fr; } }

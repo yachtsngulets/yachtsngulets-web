@@ -7,7 +7,7 @@ import { routes, routePath } from '../data/routes';
 import { trPosts } from '../data/articles-tr';
 import { yachts } from '../data/yachts';
 import { destTr, itinTr } from '../data/tr';
-import { saleHub, saleUrl, saleYachts, saleTypes, typeUrl, liveTypes } from '../data/sale';
+import { ownerForm, saleHub, saleUrl, saleYachts, saleTypes, typeUrl, liveTypes } from '../data/sale';
 import { L, boatUrl, routeUrl, type Lang } from '../i18n';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -39,6 +39,7 @@ sections.splice(1, 0, [tr ? 'Satılık tekneler' : 'Yachts for sale', [
   [tr ? 'Tüm satılık tekneler' : 'All yachts for sale', saleHub[lang]],
   ...liveTypes.map((t) => [saleTypes[t].many[lang], typeUrl(t, lang)] as Link),
   ...saleYachts.map((s) => [`${saleTypes[s.type].one[lang]}, ${s.port[lang]}, ${s.length} m`, saleUrl(s, lang), s.ref] as Link),
+  ...(tr ? [['Teknenizi satışa çıkarın: tekne bilgi formu', ownerForm] as Link] : []),
 ]]);
 const count = yachts.length;
 ---

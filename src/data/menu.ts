@@ -1,13 +1,13 @@
 // Main navigation with mega panels (EN + TR). Every href must be a built page.
 import { destPhotos } from './photos';
-import { liveTypes, saleHub, saleTypes, typeUrl } from './sale';
+import { liveTypes, ownerForm, saleHub, saleTypes, typeUrl } from './sale';
 export type Col = { h: string; links: [string, string][] };
 export type Card = { href: string; label: string; sub: string; img: { src: string; alt: string } };
 export type Item = { label: string; href: string; cols: Col[]; cards?: Card[]; note?: [string, string, string] };
 const F = '/boat-category/luxury-yachts/';
 const FT = '/tr/boat-category/luks-yatlar/';
 // Type pages exist only while a yacht of that type is listed, so the menu follows the listings.
-const sale = (lang: 'en' | 'tr'): Col => ({ h: lang === 'tr' ? 'Satılık' : 'For sale', links: [[saleHub[lang], lang === 'tr' ? 'Tüm satılık tekneler' : 'All yachts for sale'], ...liveTypes.map((t) => [typeUrl(t, lang), saleTypes[t].many[lang]] as [string, string])] });
+const sale = (lang: 'en' | 'tr'): Col => ({ h: lang === 'tr' ? 'Satılık' : 'For sale', links: [[saleHub[lang], lang === 'tr' ? 'Tüm satılık tekneler' : 'All yachts for sale'], ...liveTypes.map((t) => [typeUrl(t, lang), saleTypes[t].many[lang]] as [string, string]), ...(lang === 'tr' ? [[ownerForm, 'Teknenizi satışa çıkarın'] as [string, string]] : [])] });
 const ALL = '/all-boats/';
 const ALLT = '/tr/butun-tekneler/';
 const dc = (slug: string, href: string, label: string, sub: string, tr = false): Card => ({ href, label, sub, img: { src: destPhotos[slug].src, alt: tr ? destPhotos[slug].tr : destPhotos[slug].alt } });
