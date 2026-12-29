@@ -25,7 +25,7 @@ import { site } from '../../data/site';
     </div>
     <div class="team">
       {site.phones.map((p, i) => (
-        <div class="tm"><img class="av" src={p.photo} alt={`${site.name} ${['kurucusu', 'genel müdürü'][i]} ${p.label}`} width="72" height="72" loading="lazy" decoding="async" /><div><b><a href={["/tr/team/baris-erdemir-2/", "/tr/team/burcu-avci-erdemir-2/"][i]}>{p.label}</a></b><span>{['Kurucu, kıdemli yat kiralama danışmanı', 'Genel müdür'][i]}</span><a href={`tel:${p.tel}`}>{p.display}</a></div></div>
+        <div class="tm"><img class="av" src={p.photo} alt={`${site.name} ${['kurucusu', 'genel müdürü'][i]} ${p.label}`} width="72" height="72" loading="lazy" decoding="async" /><div><b><a href={["/tr/team/baris-erdemir-2/", "/tr/team/burcu-avci-erdemir-2/"][i]}>{p.label}</a></b><span>{['Kurucu, kıdemli yat kiralama danışmanı', 'Genel müdür'][i]}</span><a href={`tel:${p.tel}`}>{i === 1 && `${p.line.tr}: `}<span style="white-space:nowrap;display:inline;color:inherit;font-size:inherit">{p.display}</span></a></div></div>
       ))}
     </div>
   </div></section>

@@ -150,7 +150,7 @@ const cta = sale ? { href: '#enquire', label: lang === 'tr' ? 'Bilgi isteyin' : 
         <p>{t.ftrAbout(site.name, site.since)}</p>
         <ul class="ftr-c">
           <li><span class="ftr-k">{lang === 'tr' ? 'Ofis' : 'Office'}</span><span>{site.address.street}, 48700 {site.address.city}, {site.address.region}, Türkiye</span></li>
-          {site.phones.map((p) => <li><span class="ftr-k">{p.label}</span><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+          {site.phones.map((p) => <li><span class="ftr-k">{p.line[lang]}</span><a href={`tel:${p.tel}`}>{p.display}</a></li>)}
           <li><span class="ftr-k">{lang === 'tr' ? 'Saatler' : 'Hours'}</span><span>{t.hours} <span data-hours>{t.hoursT}</span></span></li>
         </ul>
       </div>

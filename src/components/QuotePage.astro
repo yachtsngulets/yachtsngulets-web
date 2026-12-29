@@ -71,7 +71,7 @@ const meta = howto ? (tr
           <p class="small">{tr ? 'Formu doldurmak yerine konuşmayı mı tercih edersiniz?' : 'Rather talk than type?'}</p>
           <a class="btn btn-wa" href={wa} rel="noopener" target="_blank">{tr ? 'WhatsApp’tan yazın' : 'Chat on WhatsApp'}</a>
           <ul class="qs-l">
-            {site.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a> <small>{p.label}</small></li>)}
+            {site.phones.map((p) => <li><a href={`tel:${p.tel}`}>{p.display}</a> <small>{p.line[lang]}</small></li>)}
             <li>{site.address.street}, {site.address.city}, Türkiye</li>
             <li>{tr ? 'Çalışma saatleri: ' : 'Office hours: '}<span data-hours>{ui[lang].hoursT}</span></li>
           </ul>
