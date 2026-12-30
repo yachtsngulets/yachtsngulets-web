@@ -8,6 +8,7 @@ import { mioPhotos } from './fleet-miovento';
 import { remziPhotos } from './fleet-remzi';
 import { ubiPhotos } from './fleet-ubibene';
 import { albatrosPhotos } from './fleet-albatros';
+import { ruzannaPhotos } from './fleet-ruzanna';
 import { caferoglu8Photos } from './fleet-caferoglu8';
 import { ametistPhotos } from './fleet-ametist';
 import { onlyReachable } from './reach';
@@ -29,6 +30,7 @@ export const photos: Record<string, string[]> = {
   ...remziPhotos,
   ...ubiPhotos,
   ...albatrosPhotos,
+  ...ruzannaPhotos,
   ...caferoglu8Photos,
   ...ametistPhotos,
   // Best first: aerial at anchor, stern, aft-deck table, mooring, then cabins and bathrooms.
