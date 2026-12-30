@@ -132,6 +132,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
     },
   },
+  // Inclusions from the owner's miryaguletcharter.com page (2026-12-30). Turkish waters only, so no Greek islands costs.
+  'ruzanna-1': {
+    en: {
+      inc: ['The whole yacht and her crew of three', 'Fuel for the agreed route', 'Transit log for Turkish waters', 'Port fees at the start and end of the cruise', 'Air conditioning 4 to 6 hours a day', 'Fresh water', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Overnight air conditioning', 'Private marina fees and mooring fees in the bays', 'Fuel for water sports', 'Airport transfers', 'Land tours', 'Crew gratuity'],
+      cost: 'The whole yacht costs €1,250 a day in April, May and October, €1,500 in June and September and €1,750 in July and August, or €8,750 to €12,250 a week. Fuel for the agreed route is included; food, drinks and VAT are extra.',
+      note: 'Your written offer lists every item before you book.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 3 kişilik mürettebatı', 'Kararlaştırılan rotanın yakıtı', 'Türk karasuları için transit log', 'Turun başlangıç ve bitişinde liman ücretleri', 'Günde 4-6 saat klima', 'Kullanma suyu', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Gece boyunca klima', 'Özel marina ücretleri ve koylardaki bağlama ücretleri', 'Su sporları yakıtı', 'Havalimanı transferleri', 'Kara turları', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Nisan, Mayıs ve Ekim’de €1.250, Haziran ve Eylül’de €1.500, Temmuz ve Ağustos’ta €1.750’dir; haftalık €8.750 ile €12.250 arasıdır. Kararlaştırılan rotanın yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
+    },
+  },
   // Inclusions from goldenyachting.com, the page the owner sent (2026-12-28). No meal prices, "VAT" without a rate.
   'ametist-a': {
     en: {

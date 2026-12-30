@@ -9,6 +9,7 @@ import { mioTr } from './fleet-miovento';
 import { remziTr } from './fleet-remzi';
 import { ubiTr } from './fleet-ubibene';
 import { albatrosTr } from './fleet-albatros';
+import { ruzannaTr } from './fleet-ruzanna';
 import { caferoglu8Tr } from './fleet-caferoglu8';
 import { ametistTr } from './fleet-ametist';
 import { barbarosTr } from './fleet-barbaros';
@@ -23,6 +24,7 @@ export const yachtTr: Record<string, { tagline: string; cabinPlan?: string }> = 
   'belleza-del-mar': { tagline: 'Marmaris çıkışlı, vernikli ahşap bir gulet: ikisi master altı kabin ve on iki kişinin birlikte oturabildiği uzun bir kıç güverte masası.', cabinPlan: '2 master, 3 çift kişilik, 1 twin kabin' },
   ...ubiTr,
   ...albatrosTr,
+  ...ruzannaTr,
   ...caferoglu8Tr,
   ...ametistTr,
   'maske-5': { tagline: 'Fethiye çıkışlı, 2021 yapımı bembeyaz bir gulet: geniş flybridge, hepsi banyolu altı kabin ve gece boyunca açık kalabilen klima.', cabinPlan: '1 master, 4 çift kişilik, 1 ranzalı kabin; hepsi banyolu' },
@@ -202,3 +204,4 @@ Object.assign(termTr, { 'Zodiac tender': 'Zodiac bot', 'Refitted in 2025': '2025
 Object.assign(termTr, { 'Air conditioning in every cabin (20 to 24 hours a day)': 'Tüm kabinlerde klima (günde 20-24 saat)', 'Bow seating area': 'Baş güvertede oturma köşesi', 'Sun mattresses under a folding awning': 'Katlanır tente altında güneşlenme minderleri', 'Coffee bar in the saloon': 'Salonda kahve barı', 'Solar panels': 'Güneş panelleri' });
 Object.assign(termTr, { 'Inflatable water toys': 'Şişme su oyuncakları', 'Board and card games': 'Kutu ve kart oyunları', 'Water skis, wakeboard and ringo at extra cost': 'Ek ücretle su kayağı, wakeboard ve ringo', 'Air conditioning up to 8 hours a day': 'Günde 8 saate kadar klima', 'Shaded aft deck with a dining table for the whole group': 'Tüm grubun sığdığı yemek masalı gölgeli kıç güverte', 'Bluetooth music system': 'Bluetooth müzik sistemi', 'Satellite smart TV': 'Uydu yayınlı akıllı TV', 'Coffee machines and ice maker': 'Kahve makineleri ve buz makinesi', 'Hair dryer': 'Saç kurutma makinesi', 'Laundry and iron': 'Çamaşır makinesi ve ütü', '450 HP engine': '450 HP motor' });
 Object.assign(termTr, { 'Tender (75 HP)': 'Bot (75 HP)', 'Air conditioning with no daily limit': 'Saat sınırı olmayan klima', 'Flybridge with loungers and sofas': 'Şezlonglu ve oturma gruplu flybridge', 'Twin 280 HP Iveco engines': '2 x 280 HP Iveco motor' });
+Object.assign(termTr, { 'Service tender': 'Servis botu', 'Single canoe': 'Tek kişilik kano', 'Air conditioning in every cabin (4 to 6 hours a day)': 'Tüm kabinlerde klima (günde 4-6 saat)', 'Upper deck with sun mattresses, armchairs and deckchairs': 'Güneşlenme minderli, koltuklu ve şezlonglu üst güverte', 'Shaded aft deck with a dining table': 'Yemek masalı gölgeli kıç güverte', 'Foredeck seating under an awning': 'Baş güvertede tente altında oturma alanı', 'Swim ladder and deck shower': 'Yüzme merdiveni ve güverte duşu', 'Saloon with a corner sofa and satellite TV': 'Köşe koltuklu, uydu TV’li salon', 'Dishwasher and ice maker': 'Bulaşık makinesi ve buz makinesi' });
