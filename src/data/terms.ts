@@ -84,8 +84,8 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
     tr: ['5', 'Klima', MIO[1], 'En kısa kiralama süresi üç gündür.'],
   }),
   'remzi-yilmaz': sheetApa({
-    en: ['four', 'Air conditioning, six to eight hours a day', REMZI[0], 'Your written offer lists every item before you book.'],
-    tr: ['4', 'Günde altı ila sekiz saat klima', REMZI[1], 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.'],
+    en: ['four', 'Air conditioning, 20 to 24 hours a day', REMZI[0], 'Your written offer lists every item before you book.'],
+    tr: ['4', 'Günde 20-24 saat klima', REMZI[1], 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.'],
   }),
   // Operator's 2027 terms sheet (Gulet Point), linked from the price chart the owner sent (2026-12-26). The meal plan is required; no meal prices.
   'belleza-del-mar': {
