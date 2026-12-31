@@ -12,10 +12,10 @@ import { ruzannaPhotos } from './fleet-ruzanna';
 import { caferoglu8Photos } from './fleet-caferoglu8';
 import { ametistPhotos } from './fleet-ametist';
 import { onlyReachable } from './reach';
+import { KEPT as K } from './kept';
 // Photo sources (owner's own sites, plus the partner-hosted images the owner's ebluecruise.com already uses). Images are downloaded and optimized at build time on Vercel.
 // Yachts missing here use the illustrated placeholder until photos are supplied.
 const M = 'https://miryaguletcharter.com/wp-content/uploads/';
-const Y = 'https://yachtsngulets.com/wp-content/uploads/';
 const O = 'https://otiumyachts.com/wp-content/uploads/';
 // Homepage hero (owner's pick, 2026-12-17): Boa Kingdom at dusk, deck and masts lit.
 export const HERO = { src: M + '2026/11/boa-kingdom-motorsailer-2-scaled.jpg', alt: 'Sailing yacht Boa Kingdom at dusk, her deck and masts lit, in a calm bay below dark hills', trAlt: 'Alacakaranlıkta, güvertesi ve direkleri ışıklı Boa Kingdom; koyu tepelerin önündeki sakin bir koyda' };
@@ -66,10 +66,10 @@ export const photos: Record<string, string[]> = {
   'oguz-khan': [1, 2, 3].map((i) => `${M}2026/11/oguz-khan-gulet-${i}.jpg`),
   'queen-of-makri': ['2026/11/qom-photo-5.jpg', '2026/11/qom-photo-2.jpeg', '2026/11/qom-photo-1.jpg'].map((p) => M + p),
   'queen-of-salmakis': [1, 2, 3].map((i) => `${M}2022/10/queen-of-salmakis-gulet-photo${i}.jpg`),
-  ariela: ['ariela-aerial-image-2-1-1.jpg', 'ariela-aerial-image-5-1-1.jpg', 'ariela-aerial-image-4-1.jpg'].map((p) => `${Y}2025/06/${p}`),
-  go: ['DJI_0086-1024x575-1.jpg', 'DJI_0324-1024x575-1.jpg', 'DJI_0123-1024x575-1.jpg'].map((p) => `${Y}2025/06/${p}`),
-  'sanref-falcon-115': ['Sanref-Drone02-1024x575-1.jpg', 'Sanref-Drone04-1024x575-1.jpg', 'Sanref-Falcon-115-3-768x512-1.jpg'].map((p) => `${Y}2025/06/${p}`),
-  rem: [1, 2, 3].map((i) => `${Y}2025/06/REM-Motor-Yacht-35m-Turkey-Motor-Yacht-Charter-${i}.jpg`),
+  ariela: ['ariela-aerial-image-2-1-1.webp', 'ariela-aerial-image-5-1-1.webp', 'ariela-aerial-image-4-1.webp'].map((p) => `${K}${p}`),
+  go: ['DJI_0086-1024x575-1.webp', 'DJI_0324-1024x575-1.webp', 'DJI_0123-1024x575-1.webp'].map((p) => `${K}${p}`),
+  'sanref-falcon-115': ['Sanref-Drone02-1024x575-1.webp', 'Sanref-Drone04-1024x575-1.webp', 'Sanref-Falcon-115-3-768x512-1.webp'].map((p) => `${K}${p}`),
+  rem: [1, 2, 3].map((i) => `${K}REM-Motor-Yacht-35m-Turkey-Motor-Yacht-Charter-${i}.webp`),
   archsea: [1, 2, 3].map((i) => `https://ebluecruise.com/yachts/archsea/archsea-motor-yacht-bodrum-0${i}.webp`),
   tanway: ['PSU4077', 'DJI_0404', 'DJI_0253'].map((n) => `https://tanwayyachting.com/wp-content/uploads/2025/02/${n}.webp`),
   'luce-del-mare-gulet': ['1-jpg-7Na', '2-jpg-l4G', '3-jpg-25B'].map((n) => `https://foto.goldenyachting.com/templates/goldenyachting/uploads/2025/05/26/goldenyachting_${n}.jpg`),
@@ -86,9 +86,9 @@ export const REMOTE = !!process.env.VERCEL || process.env.REMOTE_IMAGES === 'tru
 // Destination scenery (owner's own sites).
 export const destPhotos: Record<string, { src: string; alt: string; tr: string }> = {
   turkey: { src: M + '2025/12/turkey-destination.jpg', alt: 'The turquoise lagoon of Ölüdeniz on Turkey’s Lycian coast', tr: 'Türkiye’nin Likya kıyısında Ölüdeniz lagünü' },
-  greece: { src: Y + '2025/06/greek-islands-yacht-charter-6758.jpg', alt: 'A sailing yacht at anchor below white cliffs in the Greek islands', tr: 'Yunan adalarında beyaz kayalıkların önünde demirli bir yelkenli' },
+  greece: { src: K + 'greek-islands-yacht-charter-6758.webp', alt: 'A sailing yacht at anchor below white cliffs in the Greek islands', tr: 'Yunan adalarında beyaz kayalıkların önünde demirli bir yelkenli' },
   croatia: { src: M + '2025/12/dubrovnik-croatia-copy-1.webp', alt: 'The walled old town of Dubrovnik on the Adriatic', tr: 'Adriyatik kıyısında surlarla çevrili Dubrovnik eski şehri' },
-  italy: { src: Y + '2025/07/elianora-gulet-2.jpg', alt: 'A gulet under way on clear Mediterranean water, seen from above', tr: 'Berrak Akdeniz sularında seyreden bir gulet, yukarıdan' },
+  italy: { src: K + 'elianora-gulet-2.webp', alt: 'A gulet under way on clear Mediterranean water, seen from above', tr: 'Berrak Akdeniz sularında seyreden bir gulet, yukarıdan' },
 };
 export const routePhotos: Record<string, { src: string; alt: string; tr: string }> = {
   'gocek-round': { src: M + '2023/01/gocek1.jpg', alt: 'Pine-covered islands and sheltered coves in the Gulf of Göcek', tr: 'Göcek Körfezi’nde çamlarla kaplı adalar ve korunaklı koylar' },

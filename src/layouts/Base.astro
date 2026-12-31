@@ -219,9 +219,12 @@ const cta = sell ? { href: L(lang, '/sell-your-yacht/'), label: lang === 'tr' ? 
   </div>
   <div class="ck" id="ck" role="region" aria-label={lang === 'tr' ? 'Çerez bildirimi' : 'Cookie notice'} hidden>
     <p>{lang === 'tr'
-      ? <>Sitemizde yalnızca zorunlu çerezler kullanılır; takip ya da reklam çerezi yoktur. <a href={L(lang, '/privacy/')}>Gizlilik politikası</a></>
-      : <>We use only the essential cookies this site needs to run smoothly. No tracking, no ads. <a href={L(lang, '/privacy/')}>Privacy policy</a></>}</p>
-    <button type="button" class="ck-ok" id="ck-ok">{lang === 'tr' ? 'Tamam' : 'Accept'}</button>
+      ? <>Ziyaretleri saymak için çerez kullanıyoruz. Reklam çerezi yok. <a href={L(lang, '/privacy/')}>Gizlilik politikası</a></>
+      : <>We use cookies to count visits. No ads. <a href={L(lang, '/privacy/')}>Privacy policy</a></>}</p>
+    <div class="ck-b">
+      <button type="button" class="ck-ok" id="ck-ok">{lang === 'tr' ? 'Kabul et' : 'Accept'}</button>
+      <button type="button" class="ck-ok" id="ck-no">{lang === 'tr' ? 'Reddet' : 'Decline'}</button>
+    </div>
   </div>
   {DRAFT && <div class="draft-flag">{t.draft}</div>}
 
@@ -368,6 +371,7 @@ const cta = sell ? { href: L(lang, '/sell-your-yacht/'), label: lang === 'tr' ? 
 .ck p { margin: 0; }
 .ck a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .ck a:hover { color: #e2c891; }
+.ck-b { flex: none; display: grid; gap: 8px; }
 .ck-ok { flex: none; cursor: pointer; font: 600 12.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--gold); border: 0; border-radius: 999px; padding: 10px 16px; transition: background .2s; }
 .ck-ok:hover { background: #dbbd85; }
 .ck-ok:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

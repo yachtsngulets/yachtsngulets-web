@@ -45,6 +45,7 @@ const t = lang === 'tr' ? {
   <a class="btn btn-cta" id="of-wa" href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">{t.photosB}</a>
 </div>
 <script>
+  import { track } from '../scripts/analytics';
   const f = document.getElementById('of') as HTMLFormElement;
   const msg = f.querySelector('.of-msg') as HTMLElement;
   const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
@@ -86,6 +87,7 @@ const t = lang === 'tr' ? {
       const r = await fetch('/api/owner/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...read(), dil: f.dataset.lang, ticket: pass }) });
       if (!r.ok) throw new Error(String(r.status));
       const ref = (await r.json()).ref || '';
+      track('owner_form', { page_path: location.pathname });
       try { sessionStorage.removeItem(KEY); } catch { /* storage blocked */ }
       document.getElementById('of-ref')!.textContent = ref;
       (document.getElementById('of-wa') as HTMLAnchorElement).href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(en ? `Hello, here are the photos for yacht owner form ${ref}.` : `Merhaba, ${ref} numaralı satılık tekne formunun fotoğraflarını gönderiyorum.`)}`;
