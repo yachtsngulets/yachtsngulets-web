@@ -20,7 +20,7 @@ import YachtCard from '../components/YachtCard.astro';
 import Fleet from '../components/Fleet.astro';
 import { destinations, itineraries, posts, guides } from '../data/content';
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const md = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(((?:https:\/\/(?:ebluecruise|miryaguletcharter)\.com)?\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 // A block whose lines all start with "- " or "1. " becomes a list; anything else is a paragraph.
 const block = (b: string) => {
   const lines = b.split('\n');
