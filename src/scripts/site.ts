@@ -1,4 +1,5 @@
 import { fx, site } from '../data/site';
+import { track } from './analytics';
 
 type Cur = keyof typeof fx;
 const TR = document.documentElement.lang.startsWith('tr');
@@ -112,6 +113,8 @@ async function send(form: HTMLFormElement, url: string, msgEl: HTMLElement | nul
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     if (!r.ok) throw new Error(String(r.status));
+    // Newsletter and guide sign-ups are not charter leads, so they are counted apart.
+    track(data.form === 'newsletter' || data.form === 'guide' ? 'sign_up' : 'generate_lead', { form_name: String(data.form), page_id: pageId() });
     return true;
   } catch {
     if (msgEl) showSendError(msgEl);
@@ -195,20 +198,4 @@ document.querySelectorAll<HTMLFormElement>('form[data-form="inquiry"]').forEach(
   nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget as Node)) hide(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const t = cur.querySelector<HTMLElement>('.mt'); hide(); t?.blur(); } });
   window.addEventListener('pageshow', hide);
-})();
-
-// Cookie notice: shown once, after the page has settled; the choice is remembered in localStorage.
-(() => {
-  const box = document.getElementById('ck');
-  const ok = document.getElementById('ck-ok');
-  if (!box || !ok) return;
-  const KEY = 'mirya-cookie-ok';
-  try { if (localStorage.getItem(KEY)) return; } catch { /* storage blocked: still show */ }
-  const show = () => { box.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('in'))); };
-  window.setTimeout(show, 1200);
-  ok.addEventListener('click', () => {
-    try { localStorage.setItem(KEY, String(Date.now())); } catch { /* ignore */ }
-    box.classList.remove('in');
-    window.setTimeout(() => { box.hidden = true; }, 450);
-  });
 })();

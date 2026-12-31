@@ -1,6 +1,6 @@
 // Privacy policy and terms of use, EN + TR. To be reviewed by the company before launch.
 type Doc = { title: string; h: string; desc: string; updated: string; sections: [string, string[]][] };
-const updated = { en: 'December 28, 2026', tr: '28 Aralık 2026' };
+const updated = { en: 'December 31, 2026', tr: '31 Aralık 2026' };
 const updatedTerms = { en: 'December 15, 2026', tr: '15 Aralık 2026' };
 
 export const privacy: Record<'en' | 'tr', Doc> = {
@@ -21,14 +21,15 @@ export const privacy: Record<'en' | 'tr', Doc> = {
         'To keep the website secure and to meet our legal and accounting obligations.',
         'We do not sell your information, and we do not use it for advertising profiles.',
       ]],
-      ['Legal basis', ['We process your information to take steps at your request before entering into a charter contract and to perform that contract, on the basis of your consent (newsletter), and on the basis of our legitimate interest in running a secure website. This applies under the EU and UK GDPR and the Turkish Personal Data Protection Law No. 6698 (KVKK).']],
+      ['Legal basis', ['We process your information to take steps at your request before entering into a charter contract and to perform that contract, on the basis of your consent (newsletter and, where required, visitor statistics), and on the basis of our legitimate interest in running and improving a secure website. This applies under the EU and UK GDPR and the Turkish Personal Data Protection Law No. 6698 (KVKK).']],
       ['Who we share it with', [
         '<strong>Brevo</strong> (Sendinblue SAS, France), which stores our contact list and sends our emails.',
         '<strong>Vercel Inc.</strong> (United States), which hosts this website and processes the form submissions.',
+        '<strong>Google</strong> (Google Ireland Limited and Google LLC), which provides Google Analytics, our visitor statistics.',
         '<strong>Yacht owners and operators</strong>, only the details needed for your charter, and only once you go ahead with a booking.',
         'Some of these providers are outside Türkiye or the European Economic Area. Where that is the case, they work under standard contractual clauses or an equivalent safeguard.',
       ]],
-      ['Cookies', ['This website does not use advertising or tracking cookies. If we add analytics in the future, we will update this policy and ask for your consent where the law requires it.']],
+      ['Cookies', ['We use Google Analytics cookies (_ga and _ga_*, kept for up to two years) to see how many people visit the site, which pages they read, and whether they use the WhatsApp, phone, email or form buttons. We do not send your name, email address, phone number or message to Google Analytics, and we do not use advertising cookies.', 'Where the law requires consent first, such as in Europe and Türkiye, these cookies are set only after you choose “Accept”. Elsewhere you can choose “Decline” at any time. We do not measure browsers that send a Global Privacy Control signal. <a href="#cookie-settings">Change your cookie choice</a>.']],
       ['How long we keep it', ['Quote requests that do not lead to a booking are kept for up to three years, so that we can help you again with a future trip. Booking records are kept for as long as tax and commercial law requires. Newsletter data is kept until you unsubscribe.']],
       ['Your rights', ['You can ask to see, correct, export or delete your information, object to its use, or withdraw your consent at any time. Under KVKK Article 11 you have the same rights. Write to us through the <a href="/contact-us/">contact page</a> and we will reply within 30 days. You may also complain to your local data protection authority, or in Türkiye to the Personal Data Protection Authority (KVKK).']],
       ['Changes', ['If we change this policy, we will publish the new version here with a new date.']],
@@ -51,14 +52,15 @@ export const privacy: Record<'en' | 'tr', Doc> = {
         'Sitenin güvenliğini sağlamak ve yasal ve mali yükümlülüklerimizi yerine getirmek için.',
         'Verilerinizi satmıyoruz ve reklam profili oluşturmak için kullanmıyoruz.',
       ]],
-      ['Hukuki sebep', ['Verileriniz KVKK madde 5 uyarınca bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, açık rızanız (bülten) ve sitenin güvenli işletilmesine yönelik meşru menfaatimiz hukuki sebeplerine dayanılarak işlenir.']],
+      ['Hukuki sebep', ['Verileriniz KVKK madde 5 uyarınca bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, açık rızanız (bülten ve ziyaretçi istatistikleri) ve sitenin güvenli işletilmesine yönelik meşru menfaatimiz hukuki sebeplerine dayanılarak işlenir.']],
       ['Verileri kimlerle paylaşıyoruz?', [
         '<strong>Brevo</strong> (Sendinblue SAS, Fransa): iletişim listemizi saklar ve e-postalarımızı gönderir.',
         '<strong>Vercel Inc.</strong> (ABD): bu siteyi barındırır ve form gönderimlerini işler.',
+        '<strong>Google</strong> (Google Ireland Limited ve Google LLC): ziyaretçi istatistiklerimizi tuttuğumuz Google Analytics hizmetini sağlar.',
         '<strong>Yat sahipleri ve işletmecileri</strong>: yalnızca rezervasyon yapmaya karar verdiğinizde ve yalnızca kiralama için gereken bilgiler.',
         'Bu sağlayıcıların bir kısmı yurt dışında bulunduğundan, verileriniz KVKK madde 9’a uygun olarak standart sözleşmeler veya eşdeğer güvencelerle yurt dışına aktarılır.',
       ]],
-      ['Çerezler', ['Bu sitede reklam veya takip çerezi kullanılmaz. İleride ölçüm araçları eklersek bu metni günceller, mevzuatın gerektirdiği durumlarda onayınızı alırız.']],
+      ['Çerezler', ['Siteyi kaç kişinin ziyaret ettiğini, hangi sayfaların okunduğunu ve WhatsApp, telefon, e-posta ya da form düğmelerinin kullanılıp kullanılmadığını görmek için Google Analytics çerezleri (_ga ve _ga_*, en fazla iki yıl saklanır) kullanıyoruz. Adınızı, e-posta adresinizi, telefon numaranızı ve mesajınızı Google Analytics’e göndermeyiz. Reklam çerezi kullanmayız.', 'Türkiye ve Avrupa gibi önceden onay gereken yerlerde bu çerezler ancak “Kabul et” seçeneğinden sonra yerleştirilir. Diğer yerlerde dilediğiniz zaman “Reddet” seçeneğini kullanabilirsiniz. Global Privacy Control sinyali gönderen tarayıcılar ölçülmez. <a href="#cookie-settings">Çerez tercihinizi değiştirin</a>.']],
       ['Saklama süresi', ['Rezervasyona dönüşmeyen teklif talepleri, gelecekteki bir seyahatinizde yardımcı olabilmek için en fazla üç yıl saklanır. Rezervasyon kayıtları vergi ve ticaret mevzuatının öngördüğü süre boyunca, bülten verileri ise abonelikten çıkana kadar saklanır.']],
       ['Haklarınız', ['KVKK madde 11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve rızanızı geri alma haklarına sahipsiniz. Başvurularınızı <a href="/tr/bize-ulasin/">iletişim sayfamızdan</a> iletebilirsiniz; en geç 30 gün içinde yanıt veririz. Ayrıca Kişisel Verileri Koruma Kurumu’na şikâyette bulunabilirsiniz.']],
       ['Değişiklikler', ['Bu metni değiştirirsek yeni sürümü güncel tarihle bu sayfada yayımlarız.']],

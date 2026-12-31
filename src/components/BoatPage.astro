@@ -19,6 +19,7 @@ import { routes as allRoutes, routePath } from '../data/routes';
 import { site } from '../data/site';
 import { yachtAlt } from '../data/alt';
 import { onlyReachable } from '../data/reach';
+import { asset, isKept } from '../data/kept';
 import { termsOf, customTerms } from '../data/terms';
 import { boatExtra, extraMd } from '../data/boat-extra';
 import { ui, L, boatUrl, type Lang } from '../i18n';
@@ -50,7 +51,9 @@ const fleetUrl = L(lang, '/all-boats/');
 
 const pics = REMOTE ? (await onlyReachable([...new Set([...(photos[y.slug] ?? []), ...(gallery[y.slug] ?? [])])])).slice(0, 12) : [];
 // First gallery photo for link previews and search results: same settings as the gallery image, so no extra file is built.
-const shot = pics[0] ? new URL((await getImage({ src: pics[0], width: 1400, height: 1050, fit: 'cover', format: 'webp', quality: 76 })).src, site.url).href : undefined;
+const shot = pics[0] ? new URL((await getImage({ src: asset(pics[0]), width: 1400, height: 1050, fit: 'cover', format: 'webp', quality: 76 })).src, site.url).href : undefined;
+// Full-size links for the lightbox: the source photo, or for photos kept in the repo a processed copy at their own size.
+const full = await Promise.all(pics.map(async (p) => (isKept(p) ? (await getImage({ src: asset(p), format: 'webp', quality: 82 })).src : p)));
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Product', name: tr ? `${y.name} ${typeLabel} kiralama` : `${y.name} ${y.type} charter`, description: tagline, category: typeLabel, ...(shot ? { image: [shot] } : {}), brand: { '@type': 'Brand', name: site.name },
     ...(y.price ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: y.price.eur, availability: 'https://schema.org/InStock', url: self,
@@ -128,8 +131,8 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
           {pics.length > 0 ? (
             <div class="sp-stage">
               {pics.map((src, k) => (
-                <a href={src} class:list={['gi', { on: k === 0 }]} data-i={k}>
-                  <Image src={src} width={1400} height={1050} fit="cover" widths={[800, 1400]} sizes="(max-width: 999px) 100vw, 56vw" alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
+                <a href={full[k]} class:list={['gi', { on: k === 0 }]} data-i={k}>
+                  <Image src={asset(src)} width={1400} height={1050} fit="cover" widths={[800, 1400]} sizes="(max-width: 999px) 100vw, 56vw" alt={yachtAlt(y, lang, src, k)} format="webp" quality={76} loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'auto'} decoding="async" />
                 </a>
               ))}
               {pics.length > 1 && <>
@@ -144,7 +147,7 @@ const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1
             <div class="sp-thumbs" role="list">
               {pics.map((src, k) => (
                 <button type="button" role="listitem" class:list={['th', { on: k === 0 }]} data-t={k} aria-label={`${tr ? 'Fotoğraf' : 'Photo'} ${k + 1}`}>
-                  <Image src={src} width={200} height={140} fit="cover" alt="" format="webp" quality={60} loading="lazy" decoding="async" />
+                  <Image src={asset(src)} width={200} height={140} fit="cover" alt="" format="webp" quality={60} loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
