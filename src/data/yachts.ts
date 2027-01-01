@@ -8,6 +8,7 @@ import { remziYachts } from './fleet-remzi';
 import { ubiYachts } from './fleet-ubibene';
 import { albatrosYachts } from './fleet-albatros';
 import { ruzannaYachts } from './fleet-ruzanna';
+import { libertaYachts } from './fleet-laliberta';
 import { caferoglu8Yachts } from './fleet-caferoglu8';
 import { ametistYachts } from './fleet-ametist';
 import { extraYachts } from './fleet-extra';
@@ -178,7 +179,7 @@ const fix: Record<string, Partial<Yacht>> = { gazella: { price: { eur: 2000, per
     amenities: ['Air conditioning in every cabin', 'TV', 'Wi-Fi', 'Flybridge with a dining table and sun mattresses', 'Teak decks', 'Shaded aft deck with a dining table for the whole group', 'Foredeck sun mattresses', 'Swim platform', 'Deck shower', 'Wine cooler', 'Coffee machine and ice maker', 'Barbecue', 'Solar panels', '5.8 m beam', 'Twin 450 HP engines'],
     tagline: 'A navy-hulled trawler from Bodrum with four en-suite double cabins and a flybridge made for long dinners.' },
 };
-export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...albatrosYachts, ...ruzannaYachts, ...ametistYachts, ...caferoglu8Yachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
+export const yachts = [...Y, ...[...pruvaYachts, ...ebYachts, ...hrYachts, ...sandaYachts, ...barbarosYachts, ...mioYachts, ...remziYachts, ...ubiYachts, ...albatrosYachts, ...ruzannaYachts, ...libertaYachts, ...ametistYachts, ...caferoglu8Yachts, ...extraYachts].sort((a, b) => b.length - a.length)].map((y) => (fix[y.slug] ? { ...y, ...fix[y.slug] } : y));
 export const ft = (m: number) => Math.round(m * 3.28084);
 export const weekly = (y: Yacht) => (y.price ? (y.price.per === 'week' ? y.price.eur : y.price.eur * 7) : null);
 export const regionName = { turkey: 'Turkey', greece: 'Greek Islands', croatia: 'Croatia' } as const;

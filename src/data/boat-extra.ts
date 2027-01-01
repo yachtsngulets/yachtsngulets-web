@@ -2,6 +2,7 @@
 // adds extra sections. Section text supports [link](/url/), **bold**, blank-line paragraphs and "- " bullets.
 import { namedExtra } from './boat-extra-named';
 import { ruzannaExtra } from './boat-extra-ruzanna';
+import { libertaExtra } from './boat-extra-laliberta';
 import { croatiaExtra } from './boat-extra-croatia';
 import { groupExtra } from './boat-extra-groups';
 type Copy = { title: string; desc: string; sub: string; story: string[]; secs: [h: string, t: string][]; faq: [q: string, a: string][] };
@@ -149,6 +150,7 @@ export const boatExtra: Record<string, BoatExtra> = {
   ...groupExtra,
   ...croatiaExtra,
   ...ruzannaExtra,
+  ...libertaExtra,
   'ametist-a': {
     en: {
       title: 'Ametist A: 9-Cabin Gulet for 18 Guests, Bodrum',
