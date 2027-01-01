@@ -19,5 +19,5 @@ export default defineConfig({
   integrations: [noGBreve(), nofollowExternal(), sitemap({ filter: (p) => !/\/(thank-you|404|privacy|terms|talep-raporu)\//.test(p) && !hiddenSale(p) })],
   build: { inlineStylesheets: 'always' },
   compressHTML: true,
-  image: { domains: ['miryaguletcharter.com', 'ebluecruise.com', 'otiumyachts.com', 'foto.goldenyachting.com', 'www.goldenyachting.com', 'tanwayyachting.com', 'imagedelivery.net', 'akasiayachting.com', 'www.dropbox.com', 'sandayachting.com', 'firebasestorage.googleapis.com', 'www.denizticaretodasi.org.tr', 'mto.org.tr', 'lh3.googleusercontent.com', 'www.turkyacht.com', 'maviyolculuk.org'], remotePatterns: [{ protocol: 'https', hostname: '**.dropboxusercontent.com' }] },
+  image: { domains: ['miryaguletcharter.com', 'ebluecruise.com', 'otiumyachts.com', 'foto.goldenyachting.com', 'www.goldenyachting.com', 'tanwayyachting.com', 'imagedelivery.net', 'akasiayachting.com', 'www.dropbox.com', 'sandayachting.com', 'firebasestorage.googleapis.com', 'www.denizticaretodasi.org.tr', 'mto.org.tr', 'lh3.googleusercontent.com', 'www.turkyacht.com', 'maviyolculuk.org', 'lalibertayachting.com'], remotePatterns: [{ protocol: 'https', hostname: '**.dropboxusercontent.com' }] },
 });
