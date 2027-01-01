@@ -132,6 +132,21 @@ export const customTerms: Record<string, { en: T; tr: T }> = {
       note: 'Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
     },
   },
+  // Inclusions from goldenyachting.com, the price page the owner sent (2027-01-01). No meal prices, "VAT" without a rate.
+  'la-liberta': {
+    en: {
+      inc: ['The whole yacht and her crew of five', 'Fuel for cruising', 'Port costs and clearance at the starting harbor', 'Transit log and ship agency costs', 'Mooring fees', 'Air conditioning 12 hours a day', 'Fresh water', 'Bed linen and bath towels', 'Use of the equipment on board', 'Yacht insurance'],
+      exc: ['Food and drinks', 'VAT', 'Tender fuel for water sports', 'Airport transfers', 'Greek islands: customs exit and entry costs, transit log, port taxes and mooring fees', 'Entrance fees and land tours', 'Travel insurance', 'Crew gratuity'],
+      cost: 'The whole yacht costs €2,000 a day in May and October and €3,000 a day from June to September, or €14,000 to €21,000 a week. Cruising fuel is included; food, drinks and VAT are extra.',
+      note: 'In high season charters usually run Saturday to Saturday. Your written offer lists every item before you book.',
+    },
+    tr: {
+      inc: ['Teknenin tamamı ve 5 kişilik mürettebatı', 'Seyir yakıtı', 'Başlangıç limanı masrafları ve çıkış işlemleri', 'Transit log ve gemi acentesi masrafları', 'Palamar ücretleri', 'Günde 12 saat klima', 'Kullanma suyu', 'Nevresim ve banyo havluları', 'Teknedeki ekipmanın kullanımı', 'Yat sigortası'],
+      exc: ['Yiyecek ve içecekler', 'KDV', 'Su sporları için bot yakıtı', 'Havalimanı transferleri', 'Yunan adaları: gümrük çıkış ve giriş masrafları, transit log, liman vergileri ve palamar ücretleri', 'Ören yeri giriş ücretleri ve kara turları', 'Kişisel seyahat sigortası', 'Mürettebat bahşişi'],
+      cost: 'Teknenin tamamı günlük Mayıs ve Ekim’de €2.000, Haziran’dan Eylül’e kadar €3.000’dir; haftalık €14.000 ile €21.000 arasıdır. Seyir yakıtı dahildir; yiyecek, içecek ve KDV ayrıdır.',
+      note: 'Yüksek sezonda kiralamalar genellikle cumartesiden cumartesiye yapılır. Yazılı teklifiniz, rezervasyondan önce tüm kalemleri tek tek gösterir.',
+    },
+  },
   // Inclusions from the owner's miryaguletcharter.com page (2026-12-30). Turkish waters only, so no Greek islands costs.
   'ruzanna-1': {
     en: {
