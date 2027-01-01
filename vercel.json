@@ -208,16 +208,6 @@
       "permanent": true
     },
     {
-      "source": "/boats/la-liberta/",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
-      "source": "/boats/la-liberta",
-      "destination": "/boat-category/luxury-yachts/",
-      "permanent": true
-    },
-    {
       "source": "/boats/latife-sultan/",
       "destination": "/boat-category/luxury-yachts/",
       "permanent": true
@@ -1364,11 +1354,6 @@
     },
     {
       "source": "/tr/boats/s-nur-taylan-gulet/",
-      "destination": "/tr/boat-category/luks-yatlar/",
-      "permanent": true
-    },
-    {
-      "source": "/tr/boats/la-liberta-gulet/",
       "destination": "/tr/boat-category/luks-yatlar/",
       "permanent": true
     },
