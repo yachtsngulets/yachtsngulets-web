@@ -20,6 +20,7 @@ const HOME: string[] = [
 
 // Topical long-tail links, chosen when the article's slug or title matches.
 const TOPICS: [RegExp, L[]][] = [
+  [/is-early-booking|how-long-does-it-take-to-book|10-tips-to-make|best-time-to-charter-a-yacht/i, [['planning a gulet week for summer 2027, month by month', '/planning-a-gulet-week-for-summer-2027-month-by-month/']]],
   [/bozburun-shipyards|basics-about-gulet|blue-voyage-turkey|blue-cruise-turkey/i, [['what a Turkish yacht is called, and what gulet means', '/what-does-gulet-mean-turkish-boat-names-explained/']]],
   [/10-percent-rule|bozburun-shipyards|turkish-gulets-different/i, [['what it takes to buy a gulet of your own in Turkey', '/how-to-buy-a-gulet-in-turkey/'], ['Turkish gulets for sale, with prices', '/yachts-for-sale/gulets/'], ['how to sell a yacht or gulet in Turkey', '/how-to-sell-a-yacht-in-turkey/']]],
   [/cost|price|budget|apa|expens/i, [['how much it costs to charter a yacht in Turkey for a week', '/how-much-does-it-cost-to-charter-a-yacht-in-turkey/'], ['what the 10% rule for yachts means, and whether to own or charter', '/the-10-percent-rule-for-yachts-owning-vs-chartering/']]],
